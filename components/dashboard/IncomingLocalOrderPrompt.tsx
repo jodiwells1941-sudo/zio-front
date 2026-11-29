@@ -368,7 +368,7 @@ export default function IncomingLocalOrderPrompt() {
   const creator = [order.client, order.customer].find(
     party => Number(party?.id) === Number(order.created_by)
   );
-  const action = order.type === "buy" ? "Sell" : "Deposit";
+  const action = order.type === "buy" ? "Confirm Seller" : "Confirm Buyer";
 
   return (
     <div className={styles.overlay}>
@@ -394,14 +394,14 @@ export default function IncomingLocalOrderPrompt() {
             <span className={styles.iconPulse} />
           </div>
           <div className={styles.headerCopy}>
-            <h2 id="incoming-local-order-title">{action} Request . . . </h2>
+            <h2 id="incoming-local-order-title">{action} . . . </h2>
             <p className={styles.subtitle}>
               {creator?.name || "A user"} placed an order on your local ad.
             </p>
           </div>
         </header>
 
-        <div className={`${styles.totalBanner} ${styles.amountBanner} ${order.type === "buy" ? styles.buyTotalBanner : styles.sellTotalBanner}`}>
+        <div className={`${styles.totalBanner} ${styles.amountBanner} ${order.type === "buy" ? styles.receivedTotalBanner : styles.payTotalBanner}`}>
           <span className={styles.totalIcon}><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" /></span>
           <span className={`${styles.amountLabel} py-2`}>
             {order.type === "buy" ? "Received" : "Pay Amount"}
@@ -443,7 +443,7 @@ export default function IncomingLocalOrderPrompt() {
             {summaryRows.map(row => (
               <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""}`} key={row.label}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
-                <strong className={row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : row.tone === "received" ? styles.receivedValue : undefined}>{row.value}</strong>
+                <strong className={row.label === "Received Amount" || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>
             ))}
           </div>

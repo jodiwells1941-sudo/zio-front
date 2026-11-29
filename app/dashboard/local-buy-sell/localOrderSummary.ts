@@ -47,6 +47,7 @@ export function localOrderSummaryRows({
   if (side === "sell") {
     return [
       ...common,
+      { label: `Received Amount`, value: `+ ${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group", tone: "negative" },
       { label: "Sell Amount", value: `- ${money(assetAmount)} ${assetName}`, icon: "fa-layer-group", tone: "negative" },
       { label: feeLabel ?? `Fee (${money(feePercent)}%)`, value: `- ${money(feeAmount)} ${assetName}`, icon: "fa-percent", tone: "negative" },
       // { label: "Total Amount", value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-wallet", tone: "negative" },

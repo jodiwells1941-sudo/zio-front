@@ -29,7 +29,11 @@
   --accent: #fbbf24;
   --accent-rgb: 251, 191, 36;
   --button-text: #211500;
+  width: min(100%, 492px);
+  padding-block: clamp(24px, 6vw, 40px) 32px;
+  border-radius: 24px;
   background:
+    linear-gradient(135deg, rgba(var(--accent-rgb), .55) 0 18%, rgba(var(--accent-rgb), .20) 18% 38%, transparent 38%) top left / 90px 90px no-repeat,
     radial-gradient(120% 60% at 50% 0, #fbbf2417, transparent 60%),
     linear-gradient(#1c180e 0%, #0c0a06 100%);
 }
@@ -148,6 +152,90 @@
 }
 .viewButton:hover { filter: brightness(1.1); }
 .viewButton:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.buy .icon {
+  position: relative;
+  width: clamp(64px, 15vw, 82px);
+  height: clamp(64px, 15vw, 82px);
+  margin-bottom: 20px;
+  border: 3px solid var(--accent);
+  border-radius: 22px;
+  box-shadow: 0 0 22px rgba(var(--accent-rgb), .26), inset 0 0 12px rgba(var(--accent-rgb), .18);
+  font-size: clamp(30px, 8vw, 42px);
+}
+.buy .icon::before,
+.buy .icon::after {
+  content: '';
+  position: absolute;
+  top: 26%;
+  width: 20px;
+  height: 24px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) left bottom / 16px 3px no-repeat,
+    linear-gradient(45deg, transparent 40%, var(--accent) 41% 56%, transparent 57%) right top / 16px 16px no-repeat;
+}
+.buy .icon::before { right: calc(100% + 16px); }
+.buy .icon::after { left: calc(100% + 16px); transform: scaleX(-1); }
+.buy .eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 5px 16px;
+  border: 1px solid rgba(var(--accent-rgb), .3);
+  border-radius: 999px;
+  background: rgba(var(--accent-rgb), .12);
+  font-size: 12px;
+}
+.buy h2 { font-size: clamp(23px, 5.5vw, 30px); line-height: 1.15; }
+.buy h2 span { color: var(--accent); }
+.buy .subtitle { margin-top: 16px; font-size: clamp(13px, 3.5vw, 16px); }
+.buy .payCard {
+  --amount-accent: var(--accent);
+  --amount-rgb: var(--accent-rgb);
+  min-height: 56px;
+  padding: 7px clamp(9px, 3vw, 17px);
+  border-radius: 17px;
+}
+.buy .amountLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(6px, 2vw, 12px);
+}
+.buy .amountLabel > span {
+  padding-inline-start: clamp(6px, 2vw, 12px);
+  border-inline-start: 1px solid var(--amount-accent);
+  font-size: clamp(12px, 3.5vw, 17px);
+}
+.buy .amountIcon {
+  display: grid;
+  width: clamp(28px, 8vw, 36px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(var(--amount-rgb), .55);
+  border-radius: 50%;
+  background: rgba(var(--amount-rgb), .16);
+  font-size: clamp(14px, 4vw, 24px);
+}
+.buy .payCard strong {
+  font-size: clamp(16px, 4.8vw, 26px);
+  text-align: right;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.buy .orderSummary { margin-top: 18px; border-radius: 16px; }
+.buy .orderSummary > summary { min-height: 50px; padding-inline: 16px; color: #f8fafc; font-size: 15px; }
+.buy .orderSummary > summary i { color: var(--accent); }
+.buy .viewButton {
+  min-height: 56px;
+  margin-top: 20px;
+  border: 1px solid rgba(var(--accent-rgb), .7);
+  border-radius: 15px;
+  background:
+    linear-gradient(138deg, #ffffff20 0 13%, transparent 13% 87%, #00000016 87%),
+    linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), .78));
+  box-shadow: 0 0 16px rgba(var(--accent-rgb), .2);
+  font-size: 17px;
+}
 
 @media (max-width: 420px) {
   .modal { padding: 19px; }

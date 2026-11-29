@@ -94,6 +94,56 @@
 }
 
 .p2pTimer{ color: var(--yellow); }
+.p2pOrderHeader--accepted{
+  --accepted-accent:#fbbf24;
+  --accepted-text:#fde68a;
+  --accepted-rgb:251 191 36;
+  padding:12px;
+  border:1px solid rgb(var(--accepted-rgb) / .25);
+  border-radius:13px;
+  background:linear-gradient(120deg,rgb(var(--accepted-rgb) / .07),transparent 65%),#1d2026;
+}
+.p2pOrderHeader--accepted-sell{
+  --accepted-accent:#fb7185;
+  --accepted-text:#fecdd3;
+  --accepted-rgb:251 113 133;
+}
+.p2pAcceptedBanner{
+  display:flex;
+  min-height:42px;
+  align-items:center;
+  gap:9px;
+  padding:7px 10px;
+  border:1px solid rgb(var(--accepted-rgb) / .34);
+  border-radius:9px;
+  background:linear-gradient(115deg,rgb(var(--accepted-rgb) / .22),rgb(var(--accepted-rgb) / .07));
+  color:var(--accepted-text);
+  font-size:15px;
+  font-weight:700;
+  line-height:1.35;
+}
+.p2pAcceptedBanner i{
+  display:grid;
+  width:24px;
+  height:24px;
+  flex:none;
+  place-items:center;
+  border-radius:50%;
+  background:var(--accepted-accent);
+  color:#21141a;
+  font-size:12px;
+}
+.p2pOrderHeader--accepted .p2pTitle{
+  color:#f1f5f9;
+  font-size:clamp(17px,3.6vw,24px);
+  line-height:1.25;
+}
+.p2pOrderHeader--accepted .p2pTimer{
+  color:var(--accepted-accent);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.p2pOrderHeader--accepted .p2pStatusActionRow > .p2pActionCancel{ color:#ff7777; }
 .p2pPendingCard{
   display:flex;
   align-items:center;
@@ -208,6 +258,22 @@
 .p2pPendingCard.is-urgent .p2pPendingCountdown{
   border-color:rgba(255,112,91,.28);
   background:rgba(255,112,91,.08);
+}
+.p2pPendingCard.p2pPendingCard--sell{
+  border-color:#fb71855c;
+  background:linear-gradient(115deg,#7f1d2d54,#20252ef5 72%);
+}
+.p2pPendingCard.p2pPendingCard--sell.is-urgent{ border-color:#fb7185a6; }
+.p2pPendingCard.p2pPendingCard--sell :is(.p2pPendingEyebrow,.p2pPendingIcon,.p2pPendingCopy h3,.p2pCountdownIcon,.p2pPendingCountdown strong),
+.p2pStepWrap--sell-review .p2pStepTitle{ color:#fda4af; }
+.p2pPendingCard.p2pPendingCard--sell :is(.p2pPendingIcon,.p2pCountdownIcon,.p2pPendingCountdown){
+  border-color:#fb71854d;
+  background:#fb71851f;
+}
+.p2pStepWrap--sell-review .p2pStepNo{
+  border-color:#fb7185;
+  background:#fb7185;
+  color:#310a12;
 }
 .p2pPendingOrderId{
   margin-top:0;
@@ -1452,73 +1518,165 @@
   flex-direction:column;
   position:relative;
   z-index:2;
-  width:min(100%,420px);
+  width:min(100%,474px);
   max-height:calc(100dvh - 48px);
-  overflow:hidden;
-  border:1px solid rgba(250,204,21,.36);
-  border-radius:22px;
-  background:
-    radial-gradient(320px 180px at 50% 0%,rgba(250,204,21,.16),transparent 75%),
-    linear-gradient(155deg,#202833 0%,#111722 75%);
-  box-shadow:0 28px 90px rgba(0,0,0,.62),0 0 44px rgba(250,204,21,.1),inset 0 1px rgba(255,255,255,.08);
+  isolation:isolate;
+  border-radius:28px;
   text-align:center;
   animation:completionCardIn .32s cubic-bezier(.2,.8,.2,1);
 }
-.completionHeader{
-  padding:20px 22px;
-  border-bottom:1px solid rgba(255,255,255,.08);
-  background:linear-gradient(180deg,rgba(255,210,88,.08),transparent);
+.completionCard::before{
+  position:absolute;
+  z-index:-1;
+  inset:34px 0 0;
+  border:1px solid #ffd44f;
+  border-radius:inherit;
+  background:
+    radial-gradient(ellipse at 12% -65%,transparent 48%,#f9af19 49%,#ffd770 50%,#e795094d 55%,transparent 68%) top left / 154px 82px no-repeat,
+    radial-gradient(ellipse at 120% 5%,transparent 57%,#ffc746 58%,#e7950966 60%,transparent 71%) bottom right / 150px 80px no-repeat,
+    radial-gradient(ellipse at center top,rgba(255,239,172,.82),transparent 69%) top left 18px / 132px 3px no-repeat,
+    radial-gradient(ellipse at center bottom,rgba(255,239,172,.85),transparent 70%) bottom right 24px / 142px 3px no-repeat,
+    radial-gradient(320px 180px at 50% 0%,#facc151f,transparent 75%),
+    linear-gradient(155deg,#1a1920,#101116 75%);
+  box-shadow:inset 0 0 15px #ffcc435e,0 0 20px #facc1538,0 28px 80px #0009;
+  pointer-events:none;
+  content:"";
 }
-.completionBody{ min-height:0; padding:7px 18px 0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#846d36 transparent; }
-.completionFooter{ flex:none; padding:13px 22px 18px; background:linear-gradient(180deg,rgba(17,23,34,.9),#111722); }
-.completionBadge{
+.completionHeader{
+  position:relative;
+  flex:none;
+  padding:12px 22px 5px;
+}
+.completionClose{
+  position:absolute;
+  z-index:2;
+  top:44px;
+  right:16px;
   display:grid;
-  width:48px;
-  height:48px;
-  margin:0 auto 7px;
+  width:30px;
+  height:30px;
   place-items:center;
-  border:1px solid rgba(250,204,21,.58);
-  border-radius:18px;
-  background:linear-gradient(145deg,rgba(250,204,21,.32),rgba(249,115,22,.12));
-  color:#fff1a8;
-  font-size:20px;
-  box-shadow:0 10px 32px rgba(250,204,21,.16),inset 0 1px rgba(255,255,255,.16);
+  padding:0;
+  border:1px solid #ffdc7680;
+  border-radius:50%;
+  background:#fbbf2414;
+  color:#fff2c2;
+  cursor:pointer;
+}
+.completionClose:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
+.completionBody{ min-height:0; padding:7px 25px 0; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#846d36 transparent; }
+.completionFooter{ flex:none; padding:12px 32px 22px; }
+.completionBadge{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  width:68px;
+  height:68px;
+  margin:0 auto 15px;
+  place-items:center;
+  filter:drop-shadow(0 0 12px #ffbb377a);
+}
+.completionBadge > i{
+  display:grid;
+  width:49px;
+  height:49px;
+  place-items:center;
+  border:2px solid #ffe782;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 15%,#f9cb45,#8a5407 68%,#cb8b08);
+  box-shadow:inset 0 0 8px #ffd95980,0 2px 4px #623900aa;
+  color:#fff3c5;
+  font-size:25px;
+  text-shadow:0 2px 2px #754309;
+}
+.completionSparkles{
+  position:absolute;
+  top:28px;
+  left:calc(50% + 54px);
+  color:#ffd750;
+  font-size:18px;
+  text-shadow:0 0 10px #fbbf24;
+}
+.completionSparkles::before{
+  position:absolute;
+  left:-124px;
+  top:7px;
+  content:"✦";
+}
+.completionBadge::before{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  border-radius:50%;
+  background:conic-gradient(from -30deg,#fff5b5,#ffcd3d,#b87809,#ffe06c,#e69c0d,#fff5b5);
+  mask:
+    radial-gradient(circle,#000 27px,transparent 28px),
+    radial-gradient(circle at 50% 12%,#000 8px,transparent 9px),
+    radial-gradient(circle at 77% 23%,#000 8px,transparent 9px),
+    radial-gradient(circle at 88% 50%,#000 8px,transparent 9px),
+    radial-gradient(circle at 77% 77%,#000 8px,transparent 9px),
+    radial-gradient(circle at 50% 88%,#000 8px,transparent 9px),
+    radial-gradient(circle at 23% 77%,#000 8px,transparent 9px),
+    radial-gradient(circle at 12% 50%,#000 8px,transparent 9px),
+    radial-gradient(circle at 23% 23%,#000 8px,transparent 9px);
+  content:"";
+}
+.completionBadge::after{
+  position:absolute;
+  z-index:-2;
+  inset:auto 8px -10px;
+  height:23px;
+  background:linear-gradient(155deg,#915408,#ffe16d 62%,#f3aa15);
+  clip-path:polygon(18% 0,82% 0,100% 94%,77% 77%,65% 100%,50% 43%,35% 100%,23% 77%,0 94%);
+  content:"";
 }
 .completionEyebrow{
-  display:block;
-  color:#facc15;
-  font-size:11px;
+  display:inline-block;
+  padding:3px 14px;
+  border:1px solid #fbbf249c;
+  border-radius:999px;
+  background:linear-gradient(#493412,#261b0d);
+  color:#ffe680;
+  font-size:12px;
   font-weight:800;
-  letter-spacing:.12em;
+  letter-spacing:.02em;
   line-height:1.2;
-  text-transform:uppercase;
 }
 .completionCard h2{
   margin:0;
   color:#fff;
-  font-size:23px;
+  font-size:clamp(24px,6vw,31px);
   font-weight:850;
   line-height:1.2;
   letter-spacing:-.035em;
 }
+.completionCard h2 span{ color:#ffe680; }
 .completionCard p{
   margin:0 0 16px;
   color:rgba(255,255,255,.6);
   font-size:13px;
 }
 .completionAmounts{
-  overflow:hidden;
-  margin:0;
-  border:1px solid rgba(250,204,21,.24);
-  border-radius:17px;
-  background:rgba(6,11,18,.48);
+  display:grid;
+  gap:7px;
   text-align:left;
   box-shadow:inset 0 1px rgba(255,255,255,.07);
 }
 .completionReceivedBlock{
-  padding:8px 12px 9px;
+  position:relative;
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 64px;
+  gap:12px;
+  align-items:center;
+  min-height:80px;
+  padding:10px 14px;
+  border:1px solid #ffd34f;
+  border-radius:15px;
   background:
-    linear-gradient(110deg,rgba(250,204,21,.2),rgba(245,158,11,.12) 58%,rgba(249,115,22,.04));
+    radial-gradient(ellipse at 99% 145%,transparent 43%,#d7960f99 44%,#d7960f33 50%,transparent 51%),
+    radial-gradient(ellipse at 85% 110%,#c9870866,transparent 50%),
+    linear-gradient(110deg,#544019,#1a1711 60%);
+  box-shadow:inset 0 0 15px #fbbf244d,0 0 10px #fbbf2433;
 }
 .completionAmountLabel{
   display:flex;
@@ -1528,26 +1686,46 @@
   font-size:12px;
   font-weight:650;
 }
-.completionAmountLabel i{
+.completionReceivedIcon{
   display:grid;
-  width:22px;
-  height:22px;
+  width:40px;
+  height:40px;
   place-items:center;
-  border-radius:7px;
-  background:rgba(250,204,21,.17);
-  color:#facc15;
-  font-size:10px;
+  border:1px solid #ffce44;
+  border-radius:10px;
+  background:linear-gradient(145deg,#704f12,#2d240f);
+  box-shadow:inset 0 0 8px #fbbf244d;
+  color:#ffe680;
+  font-size:20px;
 }
 .completionCard .completionReceivedAmount{
-  margin:5px 0 0;
+  margin:2px 0 0;
   color:#ffe680;
-  font-size:clamp(21px,5vw,25px);
+  font-size:clamp(20px,5.5vw,29px);
   font-weight:850;
   line-height:1.15;
   letter-spacing:-.04em;
   overflow-wrap:anywhere;
   font-variant-numeric:tabular-nums;
 }
+.completionWallet{
+  position:relative;
+  grid-column:3;
+  display:grid;
+  place-items:center;
+  color:#ffcd39;
+  font-size:50px;
+  text-shadow:0 2px 4px #291b00,0 0 10px #ffb41f6b;
+  transform:rotate(-12deg);
+}
+.completionWallet i:first-child{
+  position:absolute;
+  top:-5px;
+  color:#70d988;
+  font-size:25px;
+  transform:rotate(-15deg);
+}
+.completionWallet i:last-child{ position:relative; }
 .completionCard .completionEquivalent{
   display:flex;
   align-items:center;
@@ -1555,8 +1733,10 @@
   gap:12px;
   margin:0;
   padding:8px 12px;
-  border-top:1px solid rgba(255,255,255,.08);
-  color:rgba(255,255,255,.52);
+  border:1px solid #ffffff26;
+  border-radius:10px;
+  background:linear-gradient(100deg,#27222d,#1b1921);
+  color:#f3f4f6;
   font-size:12px;
 }
 .completionEquivalent span{
@@ -1574,37 +1754,39 @@
   font-variant-numeric:tabular-nums;
 }
 .completionCard .completionMessage{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
   margin:7px 0 9px;
   color:#aeb9c8;
   font-size:12px;
 }
+.completionMessage i{ color:#a3e635; font-size:15px; }
 .completionSummary{
-  margin:0 0 10px;
+  margin:0 0 6px;
   overflow:hidden;
-  border:1px solid rgba(250,204,21,.27);
-  border-radius:12px;
-  background:linear-gradient(145deg,#2a2110,#151209);
+  border:1px solid #fbbf248a;
+  border-radius:15px;
+  background:linear-gradient(145deg,#262017,#17171b 35%,#171419);
   text-align:left;
 }
-.completionSummary--sell{
-  border-color:rgba(255,101,119,.35);
-  background:linear-gradient(145deg,#2a1117,#160b0e);
-}
-.completionSummary.completionSummary--sell summary{ color:#ff6577; }
 .completionSummary summary{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px;
   padding:9px 12px;
-  color:#fbd46c;
+  background:linear-gradient(120deg,#ffe888 0%,#fbbf24 calc(160px + 10%),transparent calc(162px + 10%));
+  color:#ffe680;
   font-size:13px;
   font-weight:750;
   cursor:pointer;
   list-style:none;
 }
 .completionSummary summary::-webkit-details-marker{ display:none; }
-.completionSummary summary span{ display:inline-flex; align-items:center; gap:9px; }
+.completionSummary summary span{ display:inline-flex; align-items:center; gap:9px; color:#251700; }
+.completionSummary summary span i{ padding:3px 5px; border-radius:5px; background:#382608; color:#fff0ac; }
 .completionSummary summary:focus-visible{ outline:2px solid #ffcf52; outline-offset:-3px; }
 .completionSummaryChevron{ font-size:11px; transition:transform .18s ease; }
 .completionSummary[open] .completionSummaryChevron{ transform:rotate(180deg); }
@@ -1627,9 +1809,21 @@
 .completionSummaryRow dt i{ flex:0 0 14px; color:#fbbf24; font-size:11px; text-align:center; }
 .completionSummary--sell .completionSummaryRow dt i{ color:#ff6577; }
 .completionSummaryRow dd{ margin:0; color:#f1f5fa; font-weight:700; text-align:right; overflow-wrap:anywhere; }
+.completionCopy{
+  margin-inline-start:5px;
+  padding:1px 4px;
+  border:0;
+  border-radius:4px;
+  background:transparent;
+  color:#ffce44;
+  cursor:pointer;
+}
+.completionCopy:focus-visible{ outline:2px solid #ffce44; }
 .completionSummaryRow--negative dd{ color:#ff6577; }
 .completionSummaryRow--positive dd,
 .completionSummaryRow--received dd{ color:#fbbf24; }
+.completionSummaryRow--fiat-received dd,
+.completionSummary--sell .completionSummaryRow--fiat-received dt i{ color:#a3e635; }
 .completionSummaryRow--total{
   grid-template-columns:minmax(0,1fr) max-content;
   margin:4px -5px 0;
@@ -1653,42 +1847,99 @@
   font-weight:850;
   white-space:nowrap;
 }
-.completionSummary--sell .completionSummaryRow--total{
-  border-color:rgba(255,101,119,.48);
-  background:linear-gradient(100deg,rgba(239,68,68,.2),rgba(239,68,68,.06));
-}
-.completionSummary--sell .completionSummaryRow--total dd{ background:#fb7185; color:#2b0710; }
+.completionSummary--sell .completionSummaryRow--total dt i{ color:#fbbf24; }
+.completionSummary--sell .completionSummaryRow--total dd{ background:linear-gradient(#ffe2eb,#fb7185); color:#2b0710; }
 .completionButton{
   display:flex;
   align-items:center;
   justify-content:center;
   gap:9px;
   width:100%;
-  min-height:42px;
+  min-height:47px;
   padding:9px 15px;
   border:1px solid rgba(255,226,138,.72);
-  border-radius:12px;
-  background:linear-gradient(110deg,#fff1a8 0%,#facc15 52%,#f59e0b 100%);
+  border-radius:999px;
+  background:linear-gradient(135deg,#fff1a859 0 18%,transparent 18% 86%,#e7940033 86%),linear-gradient(110deg,#ffe790 0%,#facc15 52%,#ffb000 100%);
   color:#241800;
-  font-size:13px;
+  font-size:15px;
   font-weight:850;
   box-shadow:0 9px 26px rgba(250,204,21,.22),0 5px 20px rgba(249,115,22,.12);
   transition:filter .15s ease,transform .15s ease,box-shadow .15s ease;
 }
 .completionButton:hover{ filter:brightness(1.07); transform:translateY(-1px); box-shadow:0 12px 30px rgba(250,204,21,.3),0 7px 22px rgba(249,115,22,.18); }
 .completionButton:focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+.completionCard--sell::before{
+  border-color:#fb7185;
+  background:
+    radial-gradient(ellipse at 12% -65%,transparent 48%,#be123c 49%,#fda4af 50%,#be123c4d 55%,transparent 68%) top left / 154px 82px no-repeat,
+    radial-gradient(ellipse at 120% 5%,transparent 57%,#fb7185 58%,#be123c66 60%,transparent 71%) bottom right / 150px 80px no-repeat,
+    radial-gradient(ellipse at 50% 0%,#fb718530,transparent 60%),
+    linear-gradient(155deg,#24151b,#110a0e 75%);
+  box-shadow:inset 0 0 15px #fb718554,0 0 20px #f43f5e38,0 28px 80px #0009;
+}
+.completionCard--sell .completionBadge{ filter:drop-shadow(0 0 12px #fb71857a); }
+.completionCard--sell .completionBadge::before{ background:conic-gradient(from -30deg,#ffe4e6,#fb7185,#9f1239,#fda4af,#e11d48,#ffe4e6); }
+.completionCard--sell .completionBadge::after{ background:linear-gradient(155deg,#881337,#fda4af 62%,#e11d48); }
+.completionCard--sell .completionBadge > i{
+  border-color:#fecdd3;
+  background:radial-gradient(circle at 30% 15%,#fb7185,#9f1239 68%,#e11d48);
+  box-shadow:inset 0 0 8px #fda4af80,0 2px 4px #4c0519aa;
+  color:#fff1f2;
+  text-shadow:0 2px 2px #881337;
+}
+.completionCard--sell .completionSparkles{ color:#fda4af; text-shadow:0 0 10px #fb7185; }
+.completionCard--sell .completionClose,
+.completionCard--sell .completionEyebrow{
+  border-color:#fb71859c;
+  background:linear-gradient(#4c1927,#271019);
+  color:#fecdd3;
+}
+.completionCard--sell h2 span,
+.completionCard--sell .completionReceivedAmount{ color:#fda4af; }
+.completionCard--sell .completionReceivedBlock{
+  border-color:#fb7185;
+  background:radial-gradient(ellipse at 85% 110%,#be123c66,transparent 50%),linear-gradient(110deg,#50202b,#211016 60%);
+  box-shadow:inset 0 0 15px #fb71854d,0 0 10px #f43f5e33;
+}
+.completionCard--sell .completionReceivedIcon{
+  border-color:#fb7185;
+  background:linear-gradient(145deg,#74243b,#33131d);
+  box-shadow:inset 0 0 8px #fb71854d;
+  color:#fecdd3;
+}
+.completionCard--sell .completionWallet{ color:#fb7185; text-shadow:0 2px 4px #4c0519,0 0 10px #f43f5e6b; }
+.completionCard--sell .completionSummary{ border-color:#fb71858a; background:linear-gradient(145deg,#341a22,#1d1218 45%,#171116); }
+.completionCard--sell .completionSummary summary{ background:linear-gradient(120deg,#fecdd3 0%,#fb7185 calc(160px + 10%),transparent calc(162px + 10%)); color:#fda4af; }
+.completionCard--sell .completionSummary summary span{ color:#310811; }
+.completionCard--sell .completionSummary summary span i{ background:#66182b; color:#ffe4e6; }
+.completionCard--sell .completionCopy{ color:#fda4af; }
+.completionCard--sell .completionSummaryRow--total{ border-color:#fb71857a; background:linear-gradient(100deg,#f43f5e2b,#f43f5e0d); }
+.completionCard--sell .completionSummaryRow--total dt,
+.completionCard--sell .completionSummaryRow--total dt i{ color:#fda4af; }
+.completionCard--sell .completionButton{
+  border-color:#fecdd3bd;
+  background:linear-gradient(135deg,#ffffff29 0 18%,transparent 18% 86%,#4c051920 86%),linear-gradient(110deg,#fecdd3,#fb7185 52%,#e11d48);
+  color:#310811;
+  box-shadow:0 7px 23px #f43f5e45;
+}
 @keyframes completionFadeIn{ from{opacity:0} to{opacity:1} }
 @keyframes completionCardIn{ from{opacity:0;transform:translateY(14px) scale(.94)} to{opacity:1;transform:translateY(0) scale(1)} }
 @media (max-width:480px){
   .completionCelebration{ padding:12px; }
   .completionCard{ max-height:calc(100dvh - 24px); border-radius:18px; }
-  .completionHeader{ padding:20px 16px; }
+  .completionHeader{ padding:12px 16px 5px; }
   .completionBody{ padding:6px 14px 0; }
   .completionFooter{ padding:11px 16px 14px; }
   .completionCard h2{ font-size:22px; }
   .completionReceivedBlock{ padding:8px 11px; }
   .completionCard .completionEquivalent{ padding:8px 11px; }
   .completionSummaryRow{ grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:8px; }
+}
+@media (max-width:360px){
+  .completionReceivedBlock{ grid-template-columns:30px minmax(0,1fr) 39px; gap:7px; }
+  .completionReceivedIcon{ width:30px; height:30px; font-size:15px; }
+  .completionWallet{ font-size:34px; }
+  .completionWallet i:first-child{ font-size:18px; }
 }
 @media (prefers-reduced-motion:reduce){
   .completionCelebration,.completionCard{ animation:none; }

@@ -91,7 +91,7 @@ export default function TradeOrderSummary({
           <span className="fw-bold fs-20">{isBuy ? "Pay Now" : "Received"}</span>
           <div className={styles.receiveValueGroup}>
             <b className="mb-2 pb-2 fs-5">{formatAmount(fiatAmount)} {currency}</b>
-            <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong>${formatAmount(secondaryUsdAmount)} USD</strong></small>
+            <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong>{isBuy ? "+ " : ""}${formatAmount(secondaryUsdAmount)} USD</strong></small>
           </div>
         </div>
       </div>

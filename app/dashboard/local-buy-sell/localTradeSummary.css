@@ -1801,11 +1801,7 @@
   padding: 9px 16px;
   border-radius: 19px;
 }
-.local-trade-modal .local-trade-total-banner--pay {
-  border-color: #f25492;
-  background: linear-gradient(105deg,#a9224b 0%,#5e0d34 58%,#31051d 100%);
-  box-shadow: inset 0 1px rgba(255,255,255,.19),0 10px 28px rgba(230,25,108,.25);
-}
+.local-trade-modal .local-trade-total-banner--pay,
 .local-trade-modal .local-trade-total-banner--received {
   border-color: rgba(251,191,36,.9);
   background: linear-gradient(105deg,#a87308 0%,#553b08 48%,#241b06 100%);
@@ -1819,7 +1815,8 @@
   border-radius: 50%;
   font-size: 19px;
 }
-.local-trade-modal .local-trade-total-banner--pay .local-trade-total-icon { border-color: rgba(255,202,224,.8); background: linear-gradient(145deg,#ff73ad,#d31162); }
+.local-trade-modal .local-trade-total-banner--pay .local-trade-total-icon { box-shadow: 0 4px 14px rgba(233,164,12,.32); }
+.local-trade-modal .local-trade-total-banner--pay .local-trade-total-icon,
 .local-trade-modal .local-trade-total-banner--received .local-trade-total-icon { border-color: rgba(255,230,151,.75); background: linear-gradient(145deg,#ffd75d,#d17b00); }
 .local-trade-modal .local-trade-total-banner--pay .local-trade-total-label,
 .local-trade-modal .local-trade-total-banner--received .local-trade-total-label {
@@ -1829,13 +1826,12 @@
   min-width: 0;
   min-height: 38px;
   padding: 0 13px 0 0;
-  border-right: 2px solid rgba(255,231,239,.75);
-  color: #fff4f7;
+  border-right: 2px solid rgba(255,225,127,.78);
+  color: #fff5d3;
   font-size: 18px;
   line-height: 1.1;
   white-space: nowrap;
 }
-.local-trade-modal .local-trade-total-banner--received .local-trade-total-label { border-right-color: rgba(255,225,127,.78); color: #fff5d3; }
 .local-trade-modal .local-trade-total-banner--pay > strong,
 .local-trade-modal .local-trade-total-banner--received > strong {
   display: flex !important;
@@ -1843,16 +1839,15 @@
   justify-content: center;
   min-width: 0;
   padding-left: 13px;
-  color: #ffb3d5;
+  color: #ffe08a;
   font-size: 23px;
   font-weight: 850;
   letter-spacing: -.3px;
   white-space: normal;
   overflow-wrap: anywhere;
   text-align: center;
-  text-shadow: 0 0 14px rgba(255,80,164,.35);
+  text-shadow: 0 0 13px rgba(255,190,35,.28);
 }
-.local-trade-modal .local-trade-total-banner--received > strong { color: #ffe08a; text-shadow: 0 0 13px rgba(255,190,35,.28); }
 .local-trade-modal .local-trade-pay-receive,
 .local-trade-modal .local-trade-sell-usd {
   position: relative;
@@ -1861,7 +1856,7 @@
   max-width: calc(100% - 42px);
   margin: -1px 24px 13px auto;
   padding: 4px 9px 5px 15px;
-  border: 1px solid rgba(242, 84, 147, 0.657);
+  border: 1px solid rgba(251,191,36,.4);
   border-radius: 12px 0px 10px 0px;
   color: #e6d9df;
   font-size: 11px;
@@ -1869,8 +1864,28 @@
   text-align: right;
 }
 .local-trade-modal .local-trade-pay-receive > span { color: #ffd300; font-size: 12px; font-weight: 850; }
-.local-trade-modal .local-trade-sell-usd { border-color: rgba(251,191,36,.4); }
-.local-trade-modal .local-trade-sell-usd > span { color: #ff9ba6; font-size: 12px; font-weight: 850; }
+.local-trade-modal .local-trade-sell-usd > span { color: #fff; font-size: 12px; font-weight: 850; }
+
+.local-trade-modal .local-trade-total-banner--received {
+  border-color: #f87171;
+  background: linear-gradient(105deg,#8d2635 0%,#521923 48%,#291015 100%);
+  box-shadow: inset 0 1px rgba(255,255,255,.17),0 10px 27px rgba(239,68,68,.23);
+}
+.local-trade-modal .local-trade-total-banner--received .local-trade-total-icon {
+  border-color: rgba(254,202,202,.75);
+  background: linear-gradient(145deg,#f87171,#b91c1c);
+  color: #fff1f2;
+  box-shadow: 0 4px 14px rgba(239,68,68,.32);
+}
+.local-trade-modal .local-trade-total-banner--received .local-trade-total-label {
+  border-right-color: rgba(254,202,202,.78);
+  color: #fff1f2;
+}
+.local-trade-modal .local-trade-total-banner--received > strong {
+  color: #fecaca;
+  text-shadow: 0 0 13px rgba(248,113,113,.28);
+}
+.local-trade-modal .local-trade-sell-usd { border-color: rgba(248,113,113,.4); }
 
 @media (max-width: 700px) {
   .local-trade-modal .local-trade-step { min-height: 35px; gap: 5px; padding-inline: 5px; }
@@ -2166,6 +2181,9 @@
   gap: 10px;
   padding-left: 13px;
   border-left: 1px solid color-mix(in srgb, var(--payment-time-accent) 52%, transparent);
+}
+.local-trade-modal--red .local-trade-payment-time-card--editable .local-trade-time-details {
+  --order-time-accent: #fb7185;
 }
 .local-trade-modal .local-trade-time-details > i {
   flex: 0 0 auto;

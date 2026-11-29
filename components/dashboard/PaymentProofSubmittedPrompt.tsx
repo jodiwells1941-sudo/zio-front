@@ -2,18 +2,20 @@
 
 import { getNotifications, type UserNotification } from "@/app/api/notifications";
 import { getTrade } from "@/app/api/trade";
-import { localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import styles from "./PaymentProofSubmittedPrompt.module.css";
+import { useEffect, useRef, useState } from "react";
+import styles from "@/app/dashboard/local-buy-sell/my-orders/sell-view/PaymentReceivedModel.module.css";
+import promptStyles from "./PaymentProofSubmittedPrompt.module.css";
 
 type ProofOrder = {
   notificationId: number;
   id: number;
   orderId: string;
   type: "buy" | "sell";
+  viewerSide: "buy" | "sell";
   fiatAmount: number;
   fiat: string;
   asset: string;
@@ -33,6 +35,8 @@ type TradeResponse = {
   status: number;
   created_by: number;
   is_ad_owner?: boolean;
+  is_client?: boolean;
+  client_id?: number;
   payable_amount?: number;
   receivable_amount?: number;
   user_price?: number | string;
@@ -58,8 +62,6 @@ export default function PaymentProofSubmittedPrompt() {
   const router = useRouter();
   const [userId, setUserId] = useState<number | null>(null);
   const [orders, setOrders] = useState<ProofOrder[]>([]);
-  const [summaryOpen, setSummaryOpen] = useState(false);
-  const summaryId = useId();
   const activeUserId = useRef<number | null>(null);
   const seenIds = useRef<Set<number>>(new Set());
   const dismissedIds = useRef<Set<number>>(new Set());
@@ -127,6 +129,7 @@ export default function PaymentProofSubmittedPrompt() {
             id: tradeId,
             orderId: trade.order_id || `#${tradeId}`,
             type: trade.type,
+            viewerSide: (trade.is_client ?? Number(trade.client_id) === userId) ? "sell" : "buy",
             fiatAmount: Number(trade.payable_amount ?? 0),
             fiat: trade.p2p_ad?.with_fiat || "BDT",
             asset: (trade.p2p_ad?.asset || "USD").toUpperCase().replace("USDT", "USD"),
@@ -193,44 +196,66 @@ export default function PaymentProofSubmittedPrompt() {
   };
 
   const summarySide = order.type === "buy" ? "sell" : "buy";
-  const summaryRows = localOrderSummaryRows({
-    side: summarySide,
-    fiat: order.fiat,
-    asset: order.asset,
-    fiatAmount: order.fiatAmount,
-    assetAmount: order.assetAmount,
-    price: order.price,
-    priceLabel: order.user_price_label,
-    bonusAmount: order.bonusAmount,
-    feeAmount: order.feeAmount,
-    feePercent: order.feePercent,
-  });
+  const isSell = summarySide === "sell";
+  const fiatAmount = order.fiatAmount.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  const summaryRows: LocalOrderSummaryRow[] = [
+    { label: "Order ID", value: order.orderId, icon: "fa-hashtag" },
+    { label: "Payment Method", value: order.paymentMethod, icon: "fa-credit-card" },
+    ...localOrderSummaryRows({
+      side: summarySide,
+      fiat: order.fiat,
+      asset: order.asset,
+      fiatAmount: order.fiatAmount,
+      assetAmount: order.assetAmount,
+      price: order.price,
+      priceLabel: order.user_price_label,
+      bonusAmount: order.bonusAmount,
+      feeAmount: order.feeAmount,
+      feePercent: order.feePercent,
+    }),
+  ];
 
   return (
-    <div className={styles.overlay}>
-      <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="local-proof-prompt-title">
-        <button type="button" className={styles.close} onClick={dismiss} aria-label="Close payment proof notification">×</button>
-        <span className={styles.icon} aria-hidden="true"><i className="fa-solid fa-receipt" /></span>
-        <p className={styles.eyebrow}>LOCAL BUY &amp; SELL</p>
-        <h2 id="local-proof-prompt-title">Payment Proof Submitted</h2>
-        <p className={styles.subtitle}>Payment proof was submitted. Review the order and proof before releasing the order.</p>
-        <section className={styles.orderSummary}>
-          <button type="button" className={styles.summaryToggle} aria-expanded={summaryOpen} aria-controls={summaryId} onClick={() => setSummaryOpen(open => !open)}>
-            <span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span>
-            <i className={`fa-solid ${summaryOpen ? "fa-chevron-up" : "fa-chevron-down"}`} aria-hidden="true" />
+    <div className={`${styles.overlay} ${promptStyles.overlay}`}>
+      <section className={`${styles.dialog} ${styles[order.viewerSide]}`} role="dialog" aria-modal="true" aria-labelledby="local-proof-prompt-title">
+        <div className={styles.scrollBody}>
+          <header className={styles.header}>
+            <span className={styles.headerIcon} aria-hidden="true"><i className="fa-solid fa-check" /></span>
+            <button type="button" className={styles.close} onClick={dismiss} aria-label="Close payment proof notification">×</button>
+            <h2 id="local-proof-prompt-title">Payment Proof <span>Submitted</span></h2>
+            <p>Payment proof was submitted. Review the order and proof before releasing the order.</p>
+          </header>
+
+          <div className={styles.expectedPayment}>
+            <span><i className="fa-solid fa-coins" aria-hidden="true" />{isSell ? "Received Amount" : "Pay Amount"}</span>
+            <strong>{order.fiat} {fiatAmount}</strong>
+          </div>
+
+          <details key={order.id} className={styles.orderSummary} open>
+            <summary className={styles.summaryToggle}>
+              <span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span>
+              <i className="fa-solid fa-chevron-down" aria-hidden="true" />
+            </summary>
+            <div className={styles.summaryContent}>
+              {summaryRows.map(row => {
+                const tone = row.label === "Received Amount" ? styles.received : row.tone === "negative" ? styles.negative : "";
+                return (
+                  <div key={row.label} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${tone}`}>
+                    <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
+                    <div className={styles.summaryValue}><strong>{row.value}</strong></div>
+                  </div>
+                );
+              })}
+            </div>
+          </details>
+          {orders.length > 1 && <p className={promptStyles.queueNote}>{orders.length - 1} more payment proof{orders.length > 2 ? "s" : ""}</p>}
+        </div>
+        <footer className={styles.footer}>
+          <button type="button" className={styles.cancelButton} onClick={dismiss}>Cancel</button>
+          <button type="button" className={styles.confirmButton} onClick={viewOrder}>
+            <i className="fa-regular fa-paper-plane" aria-hidden="true" /> Release Order
           </button>
-          {summaryOpen && <div className={styles.summaryRows} id={summaryId}>
-            <div className={styles.summaryRow}><span><i className="fa-solid fa-hashtag" aria-hidden="true" />Order ID</span><strong>{order.orderId}</strong></div>
-            <div className={styles.summaryRow}><span><i className="fa-solid fa-credit-card" aria-hidden="true" />Payment Method</span><strong>{order.paymentMethod}</strong></div>
-            {summaryRows.map((row, index) => <div key={`${row.label}-${index}`} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.tone === "negative" ? styles.summaryNegative : ""} ${row.tone === "positive" || row.tone === "received" ? styles.summaryPositive : ""}`}>
-              <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span><strong>{row.value}</strong>
-            </div>)}
-          </div>}
-        </section>
-        {orders.length > 1 && <p className={styles.queueNote}>{orders.length - 1} more payment proof{orders.length > 2 ? "s" : ""}</p>}
-        <button type="button" className={styles.viewButton} onClick={viewOrder} autoFocus>
-          Release Order <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-        </button>
+        </footer>
       </section>
     </div>
   );

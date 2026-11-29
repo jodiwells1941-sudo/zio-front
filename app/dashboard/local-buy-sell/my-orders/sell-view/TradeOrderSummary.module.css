@@ -293,28 +293,18 @@
   font-weight: 700;
 }
 
-.sell .receiveBanner {
-  border-color: rgba(251, 191, 36, .52);
-  background: linear-gradient(100deg, rgba(251, 191, 36, .2), rgba(251, 191, 36, .06));
-  color: #fff8df;
-}
-
+.sell .receiveBanner,
 .buy .receiveBanner {
   border-color: rgba(248, 113, 113, .5);
   background: linear-gradient(100deg, rgba(239, 68, 68, .2), rgba(239, 68, 68, .06));
   color: #fff0f2;
 }
 
-.sell .receiveIcon,
 .sell .paymentIcon {
   background: rgba(255, 101, 119, .16);
 }
 
-.sell .receiveIcon {
-  background: rgba(251, 191, 36, .18);
-  color: #fbbf24;
-}
-
+.sell .receiveIcon,
 .buy .receiveIcon {
   background: rgba(239, 68, 68, .18);
   color: #fb7185;
@@ -358,6 +348,7 @@
   transform: translate(-50%, -50%);
 }
 
+.sell .receiveBanner::after,
 .buy .receiveBanner::after { background: rgba(248, 113, 133, .7); }
 
 .receiveValueGroup {
@@ -391,11 +382,12 @@
   font-weight: 850;
 }
 
+.sell .receiveValueGroup > small,
 .buy .receiveValueGroup > small { border-color: rgba(248, 113, 133, .42); }
 .buy .receiveValueGroup > small strong { color: #fb7185; }
 
-.buy .receiveBanner b { color: #fb7185; }
-.sell .receiveBanner b { color: #fbbf24; }
+.buy .receiveBanner b,
+.sell .receiveBanner b { color: #fb7185; }
 
 .paymentCard {
   margin-top: 14px;

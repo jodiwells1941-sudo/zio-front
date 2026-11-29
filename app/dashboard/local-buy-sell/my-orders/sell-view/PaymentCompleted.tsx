@@ -9,6 +9,7 @@ import { localOrderSummaryRows, type LocalOrderSummaryRow } from "../../localOrd
 import {
   getViewerOrderAmountDisplay,
   getCompletedOrderAmounts,
+  getCompletionThemeSide,
   normalizeCryptoAsset,
 } from "@/components/dashboard/p2p/p2pOrderDisplay";
 
@@ -21,6 +22,7 @@ interface TradeData {
   user_price_label?: string;
   created_at: string;
   p2p_ad?: {
+    type?: string;
     asset: string;
     with_fiat: string;
     payment_method?: {
@@ -35,6 +37,7 @@ interface TradeData {
   client_id: number;
   type?: string;
   is_client?: boolean;
+  is_ad_owner?: boolean;
   bonus_amount?: number | string | null;
   charge_amount?: number | string | null;
   charge_percent?: number | string | null;
@@ -112,7 +115,7 @@ export default function PaymentCompleted({ trade, from }: Props) {
         receivedAmount={completedAmounts.receivedAmount}
         paidAmount={completedAmounts.paidAmount}
         summaryRows={summaryRows}
-        side={isSeller ? "sell" : "buy"}
+        themeSide={getCompletionThemeSide(trade.p2p_ad?.type, trade.is_ad_owner, isSeller ? "sell" : "buy")}
         onClose={() => {
           setShowCelebration(false);
           setOpenFeedback(true);

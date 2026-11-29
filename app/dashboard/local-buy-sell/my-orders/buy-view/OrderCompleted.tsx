@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import FeedbackBox from "./FeedbackBox";
 import CompletionCelebration from "@/components/dashboard/p2p/CompletionCelebration";
 import { useAuth } from "@/hooks/useAuth";
-import { getCompletedOrderAmounts, getViewerOrderAmountDisplay } from "@/components/dashboard/p2p/p2pOrderDisplay";
+import { getCompletedOrderAmounts, getCompletionThemeSide, getViewerOrderAmountDisplay } from "@/components/dashboard/p2p/p2pOrderDisplay";
 import { localOrderSummaryRows, type LocalOrderSummaryRow } from "../../localOrderSummary";
 
 function CopyBtn({ text, id }: { text: string; id: string }) {
@@ -110,7 +110,7 @@ export default function OrderCompleted({ trade, from }: { trade?: any; from?: st
         receivedAmount={completedAmounts?.receivedAmount}
         paidAmount={completedAmounts?.paidAmount}
         summaryRows={summaryRows}
-        side={isSeller ? "sell" : "buy"}
+        themeSide={getCompletionThemeSide(trade?.p2p_ad?.type, trade?.is_ad_owner, isSeller ? "sell" : "buy")}
         onClose={() => {
           setShowCelebration(false);
           setOpenFeedback(true);

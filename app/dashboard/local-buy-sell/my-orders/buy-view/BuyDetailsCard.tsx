@@ -150,9 +150,9 @@ function StatusBanner({ status }: { status: number }) {
       </div>
     ),
     2: (
-      <div className="toast-body p-2 rounded-2 text-white toast-bg-success d-flex align-items-center">
-        <i className="fas fa-check me-2" />
-        Buy Request Accepted — please transfer payment now
+      <div className="p2pAcceptedBanner" role="status">
+        <i className="fa-solid fa-check" aria-hidden="true" />
+        Buy Request Accepted — Please Transfer Payment Now
       </div>
     ),
     3: (
@@ -376,16 +376,20 @@ function PaymentProofModal({
 
   return (
     <div className={`modal-overlay ${proofModalStyles.overlay}`} style={{ display: "flex" }} role="dialog" aria-modal="true" aria-labelledby="payment-proof-title">
-      <div className={`modal-content ${proofModalStyles.modal}`}>
-        <div className={`modal-header ${proofModalStyles.header}`}>
-          <div>
-            <span className={proofModalStyles.eyebrow}>Payment confirmation</span>
-            <h6 id="payment-proof-title" className="modal-title">Submit payment proof</h6>
+      <div className={proofModalStyles.modal}>
+        <div className={proofModalStyles.header}>
+          <div className={proofModalStyles.headerCopy}>
+            <span className={proofModalStyles.eyebrow}><i className="fa-solid fa-shield-halved" aria-hidden="true" />Payment Confirmation</span>
+            <h2 id="payment-proof-title" className={proofModalStyles.title}>Submit Payment <span>Proof</span></h2>
             <p className={proofModalStyles.subtitle}>Upload a clear receipt so the seller can verify your payment.</p>
+          </div>
+          <div className={proofModalStyles.headerArt} aria-hidden="true">
+            <i className="fa-solid fa-receipt" />
+            <span><i className="fa-solid fa-check" /></span>
           </div>
           <button
             type="button"
-            className={`modal-close-btn ${proofModalStyles.closeButton}`}
+            className={proofModalStyles.closeButton}
             aria-label="Close modal"
             onClick={onClose}
           >
@@ -394,7 +398,7 @@ function PaymentProofModal({
         </div>
 
         <form
-          className={`w-100 ${proofModalStyles.form}`}
+          className={proofModalStyles.form}
           onSubmit={(event) => {
             event.preventDefault();
             if (proofFiles.length === 0) {
@@ -406,18 +410,18 @@ function PaymentProofModal({
             void handleSubmit();
           }}
         >
-          <div className={`modal-body ${proofModalStyles.body}`}>
+          <div className={proofModalStyles.body}>
             {orderView && (
-              <div className={`${proofModalStyles.payAmount} align-items-center`}>
+              <div className={proofModalStyles.payAmount}>
                 <span className={proofModalStyles.payAmountIcon} aria-hidden="true">
                   <i className="fa-solid fa-sack-dollar" />
                 </span>
-                <span className={'fs-5'}><b>Pay Amount</b></span>
-                <strong className={'fs-5'}><b>{orderView.youPayLine}</b></strong>
+                <span className={proofModalStyles.payAmountLabel}>Pay Amount</span>
+                <strong>{orderView.youPayLine}</strong>
               </div>
             )}
 
-            <section className={`${proofModalStyles.orderDetails} p2pCard px-3 mb-3`}>
+            <section className={proofModalStyles.orderDetails}>
               <button
                 type="button"
                 className={proofModalStyles.orderDetailsToggle}
@@ -443,7 +447,7 @@ function PaymentProofModal({
             <section className={proofModalStyles.uploadSection}>
               <div className={proofModalStyles.sectionHeading}>
                 <div>
-                  <span className={proofModalStyles.sectionTitle}>Payment receipt</span>
+                  <span className={proofModalStyles.sectionTitle}>Payment Receipt</span>
                   <span className={proofModalStyles.sectionHint}>JPEG, PNG, GIF or WebP · multiple images allowed</span>
                 </div>
                 <i className="fa-regular fa-image" aria-hidden="true" />
@@ -457,7 +461,7 @@ function PaymentProofModal({
                   <strong>Choose receipt images</strong>
                   <span>Tap to browse from your device</span>
                 </span>
-                <span className={proofModalStyles.browseButton}>Browse</span>
+                <span className={proofModalStyles.browseButton}><i className="fa-regular fa-folder-open" aria-hidden="true" /> Browse</span>
               </label>
               )}
               <input
@@ -473,6 +477,7 @@ function PaymentProofModal({
                 aria-invalid={proofError}
               />
               <div className={proofModalStyles.uploadHelp}>
+                <i className="fa-solid fa-circle-info" aria-hidden="true" />
                 {uploadedProofCount > 0
                   ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.`
                   : "Use a receipt showing the amount, recipient and transaction time."}
@@ -528,15 +533,18 @@ function PaymentProofModal({
             )}
 
             <div className={proofModalStyles.messageSection}>
-              <label className={proofModalStyles.sectionTitle} htmlFor={`${uploadInputId}-message`}>Message <span>(optional)</span></label>
-              <textarea
-                id={`${uploadInputId}-message`}
-                className={proofModalStyles.messageInput}
-                rows={2}
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                placeholder="Payment proof."
-              />
+              <label className={proofModalStyles.sectionTitle} htmlFor={`${uploadInputId}-message`}>Message <span>(Optional)</span></label>
+              <div className={proofModalStyles.messageField}>
+                <i className="fa-solid fa-pen" aria-hidden="true" />
+                <textarea
+                  id={`${uploadInputId}-message`}
+                  className={proofModalStyles.messageInput}
+                  rows={2}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  placeholder="Payment proof."
+                />
+              </div>
             </div>
 
             
@@ -551,6 +559,7 @@ function PaymentProofModal({
               className={proofModalStyles.submitButton}
               disabled={submitting}
             >
+              <i className="fa-regular fa-paper-plane" aria-hidden="true" />
               {submitting
                 ? "Submitting…"
                 : uploadedProofCount === proofFiles.length && uploadedProofCount > 0
@@ -1058,8 +1067,7 @@ export default function BuyDetailsCard({
   const canDispute = statusList.includes(7);
   const canClaim = statusList.includes(10);
   const canCancelOrder = trade.status === 1 || trade.status === 2;
-  const isBuyFlow = trade.type === "buy";
-  const notifyTransferredLabel = isBuyFlow ? "Payment Proof" : "Payment Proof";
+  const notifyTransferredLabel = "Payment Proof";
 
   // Pending countdown (status === 1) — derived values
   const isPending = trade.status === 1;
@@ -1140,7 +1148,7 @@ export default function BuyDetailsCard({
   return (
     <div className="p2pDetailActionPage">
       {/* ── Header ──────────────────────────────────────────────────────── */}
-      <div className="p2pOrderHeader">
+      <div className={trade.status === 2 ? "p2pOrderHeader p2pOrderHeader--accepted" : "p2pOrderHeader"}>
         {isPending ? (
           <div className={`p2pPendingCard ${pendingTimeLeft > 0 && pendingTimeLeft <= 60 ? "is-urgent" : ""}`}>
             <div className="p2pPendingMain">
@@ -1201,7 +1209,7 @@ export default function BuyDetailsCard({
               {/* Payment countdown for status=2 */}
               {uiStatus === "payment" && trade.status === 2 && (
                 <>
-                  {isBuyFlow ? "Pay the Seller within " : "Pay the Buyer within "}
+                  Pay The Seller Within{" "}
                   <span className="p2pTimer">
                     {pad(mm)}:{pad(ss)}
                   </span>
@@ -1210,17 +1218,8 @@ export default function BuyDetailsCard({
 
               {uiStatus === "pending" && (
                 <>
-                  {isBuyFlow ? (
-                    <>
-                      Pending the Seller to Release{" "}
-                      <i className="fa-regular fa-circle-question text-xs" />
-                    </>
-                  ) : (
-                    <>
-                      Pending the Buyer to Confirm{" "}
-                      <i className="fa-regular fa-circle-question text-xs" />
-                    </>
-                  )}
+                  Pending the Seller to Release{" "}
+                  <i className="fa-regular fa-circle-question text-xs" />
                 </>
               )}
             </h2>
@@ -1464,6 +1463,7 @@ export default function BuyDetailsCard({
       />
       <PaymentReceivedModel
         isOpen={showPaymentReceivedModal}
+        side={trade.is_client ? "sell" : "buy"}
         onClose={() => setShowPaymentReceivedModal(false)}
         setConfirmPayment={() => {
           setShowPaymentReceivedModal(false);

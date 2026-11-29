@@ -1056,33 +1056,35 @@ export default function Page() {
 
       {/* ═════════ TOP BAR ═════════ */}
       <section className="lbs-topbar">
-        <div className={`lbs-topbar-tabs${activeRequestKind === 'buy' ? ' is-buy-request-active' : ' is-sell-request-active'}`}>
+        <div className="lbs-topbar-tabs">
           <button
             type="button"
+            aria-haspopup="dialog"
             onClick={() => {
               setActiveRequestKind('buy');
               setQuickBuyOpen(true);
             }}
             className={`lbs-topbar-tab lbs-topbar-tab--buy${activeRequestKind === 'buy' ? ' is-active' : ''}`}
           >
-            <CartIcon size={18} />
+            <span className="lbs-request-button-icon" aria-hidden="true"><CartIcon size={30} /></span>
             <span className="lbs-request-button-copy">
               <strong>Create Buy Request</strong>
-              <small className='border p-1 rounded border-dark-subtle'>1 USD = {createRates.buy !== null ? `${n2(createRates.buy)} ${filterFiat}` : filterFiat ? 'Rate unavailable' : 'Select currency'}</small>
+              <small className="buy">1 USD = {createRates.buy !== null ? `${n2(createRates.buy)} ${filterFiat}` : filterFiat ? 'Rate unavailable' : 'Select currency'}</small>
             </span>
           </button>
           <button
             type="button"
+            aria-haspopup="dialog"
             className={`lbs-topbar-tab lbs-topbar-tab--sell${activeRequestKind === 'sell' ? ' is-active' : ''}`}
             onClick={() => {
               setActiveRequestKind('sell');
               setQuickSellOpen(true);
             }}
           >
-            <DownloadIcon size={18} />
+            <span className="lbs-request-button-icon" aria-hidden="true"><DownloadIcon size={30} /></span>
             <span className="lbs-request-button-copy">
               <strong>Create Sell Request</strong>
-              <small>1 USD = {createRates.sell !== null ? `${n2(createRates.sell)} ${filterFiat}` : filterFiat ? 'Rate unavailable' : 'Select currency'}</small>
+              <small className="sell">1 USD = {createRates.sell !== null ? `${n2(createRates.sell)} ${filterFiat}` : filterFiat ? 'Rate unavailable' : 'Select currency'}</small>
             </span>
           </button>
         </div>
