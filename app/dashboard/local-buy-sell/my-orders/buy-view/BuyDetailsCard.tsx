@@ -4,7 +4,7 @@ import { getLocalBonusFeesSettings as getBonusFeesSettings } from "@/app/api/loc
 import { extendTradePaymentTime, getTrade, sendTradeMessage, updateTradeStatus } from "@/app/api/trade";
 import OrderCompleted from "./OrderCompleted";
 import { getViewerOrderAmountDisplay, normalizeCryptoAsset } from "@/components/dashboard/p2p/p2pOrderDisplay";
-import { localOrderSummaryRows } from "../../localOrderSummary";
+import { YOU_PAY_LABEL, localOrderSummaryRows } from "../../localOrderSummary";
 import P2PPendingAmmountCard from "./P2PPendingAmmountCard";
 import { PaymentReceivedModel } from "../sell-view/PaymentReceivedModel";
 import TradeOrderSummary from "./TradeOrderSummary";
@@ -177,12 +177,6 @@ function StatusBanner({ status }: { status: number }) {
       <div className="toast-body p-2 rounded-2 text-white toast-bg-danger d-flex align-items-center">
         <i className="fas fa-times me-2" />
         Dispatch Rejected — sent to admin for review
-      </div>
-    ),
-    9: (
-      <div className="toast-body p-2 rounded-2 text-white toast-bg-success d-flex align-items-center">
-        <i className="fas fa-check me-2" />
-        Order Completed Successfully
       </div>
     ),
   };
@@ -416,7 +410,7 @@ function PaymentProofModal({
                 <span className={proofModalStyles.payAmountIcon} aria-hidden="true">
                   <i className="fa-solid fa-sack-dollar" />
                 </span>
-                <span className={proofModalStyles.payAmountLabel}>Pay Amount</span>
+                <span className={proofModalStyles.payAmountLabel}>{YOU_PAY_LABEL}</span>
                 <strong>{orderView.youPayLine}</strong>
               </div>
             )}
@@ -1148,8 +1142,13 @@ export default function BuyDetailsCard({
   return (
     <div className="p2pDetailActionPage">
       {/* ── Header ──────────────────────────────────────────────────────── */}
-      <div className={trade.status === 2 ? "p2pOrderHeader p2pOrderHeader--accepted" : "p2pOrderHeader"}>
-        {isPending ? (
+      <div className={`p2pOrderHeader ${uiStatus === "completed" ? "p2pOrderHeader--completed" : trade.status === 2 ? "p2pOrderHeader--accepted" : ""}`}>
+        {uiStatus === "completed" ? (
+          <div className="p2pCompletedBanner" role="status">
+            <i className="fa-solid fa-check" aria-hidden="true" />
+            Order Completed Successfully
+          </div>
+        ) : isPending ? (
           <div className={`p2pPendingCard ${pendingTimeLeft > 0 && pendingTimeLeft <= 60 ? "is-urgent" : ""}`}>
             <div className="p2pPendingMain">
               <span className="p2pPendingIcon" aria-hidden="true">
@@ -1187,12 +1186,8 @@ export default function BuyDetailsCard({
           <div className="p2pStatusActionTitle">
         {uiStatus === "completed" ? (
           <div className="d-flex justify-content-between align-items-center">
-            <h2 className="p2pTitle text-white">Order Completed</h2>
-            <span className="w-15 h-15 border border-success rounded-pill d-flex justify-content-center align-items-center mt-3">
-              <span className="p-3 bg-success m-2 rounded-pill d-flex justify-content-center align-items-center">
-                <i className="fa-solid fa-check" />
-              </span>
-            </span>
+            <h2 className="p2pTitle">Order Completed</h2>
+            <span className="p2pCompletedBadge" aria-hidden="true"><i className="fa-solid fa-check" /></span>
             {trade.status != 1 && (
               <OrderChatLink tradeId={trade.id} />
             )}

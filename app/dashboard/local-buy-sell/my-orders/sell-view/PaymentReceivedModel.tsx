@@ -1,7 +1,7 @@
 'use client';
 
 import styles from './PaymentReceivedModel.module.css';
-import type { LocalOrderSummaryRow } from '../../localOrderSummary';
+import { YOU_RECEIVE_LABEL, type LocalOrderSummaryRow } from '../../localOrderSummary';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 
@@ -72,7 +72,7 @@ export function PaymentReceivedModel({
               </summary>
               <div className={styles.summaryContent}>
                 {details.map((row, index) => {
-                  const isReceivedAmount = row.label === 'Received Amount';
+                  const isReceivedAmount = row.label === YOU_RECEIVE_LABEL;
                   const tone = isReceivedAmount ? styles.received : row.tone === 'negative' ? styles.negative : '';
                   return (
                     <div key={`${row.label}-${index}`} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ''} ${tone}`}>

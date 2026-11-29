@@ -23,7 +23,9 @@
 }
 
 .sell .summary {
-  background: linear-gradient(110deg, #ef44443d, #200b0fe6);
+  background: linear-gradient(110deg,
+    color-mix(in srgb, var(--summary-accent) 12%, transparent),
+    color-mix(in srgb, var(--summary-accent) 3%, transparent));
 }
 
 .subtitle {
@@ -63,7 +65,7 @@
 .sell .summaryToggle {
   --summary-toggle-accent: #fb7185;
   border-color: rgba(248, 113, 133, .46);
-  background: linear-gradient(110deg, rgba(239, 68, 68, .18), rgba(32, 11, 15, .9));
+  background: linear-gradient(98deg, #ef44441f, #200b0f1f);
   color: #fb7185;
 }
 

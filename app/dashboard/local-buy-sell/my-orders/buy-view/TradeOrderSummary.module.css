@@ -20,7 +20,7 @@
   border: 1px solid var(--summary-border);
   border-radius: 12px;
   /* background: linear-gradient(145deg, #2a2110, #151209); */
-  background: linear-gradient(110deg, #f7b91d5b, #1d170ae6);
+  background: linear-gradient(110deg, #f7b91d14, #1d170a33);
   border-color: #906d1549;
 }
 
@@ -58,7 +58,7 @@
 .buy .summaryToggle {
   --summary-toggle-accent: #fbbf24;
   border-color: rgba(251, 191, 36, .46);
-  background: linear-gradient(110deg, rgba(251, 191, 36, .16), rgba(29, 23, 10, .9));
+  background: linear-gradient(110deg, rgba(251, 191, 36, .16), rgba(29, 23, 10, .12));
   color: #fbbf24;
 }
 

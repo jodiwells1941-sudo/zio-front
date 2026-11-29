@@ -1,3 +1,6 @@
+export const YOU_PAY_LABEL = "You Pay";
+export const YOU_RECEIVE_LABEL = "You Receive";
+
 export type LocalOrderSummaryRow = {
   label: string;
   value: string;
@@ -47,18 +50,18 @@ export function localOrderSummaryRows({
   if (side === "sell") {
     return [
       ...common,
-      { label: `Received Amount`, value: `+ ${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group", tone: "negative" },
+      { label: YOU_RECEIVE_LABEL, value: `+ ${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group", tone: "negative" },
       { label: "Sell Amount", value: `- ${money(assetAmount)} ${assetName}`, icon: "fa-layer-group", tone: "negative" },
       { label: feeLabel ?? `Fee (${money(feePercent)}%)`, value: `- ${money(feeAmount)} ${assetName}`, icon: "fa-percent", tone: "negative" },
       // { label: "Total Amount", value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-wallet", tone: "negative" },
       { label: `Total Amount (${assetName})`, value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
-      // { label: `Received Amount (${fiat})`, value: `${money(fiatAmount)} ${fiat}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
+      // { label: `You Receive (${fiat})`, value: `${money(fiatAmount)} ${fiat}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
     ];
   }
 
   return [
     ...common,
-    { label: "Pay Amount", value: `${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group" },
+    { label: YOU_PAY_LABEL, value: `${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group" },
     { label: "Received USD", value: `+ ${money(assetAmount)} ${assetName}`, icon: "fa-wallet", tone: "positive" },
     { label: "Bonus", value: `+ ${money(bonusAmount)} ${assetName}`, icon: "fa-gift", tone: "positive" },
     { label: "Total You Will Receive", value: `+ ${money(assetAmount + bonusAmount)} ${assetName}`, icon: "fa-coins", tone: "positive", total: true },

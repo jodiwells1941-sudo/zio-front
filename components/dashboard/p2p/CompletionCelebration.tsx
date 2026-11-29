@@ -1,6 +1,6 @@
 "use client";
 
-import type { LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_RECEIVE_LABEL, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { toast } from "react-toastify";
 
 const displayCurrency = (value: string) => value.replace(/\bUSDT\b/gi, "USD");
@@ -58,7 +58,7 @@ export default function CompletionCelebration({
                     <i className="fa-solid fa-arrow-down" aria-hidden="true" />
                   </span>
                   <div>
-                    <span className="completionAmountLabel">Received</span>
+                    <span className="completionAmountLabel">{YOU_RECEIVE_LABEL}</span>
                     <p className="completionReceivedAmount">{displayCurrency(receivedAmount)}</p>
                   </div>
                   <span className="completionWallet" aria-hidden="true">
@@ -84,8 +84,8 @@ export default function CompletionCelebration({
               <i className="fa-solid fa-chevron-down completionSummaryChevron" aria-hidden="true" />
             </summary>
             <dl className="completionSummaryRows">
-              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === "Received Amount" ? "completionSummaryRow--fiat-received" : ""}`} key={`${row.label}-${index}`}>
-                <dt><i className={`fa-solid ${row.label === "Received Amount" ? "fa-arrow-down" : row.icon}`} aria-hidden="true" />{displayCurrency(row.label)}</dt>
+              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === YOU_RECEIVE_LABEL ? "completionSummaryRow--fiat-received" : ""}`} key={`${row.label}-${index}`}>
+                <dt><i className={`fa-solid ${row.label === YOU_RECEIVE_LABEL ? "fa-arrow-down" : row.icon}`} aria-hidden="true" />{displayCurrency(row.label)}</dt>
                 <dd>
                   {displayCurrency(row.value)}
                   {row.label === "Order ID" && (

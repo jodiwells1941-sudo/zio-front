@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import styles from "./IncomingLocalOrderPrompt.module.css";
-import { localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 
 interface Party {
   id?: number;
@@ -404,7 +404,7 @@ export default function IncomingLocalOrderPrompt() {
         <div className={`${styles.totalBanner} ${styles.amountBanner} ${order.type === "buy" ? styles.receivedTotalBanner : styles.payTotalBanner}`}>
           <span className={styles.totalIcon}><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" /></span>
           <span className={`${styles.amountLabel} py-2`}>
-            {order.type === "buy" ? "Received" : "Pay Amount"}
+            {order.type === "buy" ? YOU_RECEIVE_LABEL : YOU_PAY_LABEL}
           </span>
           <div className={styles.amountValueGroup}>
             <strong className="pb-3">{formatAmount(order.payable_amount, fiat)}</strong>
@@ -443,7 +443,7 @@ export default function IncomingLocalOrderPrompt() {
             {summaryRows.map(row => (
               <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""}`} key={row.label}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
-                <strong className={row.label === "Received Amount" || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
+                <strong className={row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>
             ))}
           </div>

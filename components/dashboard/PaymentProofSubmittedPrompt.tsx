@@ -2,7 +2,7 @@
 
 import { getNotifications, type UserNotification } from "@/app/api/notifications";
 import { getTrade } from "@/app/api/trade";
-import { localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { useRouter } from "next/navigation";
@@ -222,12 +222,12 @@ export default function PaymentProofSubmittedPrompt() {
           <header className={styles.header}>
             <span className={styles.headerIcon} aria-hidden="true"><i className="fa-solid fa-check" /></span>
             <button type="button" className={styles.close} onClick={dismiss} aria-label="Close payment proof notification">×</button>
-            <h2 id="local-proof-prompt-title">Payment Proof <span>Submitted</span></h2>
+            <h2 id="local-proof-prompt-title">Received Payment <span>Proof</span></h2>
             <p>Payment proof was submitted. Review the order and proof before releasing the order.</p>
           </header>
 
           <div className={styles.expectedPayment}>
-            <span><i className="fa-solid fa-coins" aria-hidden="true" />{isSell ? "Received Amount" : "Pay Amount"}</span>
+            <span><i className="fa-solid fa-coins" aria-hidden="true" />{isSell ? YOU_RECEIVE_LABEL : YOU_PAY_LABEL}</span>
             <strong>{order.fiat} {fiatAmount}</strong>
           </div>
 
@@ -238,7 +238,7 @@ export default function PaymentProofSubmittedPrompt() {
             </summary>
             <div className={styles.summaryContent}>
               {summaryRows.map(row => {
-                const tone = row.label === "Received Amount" ? styles.received : row.tone === "negative" ? styles.negative : "";
+                const tone = row.label === YOU_RECEIVE_LABEL ? styles.received : row.tone === "negative" ? styles.negative : "";
                 return (
                   <div key={row.label} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${tone}`}>
                     <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
@@ -253,7 +253,7 @@ export default function PaymentProofSubmittedPrompt() {
         <footer className={styles.footer}>
           <button type="button" className={styles.cancelButton} onClick={dismiss}>Cancel</button>
           <button type="button" className={styles.confirmButton} onClick={viewOrder}>
-            <i className="fa-regular fa-paper-plane" aria-hidden="true" /> Release Order
+            <i className="fa-regular fa-paper-plane" aria-hidden="true" /> View Payment Proof
           </button>
         </footer>
       </section>

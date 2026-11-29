@@ -6,7 +6,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 
 const orderViews = "/dashboard/local-buy-sell/my-orders";
-type Session = { userId: number; token: string };
 
 export default function LocalOrderView({ side, children }: {
   side: "buy" | "sell";
@@ -14,9 +13,9 @@ export default function LocalOrderView({ side, children }: {
 }) {
   const router = useRouter();
   const tradeId = Number(useSearchParams().get("trade_id"));
-  const [session, setSession] = useState<Session | null>();
+  const [session, setSession] = useState<{ userId: number; token: string } | null>();
   const [result, setResult] = useState<{
-    session: Session;
+    session: NonNullable<typeof session>;
     tradeId: number;
     allowed: boolean;
   }>();
@@ -72,7 +71,7 @@ export default function LocalOrderView({ side, children }: {
   }, [router, session, side, tradeId, validTradeId]);
 
   if (!validTradeId) return <p className="text-center py-5 text-muted">Invalid order ID.</p>;
-  const currentResult = result && result.session === session && result.tradeId === tradeId ? result : undefined;
+  const currentResult = result?.session === session && result?.tradeId === tradeId ? result : undefined;
   if (session === null || currentResult?.allowed === false) {
     return <p className="text-center py-5 text-danger" role="status">This order is unavailable to your account.</p>;
   }

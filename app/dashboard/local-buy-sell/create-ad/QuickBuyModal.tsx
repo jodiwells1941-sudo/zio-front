@@ -15,6 +15,7 @@ import { CurrencyOption, ModalMode, PaymentFormData, UserPaymentMethod } from '@
 import './QuickBuyModal.css';
 import { getLocalBuyAdBonusPreview as getDepositBonusApi, getLocalBuyAdBonusTiers as getDepositBonusTiersApi } from '@/app/api/localBonusFees';
 import PaymentMethodIcon from '../PaymentMethodIcon';
+import { YOU_PAY_LABEL } from '../localOrderSummary';
 import { useAuth } from '@/hooks/useAuth';
 import { fetchUserInfoAPI } from '@/app/api/auth';
 import { useLocalTradeLimits } from '../useLocalTradeLimits';
@@ -677,7 +678,7 @@ export default function QuickBuyModal({ onClose, onSuccess, editId }: Props) {
               {/* <div className="qbm-total qbm-total--hero">
                 <div className="qbm-total-left">
                   <span className="qbm-total-icon"><i className="fa-solid fa-sack-dollar" /></span>
-                  <span className="fw-bold text-white">Pay Amount </span>
+                  <span className="fw-bold text-white">{YOU_PAY_LABEL}</span>
                 </div>
                 <b className="qbm-total-value">
                   {bonusLoading ? '…' : `${money(amountBdtNum)} ${fiat}`}
@@ -731,7 +732,7 @@ export default function QuickBuyModal({ onClose, onSuccess, editId }: Props) {
               {/* <div className="qbm-total qbm-total--hero qbm-total--confirm">
                 <div className="qbm-total-left">
                   <span className="qbm-total-icon"><i className="fa-solid fa-sack-dollar" /></span>
-                  <span className="fw-bold">Pay Amount</span>
+                  <span className="fw-bold">{YOU_PAY_LABEL}</span>
                 </div>
                 <b className="qbm-total-value">
                   {bonusLoading ? '…' : `${money(amountBdtNum)} ${fiat}`}

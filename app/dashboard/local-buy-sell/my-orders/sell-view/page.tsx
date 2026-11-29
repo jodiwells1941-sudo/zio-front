@@ -25,7 +25,7 @@ function SellOrderDetails() {
             <SellDetailsCard onStatusChange={handleCardStatusChange} />
           </div>
           {showChatPanel && (
-            <div className="col-lg-5 col-12 d-none d-md-block">
+            <div className="col-lg-5 col-12">
               <P2PChatPanel isLocalTrade />
             </div>
           )}

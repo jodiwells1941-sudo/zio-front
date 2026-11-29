@@ -148,7 +148,7 @@ function BuyOrderDetails() {
           </div>
 
           {showChatPanel && (
-            <div className="col-lg-5 d-none d-md-block">
+            <div className="col-lg-5">
               <P2PChatPanel isLocalTrade />
             </div>
           )}

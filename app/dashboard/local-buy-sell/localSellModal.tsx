@@ -10,7 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import "./localTradeSummary.css";
 import PaymentMethodIcon from "./PaymentMethodIcon";
-import { localOrderSummaryRows } from "./localOrderSummary";
+import { YOU_RECEIVE_LABEL, localOrderSummaryRows } from "./localOrderSummary";
 import { localAdQuote } from "./localQuote";
 import { useLocalTradeLimits } from "./useLocalTradeLimits";
 
@@ -338,7 +338,7 @@ export default function LocalSellModal({ onClose, ad }: Props) {
           <div className="local-trade-total-banner local-trade-total-banner--received mx-3 mb-0">
             <span className="local-trade-total-icon"><i className="fa-solid fa-hand-holding-dollar" /></span>
             <span className="local-trade-total-label text-white">
-              <span>Received</span>
+              <span>{YOU_RECEIVE_LABEL}</span>
             </span>
             <strong className="fw-bold text-white pb-3">{money(grossReceive)} {ad.with_fiat}</strong>
           </div>

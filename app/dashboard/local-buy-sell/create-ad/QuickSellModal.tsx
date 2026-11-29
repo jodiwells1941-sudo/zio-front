@@ -655,7 +655,7 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                   <b>- {money(totalUsdtWithFee)} {DISPLAY_ASSET_CODE}</b>
                 </div>
                 {/* <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Received Amount ({fiat})</span>
+                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />You Receive ({fiat})</span>
                   <b>
                     {money(receiveFiat)} {fiat}
                   </b>
@@ -802,7 +802,7 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                   </b>
                 </div>
                 {/* <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Received Amount ({fiat})</span>
+                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />You Receive ({fiat})</span>
                   <b>
                     {money(receiveFiat)} {fiat}
                   </b>
