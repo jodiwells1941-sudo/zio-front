@@ -4,7 +4,7 @@ import { getNotifications } from "@/app/api/notifications";
 import { getTrade } from "@/app/api/trade";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
-import { localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import styles from "./AcceptedLocalOrderPrompt.module.css";
@@ -165,12 +165,18 @@ export default function AcceptedLocalOrderPrompt() {
       <section className={`${styles.modal} ${isBuy ? styles.buy : styles.sell}`}
         role="dialog" aria-modal="true" aria-labelledby="accepted-local-order-title">
         <div className={styles.icon} aria-hidden="true"><i className="fa-solid fa-circle-check" /></div>
-        <p className={styles.eyebrow}>LOCAL BUY &amp; SELL</p>
-        <h2 id="accepted-local-order-title">{isBuy ? "Please Pay Now" : "Your Request Accepted"}</h2>
-        <p className={styles.subtitle}>Your {isBuy ? "buy" : "sell"} request has been accepted. Open the order to continue.</p>
+        {/* <p className={styles.eyebrow}>LOCAL BUY &amp; SELL</p> */}
+        <h2 id="accepted-local-order-title">{isBuy ? <>Please <span>Pay Now</span></> : <>Waiting for <span>payment</span></>}</h2>
+        <p className={styles.subtitle}>
+          Your {isBuy ? "buy" : "sell"} request has been accepted.<br />
+          Open the order to continue.
+        </p>
 
         <div className={`${styles.amountCard} ${styles.payCard}`}>
-          <span>Pay Amount</span>
+          <span className={styles.amountLabel}>
+            <i className={`fa-solid fa-coins ${styles.amountIcon}`} aria-hidden="true" />
+            <span>{isBuy ? YOU_PAY_LABEL : YOU_RECEIVE_LABEL}</span>
+          </span>
           <strong>{formatAmount(order.payable_amount, fiat)}</strong>
         </div>
         <details className={styles.orderSummary}>

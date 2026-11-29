@@ -29,6 +29,16 @@ export function normalizeCryptoAsset(asset?: string | null): string {
   return normalizedAsset;
 }
 
+export function getCompletionThemeSide(
+  adType: string | undefined,
+  isAdOwner: boolean | undefined,
+  viewerSide: "buy" | "sell",
+): "buy" | "sell" {
+  if ((adType !== "buy" && adType !== "sell") || typeof isAdOwner !== "boolean") return viewerSide;
+  if (isAdOwner) return adType;
+  return adType === "buy" ? "sell" : "buy";
+}
+
 export type ViewerOrderAmountDisplay = {
   fiat: string;
   asset: string;

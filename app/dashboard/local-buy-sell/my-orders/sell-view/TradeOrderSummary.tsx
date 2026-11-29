@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import CopyPaymentDetail from "@/components/dashboard/p2p/CopyPaymentDetail";
 import styles from "./TradeOrderSummary.module.css";
 import PaymentMethodIcon from "../../PaymentMethodIcon";
-import { localOrderSummaryRows } from "../../localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "../../localOrderSummary";
 
 type Props = {
   orderId: string;
@@ -67,13 +67,12 @@ export default function TradeOrderSummary({
   const isBuy = kind === "buy";
   const secondaryUsdAmount = Math.max(0, cryptoAmount + (isBuy ? bonusAmount : feeAmount));
   const allSummaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, feeAmount, feePercent, feeLabel });
-  const highlightedAmountRow = isBuy
-    ? { label: "Pay Amount", value: `${formatAmount(fiatAmount)} ${currency}`, icon: "fa-sack-dollar", tone: "negative" as const, total: true }
-    : allSummaryRows.find(row => row.label.startsWith("Received Amount"));
-  const summaryRows = [
-    ...(highlightedAmountRow ? [highlightedAmountRow] : []),
-    ...allSummaryRows.filter(row => row !== highlightedAmountRow),
-  ];
+  const summaryRows = isBuy
+    ? [
+        { label: YOU_PAY_LABEL, value: `${formatAmount(fiatAmount)} ${currency}`, icon: "fa-sack-dollar", tone: "negative" as const, total: true },
+        ...allSummaryRows,
+      ]
+    : allSummaryRows;
   const [copiedOrderId, setCopiedOrderId] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const contentId = useId();
@@ -95,7 +94,7 @@ export default function TradeOrderSummary({
           <span className={styles.receiveIcon}>
             <i className={`fa-solid ${isBuy ? "fa-sack-dollar" : "fa-hand-holding-dollar"}`} />
           </span>
-          <span className="fw-bold fs-20">{isBuy ? "Pay Now" : "Received"}</span>
+          <span className="fw-bold fs-20">{isBuy ? "Pay Now" : YOU_RECEIVE_LABEL}</span>
           <div className={styles.receiveValueGroup}>
             <b className="mb-2 pb-2 fs-5">{formatAmount(fiatAmount)} {currency}</b>
             <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong className={`${isBuy ? '' : 'text-danger'}`}>${formatAmount(secondaryUsdAmount)} USD</strong></small>
@@ -141,7 +140,7 @@ export default function TradeOrderSummary({
             <b>{paymentMethod || "—"}</b>
           </div>
           {summaryRows.map((row, index) => (
-            <div className={`${styles.row} ${row.total ? styles.total : ""} ${index === summaryRows.length - 1 ? styles.summaryFinalTotal : ""} ${row.label === "Pay Amount" ? styles.payAmountRow : row.label.startsWith("Received Amount") ? styles.receivedAmountRow : ""}`} key={row.label}>
+            <div className={`${styles.row} ${row.total ? styles.total : ""} ${index === summaryRows.length - 1 ? styles.summaryFinalTotal : ""} ${row.label === YOU_PAY_LABEL ? styles.payAmountRow : row.label === YOU_RECEIVE_LABEL ? styles.receivedAmountRow : ""}`} key={row.label}>
               <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
               <b className={row.tone === "positive" ? styles.positive : row.tone === "negative" ? styles.negative : row.tone === "received" ? styles.received : undefined}>{row.value}</b>
             </div>
@@ -153,7 +152,7 @@ export default function TradeOrderSummary({
           <span className={styles.receiveIcon}>
             <i className={`fa-solid ${isBuy ? "fa-sack-dollar" : "fa-hand-holding-dollar"}`} />
           </span>
-          <span>{isBuy ? "Pay Amount" : "Received Amount"}</span>
+          <span>{isBuy ? YOU_PAY_LABEL : YOU_RECEIVE_LABEL}</span>
           <div className={styles.receiveValueGroup}>
             <b className="mb-2">{formatAmount(fiatAmount)} {currency}</b>
             <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong className={`${isBuy ? '' : 'text-danger'}`}>${formatAmount(secondaryUsdAmount)} USD</strong></small>

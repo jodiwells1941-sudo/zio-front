@@ -1,46 +1,20 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { toast } from "react-toastify";
-import { getTrade, type TradeData } from "@/app/api/trade";
+import { useCallback, useState } from "react";
 import P2PChatPanel from "@/components/dashboard/p2p/P2PChatPanel";
-import {
-  PaymentStatus,
-  resolveUIStatus,
-} from "@/components/dashboard/p2p/P2PTransferCard";
+import LocalOrderView from "../LocalOrderView";
 import SellDetailsCard from "./SellDetailsCard";
 
 export default function SellPage() {
-  const searchParams = useSearchParams();
-  const tradeId = searchParams.get("trade_id");
-  const [uiStatus, setUiStatus] = useState<PaymentStatus>("payment");
-  const [tradeStatus, setTradeStatus] = useState<number>(0);
+  return <LocalOrderView side="sell"><SellOrderDetails /></LocalOrderView>;
+}
 
-  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
-
+function SellOrderDetails() {
+  const [tradeStatus, setTradeStatus] = useState(0);
+  const showChatPanel = tradeStatus > 0 && ![1, 8, 3].includes(tradeStatus);
   const handleCardStatusChange = useCallback((nextTrade: { status: number }) => {
     setTradeStatus(nextTrade.status);
-    setUiStatus(resolveUIStatus(nextTrade.status));
   }, []);
-
-  const fetchTrade = useCallback(async () => {
-    if (!tradeId) return;
-
-    try {
-      const res = await getTrade(Number(tradeId));
-      const t: TradeData = res?.data;
-      const nextStatus = t?.status ?? 0;
-      setTradeStatus(nextStatus);
-      setUiStatus(resolveUIStatus(nextStatus));
-    } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? "Failed to load trade.");
-    }
-  }, [tradeId]);
-
-  useEffect(() => {
-    void fetchTrade();
-  }, [fetchTrade]);
 
   return (
     <div className="p2pPage mt-5">
@@ -51,7 +25,7 @@ export default function SellPage() {
             <SellDetailsCard onStatusChange={handleCardStatusChange} />
           </div>
           {showChatPanel && (
-            <div className="col-lg-5 col-12 d-none d-md-block">
+            <div className="col-lg-5 col-12">
               <P2PChatPanel isLocalTrade />
             </div>
           )}

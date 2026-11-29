@@ -20,7 +20,7 @@
   border: 1px solid var(--summary-border);
   border-radius: 12px;
   /* background: linear-gradient(145deg, #2a2110, #151209); */
-  background: linear-gradient(110deg, #f7b91d5b, #1d170ae6);
+  background: linear-gradient(110deg, #f7b91d14, #1d170a33);
   border-color: #906d1549;
 }
 
@@ -58,7 +58,7 @@
 .buy .summaryToggle {
   --summary-toggle-accent: #fbbf24;
   border-color: rgba(251, 191, 36, .46);
-  background: linear-gradient(110deg, rgba(251, 191, 36, .16), rgba(29, 23, 10, .9));
+  background: linear-gradient(110deg, rgba(251, 191, 36, .16), rgba(29, 23, 10, .12));
   color: #fbbf24;
 }
 
@@ -295,16 +295,11 @@
   font-weight: 700;
 }
 
+.buy .receiveBanner,
 .sell .receiveBanner {
   border-color: rgba(251, 191, 36, .52);
   background: linear-gradient(100deg, rgba(251, 191, 36, .2), rgba(251, 191, 36, .06));
   color: #fff8df;
-}
-
-.buy .receiveBanner {
-  border-color: rgba(248, 113, 113, .5);
-  background: linear-gradient(100deg, rgba(239, 68, 68, .2), rgba(239, 68, 68, .06));
-  color: #fff0f2;
 }
 
 .sell .receiveIcon,
@@ -312,14 +307,10 @@
   background: rgba(255, 101, 119, .16);
 }
 
+.buy .receiveIcon,
 .sell .receiveIcon {
   background: rgba(251, 191, 36, .18);
   color: #fbbf24;
-}
-
-.buy .receiveIcon {
-  background: rgba(239, 68, 68, .18);
-  color: #fb7185;
 }
 
 .receiveIcon,
@@ -360,8 +351,6 @@
   transform: translate(-50%, -50%);
 }
 
-.buy .receiveBanner::after { background: rgba(248, 113, 133, .7); }
-
 .receiveValueGroup {
   display: grid;
   min-width: 0;
@@ -393,10 +382,10 @@
   font-weight: 850;
 }
 
-.buy .receiveValueGroup > small { border-color: rgba(248, 113, 133, .42); }
-.buy .receiveValueGroup > small strong { color: #fbbf24; }
+.buy .receiveValueGroup > small { color: #fbbf24; }
+.buy .receiveValueGroup > small strong { color: #fff; }
 
-.buy .receiveBanner b { color: #fb7185; }
+.buy .receiveBanner b,
 .sell .receiveBanner b { color: #fbbf24; }
 
 .paymentCard {

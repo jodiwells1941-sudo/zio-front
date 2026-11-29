@@ -1,11 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { toast } from "react-toastify";
-import { getTrade } from "@/app/api/trade";
-import { PaymentStatus, resolveUIStatus } from "@/components/dashboard/p2p/P2PTransferCard";
 import P2PChatPanel from "@/components/dashboard/p2p/P2PChatPanel";
 import { useSearchParams } from "next/navigation";
+import LocalOrderView from "../LocalOrderView";
 import BuyDetailsCard, { type TradeData as BuyTradeData } from "./BuyDetailsCard";
 
 const PENDING_STATUS = 1;
@@ -35,12 +33,14 @@ function parseUtcToMs(dateStr: string | null | undefined): number | null {
 }
 
 export default function P2POrderPage() {
+  return <LocalOrderView side="buy"><BuyOrderDetails /></LocalOrderView>;
+}
+
+function BuyOrderDetails() {
   const searchParams = useSearchParams();
   const tradeId = searchParams.get("trade_id");
 
-  const [uiStatus, setUiStatus] = useState<PaymentStatus>("payment");
   const [tradeStatus, setTradeStatus] = useState<number>(0);
-  const [loading, setLoading] = useState(false);
   const [pendingExpire, setPendingExpire] = useState<{
     status: number;
     expireTime: string | null;
@@ -52,12 +52,7 @@ export default function P2POrderPage() {
   const [pendingTimeLeft, setPendingTimeLeft] = useState(0);
   const expireCalledRef = useRef(false);
 
-  // serverNow - clientNow, in ms, from the API response's `Date` header
-  // (if the backend exposes it via CORS). Stays 0 — i.e. a no-op — if not.
-  const serverOffsetRef = useRef(0);
-  const now = useCallback(() => Date.now() + serverOffsetRef.current, []);
-
-  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
+  const showChatPanel = tradeStatus > 0 && ![1, 8, 3].includes(tradeStatus);
 
   const handleAutoExpire = useCallback(() => {
     if (!tradeId || expireCalledRef.current) return;
@@ -67,7 +62,6 @@ export default function P2POrderPage() {
 
   const handleCardStatusChange = useCallback((nextTrade: BuyTradeData) => {
     setTradeStatus(nextTrade.status);
-    setUiStatus(resolveUIStatus(nextTrade.status));
     setPendingExpire({
       status: nextTrade.status,
       expireTime: nextTrade.pending_time_limit ?? null,
@@ -80,63 +74,10 @@ export default function P2POrderPage() {
     }
   }, []);
 
-  // fetchTrade ONLY fetches and sets state. It does NOT decide whether to
-  // expire — that decision lives in exactly one place: the countdown effect
-  // below. Having two decision points was the source of the premature
-  // auto-call on load.
-  const fetchTrade = useCallback(async () => {
-    if (!tradeId) return;
-    try {
-      setLoading(true);
-      const res = await getTrade(Number(tradeId));
-
-      const serverDateHeader = (res as any)?.headers?.date;
-      if (serverDateHeader) {
-        const serverMs = Date.parse(serverDateHeader);
-        if (!Number.isNaN(serverMs)) {
-          serverOffsetRef.current = serverMs - Date.now();
-        }
-      }
-
-      const t: BuyTradeData = res?.data;
-      const nextStatus = t?.status ?? 0;
-
-      setTradeStatus(nextStatus);
-      setUiStatus(resolveUIStatus(nextStatus));
-      setPendingExpire({
-        status: nextStatus,
-        expireTime: t?.pending_time_limit ?? null,
-      });
-
-      // Reset the guard whenever a fresh trade loads and it is genuinely
-      // still pending. If it's not pending (e.g. already 8, or 2, 5, etc.)
-      // there is nothing to expire, so leave the guard alone.
-      if (t?.status === PENDING_STATUS) {
-        expireCalledRef.current = false;
-      }
-
-      if (t?.status === 2 && t.payment_expires_at) {
-        const expiresAtMs = parseUtcToMs(t.payment_expires_at);
-        const sec = expiresAtMs
-          ? Math.max(0, Math.floor((expiresAtMs - now()) / 1000))
-          : 0;
-        if (sec <= 0) setUiStatus("pending");
-      }
-    } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? "Failed to load trade.");
-    } finally {
-      setLoading(false);
-    }
-  }, [tradeId, now]);
-
-  useEffect(() => {
-    void fetchTrade();
-  }, [fetchTrade]);
-
   /**
    * SINGLE source of truth for pending-window expiry.
-   * - Computes remaining time whenever pendingExpire changes (i.e. right
-   *   after every fetchTrade).
+   * - Computes remaining time whenever pendingExpire changes (i.e. after the details card
+   *   refreshes the trade).
    * - Logs every value it uses, so a premature fire is always explainable
    *   from the console instead of being a mystery.
    * - Only calls handleAutoExpire once `now() >= endMs + GRACE_MS`, never
@@ -159,7 +100,7 @@ export default function P2POrderPage() {
     }
 
     const tick = () => {
-      const nowMs = now();
+      const nowMs = Date.now();
       const diff = Math.max(0, Math.floor((endMs - nowMs) / 1000));
       setPendingTimeLeft(diff);
       return { diff, nowMs };
@@ -171,7 +112,6 @@ export default function P2POrderPage() {
       expireTime: pendingExpire.expireTime,
       endMs,
       nowMs: initialNow,
-      offsetMs: serverOffsetRef.current,
       diffSeconds: initialDiff,
       willExpireNow: initialNow >= endMs + GRACE_MS,
     });
@@ -190,7 +130,7 @@ export default function P2POrderPage() {
     }, 1000);
 
     return () => clearInterval(id);
-  }, [pendingExpire.status, pendingExpire.expireTime, handleAutoExpire, now]);
+  }, [pendingExpire.status, pendingExpire.expireTime, handleAutoExpire]);
 
   return (
     <div className="p2pPage mt-5">
@@ -208,7 +148,7 @@ export default function P2POrderPage() {
           </div>
 
           {showChatPanel && (
-            <div className="col-lg-5 d-none d-md-block">
+            <div className="col-lg-5">
               <P2PChatPanel isLocalTrade />
             </div>
           )}

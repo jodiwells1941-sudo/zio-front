@@ -483,12 +483,18 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
 
   // ─── Render ──────────────────────────────────────────────────────────────────
 
+  const showCompletedHeader = confirmPayment || trade.status === 6 || trade.status === 9;
   return (
     <div className="p2pDetailActionPage">
-      <div className="p2pOrderHeader">
+      <div className={`p2pOrderHeader p2pOrderHeader--sell ${showCompletedHeader ? "p2pOrderHeader--completed" : trade.status === 2 ? "p2pOrderHeader--accepted" : ""}`}>
 
-        {trade.status === 1 ? (
-          <div className={`p2pPendingCard ${pendingApprovalTimer.secondsLeft > 0 && pendingApprovalTimer.secondsLeft <= 60 ? "is-urgent" : ""}`}>
+        {showCompletedHeader ? (
+          <div className="p2pCompletedBanner" role="status">
+            <i className="fa-solid fa-check" aria-hidden="true" />
+            Order Completed Successfully
+          </div>
+        ) : trade.status === 1 ? (
+          <div className={`p2pPendingCard p2pPendingCard--sell ${pendingApprovalTimer.secondsLeft > 0 && pendingApprovalTimer.secondsLeft <= 60 ? "is-urgent" : ""}`}>
             <div className="p2pPendingMain">
               <span className="p2pPendingIcon" aria-hidden="true">
                 <i className={`fa-solid ${isPendingReview ? "fa-clipboard-check" : "fa-hourglass-half"}`} />
@@ -518,8 +524,8 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
             )}
           </div>
         ) : trade.status === 2 && (
-          <div className="toast-body p-2 rounded-2 text-white toast-bg-success d-flex align-items-center">
-            <i className="fas fa-check me-2" />
+          <div className="p2pAcceptedBanner" role="status">
+            <i className="fa-solid fa-check" aria-hidden="true" />
             Your Sell Request Is Accepted
           </div>
         )}
@@ -533,14 +539,10 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
         {/* Title */}
         <div className="p2pStatusActionRow">
           <div className="p2pStatusActionTitle">
-        {trade.status === 1 ? null : confirmPayment ? (
+        {trade.status === 1 ? null : showCompletedHeader ? (
           <div className="d-flex justify-content-between align-items-center">
-            <h2 className="p2pTitle text-white">Payment Completed</h2>
-            <span className="w-15 h-15 mt-3 border border-success rounded-pill d-flex justify-content-center align-items-center">
-              <span className="p-3 bg-success m-2 rounded-pill d-flex justify-content-center align-items-center">
-                <i className="fa-solid fa-check" />
-              </span>
-            </span>
+            <h2 className="p2pTitle">Order Completed</h2>
+            <span className="p2pCompletedBadge" aria-hidden="true"><i className="fa-solid fa-check" /></span>
             {trade.status != 1 && (
               <OrderChatLink tradeId={trade.id} />
             )}
@@ -680,9 +682,9 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
         </div>
       ) : !confirmPayment && trade.status !== 10 && (
         isPendingReview ? (
-          <div className="p2pStepWrap">
+          <div className="p2pStepWrap p2pStepWrap--sell-review">
             <div className="p2pStepRow">
-              <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">1</div>
+              <div className="p2pStepNo d-flex justify-content-center align-items-center">1</div>
               <div className="p2pStep2 flex-grow-1">
                 <div className="p2pStep2Body">
                   <div className="p2pStepTitle">Review trade request</div>
@@ -795,6 +797,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
       {paymentReceived && canRelease && (
         <PaymentReceivedModel
           isOpen={paymentReceived}
+          side={trade.is_client ? "sell" : "buy"}
           onClose={() => setPaymentReceived(false)}
           setConfirmPayment={handleConfirmPayment}
           buyerName={buyerName}

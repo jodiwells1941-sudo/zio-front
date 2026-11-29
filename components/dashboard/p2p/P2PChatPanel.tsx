@@ -71,16 +71,16 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
             <span className="p2pChatMeta">{isLocalTrade ? "Local Order Chat" : "P2P Trade Chat"}</span>
             {(canSubmitPaymentProof || canConfirmPaymentReceived) && (
               <div className="p2pChatHeaderActions">
-              {canSubmitPaymentProof && (
-                <button type="button" className="p2pChatAction p2pChatActionProof" onClick={() => window.dispatchEvent(new Event("local-trade-open-payment-proof"))}>
-                  <i className="fa-solid fa-receipt" aria-hidden="true" /> Payment Proof
-                </button>
-              )}
-              {canConfirmPaymentReceived && (
-                <button type="button" className="p2pChatAction px-1 p2pChatActionReceived" onClick={() => window.dispatchEvent(new Event("local-trade-confirm-payment-received"))}>
-                  Release Order
-                </button>
-              )}
+                {canSubmitPaymentProof && (
+                  <button type="button" className="p2pChatAction" onClick={() => window.dispatchEvent(new Event("local-trade-open-payment-proof"))}>
+                    <i className="fa-solid fa-receipt" aria-hidden="true" /> Payment Proof
+                  </button>
+                )}
+                {canConfirmPaymentReceived && (
+                  <button type="button" className="p2pChatAction" onClick={() => window.dispatchEvent(new Event("local-trade-confirm-payment-received"))}>
+                    Release Order
+                  </button>
+                )}
               </div>
             )}
           </div>

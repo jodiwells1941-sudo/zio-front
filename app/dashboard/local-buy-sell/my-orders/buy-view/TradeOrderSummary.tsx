@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import CopyPaymentDetail from "@/components/dashboard/p2p/CopyPaymentDetail";
 import styles from "./TradeOrderSummary.module.css";
 import PaymentMethodIcon from "../../PaymentMethodIcon";
-import { localOrderSummaryRows } from "../../localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "../../localOrderSummary";
 
 type Props = {
   orderId: string;
@@ -88,10 +88,10 @@ export default function TradeOrderSummary({
           <span className={styles.receiveIcon}>
             <i className={`fa-solid ${isBuy ? "fa-sack-dollar" : "fa-hand-holding-dollar"}`} />
           </span>
-          <span className="fw-bold fs-20">{isBuy ? "Pay Now" : "Received"}</span>
+          <span className="fw-bold fs-20">{isBuy ? "Pay Now" : YOU_RECEIVE_LABEL}</span>
           <div className={styles.receiveValueGroup}>
             <b className="mb-2 pb-2 fs-5">{formatAmount(fiatAmount)} {currency}</b>
-            <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong>${formatAmount(secondaryUsdAmount)} USD</strong></small>
+            <small className="py-1">{isBuy ? "You Will Receive: " : "Sell USD = "}<strong>{isBuy ? "+ " : ""}${formatAmount(secondaryUsdAmount)} USD</strong></small>
           </div>
         </div>
       </div>
@@ -134,7 +134,7 @@ export default function TradeOrderSummary({
             <b>{paymentMethod || "—"}</b>
           </div>
           {summaryRows.map((row, index) => (
-            <div className={`${styles.row} ${row.total ? styles.total : ""} ${index === summaryRows.length - 1 ? styles.summaryFinalTotal : ""} ${row.label === "Pay Amount" ? styles.payAmountRow : row.label.startsWith("Received Amount") ? styles.receivedAmountRow : ""}`} key={row.label}>
+            <div className={`${styles.row} ${row.total ? styles.total : ""} ${index === summaryRows.length - 1 ? styles.summaryFinalTotal : ""} ${row.label === YOU_PAY_LABEL ? styles.payAmountRow : row.label === YOU_RECEIVE_LABEL ? styles.receivedAmountRow : ""}`} key={row.label}>
               <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
               <b className={row.tone === "positive" ? styles.positive : row.tone === "negative" ? styles.negative : row.tone === "received" ? styles.received : undefined}>{row.value}</b>
             </div>
