@@ -20,11 +20,11 @@ interface FormErrors {
 }
 
 const TAGS = [
-  "Fast transaction",
-  "Polite and friendly",
-  "Patient",
-  "Good price",
-  "Safe and trustworthy",
+  { label: "Fast transaction", icon: "fa-bolt" },
+  { label: "Polite and friendly", icon: "fa-face-smile" },
+  { label: "Patient", icon: "fa-hourglass-half" },
+  { label: "Good price", icon: "fa-tag" },
+  { label: "Safe and trustworthy", icon: "fa-shield-halved" },
 ];
 
 export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialOpen = true }: FeedbackBoxProps) {
@@ -148,6 +148,7 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
         className={styles.reopenButton}
         onClick={() => setIsOpen(true)}
       >
+        <i className="fa-regular fa-comment-dots" aria-hidden="true" />
         Leave feedback
       </button>
     );
@@ -162,9 +163,12 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
     >
       <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="sell-feedback-title">
         <header className={styles.header}>
-          <div>
+          <span className={styles.headerIcon} aria-hidden="true">
+            <i className="fa-regular fa-comment-dots" />
+          </span>
+          <div className={styles.headerCopy}>
             <h2 id="sell-feedback-title">Feedback</h2>
-            <p>Review Counterparty</p>
+            <p>Review your trading partner</p>
           </div>
           <button
             type="button"
@@ -172,95 +176,109 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
             onClick={() => setIsOpen(false)}
             aria-label="Close feedback modal"
           >
-            <i className="fa-solid fa-xmark" />
+            <i className="fa-solid fa-xmark" aria-hidden="true" />
           </button>
         </header>
-        <div className={styles.body}>
-
-      {/* ── Positive / Negative ── */}
-      <div className={styles.ratingChoices}>
-        <button
-          type="button"
-          onClick={() => handleTypeSelect("positive")}
-          className={`${styles.ratingButton} ${type === "positive" ? styles.ratingPositive : ""}`}
-          aria-pressed={type === "positive"}
-        >
-          <i className="fa-regular fa-thumbs-up pe-2" /> Positive
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleTypeSelect("negative")}
-          className={`${styles.ratingButton} ${type === "negative" ? styles.ratingNegative : ""}`}
-          aria-pressed={type === "negative"}
-        >
-          <i className="fa-regular fa-thumbs-down pe-2" /> Negative
-        </button>
-      </div>
-
-      {errors.type && (
-        <small className="text-danger d-block mt-2">{errors.type}</small>
-      )}
-
-      {/* ── Tags ── */}
-      <div className={styles.tagList}>
-        {TAGS.map((tag) => (
-          <button
-            key={tag}
-            type="button"
-            onClick={() => handleTagClick(tag)}
-            className={`${styles.tagButton} ${selectedTags.includes(tag) ? styles.tagSelected : ""}`}
-            aria-pressed={selectedTags.includes(tag)}
-          >
-            {tag}
-          </button>
-        ))}
-      </div>
-
-      {/* ── Comment ── */}
-      <div className={styles.commentSection}>
-        <textarea
-          value={comment}
-          onChange={(e) => {
-            setComment(e.target.value);
-            setErrors((prev) => ({ ...prev, comment: undefined }));
+        <form
+          className={styles.body}
+          aria-busy={loading}
+          onSubmit={event => {
+            event.preventDefault();
+            if (!loading) void handleSubmit();
           }}
-          className={styles.commentField}
-          placeholder={
-            type === "negative"
-              ? "Let other users know about the negative experience."
-              : "Let other users know about the positive experience."
-          }
-          rows={4}
-        />
-        {errors.comment && (
-          <small className="text-danger d-block mt-1">{errors.comment}</small>
-        )}
-      </div>
-
-      {/* ── Submit ── */}
-      <div className={styles.submitRow}>
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={loading}
-          className={styles.submitButton}
         >
-          {loading ? (
-            <>
-              <span
-                className="spinner-border spinner-border-sm me-2"
-                role="status"
-                aria-hidden="true"
-              />
-              Submitting...
-            </>
-          ) : (
-            "Leave comments"
+          <div className={styles.sectionLabel} id="sell-feedback-rating">Rating <span>Required</span></div>
+          <div className={styles.ratingChoices} role="group" aria-labelledby="sell-feedback-rating">
+            <button
+              type="button"
+              onClick={() => handleTypeSelect("positive")}
+              className={`${styles.ratingButton} ${type === "positive" ? styles.ratingPositive : ""}`}
+              aria-pressed={type === "positive"}
+            >
+              <span className={styles.positiveIcon} aria-hidden="true"><i className="fa-regular fa-thumbs-up" /></span>
+              Positive
+              {type === "positive" && <i className={`fa-solid fa-check ${styles.ratingCheck}`} aria-hidden="true" />}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleTypeSelect("negative")}
+              className={`${styles.ratingButton} ${type === "negative" ? styles.ratingNegative : ""}`}
+              aria-pressed={type === "negative"}
+            >
+              <span className={styles.negativeIcon} aria-hidden="true"><i className="fa-regular fa-thumbs-down" /></span>
+              Negative
+              {type === "negative" && <i className={`fa-solid fa-check ${styles.ratingCheck}`} aria-hidden="true" />}
+            </button>
+          </div>
+
+          {errors.type && (
+            <small className={styles.fieldError} role="alert">{errors.type}</small>
           )}
-        </button>
-      </div>
-        </div>
+
+          <div className={styles.sectionLabel} id="sell-feedback-tags">Feedback tags <span>Optional</span></div>
+          <div className={styles.tagList} role="group" aria-labelledby="sell-feedback-tags">
+            {TAGS.map(({ label, icon }) => (
+              <button
+                key={label}
+                type="button"
+                onClick={() => handleTagClick(label)}
+                className={`${styles.tagButton} ${selectedTags.includes(label) ? styles.tagSelected : ""}`}
+                aria-pressed={selectedTags.includes(label)}
+              >
+                <i className={`fa-solid ${selectedTags.includes(label) ? "fa-check" : icon}`} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div className={styles.commentSection}>
+            <label className={styles.commentLabel} htmlFor="sell-feedback-comment">
+              <i className="fa-solid fa-pen" aria-hidden="true" />
+              Comment <span>Optional</span>
+            </label>
+            <textarea
+              id="sell-feedback-comment"
+              value={comment}
+              onChange={(e) => {
+                setComment(e.target.value);
+                setErrors((prev) => ({ ...prev, comment: undefined }));
+              }}
+              className={styles.commentField}
+              placeholder="Tell us about your experience"
+              aria-invalid={!!errors.comment}
+              aria-describedby={errors.comment ? "sell-feedback-comment-error" : undefined}
+              rows={2}
+            />
+            {errors.comment && (
+              <small id="sell-feedback-comment-error" className={styles.fieldError} role="alert">{errors.comment}</small>
+            )}
+          </div>
+
+          <div className={styles.submitRow}>
+            <button
+              type="submit"
+              disabled={loading}
+              className={styles.submitButton}
+            >
+              {loading ? (
+                <>
+                  <span
+                    className="spinner-border spinner-border-sm"
+                    role="status"
+                    aria-hidden="true"
+                  />
+                  Submitting...
+                </>
+              ) : (
+                <>
+                  <i className="fa-regular fa-paper-plane" aria-hidden="true" />
+                  Submit Feedback
+                </>
+              )}
+            </button>
+          </div>
+        </form>
       </section>
     </div>
   );

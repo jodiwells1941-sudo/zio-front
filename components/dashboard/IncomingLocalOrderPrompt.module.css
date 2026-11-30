@@ -318,9 +318,19 @@
 }
 
 .cancel {
-  border-color: rgba(248, 113, 113, .32) !important;
+  border-color: var(--cancel-border, rgba(248, 113, 113, .32)) !important;
   background: rgba(185, 28, 28, .18);
   color: #fca5a5;
+}
+
+.sellOrder .cancel {
+  --cancel-border: rgba(var(--order-accent-rgb), .38);
+  background: rgba(var(--order-accent-rgb), .12);
+  color: #fde68a;
+}
+.sellOrder .cancel:hover:not(:disabled) {
+  --cancel-border: rgba(var(--order-accent-rgb), .62);
+  background: rgba(var(--order-accent-rgb), .23);
 }
 
 .confirmationOverlay {
@@ -380,16 +390,8 @@
   background: rgba(9, 14, 23, .46);
 }
 
-.buyOrder .orderSummary {
-  background:
-    radial-gradient(120% 60% at 50% 0, #ef44441a, #0000 60%),
-    linear-gradient(#1a0a0c 0%, #0d0508 100%);
-}
-
 .sellOrder .orderSummary {
-  background:
-    radial-gradient(120% 60% at 50% 0, #fbbf2417, #0000 60%),
-    linear-gradient(#1c180e 0%, #0c0a06 100%);
+  background: linear-gradient(110deg, #3c3019, #272014 56%, #201a11);
 }
 
 .summaryHeading {
@@ -576,7 +578,12 @@
 }
 
 .receivedTotalBanner.amountBanner {
-  background: radial-gradient(110% 170% at 0 50%, rgba(244, 63, 94, .55), transparent 68%), linear-gradient(105deg, #8e173e, #35081f);
+  border-color: #b91c1c;
+  background: linear-gradient(105deg, #842535, #451821 55%, #291419);
+}
+.receivedTotalBanner.amountBanner .totalIcon {
+  border-color: #fda4af;
+  background: linear-gradient(145deg, #f87171, #b91c1c);
 }
 
 .payTotalBanner.amountBanner {
@@ -605,6 +612,11 @@
   line-height: 1.1;
 }
 
+.receivedTotalBanner > .amountLabel {
+  border-right-color: #fecaca;
+  font-size: 19px;
+}
+
 .amountValueGroup {
   display: grid;
   min-width: 0;
@@ -624,7 +636,8 @@
   overflow-wrap: anywhere;
   white-space: normal;
 }
-.receivedTotalBanner .amountValueGroup > strong { color: #fecdd3; }
+.receivedTotalBanner .amountValueGroup > strong,
+.receivedTotalBanner .amountValueGroup > small > b { color: #fff6f4; }
 
 .amountValueGroup > small {
   max-width: 100%;
@@ -656,18 +669,39 @@
 
 .assetTotalBanner > strong { font-size: 19px; }
 
-.paymentCard {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  min-height: 58px;
-  padding: 10px 12px;
-  border: 1px solid rgba(148, 163, 184, .16);
-  border-radius: 12px;
-  background: rgba(148, 163, 184, .12);
+.buyOrder .orderSummary {
+  border-color: #f871715c;
+  background: linear-gradient(110deg, #34191d, #211315 55%, #181214);
 }
 
+.buyOrder .summaryHeading strong i,
+.buyOrder .summaryRow > span > i,
+.buyOrder .summaryHeading > i {
+  color: #fda4af;
+}
+.buyOrder .summaryHeading { color: #fff2dd; }
+
+.paymentSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 9px 11px;
+  border: 1px solid rgba(var(--order-accent-rgb), .38);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #382d17, #22201a 70%);
+}
+.buyOrder .paymentSection {
+  border-color: #f8717166;
+  background: linear-gradient(110deg, #322126, #1b1b1e 70%);
+}
+.paymentCard {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
 .paymentIcon {
   display: grid;
   width: 34px;
@@ -675,41 +709,34 @@
   flex: 0 0 34px;
   place-items: center;
   border-radius: 9px;
-  background: #fff;
-  color: #e11d48;
+  background: rgba(var(--order-accent-rgb), .16);
+  color: var(--order-accent-bright);
 }
+.buyOrder .paymentIcon { background: #5a3039; color: #fff1f2; }
 
 .paymentCard div {
   display: grid;
   min-width: 0;
 }
-
-.paymentCard strong {
-  color: var(--order-accent);
-  font-size: 13px;
-}
-
-.paymentCard small {
-  color: #aab6c8;
-  font-size: 10px;
-}
+.paymentCard strong { color: #fff2dd; font-size: 13px; overflow-wrap: anywhere; }
+.paymentCard small { color: #aab6c8; font-size: 10px; }
 
 .timeLimit {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 5px;
-  padding: 10px 2px 0;
-  border-top: 1px dashed rgba(148, 163, 184, .16);
+  display: grid;
+  min-width: 0;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid rgba(var(--order-accent-rgb), .45);
   color: #f1f5f9;
-  font-size: 12px;
+  font-size: 10px;
 }
-
-.timeLimit strong {
-  color: #f8fafc;
-  font-size: 12px;
-}
+.timeLimit i { grid-row: span 2; align-self: center; color: var(--order-accent-bright); font-size: 17px; }
+.timeLimit strong { color: var(--order-accent-bright); font-size: 14px; }
+.buyOrder .timeLimit { border-inline-start-color: #f8717173; }
+.buyOrder .timeLimit i,
+.buyOrder .timeLimit strong { color: #fb7185; }
 
 .queueNote {
   display: flex;
@@ -783,6 +810,7 @@
 
   .amountBanner .totalIcon { width: 30px; height: 30px; }
   .amountBanner > .amountLabel { font-size: 14px !important; }
+  .receivedTotalBanner.amountBanner > .amountLabel { font-size: 16px !important; }
   .amountValueGroup > strong { font-size: clamp(14px, 4.1vw, 18px); }
   .amountValueGroup > small { padding: 3px 5px; font-size: 8px; }
   .amountValueGroup > small > b { font-size: 9px; }

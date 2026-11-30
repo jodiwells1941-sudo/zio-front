@@ -395,9 +395,9 @@ export default function IncomingLocalOrderPrompt() {
           </div>
           <div className={styles.headerCopy}>
             <h2 id="incoming-local-order-title">{action} . . . </h2>
-            <p className={styles.subtitle}>
+            {/* <p className={styles.subtitle}>
               {creator?.name || "A user"} placed an order on your local ad.
-            </p>
+            </p> */}
           </div>
         </header>
 
@@ -455,17 +455,19 @@ export default function IncomingLocalOrderPrompt() {
           <strong>{order.type === "buy" ? "- " : "+"} {formatAmount(baseAssetAmount+adjustmentAmount, asset)}</strong>
         </div> */}
 
-        <div className={styles.paymentCard}>
-          <span className={styles.paymentIcon}><i className="fa-solid fa-building-columns" aria-hidden="true" /></span>
-          <div>
-            <strong>{paymentMethod}</strong>
-            <small>{fiat || "Local currency"} payment details</small>
+        <div className={styles.paymentSection}>
+          <div className={styles.paymentCard}>
+            <span className={styles.paymentIcon}><i className="fa-solid fa-credit-card" aria-hidden="true" /></span>
+            <div>
+              <strong>{paymentMethod}</strong>
+              <small>{fiat || "Local currency"} payment details</small>
+            </div>
           </div>
-        </div>
-
-        <div className={styles.timeLimit}>
-          <span>Order Time Limit</span>
-          <strong>{order.p2p_ad?.payment_time_limit ?? "—"}{order.p2p_ad?.payment_time_limit ? " Min" : ""}</strong>
+          <div className={styles.timeLimit}>
+            <i className="fa-solid fa-hourglass-half" aria-hidden="true" />
+            <span>Order Time Limit</span>
+            <strong>{order.p2p_ad?.payment_time_limit ?? "—"}{order.p2p_ad?.payment_time_limit ? " Min" : ""}</strong>
+          </div>
         </div>
 
         {orders.length > 1 && (

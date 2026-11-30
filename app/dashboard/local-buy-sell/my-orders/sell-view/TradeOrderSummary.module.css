@@ -302,6 +302,10 @@
   color: #fff0f2;
 }
 
+.sell .receiveBanner {
+  background: linear-gradient(100deg, #ff37375c, #f8717129);
+}
+
 .sell .paymentIcon {
   background: rgba(255, 101, 119, .16);
 }
@@ -388,15 +392,17 @@
 .buy .receiveValueGroup > small { border-color: rgba(248, 113, 133, .42); }
 .buy .receiveValueGroup > small strong { color: #fb7185; }
 
-.buy .receiveBanner b,
-.sell .receiveBanner b { color: #fb7185; }
+.buy .receiveBanner b { color: #fb7185; }
+.sell .receiveBanner b { color: #fff; }
 
 .paymentCard {
   margin-top: 14px;
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 12px;
-  background: rgba(0, 0, 0, .13);
+  background: linear-gradient(110deg,
+    color-mix(in srgb, var(--summary-accent) 18%, transparent),
+    color-mix(in srgb, var(--summary-accent) 5%, transparent));
 }
 
 .paymentHead {

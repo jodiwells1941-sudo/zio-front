@@ -407,10 +407,12 @@ function PaymentProofModal({
           <div className={proofModalStyles.body}>
             {orderView && (
               <div className={proofModalStyles.payAmount}>
-                <span className={proofModalStyles.payAmountIcon} aria-hidden="true">
-                  <i className="fa-solid fa-sack-dollar" />
+                <span className={proofModalStyles.payAmountLabel}>
+                  <span className={proofModalStyles.payAmountIcon} aria-hidden="true">
+                    <i className="fa-solid fa-sack-dollar" />
+                  </span>
+                  {YOU_PAY_LABEL}
                 </span>
-                <span className={proofModalStyles.payAmountLabel}>{YOU_PAY_LABEL}</span>
                 <strong>{orderView.youPayLine}</strong>
               </div>
             )}
@@ -1097,7 +1099,7 @@ export default function BuyDetailsCard({
         )}
         {canApprove && (
           <button className="p2pPrimaryBtn" type="button" onClick={() => void handleStatusUpdate(2)} disabled={submitting !== null}>
-            {submitting === 2 ? "Approving…" : "Approve Order"}
+            {submitting === 2 ? "Approving…" : "Accept Request"}
           </button>
         )}
         {trade.status === 2 && secondsLeft > 0 && secondsLeft <= 5 * 60 && (
@@ -1286,6 +1288,14 @@ export default function BuyDetailsCard({
           </span>
           <div className="p2pApprovalWaitCopy">
             <span>Request submitted</span>
+            {pendingExpireTime && (
+              <div className="p2pApprovalWaitCountdown" role="timer" aria-live="off">
+                <i className="fa-regular fa-clock" aria-hidden="true" />
+                <strong aria-label={`${pendingMm} minutes ${pendingSs} seconds remaining`}>
+                  {pad(pendingMm)}:{pad(pendingSs)}
+                </strong>
+              </div>
+            )}
             <strong>Waiting for seller approval</strong>
             <small>Your request is being reviewed. This panel will update when the seller responds.</small>
           </div>
@@ -1313,89 +1323,6 @@ export default function BuyDetailsCard({
               </>
             )}
           </button>
-        </div>
-      )}
-
-      {/* ══════════════════════════════════════════════════════════════════
-          PAYMENT PHASE  (trade.status = 1 or 2)
-      ══════════════════════════════════════════════════════════════════ */}
-      {uiStatus === "payment" && (
-        <div className="p2pStepWrap">
-          <div className="p2pStepRow">
-            {/* <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">
-              1
-            </div> */}
-
-            <div className="p2pStep2">
-              <div className="p2pStep2Body">
-                <div className="p2pActions">
-                  {canDispatch && (
-                    <button
-                      className="p2pPrimaryBtn"
-                      type="button"
-                      onClick={() => setShowProofModal(true)}
-                      disabled={submitting !== null}
-                    >
-                      {submitting === 5 ? (
-                        <>
-                          <span className="spinner-border spinner-border-sm me-2" />
-                          Notifying…
-                        </>
-                      ) : (
-                        notifyTransferredLabel
-                      )}
-                    </button>
-                  )}
-                  {timerExpired && canClaim && (
-                    <button
-                      className="p2pPrimaryBtn bg-danger"
-                      type="button"
-                      onClick={() => handleStatusUpdate(10)}
-                      disabled={submitting !== null}
-                    >
-                      {submitting === 10 ? (
-                        <>
-                          <span className="spinner-border spinner-border-sm me-2" />
-                          Submitting Claim…
-                        </>
-                      ) : (
-                        "⏱ Time Expired — Appeal"
-                      )}
-                    </button>
-                  )}
-                </div>
-
-                {(canApprove || canReject) && (
-                  <>
-                    <div className="p2pStepTitle">Review Trade Request</div>
-                    <div className="p2pMuted p2pSmall">
-                      A buyer wants to purchase {vd.cryptoStr} {asset}.
-                      Approve to proceed or reject to decline.
-                    </div>
-                    <div className="p2pActions">
-                      {canApprove && (
-                        <button
-                          className="p2pPrimaryBtn"
-                          type="button"
-                          onClick={() => handleStatusUpdate(2)}
-                          disabled={submitting !== null}
-                        >
-                          {submitting === 2 ? (
-                            <>
-                              <span className="spinner-border spinner-border-sm me-2" />
-                              Approving…
-                            </>
-                          ) : (
-                            "Approve Order"
-                          )}
-                        </button>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
         </div>
       )}
 
