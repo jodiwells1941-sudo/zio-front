@@ -442,9 +442,9 @@ export default function LocalSellModal({ onClose, ad }: Props) {
           }
 
           <div className="local-trade-actions mt-3">
-            <button type="button" onClick={onClose} className="btn--secondary d-flex justify-content-center">Cancel</button>
+            <button type="button" onClick={onClose} className="local-trade-cancel d-flex justify-content-center">Cancel</button>
             <button type="button" className="local-trade-sell-button d-flex justify-content-center" onClick={handleSell} disabled={submitting}>
-              {submitting ? 'Processing...' : <><i className="fa-solid fa-circle-check" /> Accept Request</>}
+              {submitting ? 'Processing...' : <><i className="fa-solid fa-download" aria-hidden="true" /> Sell Now</>}
             </button>
           </div>
         </div>

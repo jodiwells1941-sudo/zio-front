@@ -1,6 +1,6 @@
 "use client";
 
-import { YOU_RECEIVE_LABEL, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { toast } from "react-toastify";
 
 const displayCurrency = (value: string) => value.replace(/\bUSDT\b/gi, "USD");
@@ -24,6 +24,9 @@ export default function CompletionCelebration({
 }: Props) {
   if (!isOpen) return null;
 
+  const paidDisplay = paidAmount ? displayCurrency(paidAmount) : null;
+  const isUsdSale = themeSide === "sell" && !!paidDisplay?.endsWith(" USD");
+
   const copyOrderId = async (orderId: string) => {
     try {
       await navigator.clipboard.writeText(orderId);
@@ -44,9 +47,9 @@ export default function CompletionCelebration({
             <i className="fa-solid fa-check" />
           </div>
           <span className="completionSparkles" aria-hidden="true">✦</span>
-          <span className="completionEyebrow mt-2">Order Successfully Completed</span>
+          <span className="completionEyebrow mt-2">Order Completed</span>
           <h2 className="mt-3" id="completion-celebration-title">
-            {receivedAmount ? <>You <span>Received</span></> : <>Order <span>Completed</span></>}
+            {themeSide === "sell" ? "Sell" : "Buy"} <span>Successfull</span>
           </h2>
         </div>
         <div className="completionBody">
@@ -55,7 +58,7 @@ export default function CompletionCelebration({
               <div className="completionAmounts mb-2 pb-2" aria-label="Completed trade amounts">
                 <div className="completionReceivedBlock">
                   <span className="completionReceivedIcon">
-                    <i className="fa-solid fa-arrow-down" aria-hidden="true" />
+                    <i className={`fa-solid ${themeSide === "sell" ? "fa-download" : "fa-cart-shopping"}`} aria-hidden="true" />
                   </span>
                   <div>
                     <span className="completionAmountLabel">{YOU_RECEIVE_LABEL}</span>
@@ -65,13 +68,12 @@ export default function CompletionCelebration({
                     <i className="fa-solid fa-money-bill" />
                     <i className="fa-solid fa-wallet" />
                   </span>
+                  {paidDisplay && (
+                    <small className="completionPaidBadge">
+                      {isUsdSale ? "Sell USD =" : YOU_PAY_LABEL} <b>{isUsdSale ? "$" : ""}{paidDisplay}</b>
+                    </small>
+                  )}
                 </div>
-                {/* {paidAmount && (
-                  <div className="completionEquivalent">
-                    <span><i className="fa-solid fa-arrow-up" aria-hidden="true" /> Paid</span>
-                    <strong>{displayCurrency(paidAmount)}</strong>
-                  </div>
-                )} */}
               </div>
               {/* <p className="completionMessage"><i className="fa-solid fa-circle-check" aria-hidden="true" />Your local trade has been completed successfully.</p> */}
             </>
@@ -84,7 +86,7 @@ export default function CompletionCelebration({
               <i className="fa-solid fa-chevron-down completionSummaryChevron" aria-hidden="true" />
             </summary>
             <dl className="completionSummaryRows">
-              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === YOU_RECEIVE_LABEL ? "completionSummaryRow--fiat-received" : ""}`} key={`${row.label}-${index}`}>
+              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === YOU_RECEIVE_LABEL ? "completionSummaryRow--fiat-received" : row.label === YOU_PAY_LABEL ? "completionSummaryRow--fiat-paid" : ""}`} key={`${row.label}-${index}`}>
                 <dt><i className={`fa-solid ${row.label === YOU_RECEIVE_LABEL ? "fa-arrow-down" : row.icon}`} aria-hidden="true" />{displayCurrency(row.label)}</dt>
                 <dd>
                   {displayCurrency(row.value)}
@@ -100,7 +102,8 @@ export default function CompletionCelebration({
         </div>
         <div className="completionFooter">
           <button type="button" className="completionButton" onClick={onClose}>
-            Continue to Feedback
+            <i className="fa-regular fa-comment-dots" aria-hidden="true" />
+            Leave Feedback
             <i className="fa-solid fa-arrow-right" aria-hidden="true" />
           </button>
         </div>

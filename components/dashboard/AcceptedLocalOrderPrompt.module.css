@@ -29,8 +29,8 @@
   --accent: #fbbf24;
   --accent-rgb: 251, 191, 36;
   --button-text: #211500;
+  padding-block: 24px;
   background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), .55) 0 18%, rgba(var(--accent-rgb), .20) 18% 38%, transparent 38%) top left / 90px 90px no-repeat,
     radial-gradient(120% 60% at 50% 0, #fbbf2417, transparent 60%),
     linear-gradient(#1c180e 0%, #0c0a06 100%);
 }
@@ -40,7 +40,6 @@
   --accent-rgb: 239, 68, 68;
   --button-text: #fff;
   background:
-    linear-gradient(135deg, rgba(var(--accent-rgb), .55) 0 18%, rgba(var(--accent-rgb), .20) 18% 38%, transparent 38%) top left / 90px 90px no-repeat,
     radial-gradient(120% 60% at 50% 0, #ef44441a, transparent 60%),
     linear-gradient(#1a0a0c 0%, #0d0508 100%);
 }
@@ -174,6 +173,19 @@
 }
 .modal .icon::before { right: calc(100% + 16px); }
 .modal .icon::after { left: calc(100% + 16px); transform: scaleX(-1); }
+.buy .icon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 13px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fde68a, var(--accent));
+  box-shadow: 0 0 0 5px rgba(var(--accent-rgb), .10), 0 5px 18px rgba(var(--accent-rgb), .15);
+  color: var(--button-text);
+  font-size: 24px;
+}
+.buy .icon::before,
+.buy .icon::after { content: none; }
 .modal .eyebrow {
   display: inline-block;
   margin-bottom: 8px;
@@ -189,6 +201,10 @@
 .buy .payCard { --amount-accent: var(--accent); --amount-rgb: var(--accent-rgb); }
 
 .modal .payCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
   min-height: 56px;
   padding: 7px clamp(9px, 3vw, 17px);
   border-radius: 17px;
@@ -197,10 +213,11 @@
   display: inline-flex;
   align-items: center;
   gap: clamp(6px, 2vw, 12px);
+  min-height: 30px;
+  padding-inline-end: 8px;
+  border-inline-end: 1px solid var(--amount-accent);
 }
 .modal .amountLabel > span {
-  padding-inline-start: clamp(6px, 2vw, 12px);
-  border-inline-start: 1px solid var(--amount-accent);
   font-size: clamp(12px, 3.5vw, 17px);
 }
 .modal .amountIcon {
@@ -215,6 +232,7 @@
   font-size: clamp(14px, 4vw, 24px);
 }
 .modal .payCard strong {
+  padding-inline-start: 8px;
   font-size: clamp(16px, 4.8vw, 26px);
   text-align: right;
   white-space: normal;
@@ -245,10 +263,72 @@
 }
 .sell .subtitle { margin-top: 9px; }
 .sell .payCard { margin-top: 14px; }
+.buy .payCard {
+  min-height: 56px;
+  padding-block: 5px;
+}
+.buy .payCard > strong {
+  padding: 0 5px 9px 8px;
+  font-size: clamp(16px, 4.5vw, 23px);
+  line-height: 1.1;
+  text-align: center;
+}
+.receiveBadge {
+  position: absolute;
+  inset: auto 0 0 auto;
+  max-width: 100%;
+  padding: 3px 8px;
+  border: 1px solid #fbbf2466;
+  border-width: 1px 0 0 1px;
+  border-radius: 8px 0 15px;
+  background: #171208d9;
+  color: #fff1cb;
+  font-size: 10px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.receiveBadge b { color: var(--accent); }
+.buy .orderSummary .details {
+  background: linear-gradient(110deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03));
+}
+.details .summaryPay {
+  margin: 4px -5px;
+  padding: 7px 5px;
+  border: 1px solid #fb718559;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #fb71852e, #fb71850f);
+}
+.details .summaryPay :is(span, i, strong) { color: #fda4af; }
+.buy .actions {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+.buy .actions .viewButton {
+  min-height: 46px;
+  margin: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), #d99a13);
+  font-size: 14px;
+}
+.cancelButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fbbf2466;
+  border-radius: 12px;
+  background: #fbbf2414;
+  color: #fde68a;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.cancelButton:hover { background: #fbbf2429; }
+.cancelButton:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .sell .orderSummary { margin-top: 12px; }
 .sell .viewButton { margin-top: 14px; }
 
 @media (max-width: 420px) {
   .modal { padding: 19px; }
-  .amountCard { flex-wrap: wrap; }
 }

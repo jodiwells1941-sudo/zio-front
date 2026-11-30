@@ -38,6 +38,7 @@ export function PaymentReceivedModel({
   if (!isOpen) return null;
 
   const formattedAmount = Number(amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const sellTotal = details.find(row => row.total);
 
   const copyOrderId = async (orderId: string) => {
     try {
@@ -50,18 +51,33 @@ export function PaymentReceivedModel({
 
   return (
     <div className={styles.overlay} onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
-      <section className={`${styles.dialog} ${styles[side]}`} role="dialog" aria-modal="true" aria-labelledby="payment-confirm-title">
+      <section className={`${styles.dialog} ${styles.confirmDialog} ${styles[side]}`} role="dialog" aria-modal="true" aria-labelledby="payment-confirm-title">
         <div className={styles.scrollBody}>
           <header className={styles.header}>
-            <span className={styles.headerIcon} aria-hidden="true"><i className="fa-solid fa-check" /></span>
+            <span className={styles.headerIcon} aria-hidden="true"><i className="fa-solid fa-shield-halved" /></span>
             <button onClick={onClose} className={styles.close} aria-label="Close modal" type="button">×</button>
-            <h2 id="payment-confirm-title">Confirm <span>Payment</span></h2>
-            <p>The buyer marked this order as paid. Verify that you received the payment before releasing the order.</p>
+            <div className={styles.headerCopy}>
+              <h2 id="payment-confirm-title">Confirm Payment</h2>
+              <p>The buyer marked this order as paid. Verify that you received the payment before releasing the order.</p>
+            </div>
           </header>
 
+          <ol className={styles.steps} aria-label="Order progress">
+            <li><span aria-hidden="true">1</span>Request</li>
+            <li aria-current="step"><span aria-hidden="true">2</span>Confirm</li>
+            <li><span aria-hidden="true">3</span>Submitted</li>
+          </ol>
+
           <div className={styles.expectedPayment}>
-            <span className='fw-b fs-5'><i className="fa-solid fa-coins" aria-hidden="true" />Received Payment</span>
-            <strong>{currency} {formattedAmount}</strong>
+            <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />{YOU_RECEIVE_LABEL}</span>
+            <div className={styles.expectedPaymentValue}>
+              <strong>{formattedAmount} {currency}</strong>
+            </div>
+            {sellTotal && (
+              <small className={styles.expectedPaymentNote}>
+                Sell USD = <b>{sellTotal.value.replace(/^-s*/, '$')}</b>
+              </small>
+            )}
           </div>
 
           {details.length > 0 && (
@@ -76,7 +92,7 @@ export function PaymentReceivedModel({
                   const tone = isReceivedAmount ? styles.received : row.tone === 'negative' ? styles.negative : '';
                   return (
                     <div key={`${row.label}-${index}`} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ''} ${tone}`}>
-                      <span><i className={`fa-solid ${isReceivedAmount ? 'fa-arrow-down' : row.icon || 'fa-circle'}`} aria-hidden="true" />{row.label}</span>
+                      <span><i className={`fa-solid ${isReceivedAmount ? 'fa-arrow-down' : row.icon || 'fa-circle'}`} aria-hidden="true" />{row.total ? 'Sell Total (USD)' : row.label}</span>
                       <div className={styles.summaryValue}>
                         <strong>{row.value}</strong>
                         {row.label === 'Order ID' && (
@@ -95,7 +111,7 @@ export function PaymentReceivedModel({
 
         <label className={styles.verification}>
           <input type="checkbox" checked={paymentVerified} onChange={event => setPaymentVerified(event.target.checked)} />
-          <span>I confirm that I received <strong>{currency} {formattedAmount}</strong>.</span>
+          <span>I confirm receipt of <strong>{currency} {formattedAmount}</strong>.</span>
         </label>
         <footer className={styles.footer}>
           <button type="button" className={styles.cancelButton} onClick={onClose}>Cancel</button>

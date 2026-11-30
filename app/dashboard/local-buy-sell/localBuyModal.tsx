@@ -188,7 +188,7 @@ export default function LocalBuyModal({ onClose, ad }: Props) {
           <div className="local-trade-total-banner local-trade-total-banner--pay mx-3 mb-0">
             <span className="local-trade-total-icon"><i className="fa-solid fa-sack-dollar" /></span>
             <span className="local-trade-total-label">
-              <span>Pay Now</span>
+              <span>You Pay</span>
             </span>
             <strong className="fw-bold pb-3">{money(fiatAmount)} {ad.with_fiat}</strong>
           </div>
@@ -248,9 +248,9 @@ export default function LocalBuyModal({ onClose, ad }: Props) {
             </div>
           }
           <div className="local-trade-actions">
-            <button type="button" onClick={onClose} className="btn--secondary fs-6 d-flex justify-content-center">Cancel</button>
-            <button type="button" className="bg-warning w-100 d-flex justify-content-center text-dark" onClick={handleBuy} disabled={submitting}>
-              {submitting ? 'Processing...' : <><i className="fa-solid fa-circle-check" /> Accept Request</>}
+            <button type="button" onClick={onClose} className="local-trade-cancel fs-6 d-flex justify-content-center">Cancel</button>
+            <button type="button" className="bg-warning w-100 d-flex align-items-center justify-content-center gap-2 text-dark" onClick={handleBuy} disabled={submitting}>
+              {submitting ? 'Processing...' : <><i className="fa-solid fa-cart-shopping" aria-hidden="true" /> Buy Now</>}
             </button>
           </div>
         </div>

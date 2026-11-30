@@ -141,7 +141,7 @@ export default function TradeOrderSummary({
           </div>
           {summaryRows.map((row, index) => (
             <div className={`${styles.row} ${row.total ? styles.total : ""} ${index === summaryRows.length - 1 ? styles.summaryFinalTotal : ""} ${row.label === YOU_PAY_LABEL ? styles.payAmountRow : row.label === YOU_RECEIVE_LABEL ? styles.receivedAmountRow : ""}`} key={row.label}>
-              <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
+              <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{!isBuy && row.total ? "Sell Total (USD)" : row.label}</span>
               <b className={row.tone === "positive" ? styles.positive : row.tone === "negative" ? styles.negative : row.tone === "received" ? styles.received : undefined}>{row.value}</b>
             </div>
           ))}
@@ -160,7 +160,7 @@ export default function TradeOrderSummary({
         </div>
       </div> */}
       {(paymentMethod || paymentDetails.length > 0 || paymentTimeLimit > 0) && (
-        <div className={`${styles.paymentCard} ${'bg-navy-blue'}`}>
+        <div className={styles.paymentCard}>
           <div className={styles.paymentHead}>
             <PaymentMethodIcon
               className={styles.paymentIcon}

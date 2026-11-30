@@ -452,7 +452,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
         )}
         {canApprove && (
           <button className="p2pPrimaryBtn" type="button" onClick={() => void handleApproveTrade()} disabled={submitting || approvalWindowExpired}>
-            {submitting ? "Approving…" : approvalWindowExpired ? "Time Expired" : "Approve Order"}
+            {submitting ? "Approving…" : approvalWindowExpired ? "Time Expired" : "Accept Request"}
           </button>
         )}
         {trade.status === 2 && paymentTimer.secondsLeft > 0 && paymentTimer.secondsLeft <= 5 * 60 && (
@@ -627,12 +627,20 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
       />
 
       {trade.status === 1 && !isPendingReview && (
-        <div className="p2pApprovalWait" role="status" aria-live="polite">
+        <div className="p2pApprovalWait p2pApprovalWait--sell" role="status" aria-live="polite">
           <span className="p2pApprovalWaitIcon" aria-hidden="true">
             <i className="fa-solid fa-hourglass-half" />
           </span>
           <div className="p2pApprovalWaitCopy">
             <span>Request submitted</span>
+            {trade.pending_time_limit && (
+              <div className="p2pApprovalWaitCountdown" role="timer" aria-live="off">
+                <i className="fa-regular fa-clock" aria-hidden="true" />
+                <strong aria-label={`${pendingApprovalMm} minutes ${pendingApprovalSs} seconds remaining`}>
+                  {pad(pendingApprovalMm)}:{pad(pendingApprovalSs)}
+                </strong>
+              </div>
+            )}
             <strong>Waiting for seller approval</strong>
             <small>Your request is being reviewed. This panel will update when the seller responds.</small>
           </div>
@@ -663,8 +671,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
         </div>
       )}
 
-      {/* ── STEPS (shown while not yet completed; not when appealed status 10) ── */}
-      {!confirmPayment && trade.status !== 10 && showExpiredPendingState ? (
+      {!confirmPayment && trade.status !== 10 && showExpiredPendingState && (
         <div className="p2pStepWrap">
           <div className="p2pCard p-3 text-center">
             <i className="fa-solid fa-circle-xmark text-danger fs-1 mb-3 d-block" />
@@ -680,98 +687,6 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
             </Link>
           </div>
         </div>
-      ) : !confirmPayment && trade.status !== 10 && (
-        isPendingReview ? (
-          <div className="p2pStepWrap p2pStepWrap--sell-review">
-            <div className="p2pStepRow">
-              <div className="p2pStepNo d-flex justify-content-center align-items-center">1</div>
-              <div className="p2pStep2 flex-grow-1">
-                <div className="p2pStep2Body">
-                  <div className="p2pStepTitle">Review trade request</div>
-                  <div className="p2pMuted p2pSmall">
-                    <strong>{buyerName}</strong> wants to buy{" "}
-                    {cryptoAmountStr} {asset} at your price. Approve to lock your crypto and start
-                    the trade, or reject to decline.
-                  </div>
-                  <div className="p2pActions">
-                    {canApprove && (
-                      <button
-                        className="p2pPrimaryBtn"
-                        type="button"
-                        onClick={() => void handleApproveTrade()}
-                        disabled={submitting || approvalWindowExpired}
-                      >
-                        {submitting ? (
-                          <>
-                            <span className="spinner-border spinner-border-sm me-2" role="status" />
-                            Approving…
-                          </>
-                        ) : approvalWindowExpired ? (
-                          "Time Expired"
-                        ) : (
-                          "Approve Order"
-                        )}
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-        <div className="p2pStepWrap">
-
-          {/* Payment confirmation actions from backend status_list */}
-          <div className="p2pStepRow">
-            {/* <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">1</div> */}
-            <div>
-              <div className="p2pStep2">
-                <div className="p2pStep2Body">
-                  {/* <div className="p2pStepTitle">Confirm payment is received.</div>
-                  <div className="p2pMuted p2pSmall">
-                    Once you have confirmed the payment has been credited to your account, click the button below to release the crypto.
-                  </div> */}
-                  <div className="p2pActions">
-                    {isBuyerDispatched && canRelease && (
-                      <button
-                        className="p2pPrimaryBtn"
-                        type="button"
-                        onClick={handlePaymentReceived}
-                        disabled={submitting}
-                      >
-                        Confirm &amp; Release
-                      </button>
-                    )}
-                    {canDispute && (
-                      <button
-                        className="p2pGhostBtn"
-                        type="button"
-                        onClick={handleAppeal}
-                        disabled={submitting || appealCountdownBlocking}
-                      >
-                        {appealCountdownBlocking
-                          ? `Appeal after ${pad(mm)}:${pad(ss)}`
-                          : "Appeal"}
-                      </button>
-                    )}
-                    {canClaim && (
-                      <button
-                        className="p2pGhostBtn"
-                        type="button"
-                        onClick={handleClaimToAdmin}
-                        disabled={submitting}
-                      >
-                        Appeal
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-        )
       )}
 
       {!confirmPayment && trade.status === 10 && (

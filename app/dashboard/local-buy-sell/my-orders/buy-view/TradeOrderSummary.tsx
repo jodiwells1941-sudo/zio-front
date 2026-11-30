@@ -142,7 +142,7 @@ export default function TradeOrderSummary({
         </div>
       </div>
       {(paymentMethod || paymentDetails.length > 0 || paymentTimeLimit > 0) && (
-        <div className={`${styles.paymentCard} ${'bg-navy-blue'}`}>
+        <div className={styles.paymentCard}>
           <div className={styles.paymentHead}>
             <PaymentMethodIcon
               className={styles.paymentIcon}

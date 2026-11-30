@@ -58,7 +58,7 @@
 .buy .summaryToggle {
   --summary-toggle-accent: #fbbf24;
   border-color: rgba(251, 191, 36, .46);
-  background: linear-gradient(110deg, rgba(251, 191, 36, .16), rgba(29, 23, 10, .12));
+  background: linear-gradient(110deg, rgba(251, 191, 36, .10), rgba(29, 23, 10, .12));
   color: #fbbf24;
 }
 
@@ -302,6 +302,10 @@
   color: #fff8df;
 }
 
+.buy .receiveBanner {
+  background: linear-gradient(100deg, #a68b0982, #fff0aa17);
+}
+
 .sell .receiveIcon,
 .sell .paymentIcon {
   background: rgba(255, 101, 119, .16);
@@ -393,7 +397,9 @@
   padding: 14px 16px;
   border: 1px solid rgba(255, 255, 255, .1);
   border-radius: 12px;
-  background: rgba(0, 0, 0, .13);
+  background: linear-gradient(110deg,
+    color-mix(in srgb, var(--summary-accent) 12%, transparent),
+    color-mix(in srgb, var(--summary-accent) 5%, transparent));
 }
 
 .paymentHead {

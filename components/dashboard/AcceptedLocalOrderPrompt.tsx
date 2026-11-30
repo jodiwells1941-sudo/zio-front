@@ -136,6 +136,10 @@ export default function AcceptedLocalOrderPrompt() {
   const asset = (order.p2p_ad?.asset || "USD").toUpperCase().replace("USDT", "USD");
   const baseAmount = Number(order.receivable_amount ?? 0);
   const bonusAmount = Number(order.bonus_amount ?? 0);
+  const receiveAmount = (baseAmount + bonusAmount).toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
   const feeAmount = Number(isBuy ? order.ad_fee_amount ?? order.charge_amount ?? 0 : order.charge_amount ?? 0);
   const summaryRows = localOrderSummaryRows({
     side: order.type,
@@ -151,12 +155,16 @@ export default function AcceptedLocalOrderPrompt() {
     feeLabel: isBuy ? "Ad Fee (Already Paid)" : undefined,
   });
 
-  const viewOrder = () => {
+  const dismissOrder = () => {
     viewedIds.current.add(order.id);
     try {
       sessionStorage.setItem(`accepted-local-orders-${userId}`, JSON.stringify([...viewedIds.current]));
-    } catch { /* Navigation still works when session storage is unavailable. */ }
+    } catch { /* Dismissal still works when session storage is unavailable. */ }
     setOrders(current => current.slice(1));
+  };
+
+  const viewOrder = () => {
+    dismissOrder();
     router.push(`/dashboard/local-buy-sell/my-orders/${isBuy ? "buy-view" : "sell-view"}/?trade_id=${order.id}`);
   };
 
@@ -164,13 +172,8 @@ export default function AcceptedLocalOrderPrompt() {
     <div className={styles.overlay}>
       <section className={`${styles.modal} ${isBuy ? styles.buy : styles.sell}`}
         role="dialog" aria-modal="true" aria-labelledby="accepted-local-order-title">
-        <div className={styles.icon} aria-hidden="true"><i className="fa-solid fa-circle-check" /></div>
-        {/* <p className={styles.eyebrow}>LOCAL BUY &amp; SELL</p> */}
+        <div className={styles.icon} aria-hidden="true"><i className={`fa-solid ${isBuy ? "fa-check" : "fa-circle-check"}`} /></div>
         <h2 id="accepted-local-order-title">{isBuy ? <>Please <span>Pay Now</span></> : <>Waiting for <span>payment</span></>}</h2>
-        <p className={styles.subtitle}>
-          Your {isBuy ? "buy" : "sell"} request has been accepted.<br />
-          Open the order to continue.
-        </p>
 
         <div className={`${styles.amountCard} ${styles.payCard}`}>
           <span className={styles.amountLabel}>
@@ -178,6 +181,11 @@ export default function AcceptedLocalOrderPrompt() {
             <span>{isBuy ? YOU_PAY_LABEL : YOU_RECEIVE_LABEL}</span>
           </span>
           <strong>{formatAmount(order.payable_amount, fiat)}</strong>
+          {isBuy && (
+            <small className={styles.receiveBadge}>
+              You Will Receive: <b>{asset === "USD" ? "$" : ""}{receiveAmount} {asset}</b>
+            </small>
+          )}
         </div>
         <details className={styles.orderSummary}>
           <summary><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span><i className="fa-solid fa-chevron-down" aria-hidden="true" /></summary>
@@ -185,7 +193,7 @@ export default function AcceptedLocalOrderPrompt() {
             <div><span><i className="fa-solid fa-hashtag" aria-hidden="true" />Order ID</span><strong className={styles.orderIdValue}>{order.order_id || `#${order.id}`}<button type="button" aria-label="Copy order ID" onClick={() => { void navigator.clipboard?.writeText(order.order_id || `#${order.id}`); }}><i className="fa-regular fa-copy" aria-hidden="true" /></button></strong></div>
             {paymentMethod && <div><span><i className="fa-solid fa-credit-card" aria-hidden="true" />Payment Method</span><strong>{paymentMethod}</strong></div>}
             {summaryRows.map((row, index) => (
-              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.tone === "negative" ? styles.summaryNegative : ""} ${row.tone === "positive" || row.tone === "received" ? styles.summaryPositive : ""}`} key={`${row.label}-${index}`}>
+              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.tone === "negative" ? styles.summaryNegative : ""} ${row.tone === "positive" || row.tone === "received" ? styles.summaryPositive : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : ""}`} key={`${row.label}-${index}`}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
                 <strong>{row.value}</strong>
               </div>
@@ -194,9 +202,12 @@ export default function AcceptedLocalOrderPrompt() {
         </details>
 
         {orders.length > 1 && <p className={styles.queueNote}>{orders.length - 1} more accepted order{orders.length > 2 ? "s" : ""}</p>}
-        <button type="button" className={styles.viewButton} onClick={viewOrder} autoFocus>
-          View Order <i className="fa-solid fa-arrow-right" aria-hidden="true" />
-        </button>
+        <footer className={styles.actions}>
+          {isBuy && <button type="button" className={styles.cancelButton} onClick={dismissOrder}>Cancel</button>}
+          <button type="button" className={styles.viewButton} onClick={viewOrder} autoFocus>
+            View Order <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          </button>
+        </footer>
       </section>
     </div>
   );
