@@ -1,5 +1,6 @@
 "use client";
 
+import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import { getNotifications } from "@/app/api/notifications";
 import { getTrade } from "@/app/api/trade";
 import { getUserInfo } from "@/utils/auth";
@@ -152,7 +153,7 @@ export default function AcceptedLocalOrderPrompt() {
     bonusAmount,
     feeAmount,
     feePercent: Number(order.charge_percent ?? 0),
-    feeLabel: isBuy ? "Ad Fee (Already Paid)" : undefined,
+    prepaidFee: isBuy,
   });
 
   const dismissOrder = () => {
@@ -172,6 +173,9 @@ export default function AcceptedLocalOrderPrompt() {
     <div className={styles.overlay}>
       <section className={`${styles.modal} ${isBuy ? styles.buy : styles.sell}`}
         role="dialog" aria-modal="true" aria-labelledby="accepted-local-order-title">
+        <button type="button" className={closeStyles.button} aria-label="Close accepted order notification" onClick={dismissOrder}>
+          <i className="fa-solid fa-xmark" aria-hidden="true" />
+        </button>
         <div className={styles.icon} aria-hidden="true"><i className={`fa-solid ${isBuy ? "fa-check" : "fa-circle-check"}`} /></div>
         <h2 id="accepted-local-order-title">{isBuy ? <>Please <span>Pay Now</span></> : <>Waiting for <span>payment</span></>}</h2>
 
@@ -192,7 +196,7 @@ export default function AcceptedLocalOrderPrompt() {
             <div><span><i className="fa-solid fa-hashtag" aria-hidden="true" />Order ID</span><strong className={styles.orderIdValue}>{order.order_id || `#${order.id}`}<button type="button" aria-label="Copy order ID" onClick={() => { void navigator.clipboard?.writeText(order.order_id || `#${order.id}`); }}><i className="fa-regular fa-copy" aria-hidden="true" /></button></strong></div>
             {paymentMethod && <div><span><i className="fa-solid fa-credit-card" aria-hidden="true" />Payment Method</span><strong>{paymentMethod}</strong></div>}
             {summaryRows.map((row, index) => (
-              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.tone === "negative" ? styles.summaryNegative : ""} ${row.tone === "positive" || row.tone === "received" ? styles.summaryPositive : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : ""}`} key={`${row.label}-${index}`}>
+              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.tone === "negative" ? styles.summaryNegative : ""} ${row.tone === "positive" || row.tone === "received" ? styles.summaryPositive : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : ""} ${row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""}`} key={`${row.label}-${index}`}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
                 <strong>{row.value}</strong>
               </div>

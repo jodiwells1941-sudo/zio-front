@@ -421,7 +421,6 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
   const cryptoAmount = Number(trade.receivable_amount);
   const isPrepaidAdFee = trade.type === "buy";
   const feeCryptoAmount = Number(isPrepaidAdFee ? trade.ad_fee_amount ?? 0 : trade.charge_amount ?? 0);
-  const feeLabel = isPrepaidAdFee && feeCryptoAmount > 0 ? "Ad Fee (Already Paid)" : undefined;
   const feeAmount = feeCryptoAmount > 0
     ? feeCryptoAmount * Number(trade.user_price)
     : fiatAmount * sellFeePercent / 100;
@@ -623,7 +622,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
         showPaymentDetails={trade.status !== 1}
         feeAmount={feeCryptoAmount}
         feePercent={displayedFeePercent}
-        feeLabel={feeLabel}
+        prepaidFee={isPrepaidAdFee}
       />
 
       {trade.status === 1 && !isPendingReview && (
@@ -720,7 +719,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
           currency={withFiat}
           details={[
             { label: 'Order ID', value: String(orderId), icon: 'fa-hashtag' },
-            ...localOrderSummaryRows({ side: 'sell', fiat: withFiat, asset, fiatAmount, assetAmount: cryptoAmount, price: Number(trade.user_price), priceLabel: trade.user_price_label, feeAmount: feeCryptoAmount, feePercent: displayedFeePercent, feeLabel }),
+            ...localOrderSummaryRows({ side: 'sell', fiat: withFiat, asset, fiatAmount, assetAmount: cryptoAmount, price: Number(trade.user_price), priceLabel: trade.user_price_label, feeAmount: feeCryptoAmount, feePercent: displayedFeePercent, prepaidFee: isPrepaidAdFee }),
           ]}
         />
       )}

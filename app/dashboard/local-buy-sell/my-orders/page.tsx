@@ -283,11 +283,12 @@ export default function Page() {
         icon: "success",
         timer: 1500,
         showConfirmButton: false,
+        showCloseButton: true,
       });
       fetchTrades(true);
     } catch (error) {
       const e = error as { response?: { data?: { message?: string } } };
-      Swal.fire("Error!", e?.response?.data?.message ?? "Failed to update.", "error");
+      Swal.fire({ title: "Error!", text: e?.response?.data?.message ?? "Failed to update.", icon: "error", showCloseButton: true });
     }
   };
 

@@ -1,5 +1,6 @@
 'use client';
 
+import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactSelect, { components as selectComponents } from 'react-select';
 import { isAxiosError } from 'axios';
@@ -495,8 +496,11 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
   /* ───────────── Render ───────────── */
   if (loadingAd) {
     return (
-      <div className="qsm-overlay" role="dialog" aria-modal="true">
-        <div className="qsm-modal">
+      <div className="qsm-overlay" role="dialog" aria-modal="true" aria-label="Loading sell request">
+        <div className="qsm-modal position-relative">
+          <button type="button" className={closeStyles.button} onClick={onClose} aria-label="Close">
+            <i className="fa-solid fa-xmark" aria-hidden="true" />
+          </button>
           <div className="qsm-body" style={{ padding: 40, textAlign: 'center' }}>
             <div style={{ color: '#fca5a5', fontSize: 14, fontWeight: 600 }}>
               Loading ad…
@@ -635,6 +639,10 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                   <b>{rateMoney(rate)} {fiat}</b>
                 </div>
                 <div className="qsm-summary-row">
+                  <span><i className="fa-solid fa-arrow-down" aria-hidden="true" />You Receive</span>
+                  <b>{money(receiveFiat)} {fiat}</b>
+                </div>
+                <div className="qsm-summary-row">
                   <span><i className="fa-solid fa-layer-group" aria-hidden="true" />Sell Amount</span>
                   <b className="qsm-green text-md">
                     - {money(amountUsdtNum)} {DISPLAY_ASSET_CODE}
@@ -646,20 +654,10 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                     - {money(feeUsdt)} {DISPLAY_ASSET_CODE}
                   </b>
                 </div>
-                {/* <div className="qsm-summary-row">
-                  <span><i className="fa-solid fa-wallet text-danger" aria-hidden="true" />Total Amount</span>
-                  <b className="qsm-green">- {money(totalUsdtWithFee)} {DISPLAY_ASSET_CODE}</b>
-                </div> */}
                 <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Total Amount</span>
+                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Sell Total ({DISPLAY_ASSET_CODE})</span>
                   <b>- {money(totalUsdtWithFee)} {DISPLAY_ASSET_CODE}</b>
                 </div>
-                {/* <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />You Receive ({fiat})</span>
-                  <b>
-                    {money(receiveFiat)} {fiat}
-                  </b>
-                </div> */}
               </details>
 
               {/* Payment method */}
@@ -752,17 +750,6 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
 
           {step === 2 && (
             <>
-              {/* <div className="qsm-total qsm-total--hero qsm-total--sell-hero qsm-total--confirm">
-                <div className="qsm-total-left">
-                  <span className="qsm-total-icon"><i className="fa-solid fa-hand-holding-dollar" /></span>
-                  <span className='fw-bold fs-5'>Received </span>
-                </div>
-                <b className="qsm-total-value d-flex align-items-center gap-2">
-                  <span className='fw-bold'>{feeLoading ? '…' : money(receiveFiat)}</span>
-                  <span className='fs-6 fw-bold'>{fiat}</span>
-                </b>
-              </div> */}
-
               {/* Summary */}
               <div className="qsm-summary">
                 <h4 className="qsm-summary-title qsm-summary-title--static"><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" />Order Summary</span></h4>
@@ -780,6 +767,10 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                   <b>{rateMoney(rate)} {fiat}</b>
                 </div>
                 <div className="qsm-summary-row">
+                  <span><i className="fa-solid fa-arrow-down" aria-hidden="true" />You Receive</span>
+                  <b>{money(receiveFiat)} {fiat}</b>
+                </div>
+                <div className="qsm-summary-row">
                   <span><i className="fa-solid fa-layer-group" aria-hidden="true" />Sell Amount</span>
                   <b className="qsm-green text-md">
                     - {money(amountUsdtNum)} {DISPLAY_ASSET_CODE}
@@ -791,22 +782,12 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
                     - {money(feeUsdt)} {DISPLAY_ASSET_CODE}
                   </b>
                 </div>
-                {/* <div className="qsm-summary-row">
-                  <span><i className="fa-solid fa-wallet text-danger" aria-hidden="true" />Total Amount</span>
-                  <b className="qsm-green">- {money(totalUsdtWithFee)} {DISPLAY_ASSET_CODE}</b>
-                </div> */}
                 <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Total Amount</span>
+                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />Sell Total ({DISPLAY_ASSET_CODE})</span>
                   <b>
                     - {money(totalUsdtWithFee)} {DISPLAY_ASSET_CODE}
                   </b>
                 </div>
-                {/* <div className="qsm-summary-row qsm-summary-row--total">
-                  <span><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" />You Receive ({fiat})</span>
-                  <b>
-                    {money(receiveFiat)} {fiat}
-                  </b>
-                </div> */}
               </div>
 
               {selectedMethod && (
@@ -853,7 +834,7 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
               {/* Time limit */}
               <div className="qsm-field">
                 <label className="qsm-label">
-                  <i className="fa-solid fa-hourglass-half" /> Order Time Limit
+                  <i className="fa-solid fa-hourglass-half" /> Order Time
                 </label>
                 <div className="qsm-selwrap">
                   <select

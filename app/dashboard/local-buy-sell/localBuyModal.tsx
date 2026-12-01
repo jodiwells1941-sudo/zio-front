@@ -233,7 +233,7 @@ export default function LocalBuyModal({ onClose, ad }: Props) {
             <div className="local-trade-time-details">
               <i className="fa-solid fa-hourglass-half ms-3" aria-hidden="true" />
               <span className="mx-auto">
-                <span className="fs-10">Order Time Limit</span>
+                <span className="fs-10">Order Time</span>
                 <strong className="fs-14"><b>{ad.payment_time_limit} Min</b></strong>
               </span>
             </div>

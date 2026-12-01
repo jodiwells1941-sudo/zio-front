@@ -584,8 +584,12 @@
   min-width: 0;
   text-align: right;
 }
+.paymentCard .paymentRow > span:first-child,
+.paymentCard .paymentRow .paymentValue > b {
+  color: #89e7f4 !important;
+}
+
 .paymentRow .paymentValue b {
-  color: var(--summary-accent);
   max-width: none;
   min-width: 0;
   overflow-wrap: anywhere;

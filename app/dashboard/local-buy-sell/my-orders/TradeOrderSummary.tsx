@@ -106,7 +106,7 @@ export default function TradeOrderSummary({
         )}
       </div>
       <div className={styles.detail}>
-        <span>Order Time Limit</span>
+        <span>Order Time</span>
         <b>{paymentTimeLimit || "—"}{paymentTimeLimit ? " min" : ""}</b>
       </div>
       <div className={`${styles.detail} ${styles.note}`}>

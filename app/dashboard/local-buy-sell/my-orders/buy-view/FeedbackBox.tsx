@@ -129,12 +129,12 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
         const text = typeof msg === 'string'
           ? msg
           : (msg !== undefined && msg !== null ? String(msg) : "Please fix the errors.");
-        await Swal.fire("Validation Error", text, "error");
+        await Swal.fire({ title: "Validation Error", text, icon: "error", showCloseButton: true });
       } else {
         const msg = data && typeof data === 'object' && 'message' in data
           ? String((data as { message?: unknown }).message)
           : "Something went wrong. Try again.";
-        Swal.fire("Error", msg, "error");
+        Swal.fire({ title: "Error", text: msg, icon: "error", showCloseButton: true });
       }
     } finally {
       setLoading(false);

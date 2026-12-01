@@ -4,9 +4,16 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getMyLocalAds, type P2pAdsData } from '@/app/api/p2padsapi';
 
-const amountFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 4 });
+const fiatFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usdFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
-type HistoryPage = { data: P2pAdsData[]; last_page: number };
+type HistoryAd = P2pAdsData & {
+  advertised_fiat_amount: number;
+  history_fee_amount: number;
+  history_bonus_amount: number;
+  history_total_usd: number;
+};
+type HistoryPage = { data: HistoryAd[]; last_page: number };
 
 export default function RequestHistoryCard() {
   const [page, setPage] = useState(1);
@@ -74,7 +81,20 @@ export default function RequestHistoryCard() {
         <div className="lbs-card-scroll">
           <table className="lbs-history-table" aria-label="Requests without orders">
             <thead>
-              <tr><th scope="col">Ad ID</th><th scope="col">Type</th><th scope="col">Currency</th><th scope="col">Asset Amount</th><th scope="col">Status</th></tr>
+              <tr>
+                <th scope="col">Ad ID</th>
+                <th scope="col">Type</th>
+                <th scope="col">Currency</th>
+                <th scope="col" className="lbs-history-money">Amount</th>
+                <th scope="col" className="lbs-history-money">Price / USD</th>
+                <th scope="col" className="lbs-history-money">USD Amount</th>
+                <th scope="col" className="lbs-history-money">Fee</th>
+                <th scope="col" className="lbs-history-money">Bonus</th>
+                <th scope="col" className="lbs-history-money">Total USD</th>
+                <th scope="col">Payment Method</th>
+                <th scope="col">Time Limit</th>
+                <th scope="col">Status</th>
+              </tr>
             </thead>
             <tbody>
               {result.data.map(ad => (
@@ -82,7 +102,16 @@ export default function RequestHistoryCard() {
                   <th scope="row">#{ad.id}</th>
                   <td><span className={`lbs-type-badge lbs-type-badge--${ad.type}`}>{ad.type === 'buy' ? 'Buy' : 'Sell'}</span></td>
                   <td>{ad.with_fiat}</td>
-                  <td>{amountFormat.format(ad.total_amount)} {ad.asset === 'USDT' ? 'USD' : ad.asset}</td>
+                  <td className="lbs-history-money">{fiatFormat.format(ad.advertised_fiat_amount)} {ad.with_fiat}</td>
+                  <td className="lbs-history-money">{fiatFormat.format(ad.fixed_price)} {ad.with_fiat}</td>
+                  <td className="lbs-history-money">{usdFormat.format(ad.total_amount)} USD</td>
+                  <td className="lbs-history-money">{usdFormat.format(ad.history_fee_amount)} USD</td>
+                  <td className="lbs-history-money" title={ad.type === 'buy' ? 'Buy bonuses are credited when an order settles' : undefined}>
+                    {usdFormat.format(ad.history_bonus_amount)} USD
+                  </td>
+                  <td className="lbs-history-money"><strong>{usdFormat.format(ad.history_total_usd)} USD</strong></td>
+                  <td>{ad.payment_method?.sell_method?.name ?? '—'}</td>
+                  <td>{ad.payment_time_limit ? `${ad.payment_time_limit} min` : '—'}</td>
                   <td><span className="lbs-history-status" data-active={ad.status}>{ad.status ? 'Active' : 'Inactive'}</span></td>
                 </tr>
               ))}

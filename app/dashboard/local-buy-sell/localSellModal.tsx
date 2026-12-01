@@ -1,10 +1,10 @@
 "use client";
 
-import { getUserPaymentMethods, updateUserPaymentMethod } from "@/app/api/common";
+import { getUserPaymentMethods } from "@/app/api/common";
 import { getLocalBonusFeesSettings as getBonusFeesSettings } from "@/app/api/localBonusFees";
 import { P2pAdsData } from "@/app/api/p2padsapi";
 import { generateTrade } from "@/app/api/trade";
-import type { SellMethodField, UserPaymentMethod } from "@/types/P2PProfileTypes";
+import type { UserPaymentMethod } from "@/types/P2PProfileTypes";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -41,8 +41,6 @@ export default function LocalSellModal({ onClose, ad }: Props) {
   const [receiveAmt,   setReceiveAmt]   = useState('');
   const [errors,       setErrors]       = useState<{ paymentMethodId?: string }>({});
   const [paymentMethodId, setPaymentMethodId] = useState<number>(0);
-  const [paymentFieldValues, setPaymentFieldValues] = useState<Record<string, string>>({});
-  const [paymentFieldErrors, setPaymentFieldErrors] = useState<Record<string, string>>({});
   const [submitting,   setSubmitting]   = useState(false);
   const [methods,        setMethods        ] = useState<UserPaymentMethod[]>([]);
   const [loadingMethods, setLoadingMethods] = useState(false);
@@ -149,42 +147,6 @@ export default function LocalSellModal({ onClose, ad }: Props) {
     maximumFractionDigits: 2,
   });
   const selectedPaymentMethod = methods.find(method => method.id === paymentMethodId);
-  const paymentMethodFields: SellMethodField[] = selectedPaymentMethod?.fields?.length
-    ? selectedPaymentMethod.fields
-    : Object.keys({
-        ...(selectedPaymentMethod?.field_values ?? {}),
-        ...(selectedPaymentMethod?.walletNumber ? { walletNumber: selectedPaymentMethod.walletNumber } : {}),
-        ...(selectedPaymentMethod?.bankName ? { bankName: selectedPaymentMethod.bankName } : {}),
-      }).map(key => ({
-        key,
-        label: key
-        .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
-        .replace(/[_-]/g, " ")
-        .replace(/\b\w/g, character => character.toUpperCase()),
-        type: "text" as const,
-        required: false,
-        placeholder: "",
-      }));
-
-  useEffect(() => {
-    if (!selectedPaymentMethod) {
-      setPaymentFieldValues({});
-      setPaymentFieldErrors({});
-      return;
-    }
-
-    setPaymentFieldValues({
-      ...selectedPaymentMethod.field_values,
-      ...(selectedPaymentMethod.walletNumber
-        ? { walletNumber: selectedPaymentMethod.field_values?.walletNumber ?? selectedPaymentMethod.walletNumber }
-        : {}),
-      ...(selectedPaymentMethod.bankName
-        ? { bankName: selectedPaymentMethod.field_values?.bankName ?? selectedPaymentMethod.bankName }
-        : {}),
-    });
-    setPaymentFieldErrors({});
-  }, [selectedPaymentMethod]);
-
   // ─── Submit ────────────────────────────────────────────────────────────────
 
   const handleSell = async () => {
@@ -206,27 +168,6 @@ export default function LocalSellModal({ onClose, ad }: Props) {
       setErrors({});
     }
 
-    const nextPaymentFieldErrors: Record<string, string> = {};
-    for (const field of paymentMethodFields) {
-      const value = (paymentFieldValues[field.key] ?? "").trim();
-      if (field.required && !value) {
-        nextPaymentFieldErrors[field.key] = `${field.label} is required.`;
-      } else if (value && field.pattern) {
-        try {
-          if (!new RegExp(`^(?:${field.pattern})$`).test(value)) {
-            nextPaymentFieldErrors[field.key] = `${field.label} format is invalid.`;
-          }
-        } catch (error) {
-          console.error(`Invalid validation pattern for payment field "${field.key}":`, error);
-        }
-      }
-    }
-    setPaymentFieldErrors(nextPaymentFieldErrors);
-    if (Object.keys(nextPaymentFieldErrors).length > 0) {
-      toast.error("Please correct the payment method details.");
-      return;
-    }
-
     if (isNaN(cryptoQty) || cryptoQty <= 0) {
       toast.error("Please enter a valid amount.");
       return;
@@ -245,40 +186,7 @@ export default function LocalSellModal({ onClose, ad }: Props) {
     }
 
     setSubmitting(true);
-    let paymentDetailsSaved = false;
     try {
-      const originalFieldValues: Record<string, string> = {
-        ...selectedPaymentMethod.field_values,
-        ...(selectedPaymentMethod.walletNumber
-          ? { walletNumber: selectedPaymentMethod.field_values?.walletNumber ?? selectedPaymentMethod.walletNumber }
-          : {}),
-        ...(selectedPaymentMethod.bankName
-          ? { bankName: selectedPaymentMethod.field_values?.bankName ?? selectedPaymentMethod.bankName }
-          : {}),
-      };
-      const normalizedPaymentFieldValues = Object.fromEntries(
-        Object.entries(paymentFieldValues).map(([key, value]) => [key, value.trim()]),
-      );
-      const paymentDetailsChanged = paymentMethodFields.some(
-        field => (normalizedPaymentFieldValues[field.key] ?? "") !== (originalFieldValues[field.key] ?? ""),
-      );
-
-      if (paymentDetailsChanged) {
-        const updated = await updateUserPaymentMethod(selectedPaymentMethod.id, {
-          field_values: normalizedPaymentFieldValues,
-        });
-        const updatedMethod = {
-          ...selectedPaymentMethod,
-          ...(updated?.data ?? {}),
-          field_values: normalizedPaymentFieldValues,
-        };
-        setMethods(previous => previous.map(method =>
-          method.id === updatedMethod.id ? updatedMethod : method,
-        ));
-        setPaymentFieldValues(normalizedPaymentFieldValues);
-        paymentDetailsSaved = true;
-      }
-
       const res = await generateTrade({
         type: 'sell',
         user_sell_method_id: ad.id,   // p2p_ad_id — backend validates against p2_p_ads table
@@ -296,12 +204,7 @@ export default function LocalSellModal({ onClose, ad }: Props) {
       router.push(`/dashboard/local-buy-sell/my-orders/sell-view?trade_id=${tradeId}`);
 
     } catch (error: unknown) {
-      const message = apiErrorMessage(error, "Failed to create trade.");
-      toast.error(
-        paymentDetailsSaved
-          ? `Payment details were saved, but the sell request failed: ${message}`
-          : message,
-      );
+      toast.error(apiErrorMessage(error, "Failed to create trade."));
     } finally {
       setSubmitting(false);
     }
@@ -365,69 +268,30 @@ export default function LocalSellModal({ onClose, ad }: Props) {
             </div>
           </details>
           {selectedPaymentMethod && (
-            <div className="local-trade-payment-time-card local-trade-payment-time-card--editable mt-3 mb-3" aria-live="polite">
-              <div className="local-trade-payment-time-head">
-                <div className="local-trade-payment-head">
-                  <PaymentMethodIcon
-                    className="local-trade-payment-icon"
-                    methodName={selectedPaymentMethod.method_name}
-                    iconImage={
-                      selectedPaymentMethod.icon_url ??
-                      selectedPaymentMethod.icon_image ??
-                      selectedPaymentMethod.sell_method?.icon_url ??
-                      selectedPaymentMethod.sell_method?.icon_image
-                    }
-                    size={36}
-                    fallbackMode="card"
-                  />
-                  <span>
-                    <strong>{selectedPaymentMethod.method_name}</strong>
-                    <small>Edit details; changes save when you accept the request.</small>
-                  </span>
-                </div>
-                <div className="local-trade-time-details">
-                  <i className="fa-solid fa-hourglass-half ms-3" aria-hidden="true" />
-                  <span className="mx-auto">
-                    <span className="fs-10">Order Time Limit</span>
-                    <strong className="fs-14"><b>{ad.payment_time_limit} Min</b></strong>
-                  </span>
-                </div>
-                <i className="fa-solid fa-chevron-right local-trade-method-arrow" aria-hidden="true" />
+            <div className="local-trade-payment-time-card local-trade-payment-time-card--saved mt-3 mb-3" aria-live="polite">
+              <div className="local-trade-payment-head">
+                <PaymentMethodIcon
+                  className="local-trade-payment-icon"
+                  methodName={selectedPaymentMethod.method_name}
+                  iconImage={
+                    selectedPaymentMethod.icon_url ??
+                    selectedPaymentMethod.icon_image ??
+                    selectedPaymentMethod.sell_method?.icon_url ??
+                    selectedPaymentMethod.sell_method?.icon_image
+                  }
+                  size={36}
+                  fallbackMode="card"
+                />
+                <span>
+                  <strong>{selectedPaymentMethod.method_name}</strong>
+                </span>
               </div>
-              <div className="local-trade-payment-details">
-                {paymentMethodFields.length > 0 ? (
-                  <div className="local-sell-payment-fields">
-                    {paymentMethodFields.map(field => (
-                      <label className="local-sell-payment-field" key={field.key}>
-                        <span className="fs-10">
-                          {field.label}
-                          {field.required && <b aria-hidden="true"> *</b>}
-                        </span>
-                        <input
-                          type={field.type}
-                          value={paymentFieldValues[field.key] ?? ""}
-                          placeholder={field.placeholder}
-                          onChange={event => {
-                            setPaymentFieldValues(previous => ({
-                              ...previous,
-                              [field.key]: event.target.value,
-                            }));
-                            setPaymentFieldErrors(previous => ({
-                              ...previous,
-                              [field.key]: "",
-                            }));
-                          }}
-                          aria-invalid={Boolean(paymentFieldErrors[field.key])}
-                        />
-                        {paymentFieldErrors[field.key] && (
-                          <small className="local-trade-error">{paymentFieldErrors[field.key]}</small>
-                        )}
-                      </label>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="local-trade-payment-empty">No editable fields are configured for this payment method.</p>
-                )}
+              <div className="local-trade-time-details">
+                <i className="fa-solid fa-hourglass-half ms-3" aria-hidden="true" />
+                <span className="mx-auto">
+                  <span className="fs-10">Order Time</span>
+                  <strong className="fs-14"><b>{ad.payment_time_limit} Min</b></strong>
+                </span>
               </div>
             </div>
           )}
