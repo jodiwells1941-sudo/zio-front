@@ -1339,6 +1339,8 @@
 }
 .lbs-history-table thead th { background: #181c22; color: #aeb9c9; font-size: 12px; font-weight: 650; }
 .lbs-history-table tbody th { font-variant-numeric: tabular-nums; }
+.lbs-history-table .lbs-history-money { text-align: end; font-variant-numeric: tabular-nums; }
+.lbs-history-table .lbs-history-money strong { color: #fbbf24; }
 .lbs-history-table tbody tr:last-child > * { border-bottom: 0; }
 .lbs-history-table tbody tr:hover { background: #ffffff06; }
 .lbs-history-status {
@@ -1581,6 +1583,7 @@
 }
 
 .lbs .lbs-currency-prompt {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: min(100%, 420px);

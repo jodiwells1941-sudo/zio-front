@@ -20,7 +20,7 @@ type LocalOrderSummaryInput = {
   bonusAmount?: number;
   feeAmount?: number;
   feePercent?: number;
-  feeLabel?: string;
+  prepaidFee?: boolean;
 };
 
 const money = (value: number) =>
@@ -28,6 +28,8 @@ const money = (value: number) =>
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
+
+const feeRate = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
 
 export function localOrderSummaryRows({
   side,
@@ -39,7 +41,7 @@ export function localOrderSummaryRows({
   bonusAmount = 0,
   feeAmount = 0,
   feePercent = 0,
-  feeLabel,
+  prepaidFee = false,
 }: LocalOrderSummaryInput): LocalOrderSummaryRow[] {
   const assetName = asset.toUpperCase() === "USDT" ? "USD" : asset;
   const common: LocalOrderSummaryRow[] = [
@@ -48,14 +50,13 @@ export function localOrderSummaryRows({
   ];
 
   if (side === "sell") {
+    const prepaidRate = assetAmount > 0 ? (feeAmount / assetAmount) * 100 : 0;
     return [
       ...common,
       { label: YOU_RECEIVE_LABEL, value: `+ ${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group", tone: "negative" },
       { label: "Sell Amount", value: `- ${money(assetAmount)} ${assetName}`, icon: "fa-layer-group", tone: "negative" },
-      { label: feeLabel ?? `Fee (${money(feePercent)}%)`, value: `- ${money(feeAmount)} ${assetName}`, icon: "fa-percent", tone: "negative" },
-      // { label: "Total Amount", value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-wallet", tone: "negative" },
-      { label: `Total Amount (${assetName})`, value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
-      // { label: `You Receive (${fiat})`, value: `${money(fiatAmount)} ${fiat}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
+      { label: prepaidFee ? `Fee (Already Paid) ${feeRate.format(prepaidRate)}%` : `Fee (${money(feePercent)}%)`, value: `- ${money(feeAmount)} ${assetName}`, icon: "fa-percent", tone: "negative" },
+      { label: `Sell Total (${assetName})`, value: `- ${money(assetAmount + feeAmount)} ${assetName}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
     ];
   }
 

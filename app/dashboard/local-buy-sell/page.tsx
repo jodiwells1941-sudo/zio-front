@@ -1,4 +1,5 @@
 'use client';
+import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import countryList from 'react-select-country-list';
 import { toast } from 'react-toastify';
@@ -973,6 +974,9 @@ export default function Page() {
             aria-labelledby="lbs-currency-prompt-title"
             aria-describedby="lbs-currency-prompt-description"
           >
+            <button type="button" className={closeStyles.button} aria-label="Close currency selection" onClick={() => setCurrencyPromptOpen(false)}>
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
             <span className="lbs-currency-prompt-icon" aria-hidden="true">
               <i className="fa-solid fa-globe" />
             </span>

@@ -370,12 +370,12 @@ export default function IncomingLocalOrderPrompt() {
     bonusAmount,
     feeAmount,
     feePercent: Number(order.charge_percent ?? 0),
-    feeLabel: order.type === "buy" ? "Ad Fee (Already Paid)" : undefined,
+    prepaidFee: order.type === "buy",
   });
   const creator = [order.client, order.customer].find(
     party => Number(party?.id) === Number(order.created_by)
   );
-  const action = order.type === "buy" ? "Confirm Seller" : "Confirm Buyer";
+  const action = order.type === "buy" ? "Seller Request Accept" : "Buyer Request Accept";
 
   return (
     <div className={styles.overlay}>
@@ -401,7 +401,7 @@ export default function IncomingLocalOrderPrompt() {
             <span className={styles.iconPulse} />
           </div>
           <div className={styles.headerCopy}>
-            <h2 id="incoming-local-order-title">{action} . . . </h2>
+            <h2 id="incoming-local-order-title">{action}</h2>
             {/* <p className={styles.subtitle}>
               {creator?.name || "A user"} placed an order on your local ad.
             </p> */}
@@ -472,7 +472,7 @@ export default function IncomingLocalOrderPrompt() {
           </div>
           <div className={styles.timeLimit}>
             <i className="fa-solid fa-hourglass-half" aria-hidden="true" />
-            <span>Order Time Limit</span>
+            <span>Order Time</span>
             <strong role={approvalDeadline ? "timer" : undefined} aria-live={approvalDeadline ? "off" : undefined}>
               {approvalDeadline ? countdown : timeLimit ? `${timeLimit} Min` : "—"}
             </strong>

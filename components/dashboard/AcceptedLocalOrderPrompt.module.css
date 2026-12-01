@@ -10,6 +10,7 @@
 }
 
 .modal {
+  position: relative;
   --accent: #fbbf24;
   --accent-rgb: 251, 191, 36;
   --button-text: #211500;
@@ -292,14 +293,22 @@
 .buy .orderSummary .details {
   background: linear-gradient(110deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03));
 }
-.details .summaryPay {
+.details :is(.summaryPay, .summaryReceive) {
   margin: 4px -5px;
   padding: 7px 5px;
-  border: 1px solid #fb718559;
+  border: 1px solid;
   border-radius: 8px;
+}
+.details .summaryPay {
+  border-color: #fb718559;
   background: linear-gradient(110deg, #fb71852e, #fb71850f);
 }
 .details .summaryPay :is(span, i, strong) { color: #fda4af; }
+.details .summaryReceive {
+  border-color: #fbbf2459;
+  background: linear-gradient(110deg, #fbbf242e, #fbbf240f);
+}
+.details .summaryReceive :is(span, i, strong) { color: #fbbf24; }
 .buy .actions {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

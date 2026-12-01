@@ -155,10 +155,10 @@ export default function TradeOrderSummary({
               <b>{paymentMethod || "Payment Method"}</b>
               <small>{currency} Payment Details</small>
             </span>
-            <div className={styles.paymentTime} aria-label={`Order time limit: ${remainingSeconds === null ? `${paymentTimeLimit} minutes` : formatCountdown(remainingSeconds)}`}>
+            <div className={styles.paymentTime} aria-label={`Order time: ${remainingSeconds === null ? `${paymentTimeLimit} minutes` : formatCountdown(remainingSeconds)}`}>
               <i className="fa-solid fa-hourglass-half" aria-hidden="true" />
               <span>
-                <small>Order Time Limit</small>
+                <small>Order Time</small>
                 <b>{remainingSeconds === null ? `${paymentTimeLimit} Min` : formatCountdown(remainingSeconds)}</b>
               </span>
             </div>

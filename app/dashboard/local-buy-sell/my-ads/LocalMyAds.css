@@ -94,7 +94,7 @@
 .ma-modal { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 16px; }
 .ma-modal-bg { position: absolute; inset: 0; border: 0; background: rgba(0, 0, 0, .76); }
 .ma-modal-card { position: relative; width: min(420px, 100%); padding: 22px; border: 1px solid rgba(239, 68, 68, .35); border-radius: 15px; background: var(--ma-card); box-shadow: 0 24px 60px rgba(0, 0, 0, .6); }
-.ma-modal-card h3 { margin: 0 0 8px; color: #fff; font-size: 18px; font-weight: 800; }
+.ma-modal-card h3 { padding-inline-end: 28px; margin: 0 0 8px; color: #fff; font-size: 18px; font-weight: 800; }
 .ma-modal-card p { margin: 0 0 18px; color: var(--ma-muted); font-size: 13px; line-height: 1.55; }
 .ma-modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
 .ma-ghost, .ma-danger { min-height: 38px; padding: 0 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }

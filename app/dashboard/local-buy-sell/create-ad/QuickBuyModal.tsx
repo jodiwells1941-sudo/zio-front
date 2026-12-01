@@ -1,5 +1,6 @@
 'use client';
 
+import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import ReactSelect, { components as selectComponents } from 'react-select';
 import { isAxiosError } from 'axios';
@@ -423,8 +424,11 @@ export default function QuickBuyModal({ onClose, onSuccess, editId }: Props) {
   /* ───────────── Render ───────────── */
   if (loadingAd) {
     return (
-      <div className="qbm-overlay" role="dialog" aria-modal="true">
-        <div className="qbm-modal">
+      <div className="qbm-overlay" role="dialog" aria-modal="true" aria-label="Loading buy request">
+        <div className="qbm-modal position-relative">
+          <button type="button" className={closeStyles.button} onClick={onClose} aria-label="Close">
+            <i className="fa-solid fa-xmark" aria-hidden="true" />
+          </button>
           <div className="qbm-body" style={{ padding: 40, textAlign: 'center' }}>
             <div style={{ color: '#34d399', fontSize: 14, fontWeight: 600 }}>
               Loading ad…
@@ -772,10 +776,10 @@ export default function QuickBuyModal({ onClose, onSuccess, editId }: Props) {
                 </div>
               </div>
 
-              {/* Order time limit */}
+              {/* Order time */}
               <div className="qbm-field">
                 <label className="qbm-label">
-                  <i className="fa-solid fa-hourglass-half" /> Order Time Limit
+                  <i className="fa-solid fa-hourglass-half" /> Order Time
                 </label>
                 <div className="qbm-selwrap">
                   <select

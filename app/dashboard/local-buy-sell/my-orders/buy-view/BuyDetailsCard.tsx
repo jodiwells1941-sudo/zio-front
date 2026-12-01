@@ -1415,7 +1415,7 @@ export default function BuyDetailsCard({
             priceLabel: trade.user_price_label,
             feeAmount: feeCryptoAmount,
             feePercent: displayedFeePercent,
-            feeLabel: "Ad Fee (Already Paid)",
+            prepaidFee: true,
           }),
         ]}
       />

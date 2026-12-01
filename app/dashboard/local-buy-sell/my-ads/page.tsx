@@ -1,5 +1,6 @@
 'use client';
 
+import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import React, { useCallback, useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
 import { getMyLocalAds, toggleAdStatus, deleteAd, P2pAdsData } from '@/app/api/p2padsapi';
@@ -296,6 +297,9 @@ export default function LocalMyAds() {
         <div className="ma-modal" role="dialog" aria-modal="true" aria-labelledby="ma-del-title">
           <button type="button" className="ma-modal-bg" aria-label="Close" onClick={() => !deleting && setToDelete(null)} />
           <div className="ma-modal-card">
+            <button type="button" className={closeStyles.button} aria-label="Close delete confirmation" onClick={() => setToDelete(null)} disabled={deleting}>
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+            </button>
             <h3 id="ma-del-title">Delete ad #{toDelete.id}?</h3>
             <p>
               This {toDelete.type} ad ({n2(toDelete.fixed_price)} {toDelete.with_fiat}) will be removed from the marketplace. This can’t be undone.

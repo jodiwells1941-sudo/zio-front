@@ -26,7 +26,7 @@ type Props = {
   bonusPercent?: number;
   feeAmount?: number;
   feePercent?: number;
-  feeLabel?: string;
+  prepaidFee?: boolean;
   remainingSeconds?: number | null;
 };
 
@@ -61,12 +61,12 @@ export default function TradeOrderSummary({
   bonusAmount = 0,
   feeAmount = 0,
   feePercent = 0,
-  feeLabel,
+  prepaidFee,
   remainingSeconds = null,
 }: Props) {
   const isBuy = kind === "buy";
   const secondaryUsdAmount = Math.max(0, cryptoAmount + (isBuy ? bonusAmount : feeAmount));
-  const allSummaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, feeAmount, feePercent, feeLabel });
+  const allSummaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, feeAmount, feePercent, prepaidFee });
   const summaryRows = isBuy
     ? [
         { label: YOU_PAY_LABEL, value: `${formatAmount(fiatAmount)} ${currency}`, icon: "fa-sack-dollar", tone: "negative" as const, total: true },
@@ -173,10 +173,10 @@ export default function TradeOrderSummary({
               <b>{paymentMethod || "Payment Method"}</b>
               <small>{currency} Payment Details</small>
             </span>
-            <div className={styles.paymentTime} aria-label={`Order time limit: ${remainingSeconds === null ? `${paymentTimeLimit} minutes` : formatCountdown(remainingSeconds)}`}>
+            <div className={styles.paymentTime} aria-label={`Order time: ${remainingSeconds === null ? `${paymentTimeLimit} minutes` : formatCountdown(remainingSeconds)}`}>
               <i className="fa-solid fa-hourglass-half" aria-hidden="true" />
               <span>
-                <small>Order Time Limit</small>
+                <small>Order Time</small>
                 <b>{remainingSeconds === null ? `${paymentTimeLimit} Min` : formatCountdown(remainingSeconds)}</b>
               </span>
             </div>

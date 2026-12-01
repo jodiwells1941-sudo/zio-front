@@ -2200,7 +2200,10 @@
   padding-left: 13px;
   border-left: 1px solid color-mix(in srgb, var(--payment-time-accent) 52%, transparent);
 }
-.local-trade-modal--red .local-trade-payment-time-card--editable .local-trade-time-details {
+.local-trade-modal .local-trade-payment-time-card--saved {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .9fr);
+}
+.local-trade-modal--red :is(.local-trade-payment-time-card--editable, .local-trade-payment-time-card--saved) .local-trade-time-details {
   --order-time-accent: #fb7185;
 }
 .local-trade-modal .local-trade-time-details > i {
