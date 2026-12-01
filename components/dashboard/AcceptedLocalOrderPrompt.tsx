@@ -136,11 +136,11 @@ export default function AcceptedLocalOrderPrompt() {
   const asset = (order.p2p_ad?.asset || "USD").toUpperCase().replace("USDT", "USD");
   const baseAmount = Number(order.receivable_amount ?? 0);
   const bonusAmount = Number(order.bonus_amount ?? 0);
-  const receiveAmount = (baseAmount + bonusAmount).toLocaleString("en-US", {
+  const feeAmount = Number(isBuy ? order.ad_fee_amount ?? order.charge_amount ?? 0 : order.charge_amount ?? 0);
+  const badgeAmount = (baseAmount + (isBuy ? bonusAmount : feeAmount)).toLocaleString("en-US", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
-  const feeAmount = Number(isBuy ? order.ad_fee_amount ?? order.charge_amount ?? 0 : order.charge_amount ?? 0);
   const summaryRows = localOrderSummaryRows({
     side: order.type,
     fiat,
@@ -180,12 +180,11 @@ export default function AcceptedLocalOrderPrompt() {
             <i className={`fa-solid fa-coins ${styles.amountIcon}`} aria-hidden="true" />
             <span>{isBuy ? YOU_PAY_LABEL : YOU_RECEIVE_LABEL}</span>
           </span>
-          <strong>{formatAmount(order.payable_amount, fiat)}</strong>
-          {isBuy && (
-            <small className={styles.receiveBadge}>
-              You Will Receive: <b>{asset === "USD" ? "$" : ""}{receiveAmount} {asset}</b>
-            </small>
-          )}
+          <strong className={isBuy ? undefined : "mb-2"}>{formatAmount(order.payable_amount, fiat)}</strong>
+          <small className={styles.receiveBadge}>
+            {isBuy ? "You Will Receive:" : `Sell ${asset} =`}{" "}
+            <b>{isBuy ? "+ " : ""}{asset === "USD" ? "$" : ""}{badgeAmount} {asset}</b>
+          </small>
         </div>
         <details className={styles.orderSummary}>
           <summary><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span><i className="fa-solid fa-chevron-down" aria-hidden="true" /></summary>

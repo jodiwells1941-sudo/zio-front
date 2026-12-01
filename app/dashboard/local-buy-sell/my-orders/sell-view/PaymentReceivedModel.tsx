@@ -81,7 +81,7 @@ export function PaymentReceivedModel({
           </div>
 
           {details.length > 0 && (
-            <details className={styles.orderSummary} open>
+            <details className={styles.orderSummary}>
               <summary className={styles.summaryToggle}>
                 <span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span>
                 <i className="fa-solid fa-chevron-down" aria-hidden="true" />

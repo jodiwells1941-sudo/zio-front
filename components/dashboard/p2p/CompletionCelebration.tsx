@@ -80,7 +80,7 @@ export default function CompletionCelebration({
           ) : (
             <p className="completionMessage">Your order has been completed successfully.</p>
           )}
-          {summaryRows.length > 0 && <details className={`completionSummary completionSummary--${themeSide}`} open>
+          {summaryRows.length > 0 && <details className={`completionSummary completionSummary--${themeSide}`}>
             <summary>
               <span><i className="fa-solid fa-receipt" aria-hidden="true" /> Order Summary</span>
               <i className="fa-solid fa-chevron-down completionSummaryChevron" aria-hidden="true" />

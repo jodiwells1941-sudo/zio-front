@@ -105,6 +105,7 @@
   color: #fff;
 }
 .amountValue { min-width: 0; padding: 0 7px 13px; text-align: center; }
+.deepRed .amountValue { text-align: end; }
 .amountValue > strong {
   display: block;
   overflow-wrap: anywhere;

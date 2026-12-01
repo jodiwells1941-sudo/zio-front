@@ -227,65 +227,74 @@ export default function ChatPage() {
                 </div>
               </div>
 
-              {chat.pendingImage && (
-                <div className="px-3 py-2 small text-secondary border-top border-secondary border-opacity-25">
-                  {chat.pendingImage.name}{" "}
-                  <button
-                    type="button"
-                    className="btn btn-link btn-sm text-danger p-0 ms-2"
-                    onClick={() => {
-                      chat.setPendingImage(null);
-                      if (chat.fileRef.current) chat.fileRef.current.value = "";
-                    }}
-                  >
-                    Remove
-                  </button>
+              {chat.chatClosed ? (
+                <div className="order-chat-closed" role="status">
+                  <i className="fa-solid fa-lock" aria-hidden="true" />
+                  Chat is closed for this order.
                 </div>
-              )}
+              ) : (
+                <>
+                  {chat.pendingImage && (
+                    <div className="px-3 py-2 small text-secondary border-top border-secondary border-opacity-25">
+                      {chat.pendingImage.name}{" "}
+                      <button
+                        type="button"
+                        className="btn btn-link btn-sm text-danger p-0 ms-2"
+                        onClick={() => {
+                          chat.setPendingImage(null);
+                          if (chat.fileRef.current) chat.fileRef.current.value = "";
+                        }}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  )}
 
-              <div className="chat-input-area bg-dark">
-                <div className="chat-input-row">
-                  <input
-                    ref={chat.fileRef}
-                    type="file"
-                    accept="image/jpeg,image/png,image/gif,image/webp"
-                    className="d-none"
-                    onChange={(ev) => {
-                      const f = ev.target.files?.[0];
-                      chat.setPendingImage(f ?? null);
-                    }}
-                  />
-                  <button
-                    type="button"
-                    className="chat-icon-btn chat-attach-btn"
-                    title="Attach image"
-                    onClick={() => chat.fileRef.current?.click()}
-                    disabled={chat.sending}
-                  >
-                    <i className="fa-solid fa-paperclip" />
-                  </button>
-                  <input
-                    className="chat-text-input"
-                    type="text"
-                    placeholder="Type a message…"
-                    value={chat.input}
-                    onChange={(e) => chat.setInput(e.target.value)}
-                    onKeyDown={(e) => {
-                      if (e.key === "Enter") void chat.send();
-                    }}
-                    disabled={chat.sending}
-                  />
-                  <button
-                    type="button"
-                    className={`chat-send-btn ${chat.input.trim() || chat.pendingImage ? "active" : ""}`}
-                    onClick={() => void chat.send()}
-                    disabled={chat.sending || (!chat.input.trim() && !chat.pendingImage)}
-                    title="Send"
-                  >
-                    <i className="fa-solid fa-paper-plane" />
-                  </button>
-                </div>
-              </div>
+                  <div className="chat-input-area bg-dark">
+                    <div className="chat-input-row">
+                      <input
+                        ref={chat.fileRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/gif,image/webp"
+                        className="d-none"
+                        onChange={(ev) => {
+                          const f = ev.target.files?.[0];
+                          chat.setPendingImage(f ?? null);
+                        }}
+                      />
+                      <button
+                        type="button"
+                        className="chat-icon-btn chat-attach-btn"
+                        title="Attach image"
+                        onClick={() => chat.fileRef.current?.click()}
+                        disabled={chat.sending}
+                      >
+                        <i className="fa-solid fa-paperclip" />
+                      </button>
+                      <input
+                        className="chat-text-input"
+                        type="text"
+                        placeholder="Type a message…"
+                        value={chat.input}
+                        onChange={(e) => chat.setInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") void chat.send();
+                        }}
+                        disabled={chat.sending}
+                      />
+                      <button
+                        type="button"
+                        className={`chat-send-btn ${chat.input.trim() || chat.pendingImage ? "active" : ""}`}
+                        onClick={() => void chat.send()}
+                        disabled={chat.sending || (!chat.input.trim() && !chat.pendingImage)}
+                        title="Send"
+                      >
+                        <i className="fa-solid fa-paper-plane" />
+                      </button>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           ) : (
             <div className="chat-empty-state">

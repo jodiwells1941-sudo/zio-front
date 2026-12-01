@@ -20,6 +20,7 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
 
   const {
     counterpartyName,
+    chatClosed,
     trade,
     messages,
     loading,
@@ -158,65 +159,74 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
           </div>
         )}
 
-        {pendingImage && (
-          <div className="px-3 py-2 small text-white-50 border-top border-secondary border-opacity-25">
-            Attached: {pendingImage.name}{" "}
-            <button
-              type="button"
-              className="btn btn-link btn-sm text-danger p-0 ms-2"
-              onClick={() => {
-                setPendingImage(null);
-                if (fileRef.current) fileRef.current.value = "";
-              }}
-            >
-              Remove
-            </button>
+        {chatClosed ? (
+          <div className="order-chat-closed" role="status">
+            <i className="fa-solid fa-lock" aria-hidden="true" />
+            Chat is closed for this order.
           </div>
-        )}
+        ) : (
+          <>
+            {pendingImage && (
+              <div className="px-3 py-2 small text-white-50 border-top border-secondary border-opacity-25">
+                Attached: {pendingImage.name}{" "}
+                <button
+                  type="button"
+                  className="btn btn-link btn-sm text-danger p-0 ms-2"
+                  onClick={() => {
+                    setPendingImage(null);
+                    if (fileRef.current) fileRef.current.value = "";
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
+            )}
 
-        <div className="p2pChatInputRow">
-          <input
-            ref={fileRef}
-            type="file"
-            accept="image/jpeg,image/png,image/gif,image/webp"
-            className="d-none"
-            onChange={(ev) => {
-              const f = ev.target.files?.[0];
-              setPendingImage(f ?? null);
-            }}
-          />
-          <button
-            className="p2pPlusBtn"
-            type="button"
-            aria-label="attach image"
-            onClick={() => fileRef.current?.click()}
-            disabled={sending}
-          >
-            <i className="fa-solid fa-plus" />
-          </button>
-          <input
-            className="p2pChatInput"
-            placeholder="Enter message here"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && !e.shiftKey) {
-                e.preventDefault();
-                void send();
-              }
-            }}
-            disabled={sending}
-          />
-          <button
-            className="p2pSendBtn"
-            type="button"
-            aria-label="send"
-            disabled={sending || (!input.trim() && !pendingImage)}
-            onClick={() => void send()}
-          >
-            <i className="fa-solid fa-paper-plane" />
-          </button>
-        </div>
+            <div className="p2pChatInputRow">
+              <input
+                ref={fileRef}
+                type="file"
+                accept="image/jpeg,image/png,image/gif,image/webp"
+                className="d-none"
+                onChange={(ev) => {
+                  const f = ev.target.files?.[0];
+                  setPendingImage(f ?? null);
+                }}
+              />
+              <button
+                className="p2pPlusBtn"
+                type="button"
+                aria-label="attach image"
+                onClick={() => fileRef.current?.click()}
+                disabled={sending}
+              >
+                <i className="fa-solid fa-plus" />
+              </button>
+              <input
+                className="p2pChatInput"
+                placeholder="Enter message here"
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.shiftKey) {
+                    e.preventDefault();
+                    void send();
+                  }
+                }}
+                disabled={sending}
+              />
+              <button
+                className="p2pSendBtn"
+                type="button"
+                aria-label="send"
+                disabled={sending || (!input.trim() && !pendingImage)}
+                onClick={() => void send()}
+              >
+                <i className="fa-solid fa-paper-plane" />
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

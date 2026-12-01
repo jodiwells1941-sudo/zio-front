@@ -257,7 +257,7 @@
 .expectedPaymentValue {
   min-width: 0;
   padding-inline-start: 7px;
-  text-align: center;
+  text-align: end;
 }
 .expectedPayment:has(.expectedPaymentNote) .expectedPaymentValue { padding-bottom: 13px; }
 .expectedPaymentValue strong {

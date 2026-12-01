@@ -119,8 +119,15 @@ export function getCompletedOrderAmounts(
   const fee = trade.type.toLowerCase() === "sell"
     ? Number(trade.charge_amount ?? 0)
     : trade.is_client ? Number(trade.ad_fee_amount ?? 0) : 0;
-  const formatAsset = (amount: number) =>
-    `${amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 8 })} ${display.asset}`;
+  const formatAsset = (amount: number) => {
+    const isUsd = /^(USDT|USD)$/i.test(display.asset);
+    // Keep the first two decimal digits of the displayed USD amount.
+    const shownAmount = isUsd ? Number(amount.toFixed(8).replace(/(\.\d{2})\d+$/, "$1")) : amount;
+    return `${shownAmount.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: isUsd ? 2 : 8,
+    })} ${display.asset}`;
+  };
   const fiat = `${display.fiat} ${display.fiatStr}`;
 
   return trade.is_client

@@ -12,6 +12,7 @@ import TradeProgressSteps from "../TradeProgressSteps";
 import paymentTimeStyles from "../PaymentTimeExtension.module.css";
 import proofModalStyles from "./PaymentProofModal.module.css";
 import { getTradeEcho } from "@/utils/tradeEcho";
+import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import Link from "next/link";
 import OrderChatLink from "@/components/dashboard/p2p/OrderChatLink";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -413,7 +414,10 @@ function PaymentProofModal({
                   </span>
                   {YOU_PAY_LABEL}
                 </span>
-                <strong>{orderView.youPayLine}</strong>
+                <strong className="mb-2">{orderView.youPayLine}</strong>
+                <small className={proofModalStyles.receiveBadge}>
+                  You Will Receive: <b>+ {summaryAsset === "USD" ? "$" : ""}{(orderView.cryptoAmount + summaryBonus).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {summaryAsset}</b>
+                </small>
               </div>
             )}
 
@@ -696,6 +700,8 @@ export default function BuyDetailsCard({
   const [extendingTime, setExtendingTime] = useState(false);
   const autoExtensionPromptedFor = useRef<string | null>(null);
   const fetchSequence = useRef(0);
+  const releaseDeadline = trade?.status === 5 ? trade.payment_expires_at ?? null : null;
+  const releaseTimer = useExpiryTimer(releaseDeadline, releaseDeadline !== null);
 
   const applyTrade = useCallback((nextTrade: TradeData) => {
     setTrade(nextTrade);
@@ -1217,6 +1223,9 @@ export default function BuyDetailsCard({
                 <>
                   Pending the Seller to Release{" "}
                   <i className="fa-regular fa-circle-question text-xs" />
+                  {releaseDeadline && (
+                    <> <span className="p2pTimer" role="timer" aria-label="Time left for seller to release">{pad(releaseTimer.mm)}:{pad(releaseTimer.ss)}</span></>
+                  )}
                 </>
               )}
             </h2>
@@ -1264,7 +1273,7 @@ export default function BuyDetailsCard({
         priceLabel={trade.user_price_label}
         cryptoAmount={cryptoAmount}
         paymentTimeLimit={trade.p2p_ad?.payment_time_limit ?? 0}
-        remainingSeconds={isPending ? pendingTimeLeft : trade.status === 2 ? secondsLeft : null}
+        remainingSeconds={isPending ? pendingTimeLeft : trade.status === 2 ? secondsLeft : releaseDeadline ? releaseTimer.secondsLeft : null}
         note={note}
         paymentMethod={methodName}
         paymentMethodIconImage={

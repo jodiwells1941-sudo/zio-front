@@ -10,6 +10,7 @@ import { CurrencyOption, SellMethodOption } from '@/types/P2PProfileTypes';
 import LocalBuyModal from './localBuyModal';
 import LocalSellModal from './localSellModal';
 import RecentRequestsCard from './RecentRequestsCard';
+import RequestHistoryCard from './RequestHistoryCard';
 import './localBuySell.css';
 // import Link from 'next/link';
 import QuickBuyModal from './create-ad/QuickBuyModal';
@@ -545,6 +546,8 @@ export default function Page() {
   /* ── Modals ── */
   const [quickBuyOpen, setQuickBuyOpen] = useState(false);
   const [quickSellOpen, setQuickSellOpen] = useState(false);
+  const [activityTab, setActivityTab] = useState<'orders' | 'requests'>('orders');
+  const [requestHistoryVersion, setRequestHistoryVersion] = useState(0);
   const [activeRequestKind, setActiveRequestKind] = useState<Kind>('buy');
 
   const countryOptions = useMemo(() => countryList().getData() as Option[], []);
@@ -1373,6 +1376,7 @@ export default function Page() {
         <QuickBuyModal
           onClose={() => setQuickBuyOpen(false)}
           onSuccess={() => {
+            setRequestHistoryVersion(version => version + 1);
             fetchBucket('buy', 1);
             fetchBucket('sell', 1);
           }}
@@ -1383,6 +1387,7 @@ export default function Page() {
         <QuickSellModal
           onClose={() => setQuickSellOpen(false)}
           onSuccess={() => {
+            setRequestHistoryVersion(version => version + 1);
             fetchBucket('buy', 1);
             fetchBucket('sell', 1);
           }}
@@ -1391,7 +1396,16 @@ export default function Page() {
 
       {/* ═════════ BOTTOM DASHBOARD ═════════ */}
       <div className="lbs-dashboard">
-        <RecentRequestsCard />
+        <div className="lbs-activity-tabs" role="group" aria-label="Order activity">
+          <button type="button" aria-pressed={activityTab === 'orders'} onClick={() => setActivityTab('orders')}>
+            <i className="fa-solid fa-clock-rotate-left" aria-hidden="true" /> Recent Orders
+          </button>
+          <button type="button" aria-pressed={activityTab === 'requests'} onClick={() => setActivityTab('requests')}>
+            <i className="fa-solid fa-list-check" aria-hidden="true" /> Request History
+          </button>
+        </div>
+        <div hidden={activityTab !== 'orders'}><RecentRequestsCard /></div>
+        {activityTab === 'requests' && <RequestHistoryCard key={requestHistoryVersion} />}
       </div>
 
       {tradeModal && tradeModal.kind === 'buy' && (

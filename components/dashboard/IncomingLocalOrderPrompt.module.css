@@ -316,6 +316,7 @@
   cursor: wait;
   opacity: .6;
 }
+.actions .accept:disabled:not([aria-busy="true"]) { cursor: not-allowed; }
 
 .cancel {
   border-color: var(--cancel-border, rgba(248, 113, 113, .32)) !important;
@@ -454,6 +455,24 @@
 .summaryRow > .bonusValue { color: #fbbf24; }
 .summaryRow > .feeValue { color: #ff5470; }
 .summaryRow > .receivedValue { color: #fbbf24; }
+.summaryPay {
+  --summary-row-rgb: 251 113 133;
+  --summary-row-text: #fda4af;
+}
+.summaryReceive {
+  --summary-row-rgb: 251 191 36;
+  --summary-row-text: #fbbf24;
+}
+.summaryRow:is(.summaryPay, .summaryReceive) {
+  margin: 3px -5px;
+  padding: 0 5px;
+  border: 1px solid rgb(var(--summary-row-rgb) / .36);
+  border-radius: 7px;
+  background: linear-gradient(110deg, rgb(var(--summary-row-rgb) / .17), rgb(var(--summary-row-rgb) / .05));
+}
+.summaryRows .summaryRow:is(.summaryPay, .summaryReceive) :is(span, i, strong) {
+  color: var(--summary-row-text);
+}
 .summaryTotal {
   border-top-color: rgba(var(--order-accent-rgb), .35);
   background: rgba(var(--order-accent-rgb), .08);
@@ -733,7 +752,7 @@
   font-size: 10px;
 }
 .timeLimit i { grid-row: span 2; align-self: center; color: var(--order-accent-bright); font-size: 17px; }
-.timeLimit strong { color: var(--order-accent-bright); font-size: 14px; }
+.timeLimit strong { color: var(--order-accent-bright); font-size: 14px; font-variant-numeric: tabular-nums; }
 .buyOrder .timeLimit { border-inline-start-color: #f8717173; }
 .buyOrder .timeLimit i,
 .buyOrder .timeLimit strong { color: #fb7185; }

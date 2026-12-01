@@ -3,6 +3,7 @@
 import { getLocalTrades, getTrade, updateTradeStatus } from "@/app/api/trade";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { getUserInfo } from "@/utils/auth";
+import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -20,6 +21,7 @@ interface IncomingLocalOrder {
   ad_create_type?: string | null;
   type: "buy" | "sell";
   status: number;
+  pending_time_limit?: string | null;
   status_list?: number[];
   is_ad_owner?: boolean;
   created_by?: number;
@@ -310,7 +312,7 @@ export default function IncomingLocalOrderPrompt() {
 
   const handleStatus = async (status: 2 | 3) => {
     const currentOrder = orders[0];
-    if (!currentOrder || busy) return;
+    if (!currentOrder || busy || (status === 2 && approvalTimer.expired)) return;
 
     setBusy(true);
     try {
@@ -341,7 +343,12 @@ export default function IncomingLocalOrderPrompt() {
   };
 
   const order = orders[0];
+  const approvalDeadline = order?.pending_time_limit ?? null;
+  const approvalTimer = useExpiryTimer(approvalDeadline, order?.status === 1);
   if (!order) return null;
+
+  const timeLimit = order.p2p_ad?.payment_time_limit;
+  const countdown = `${String(approvalTimer.mm).padStart(2, "0")}:${String(approvalTimer.ss).padStart(2, "0")}`;
 
   const fiat = order.p2p_ad?.with_fiat ?? "";
   const rawAsset = order.p2p_ad?.asset ?? "USD";
@@ -390,7 +397,7 @@ export default function IncomingLocalOrderPrompt() {
         </button>
         <header className={styles.header}>
           <div className={styles.icon} aria-hidden="true">
-            <i className="fa-solid fa-bell" />
+            <i className={`fa-solid ${order.type === "buy" ? "fa-download" : "fa-cart-shopping"}`} />
             <span className={styles.iconPulse} />
           </div>
           <div className={styles.headerCopy}>
@@ -402,7 +409,7 @@ export default function IncomingLocalOrderPrompt() {
         </header>
 
         <div className={`${styles.totalBanner} ${styles.amountBanner} ${order.type === "buy" ? styles.receivedTotalBanner : styles.payTotalBanner}`}>
-          <span className={styles.totalIcon}><i className="fa-solid fa-hand-holding-dollar" aria-hidden="true" /></span>
+          <span className={styles.totalIcon}><i className={`fa-solid ${order.type === "buy" ? "fa-hand-holding-dollar" : "fa-sack-dollar"}`} aria-hidden="true" /></span>
           <span className={`${styles.amountLabel} py-2`}>
             {order.type === "buy" ? YOU_RECEIVE_LABEL : YOU_PAY_LABEL}
           </span>
@@ -441,7 +448,7 @@ export default function IncomingLocalOrderPrompt() {
               <strong>{paymentMethod || "—"}</strong>
             </div>
             {summaryRows.map(row => (
-              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""}`} key={row.label}>
+              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""}`} key={row.label}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
                 <strong className={row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>
@@ -466,7 +473,9 @@ export default function IncomingLocalOrderPrompt() {
           <div className={styles.timeLimit}>
             <i className="fa-solid fa-hourglass-half" aria-hidden="true" />
             <span>Order Time Limit</span>
-            <strong>{order.p2p_ad?.payment_time_limit ?? "—"}{order.p2p_ad?.payment_time_limit ? " Min" : ""}</strong>
+            <strong role={approvalDeadline ? "timer" : undefined} aria-live={approvalDeadline ? "off" : undefined}>
+              {approvalDeadline ? countdown : timeLimit ? `${timeLimit} Min` : "—"}
+            </strong>
           </div>
         </div>
 
@@ -481,9 +490,9 @@ export default function IncomingLocalOrderPrompt() {
             <i className="fa-solid fa-xmark" />
             Cancel Request
           </button>
-          <button type="button" className={`${styles.button} ${styles.accept}`} disabled={busy} onClick={() => void handleStatus(2)}>
-            <i className={busy ? "fa-solid fa-spinner fa-spin" : "fa-solid fa-check"} />
-            {busy ? "Processing…" : "Accept Request"}
+          <button type="button" className={`${styles.button} ${styles.accept}`} disabled={busy || approvalTimer.expired} aria-busy={busy} onClick={() => void handleStatus(2)}>
+            <i className={busy ? "fa-solid fa-spinner fa-spin" : approvalTimer.expired ? "fa-solid fa-hourglass-end" : "fa-solid fa-check"} aria-hidden="true" />
+            {busy ? "Processing…" : approvalTimer.expired ? "Time Expired" : "Accept Request"}
           </button>
         </div>
       </section>
