@@ -175,7 +175,7 @@ export const deleteAd = async (id: number) => {
 
 
 // get local ads 
-export const getMyLocalAds = async (params?: { type?: 'buy' | 'sell'; status?: boolean; page?: number }) => {
+export const getMyLocalAds = async (params?: { type?: 'buy' | 'sell'; status?: boolean; page?: number; without_orders?: boolean }) => {
   const response = await apiClient.get('/user/p2p/local/my-ads', { params });
   return response?.data;
 };

@@ -14,6 +14,7 @@ export default function ToastProvider() {
       draggable
       pauseOnHover
       className="!top-22"
+      style={{ zIndex: 100000 }}
     />
   );
 }

@@ -263,6 +263,7 @@
 }
 .sell .subtitle { margin-top: 9px; }
 .sell .payCard { margin-top: 14px; }
+.sell .payCard > strong { padding-block-end: 8px; }
 .buy .payCard {
   min-height: 56px;
   padding-block: 5px;
@@ -278,16 +279,16 @@
   inset: auto 0 0 auto;
   max-width: 100%;
   padding: 3px 8px;
-  border: 1px solid #fbbf2466;
+  border: 1px solid rgba(var(--amount-rgb), .4);
   border-width: 1px 0 0 1px;
   border-radius: 8px 0 15px;
-  background: #171208d9;
-  color: #fff1cb;
+  background: #120c0dd9;
+  color: var(--amount-accent);
   font-size: 10px;
   line-height: 1.2;
   overflow-wrap: anywhere;
 }
-.receiveBadge b { color: var(--accent); }
+.receiveBadge b { color: #fff; }
 .buy .orderSummary .details {
   background: linear-gradient(110deg, rgba(var(--accent-rgb), .12), rgba(var(--accent-rgb), .03));
 }
@@ -326,7 +327,11 @@
 }
 .cancelButton:hover { background: #fbbf2429; }
 .cancelButton:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-.sell .orderSummary { margin-top: 12px; }
+.sell .orderSummary {
+  margin-top: 12px;
+  border-color: rgba(var(--accent-rgb), .48);
+  background: linear-gradient(110deg, rgba(var(--accent-rgb), .16), rgba(var(--accent-rgb), .04));
+}
 .sell .viewButton { margin-top: 14px; }
 
 @media (max-width: 420px) {

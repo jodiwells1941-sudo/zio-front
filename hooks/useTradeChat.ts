@@ -44,6 +44,7 @@ export function useTradeChat(tradeId: number | null) {
 
   const me = getUserInfo();
   const meId: number | undefined = me?.id;
+  const chatClosed = trade?.id === tradeId && trade.chat_closed === true;
 
   const scrollBottom = () => {
     const el = bodyRef.current;
@@ -180,6 +181,7 @@ export function useTradeChat(tradeId: number | null) {
       toast.error("Select a trade to chat.");
       return;
     }
+    if (sending || trade?.id !== tradeId || chatClosed) return;
     if (!input.trim() && !pendingImage) return;
 
     setSending(true);
@@ -196,8 +198,9 @@ export function useTradeChat(tradeId: number | null) {
       setPendingImage(null);
       if (fileRef.current) fileRef.current.value = "";
     } catch (e: unknown) {
-      const err = e as { response?: { data?: { message?: string } }; message?: string };
+      const err = e as { response?: { status?: number; data?: { message?: string } }; message?: string };
       toast.error(err?.response?.data?.message ?? err?.message ?? "Send failed.");
+      if (err.response?.status === 409) void loadThread();
     } finally {
       setSending(false);
     }
@@ -207,6 +210,7 @@ export function useTradeChat(tradeId: number | null) {
     counterpartyName,
     orderId,
     trade,
+    chatClosed,
     messages,
     loading,
     sending,
