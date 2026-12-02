@@ -2,7 +2,8 @@
 
 import { useTradeChat } from "@/hooks/useTradeChat";
 import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import RiskNoticeDialog, { RISK_WARNING } from "./RiskNoticeDialog";
 
 type P2PChatPanelProps = {
   isLocalTrade?: boolean;
@@ -38,6 +39,7 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
   } = useTradeChat(tradeId);
 
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const noticeDialog = useRef<HTMLDialogElement>(null);
 
   const initials = counterpartyName.slice(0, 2).toUpperCase();
   const canSubmitPaymentProof = isLocalTrade && trade?.status === 2 && trade.status_list?.includes(5);
@@ -88,21 +90,29 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
         </div>
 
         {noticeOpen && (
-          <div className="p2pChatNotice d-flex gap-2 align-items-center justify-content-between">
-            <span className="d-flex gap-2 align-items-center">
-              <i className="fa-regular fa-circle-question text-secondary" />
-              <span>Keep all proof of payment in this chat. Images only (JPEG, PNG, WebP, GIF).</span>
-            </span>
+          <div className="p2pChatNotice py-1">
+            <i className={`fa-solid ${RISK_WARNING.icon} p2pNoticeIcon`} aria-hidden="true" />
+            <span className="p2pNoticePreview fs-10">{RISK_WARNING.label}: {RISK_WARNING.text}</span>
+            <button
+              className="p2pNoticeMore"
+              type="button"
+              aria-haspopup="dialog"
+              onClick={() => noticeDialog.current?.showModal()}
+            >
+              See more
+            </button>
             <button
               className="p2pNoticeClose"
               type="button"
-              aria-label="close notice"
+              aria-label="Dismiss notice"
               onClick={() => setNoticeOpen(false)}
             >
-              <i className="fa-solid fa-xmark" />
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
             </button>
           </div>
         )}
+
+        <RiskNoticeDialog noticeDialog={noticeDialog} showChatReminder />
 
         <div className="p2pChatBody" ref={bodyRef}>
           {loading ? (

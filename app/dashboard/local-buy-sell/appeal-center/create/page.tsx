@@ -1,19 +1,17 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import Image from "next/image";
+import Link from "next/link";
 import { toast } from "react-toastify";
 import {
-  lookupMerchantOrderForAppeal,
-  createMerchantAppeal,
-  AppealOrderLookup,
+  getLocalAppealOrders,
+  createLocalAppeal,
+  type AppealOrderLookup,
 } from "@/app/api/merchant";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-
-type OrderSummary = AppealOrderLookup;
 
 interface AppealTypeOption {
   key: string;
@@ -37,8 +35,8 @@ const APPEAL_TYPES: AppealTypeOption[] = [
   },
   {
     key: "usdt_not_released",
-    label: "USDT Not Released",
-    description: "Merchant not released USDT after payment.",
+    label: "USD Not Released",
+    description: "USD was not released after payment.",
     icon: "fa-solid fa-t",
   },
   {
@@ -73,113 +71,84 @@ export default function CreateAppealPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  const [orderQuery, setOrderQuery] = useState("");
-  const [order, setOrder] = useState<OrderSummary | null>(null);
-  const [searching, setSearching] = useState(false);
-
+  const requestedOrder = searchParams.get("order_id") ?? searchParams.get("trade_id");
+  const [orders, setOrders] = useState<AppealOrderLookup[]>([]);
+  const [selectedOrderId, setSelectedOrderId] = useState("");
+  const [loadingOrders, setLoadingOrders] = useState(true);
+  const [orderError, setOrderError] = useState("");
   const [appealType, setAppealType] = useState<string>(APPEAL_TYPES[0].key);
-  const [amountSent, setAmountSent] = useState("");
-  const [paymentDateTime, setPaymentDateTime] = useState("");
-  const [proofFile, setProofFile] = useState<File | null>(null);
-  const [proofPreviewUrl, setProofPreviewUrl] = useState<string | null>(null);
-  const [subject, setSubject] = useState("");
+  const [proofFiles, setProofFiles] = useState<File[]>([]);
+  const addProofInput = useRef<HTMLInputElement>(null);
+  const replacementInput = useRef<HTMLInputElement>(null);
+  const replacingIndex = useRef<number | null>(null);
+  const [proofPreviews, setProofPreviews] = useState<Map<File, string>>(new Map());
   const [description, setDescription] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  const handleProofChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0] ?? null;
-    if (file && (file.size > 5 * 1024 * 1024 || !["image/jpeg", "image/png", "image/gif", "image/webp", "application/pdf"].includes(file.type))) {
-      toast.error("Choose a JPG, PNG, GIF, WebP or PDF file up to 5 MB.");
-      e.target.value = "";
-      return;
-    }
-    setProofFile(file);
-    setProofPreviewUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return file ? URL.createObjectURL(file) : null;
-    });
-  };
-
-  const clearProof = () => {
-    setProofFile(null);
-    setProofPreviewUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return null;
-    });
-  };
-
-  const SUBJECT_MAX = 100;
   const DESC_MAX = 1000;
 
   useEffect(() => {
-    const initialOrderId = searchParams.get("order_id") ?? searchParams.get("trade_id");
-    if (!initialOrderId) return;
-
-    const value = initialOrderId.trim();
-    if (!value) return;
-
-    setOrderQuery(value);
-
-    const loadInitialOrder = async () => {
-      try {
-        const res = await lookupMerchantOrderForAppeal(value);
-        const nextOrder = res?.data ?? null;
-        setOrder(nextOrder);
-        if (nextOrder && !nextOrder.appealable) {
-          toast.error(nextOrder.appeal_block_reason || "This order cannot be appealed.");
-        }
-      } catch (e: any) {
-        toast.error(e?.response?.data?.message ?? e?.message ?? "Unable to load the selected order.");
-        setOrder(null);
+    const controller = new AbortController();
+    setLoadingOrders(true);
+    setOrderError("");
+    getLocalAppealOrders(controller.signal).then(({ data }) => {
+      if (controller.signal.aborted) return;
+      setOrders(data);
+      const initialOrder = requestedOrder
+        ? data.find(item => item.order_id === requestedOrder || String(item.id) === requestedOrder)
+        : undefined;
+      setSelectedOrderId(initialOrder?.order_id ?? "");
+      if (requestedOrder && !initialOrder) setOrderError("The selected order is unavailable for an appeal.");
+    }).catch(() => {
+      if (!controller.signal.aborted) {
+        setOrders([]);
+        setSelectedOrderId("");
+        setOrderError("Could not load running orders.");
       }
-    };
+    }).finally(() => {
+      if (!controller.signal.aborted) setLoadingOrders(false);
+    });
+    return () => controller.abort();
+  }, [requestedOrder]);
 
-    void loadInitialOrder();
-  }, [searchParams]);
+  useEffect(() => {
+    const previews = new Map<File, string>();
+    for (const file of proofFiles) {
+      if (file.type.startsWith("image/")) previews.set(file, URL.createObjectURL(file));
+    }
+    setProofPreviews(previews);
+    return () => { for (const url of previews.values()) URL.revokeObjectURL(url); };
+  }, [proofFiles]);
 
-  const handleSearch = async () => {
-    setOrder(null);
-    if (!orderQuery.trim()) {
-      toast.error("Enter an order ID to search.");
+  const handleProofChange = (event: React.ChangeEvent<HTMLInputElement>, index: number | null = null) => {
+    const added = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    if (!added.length) return;
+    if (added.some(file => !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(file.type))) {
+      toast.error("Choose JPG, PNG, GIF or WebP files.");
       return;
     }
-    setSearching(true);
-    try {
-      const res = await lookupMerchantOrderForAppeal(orderQuery.trim());
-      const found = res?.data ?? null;
-      setOrder(found);
-      if (found && !found.appealable) {
-        toast.error(found.appeal_block_reason || "This order cannot be appealed.");
-      }
-    } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? e?.message ?? "Order not found.");
-      setOrder(null);
-    } finally {
-      setSearching(false);
+    const files = index === null
+      ? [...proofFiles, ...added]
+      : proofFiles.map((file, position) => position === index ? added[0] : file);
+    if (files.length > 5 || files.reduce((total, file) => total + file.size, 0) > 5 * 1024 * 1024) {
+      toast.error("Choose up to 5 attachments, totaling 5 MB or less.");
+      return;
     }
+    setProofFiles(files);
   };
 
-  const canSubmit =
-    !!order &&
-    order.appealable &&
-    !!appealType &&
-    subject.trim().length > 0 &&
-    description.trim().length > 0 &&
-    (!amountSent || (Number(amountSent) > 0 && Number.isFinite(Number(amountSent)))) &&
-    !submitting;
+  const order = orders.find(item => item.order_id === selectedOrderId);
+  const canSubmit = !loadingOrders && !!order?.appealable && !!appealType && proofFiles.length > 0 && !!description.trim() && !submitting;
 
   const handleSubmit = async () => {
     if (!canSubmit || !order) return;
     setSubmitting(true);
     try {
-      await createMerchantAppeal({
+      await createLocalAppeal({
         order_id: order.order_id,
         type: appealType,
-        subject: subject.trim(),
         description: description.trim(),
-        amount_sent: amountSent || undefined,
-        payment_datetime: paymentDateTime || undefined,
-        proof: proofFile,
+        proofs: proofFiles,
       });
       toast.success("Appeal submitted successfully. You can track its status here.");
       router.push("/dashboard/local-buy-sell/appeal-center");
@@ -195,54 +164,21 @@ export default function CreateAppealPage() {
       <div className="container-fluid appeal-container">
         <div className="appeal-section">
 
-          {/* =========================================
-              HEADER
-          ========================================== */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
-            <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-              <div
-                className="bg-navy-blue"
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 12,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "#fbbf24",
-                  fontSize: 18,
-                  flexShrink: 0,
-                }}
-              >
-                <i className="fa-solid fa-comment-medical" />
-              </div>
+          <header className="local-appeal-header bg-dark">
+            <div className="local-appeal-header-main">
+              <span className="local-appeal-header-icon" aria-hidden="true">
+                <i className="fa-solid fa-scale-balanced" />
+              </span>
               <div>
-                <h2 className="appeal-title mt-0 pt-0" style={{ marginBottom: 2 }}>Create New Appeal</h2>
-                <p className="appeal-description" style={{ margin: 0 }}>
-                  Submit a new appeal if you face any issue in your transaction.
-                </p>
+                <h1>Create New Appeal</h1>
+                <p>Report an issue with a local Buy &amp; Sell order.</p>
               </div>
             </div>
-
-            <button
-              type="button"
-              className="bg-navy-blue"
-              onClick={() => router.push("/dashboard/local-buy-sell/appeal-center")}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "10px 16px",
-                borderRadius: 10,
-                border: "1px solid rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.8)",
-                fontSize: 13,
-              }}
-            >
-              <i className="fa-solid fa-arrow-left" />
+            <Link className="local-appeal-back" href="/dashboard/local-buy-sell/appeal-center">
+              <i className="fa-solid fa-arrow-left" aria-hidden="true" />
               Back to Dashboard
-            </button>
-          </div>
+            </Link>
+          </header>
 
           {/* =========================================
               MAIN GRID: form (left) + sidebar (right)
@@ -255,172 +191,55 @@ export default function CreateAppealPage() {
               {/* Step 1: Select Order */}
               <section className="appeal-content-card bg-navy-blue p-3">
                 <h4 className="appeal-content-title" style={{ marginBottom: 2 }}>1. Select Order</h4>
-                <p className="appeal-content-subtitle">Choose the order related to your issue.</p>
 
-                <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", display: "block", margin: "14px 0 6px" }}>
-                  Order ID / Order Number
-                </label>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <div style={{ position: "relative", flex: 1, minWidth: 0 }}>
-                    <i
-                      className="fa-solid fa-magnifying-glass"
-                      style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "rgba(255,255,255,0.35)" }}
-                    />
-                    <input
-                      className="bg-dark"
-                      value={orderQuery}
-                      onChange={(e) => {
-                        setOrderQuery(e.target.value);
-                        setOrder(null);
-                      }}
-                      onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-                      placeholder="Search by Order ID"
-                      style={{
-                        width: "100%",
-                        padding: "10px 12px 10px 38px",
-                        borderRadius: 10,
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "#fff",
-                        fontSize: 13,
-                      }}
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    className="bg-navy-blue"
-                    onClick={handleSearch}
-                    disabled={searching}
-                    aria-label="Search order"
-                    style={{
-                      padding: "0 16px",
-                      borderRadius: 10,
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "#fff",
-                      fontSize: 13,
+                <label htmlFor="appeal-order" className="local-appeal-label">Order ID / Order Number</label>
+                <div className="local-appeal-select-wrap">
+                  <select
+                    id="appeal-order"
+                    className="local-appeal-order-select bg-dark"
+                    value={selectedOrderId}
+                    disabled={loadingOrders || orders.length === 0 || submitting}
+                    onChange={event => {
+                      setSelectedOrderId(event.target.value);
+                      setOrderError("");
                     }}
                   >
-                    {searching ? "…" : <i className="fa-solid fa-magnifying-glass" />}
-                  </button>
+                    <option value="">{loadingOrders ? "Loading running orders…" : orders.length ? "Select an order" : "No running orders available"}</option>
+                    {orders.map(item => <option key={item.id} value={item.order_id}>{item.order_id}</option>)}
+                  </select>
+                  <i className="fa-solid fa-chevron-down" aria-hidden="true" />
                 </div>
+                {orderError && <p className="text-warning small mt-2 mb-0" role="status">{orderError}</p>}
 
                 {order && (
-                  <div
-                    className="bg-dark"
-                    style={{
-                      marginTop: 14,
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      borderRadius: 12,
-                      padding: 14,
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <strong style={{ color: "#fff", fontSize: 14 }}>{order.order_id}</strong>
+                  <div className="local-appeal-order-details bg-dark">
+                    <div className="local-appeal-order-heading">
+                      <i className="fa-solid fa-file-lines" aria-hidden="true" />
+                      <strong>{order.order_id}</strong>
+                      <span className="local-appeal-order-side" data-side={order.side}>{order.side}</span>
                     </div>
-                    <div style={{ display: "flex", gap: 8, margin: "8px 0 12px" }}>
-                      <span
-                        className="bg-dark"
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 600,
-                          padding: "3px 10px",
-                          borderRadius: 999,
-                          color: order.side === "Buy" ? "#fbbf24" : "#ef4444",
-                        }}
-                      >
-                        {order.side}
-                      </span>
-                      <span
-                        className="bg-dark"
-                        style={{
-                          fontSize: 11,
-                          fontWeight: 600,
-                          padding: "3px 10px",
-                          borderRadius: 999,
-                          color: "#3b82f6",
-                        }}
-                      >
-                        {order.asset}
-                      </span>
-                    </div>
-
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "rgba(255,255,255,0.5)" }}>Amount</span>
-                        <strong style={{ color: "#fff" }}>{order.amount} {order.asset}</strong>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "rgba(255,255,255,0.5)" }}>Price</span>
-                        <strong style={{ color: "#fff" }}>{order.price} {order.fiat}</strong>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                        <span style={{ color: "rgba(255,255,255,0.5)" }}>Merchant</span>
-                        <span style={{ display: "flex", alignItems: "center", gap: 6, color: "#fff" }}>
-                          <span
-                            className="bg-navy-blue"
-                            style={{
-                              width: 20,
-                              height: 20,
-                              borderRadius: 999,
-                              display: "inline-block",
-                              overflow: "hidden",
-                              position: "relative",
-                            }}
-                          >
-                            {order.merchant_avatar && (
-                              <Image src={order.merchant_avatar} alt={order.merchant_name} fill unoptimized />
-                            )}
-                          </span>
-                          {order.merchant_name}
-                        </span>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "rgba(255,255,255,0.5)" }}>Date</span>
-                        <strong style={{ color: "#fff" }}>{order.date}</strong>
-                      </div>
-                      <div style={{ display: "flex", justifyContent: "space-between" }}>
-                        <span style={{ color: "rgba(255,255,255,0.5)" }}>Status</span>
-                        <span
-                          className="bg-dark"
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 600,
-                            padding: "3px 10px",
-                            borderRadius: 999,
-                            color: "#3b82f6",
-                          }}
-                        >
-                          {order.status_text}
-                        </span>
-                      </div>
-                    </div>
-
-                    {!order.appealable && (
-                      <div
-                        className="bg-dark"
-                        style={{
-                          marginTop: 12,
-                          padding: "8px 10px",
-                          borderRadius: 8,
-                          border: "1px solid rgba(239,68,68,0.25)",
-                          color: "#f87171",
-                          fontSize: 12,
-                          display: "flex",
-                          gap: 8,
-                          alignItems: "center",
-                        }}
-                      >
-                        <i className="fa-solid fa-triangle-exclamation" />
-                        {order.appeal_block_reason || "This order cannot be appealed."}
-                      </div>
-                    )}
-
-                    <button
-                      type="button"
-                      onClick={() => router.push(`/dashboard/local-buy-sell/my-orders/${order.viewer_side === "seller" ? "sell-view" : "buy-view"}?trade_id=${order.id}`)}
-                      style={{ background: "transparent", border: "none", color: "#fbbf24", fontSize: 12.5, marginTop: 12, padding: 0 }}
+                    <dl>
+                      {[
+                        { label: "Amount", icon: "fa-coins", value: `${order.amount} ${order.asset}` },
+                        { label: "Price", icon: "fa-tag", value: `${order.price} ${order.fiat}` },
+                        { label: "Merchant", icon: "fa-user", value: order.merchant_name },
+                        { label: "Date", icon: "fa-calendar-days", value: order.date },
+                        { label: "Status", icon: "fa-circle-info", value: <span className="local-appeal-order-status">{order.status_text}</span> },
+                      ].map(({ label, icon, value }) => (
+                        <div key={label}>
+                          <dt><i className={`fa-solid ${icon}`} aria-hidden="true" />{label}</dt>
+                          <dd>{value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <Link
+                      href={`/dashboard/local-buy-sell/my-orders/${order.viewer_side === "seller" ? "sell-view" : "buy-view"}?trade_id=${order.id}`}
+                      className="local-appeal-order-link"
                     >
-                      View Order Details <i className="fa-solid fa-arrow-right ms-1" />
-                    </button>
+                      <i className="fa-regular fa-eye" aria-hidden="true" />
+                      View Order Details
+                      <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                    </Link>
                   </div>
                 )}
               </section>
@@ -428,7 +247,6 @@ export default function CreateAppealPage() {
               {/* Step 2: Select Appeal Type */}
               <section className="appeal-content-card bg-navy-blue p-3">
                 <h4 className="appeal-content-title" style={{ marginBottom: 2 }}>2. Select Appeal Type</h4>
-                <p className="appeal-content-subtitle">Choose the issue you are facing.</p>
 
                 <div
                   style={{
@@ -497,142 +315,84 @@ export default function CreateAppealPage() {
               {/* Step 3: Describe Your Issue */}
               <section className="appeal-content-card bg-navy-blue p-3">
                 <h4 className="appeal-content-title" style={{ marginBottom: 2 }}>3. Describe Your Issue</h4>
-                <p className="appeal-content-subtitle">Provide detailed information about your problem.</p>
-
-                {/* Optional payment-proof fields */}
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-                    gap: 14,
-                    marginTop: 14,
-                  }}
-                >
-                  <div>
-                    <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", display: "block", marginBottom: 6 }}>
-                      Amount You Sent <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
-                    </label>
-                    <input
-                      className="bg-dark"
-                      value={amountSent}
-                      onChange={(e) => setAmountSent(e.target.value)}
-                      inputMode="decimal"
-                      placeholder={order ? `e.g. ${order.amount}` : "e.g. 250.00"}
-                      style={{
-                        width: "100%",
-                        padding: "10px 12px",
-                        borderRadius: 10,
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "#fff",
-                        fontSize: 13,
-                      }}
-                    />
-                  </div>
-
-                  <div>
-                    <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", display: "block", marginBottom: 6 }}>
-                      Date &amp; Time of Payment <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
-                    </label>
-                    <input
-                      className="bg-dark"
-                      type="datetime-local"
-                      value={paymentDateTime}
-                      onChange={(e) => setPaymentDateTime(e.target.value)}
-                      style={{
-                        width: "100%",
-                        padding: "10px 12px",
-                        borderRadius: 10,
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "#fff",
-                        fontSize: 13,
-                        colorScheme: "dark",
-                      }}
-                    />
-                  </div>
-                </div>
 
                 <div style={{ marginTop: 14 }}>
-                  <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", display: "block", marginBottom: 6 }}>
-                    Upload Payment Proof <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
+                  <label htmlFor="appeal-proof" style={{ fontSize: 13, color: "rgba(255,255,255,0.6)", display: "block", marginBottom: 6 }}>
+                    <i className="fa-solid fa-file-arrow-up text-warning me-2" aria-hidden="true" />
+                    Upload Payment Proof/ Other Document <span className="text-warning">*</span>
                   </label>
                   <input
-                    className="bg-dark"
+                    className="local-appeal-proof bg-dark"
+                    id="appeal-proof"
+                    ref={addProofInput}
                     type="file"
-                    accept="image/jpeg,image/png,image/gif,image/webp,application/pdf"
-                    onChange={handleProofChange}
-                    style={{
-                      width: "100%",
-                      padding: "9px 12px",
-                      borderRadius: 10,
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "rgba(255,255,255,0.75)",
-                      fontSize: 12.5,
-                    }}
+                    multiple
+                    aria-required="true"
+                    disabled={submitting}
+                    aria-describedby="appeal-proof-formats"
+                    accept="image/jpeg,image/png,image/gif,image/webp"
+                    onChange={event => handleProofChange(event)}
                   />
-                  {proofPreviewUrl && proofFile?.type.startsWith("image/") && (
-                    <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10 }}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={proofPreviewUrl}
-                        alt="Payment proof preview"
-                        style={{ height: 64, borderRadius: 8, border: "1px solid rgba(255,255,255,0.1)", objectFit: "cover" }}
-                      />
-                      <button
-                        type="button"
-                        onClick={clearProof}
-                        style={{ background: "transparent", border: "none", color: "#ef4444", fontSize: 12 }}
-                      >
-                        <i className="fa-solid fa-xmark me-1" />
-                        Remove
-                      </button>
-                    </div>
-                  )}
-                  {proofFile && !proofFile.type.startsWith("image/") && (
-                    <div style={{ marginTop: 10, display: "flex", alignItems: "center", gap: 10, fontSize: 12.5, color: "rgba(255,255,255,0.6)" }}>
-                      <i className="fa-solid fa-file-pdf" style={{ color: "#ef4444" }} />
-                      {proofFile.name}
-                      <button
-                        type="button"
-                        onClick={clearProof}
-                        style={{ background: "transparent", border: "none", color: "#ef4444", fontSize: 12 }}
-                      >
-                        <i className="fa-solid fa-xmark me-1" />
-                        Remove
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                <div style={{ marginTop: 16 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>Subject / Short Description</label>
-                    <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{subject.length}/{SUBJECT_MAX}</span>
-                  </div>
                   <input
-                    className="bg-dark"
-                    value={subject}
-                    maxLength={SUBJECT_MAX}
-                    onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Write a short summary of your issue"
-                    style={{
-                      width: "100%",
-                      marginTop: 6,
-                      padding: "10px 12px",
-                      borderRadius: 10,
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      color: "#fff",
-                      fontSize: 13,
+                    ref={replacementInput}
+                    type="file"
+                    hidden
+                    accept="image/jpeg,image/png,image/gif,image/webp"
+                    onChange={event => {
+                      const index = replacingIndex.current;
+                      replacingIndex.current = null;
+                      if (index !== null) handleProofChange(event, index);
                     }}
                   />
+                  <small id="appeal-proof-formats" className="local-appeal-proof-hint">JPG, PNG, GIF or WebP · Up to 5 files, 5 MB total</small>
+                  {proofFiles.length > 0 && (
+                    <ul className="local-appeal-proof-list">
+                      {proofFiles.map((file, index) => {
+                        const preview = proofPreviews.get(file);
+                        return (
+                          <li key={`${index}-${file.name}`}>
+                            <button className="local-appeal-proof-reupload" type="button" disabled={submitting}
+                              aria-label={`Re-upload ${file.name}`}
+                              onClick={() => {
+                                replacingIndex.current = index;
+                                replacementInput.current?.click();
+                              }}>
+                              {preview ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={preview} alt="" />
+                              ) : (
+                                <i className="fa-solid fa-file-image text-warning" aria-hidden="true" />
+                              )}
+                              <span title={file.name}>{file.name}</span>
+                            </button>
+                            <button className="local-appeal-proof-remove" type="button" disabled={submitting} aria-label={`Remove ${file.name}`}
+                              onClick={() => setProofFiles(files => files.filter((_, position) => position !== index))}>
+                              <i className="fa-solid fa-xmark" aria-hidden="true" />
+                            </button>
+                          </li>
+                        );
+                      })}
+                      {proofFiles.length < 5 && (
+                        <li>
+                          <button type="button" className="local-appeal-proof-add" disabled={submitting}
+                            onClick={() => addProofInput.current?.click()} aria-describedby="appeal-proof-formats">
+                            <i className="fa-solid fa-plus" aria-hidden="true" />
+                            Add Proof
+                          </button>
+                        </li>
+                      )}
+                    </ul>
+                  )}
                 </div>
 
                 <div style={{ marginTop: 16 }}>
                   <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <label style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>Detailed Description</label>
+                    <label htmlFor="appeal-description" style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>Detailed Description</label>
                     <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{description.length}/{DESC_MAX}</span>
                   </div>
                   <textarea
-                    className="bg-dark"
+                    id="appeal-description"
+                    className="bg-dark local-appeal-description"
                     value={description}
                     maxLength={DESC_MAX}
                     onChange={(e) => setDescription(e.target.value)}
@@ -670,14 +430,14 @@ export default function CreateAppealPage() {
                 </button>
                 <button
                   type="button"
-                  className="bg-navy-blue"
+                  className="local-appeal-submit"
                   onClick={handleSubmit}
                   disabled={!canSubmit}
                   style={{
                     padding: "10px 20px",
                     borderRadius: 10,
-                    border: canSubmit ? "1px solid #fbbf24" : "1px solid rgba(255,255,255,0.1)",
-                    color: canSubmit ? "#fbbf24" : "rgba(255,255,255,0.65)",
+                    border: "1px solid #fbbf24",
+                    color: "#201506",
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: canSubmit ? "pointer" : "not-allowed",

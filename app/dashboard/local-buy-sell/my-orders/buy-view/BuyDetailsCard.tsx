@@ -14,6 +14,7 @@ import proofModalStyles from "./PaymentProofModal.module.css";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import Link from "next/link";
+import AppealedOrderNotice from "../AppealedOrderNotice";
 import OrderChatLink from "@/components/dashboard/p2p/OrderChatLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -37,6 +38,8 @@ export interface SellMethodField {
 export interface TradeData {
   id: number;
   order_id: string;
+  appeal?: { appealed_at?: string | null } | null;
+  appeals?: { created_at?: string | null }[] | null;
   user_price: string;
   user_price_label?: string;
   payable_amount: string;
@@ -1150,6 +1153,9 @@ export default function BuyDetailsCard({
   return (
     <div className="p2pDetailActionPage">
       {/* ── Header ──────────────────────────────────────────────────────── */}
+      {trade.status === 10 ? (
+        <AppealedOrderNotice tradeId={trade.id} orderId={orderId} side="buy" submittedAt={trade.appeal?.appealed_at} appeals={trade.appeals} note={trade.current_status?.note ?? trade.notes} />
+      ) : (
       <div className={`p2pOrderHeader ${uiStatus === "completed" ? "p2pOrderHeader--completed" : trade.status === 2 ? "p2pOrderHeader--accepted" : ""}`}>
         {uiStatus === "completed" ? (
           <div className="p2pCompletedBanner" role="status">
@@ -1256,6 +1262,7 @@ export default function BuyDetailsCard({
           </div>
         </div> */}
       </div>
+      )}
 
       {hasTopActions && <div className="p2pMobileTopActions">{renderTopActions()}</div>}
 
@@ -1363,7 +1370,7 @@ export default function BuyDetailsCard({
       {/* ══════════════════════════════════════════════════════════════════
           REJECTED / CANCELLED  (status 3, 4, 7, 8, 10)
       ══════════════════════════════════════════════════════════════════ */}
-      {uiStatus === "rejected" && (
+      {uiStatus === "rejected" && trade.status !== 10 && (
         <div className="p2pStepWrap">
           <div className="p2pCard p-3 text-center">
             <i className="fa-solid fa-circle-xmark text-danger fs-1 mb-3 d-block" />
@@ -1379,6 +1386,12 @@ export default function BuyDetailsCard({
             </Link>
           </div>
         </div>
+      )}
+
+      {trade.status === 10 && (
+        <Link href={backToP2PHref} className="p2pPrimaryBtn d-inline-block mt-3">
+          Back to Marketplace
+        </Link>
       )}
 
       {hasTopActions && <div className="p2pDesktopBottomActions">{renderTopActions()}</div>}

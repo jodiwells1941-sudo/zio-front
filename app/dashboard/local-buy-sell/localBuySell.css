@@ -1341,6 +1341,9 @@
 .lbs-history-table tbody th { font-variant-numeric: tabular-nums; }
 .lbs-history-table .lbs-history-money { text-align: end; font-variant-numeric: tabular-nums; }
 .lbs-history-table .lbs-history-money strong { color: #fbbf24; }
+.lbs-history-table .lbs-history-money > :is(.lbs-history-fee, .lbs-history-bonus) { font-size: 11px; }
+.lbs-history-fee { color: #fb7185; }
+.lbs-history-bonus { color: #86efac; }
 .lbs-history-table tbody tr:last-child > * { border-bottom: 0; }
 .lbs-history-table tbody tr:hover { background: #ffffff06; }
 .lbs-history-status {
@@ -1349,12 +1352,11 @@
   gap: 5px;
   padding: 4px 8px;
   border-radius: 999px;
-  background: #ffffff10;
-  color: #c1cad8;
+  background: #fbbf2419;
+  color: #fbbf24;
   font-size: 11px;
   font-weight: 700;
 }
-.lbs-history-status[data-active="true"] { background: #34d39919; color: #86efac; }
 .lbs-history-status::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
 @media (max-width: 480px) {
   .lbs .lbs-activity-tabs { justify-self: stretch; }

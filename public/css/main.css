@@ -30475,3 +30475,210 @@ span {
 .merchant-route-shell .merchant-order-status--rejected { color: #ff9299; border-color: rgba(255,107,120,.35); background: rgba(255,107,120,.10); }
 .merchant-route-shell .merchant-order-mobile-card { padding: 16px; border: 1px solid rgba(251,191,36,.22); border-radius: 11px; color: #eee4d3; background: #20242b; }
 @media (max-width: 767px) { .merchant-route-shell .merchant-orders-page .trades-section { padding: 12px; } .merchant-route-shell .merchant-orders-heading p { line-height: 1.45; } .merchant-route-shell .merchant-orders-overview { align-items: flex-start; } .merchant-route-shell .merchant-orders-overview small { line-height: 1.4; } }
+
+.appeal-create-page .local-appeal-label {
+  display: block;
+  margin: 14px 0 6px;
+  color: rgba(255, 255, 255, .65);
+  font-size: 13px;
+}
+.appeal-create-page .local-appeal-order-select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 10px;
+  color: #fff;
+  color-scheme: dark;
+  font-size: 13px;
+}
+.appeal-create-page .local-appeal-description::placeholder { color: #8b93a2; opacity: 1; }
+.appeal-create-page .local-appeal-submit { background: #fbbf24; }
+.appeal-create-page .local-appeal-submit:hover:not(:disabled) { background: #fcd34d; }
+.appeal-create-page .local-appeal-submit:disabled { opacity: .55; }
+
+.appeal-create-page .local-appeal-proof {
+  width: 100%;
+  padding: 7px;
+  border: 1px dashed #fbbf2455;
+  border-radius: 10px;
+  color: #d4dbe6;
+  color-scheme: dark;
+  font-size: 12px;
+}
+.appeal-create-page .local-appeal-proof::file-selector-button {
+  margin-inline-end: 10px;
+  padding: 7px 10px;
+  border: 1px solid #fbbf2450;
+  border-radius: 6px;
+  background: #fbbf241a;
+  color: #ffd86d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.appeal-create-page .local-appeal-proof:hover::file-selector-button { background: #fbbf2429; }
+.appeal-create-page .local-appeal-proof:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.appeal-create-page .local-appeal-proof-hint { display: block; margin-top: 5px; color: #a2adbf; font-size: 11px; }
+
+.appeal-create-page .local-appeal-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  padding: 15px 18px;
+  border: 1px solid #fbbf2438;
+  border-radius: 12px;
+  background-image: linear-gradient(105deg, #fbbf2410, transparent 55%);
+}
+
+.appeal-create-page .local-appeal-header-main {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.appeal-create-page .local-appeal-header-icon {
+  display: grid;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid #fbbf2455;
+  border-radius: 10px;
+  background: #fbbf2417;
+  color: #fbbf24;
+  font-size: 17px;
+}
+
+.appeal-create-page .local-appeal-header h1 {
+  margin: 0 0 4px;
+  padding: 0;
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: clamp(19px, 3vw, 25px);
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.appeal-create-page .local-appeal-header p {
+  margin: 0;
+  padding: 0;
+  color: #adb9cb;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.appeal-create-page .local-appeal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid #fbbf2438;
+  border-radius: 8px;
+  color: #ffe093;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.appeal-create-page .local-appeal-back:hover { background: #fbbf2417; color: #fff0be; }
+.appeal-create-page .local-appeal-back:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
+
+@media (max-width: 480px) {
+  .appeal-create-page .local-appeal-header { padding: 12px; gap: 10px; }
+  .appeal-create-page .local-appeal-header-icon { width: 36px; height: 36px; }
+}
+
+.appeal-create-page .local-appeal-proof-list {
+  display: flex;
+  gap: 9px;
+  margin: 4px 0 0;
+  padding: 9px 6px 6px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.appeal-create-page .local-appeal-proof-list li { position: relative; flex: 0 0 82px; }
+
+.appeal-create-page .local-appeal-proof-list :is(.local-appeal-proof-reupload, .local-appeal-proof-add) {
+  display: grid;
+  width: 100%;
+  height: 76px;
+  padding: 4px;
+  border-radius: 10px;
+  font-size: 10px;
+}
+.appeal-create-page .local-appeal-proof-list .local-appeal-proof-reupload {
+  grid-template-rows: 44px 1fr;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #ffffff24;
+  background: #ffffff08;
+  color: #bfc6d2;
+  text-align: left;
+}
+.appeal-create-page .local-appeal-proof-reupload img { width: 100%; height: 44px; border-radius: 6px; object-fit: cover; }
+.appeal-create-page .local-appeal-proof-reupload span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.appeal-create-page .local-appeal-proof-reupload:hover:not(:disabled) { border-color: #fbbf24; }
+.appeal-create-page .local-appeal-proof-list .local-appeal-proof-remove {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #e75565;
+  color: #fff;
+  font-size: 10px;
+}
+.appeal-create-page .local-appeal-proof-list .local-appeal-proof-add {
+  align-content: center;
+  justify-items: center;
+  gap: 6px;
+  border: 1px dashed #fbbf2490;
+  background: #fbbf240b;
+  color: #fbbf24;
+  font-weight: 700;
+}
+.appeal-create-page .local-appeal-proof-add i { font-size: 16px; }
+.appeal-create-page .local-appeal-proof-add:hover:not(:disabled) { background: #fbbf2418; }
+.appeal-create-page .local-appeal-proof-list button:focus-visible { outline: 2px solid #fbbf24; outline-offset: -2px; }
+
+.appeal-create-page .local-appeal-select-wrap { position: relative; }
+.appeal-create-page .local-appeal-order-select { appearance: none; padding-inline-end: 38px; }
+.appeal-create-page .local-appeal-select-wrap > i {
+  position: absolute;
+  inset-inline-end: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #b9c4d4;
+  font-size: 11px;
+  pointer-events: none;
+}
+.appeal-create-page .local-appeal-order-details {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid #ffffff1a;
+  border-radius: 11px;
+}
+.appeal-create-page .local-appeal-order-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: #f8fafc; font-size: 13px; }
+.appeal-create-page .local-appeal-order-heading > i { color: #fbbf24; }
+.appeal-create-page .local-appeal-order-side,
+.appeal-create-page .local-appeal-order-status { padding: 3px 8px; border-radius: 99px; background: #60a5fa20; color: #a5ceff; font-size: 11px; }
+.appeal-create-page .local-appeal-order-side[data-side="Buy"] { background: #fbbf2420; color: #fbbf24; }
+.appeal-create-page .local-appeal-order-side[data-side="Sell"] { background: #fb718520; color: #fb7185; }
+.appeal-create-page .local-appeal-order-details dl { margin: 10px 0; padding: 0; }
+.appeal-create-page .local-appeal-order-details dl > div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid #ffffff12; }
+.appeal-create-page .local-appeal-order-details :is(dt, dd) { margin: 0; padding: 0; font-size: 12px; line-height: 1.4; }
+.appeal-create-page .local-appeal-order-details dt { display: inline-flex; align-items: center; gap: 7px; color: #aeb9ca; font-weight: 500; }
+.appeal-create-page .local-appeal-order-details dt i { width: 14px; color: #fbbf24; text-align: center; }
+.appeal-create-page .local-appeal-order-details dd { color: #f1f5f9; font-weight: 700; text-align: end; overflow-wrap: anywhere; }
+.appeal-create-page .local-appeal-order-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #fbbf2440; border-radius: 7px; color: #fbbf24; font-size: 12px; }
+.appeal-create-page .local-appeal-order-link:hover { background: #fbbf2417; color: #ffe093; }
+.appeal-create-page :is(.local-appeal-order-select, .local-appeal-order-link):focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }

@@ -59,11 +59,32 @@
 .local-orders-page .btn-reset:hover { border-color: #fbbf24; }
 
 .local-orders-table-wrap { overflow-x: auto; border: 1px solid var(--lo-line); border-radius: 11px; background: var(--lo-card); }
-.local-orders-page .trades-table { min-width: 1100px; }
-.local-orders-page .trades-table thead { background: var(--lo-field); }
-.local-orders-page .trades-table th { padding: 12px; border-bottom: 1px solid var(--lo-line); color: var(--lo-muted); font-size: 11px; }
-.local-orders-page .trades-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #f8fafc; font-size: 12px; }
-.local-orders-page .trades-table tbody tr:hover { background: rgba(251, 191, 36, .045); }
+.local-orders-page .trades-table { min-width: 1100px; background-color: #191d24; }
+.local-orders-page .trades-table thead { background: linear-gradient(110deg, #fbbf240c, transparent 60%), var(--lo-field); }
+.local-orders-page .trades-table th { padding: 9px 10px; border-bottom: 1px solid #fbbf242d; color: #c3cbd8; font-size: 11px; }
+.local-orders-page .trades-table td { padding: 8px 10px; border-bottom: 1px solid rgba(255, 255, 255, .065); color: #f8fafc; font-size: 12px; line-height: 1.25; }
+.local-orders-page .local-order-table-row { --order-row-rgb: 251, 191, 36; }
+.local-orders-page .local-order-table-row[data-side="sell"] { --order-row-rgb: 251, 113, 133; }
+.local-orders-page .local-order-table-row > td:first-child { box-shadow: inset 2px 0 rgba(var(--order-row-rgb), .58); }
+.local-orders-page .trades-table .trade-type-date > span { font-size: 13px; font-weight: 750; }
+.local-orders-page .trades-table .trade-money-cell { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.local-orders-page .trades-table tbody .local-order-table-row:nth-child(even) { background: #ffffff05; }
+.local-orders-page .trades-table :is(.trade-date, .trade-crypto-sub) { margin-top: 2px; line-height: 1.15; }
+.local-orders-page .trades-table .local-order-status { padding-block: 3px; }
+.local-orders-page .trades-table .trade-order-cell .trade-link { font-size: 12px; }
+.local-orders-page .trades-table .local-order-ad-reference {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 10px;
+}
+.local-orders-page .trades-table .local-order-next-step { padding: 3px 6px; }
+.local-orders-page .trades-table .local-order-next-step-icon { width: 20px; height: 20px; }
+.local-orders-page .trades-table tbody .local-order-table-row:hover { background: rgba(var(--order-row-rgb), .065); }
+.local-orders-page .local-order-adjustment { font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.local-orders-page .local-order-empty-label { color: #cbd5e1; }
+.local-orders-page .local-order-bonus { color: #86efac; }
+.local-orders-page .local-order-fee { color: #fb7185; }
 .local-orders-page .trade-date { display: inline-block; margin-top: 4px; color: var(--lo-muted); font-size: 11px; white-space: nowrap; }
 .local-orders-page .local-order-status { display: inline-flex; align-items: center; max-width: 100%; padding: 5px 9px; border: 1px solid rgba(var(--status-rgb), .3); border-radius: 999px; background: rgba(var(--status-rgb), .13); color: var(--status-color); font-size: 11px; font-weight: 750; line-height: 1.25; white-space: nowrap; }
 .local-orders-page .local-order-status-stack { display: flex; align-items: flex-start; flex-direction: column; gap: 5px; }
@@ -119,8 +140,8 @@
 }
 .local-orders-page .trade-copy-icon { padding: 3px; border: 0; background: transparent; color: var(--lo-muted); }
 .local-orders-page .trade-copy-icon:hover { color: #fbbf24; }
-.local-orders-page .trades-table .btn,
 .local-orders-page .local-order-card .btn { min-height: 30px; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; }
+.local-orders-page .trades-table .btn { min-height: 24px; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; line-height: 1.15; }
 .local-orders-page .btn-info,
 .local-orders-page .btn-primary { border: 1px solid rgba(251, 191, 36, .45); background: rgba(251, 191, 36, .13); color: #fbbf24; }
 .local-orders-page .btn-info:hover,

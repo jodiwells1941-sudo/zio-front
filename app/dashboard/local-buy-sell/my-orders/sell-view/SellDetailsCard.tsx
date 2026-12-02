@@ -12,6 +12,7 @@ import { PaymentReceivedModel } from "./PaymentReceivedModel";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import Link from "next/link";
+import AppealedOrderNotice from "../AppealedOrderNotice";
 import OrderChatLink from "@/components/dashboard/p2p/OrderChatLink";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -23,6 +24,8 @@ import Swal from "sweetalert2";
 interface TradeData {
   id: number;
   order_id: string;
+  appeal?: { appealed_at?: string | null } | null;
+  appeals?: { created_at?: string | null }[] | null;
   type: string;
   status: number;
   is_client: boolean;
@@ -485,6 +488,9 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
   const showCompletedHeader = confirmPayment || trade.status === 6 || trade.status === 9;
   return (
     <div className="p2pDetailActionPage">
+      {trade.status === 10 ? (
+        <AppealedOrderNotice tradeId={trade.id} orderId={orderId} side="sell" submittedAt={trade.appeal?.appealed_at} appeals={trade.appeals} note={trade.current_status?.note ?? trade.notes} />
+      ) : (
       <div className={`p2pOrderHeader p2pOrderHeader--sell ${showCompletedHeader ? "p2pOrderHeader--completed" : trade.status === 2 ? "p2pOrderHeader--accepted" : ""}`}>
 
         {showCompletedHeader ? (
@@ -528,13 +534,6 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
             Your Sell Request Is Accepted
           </div>
         )}
-        {trade.status === 10 && (
-          <div className="toast-body p-2 rounded-2 text-white toast-bg-warning d-flex align-items-center">
-            <i className="fa-solid fa-scale-balanced me-2" />
-            {trade.current_status?.status_text ?? "Appealed"} — awaiting admin review
-          </div>
-        )}
-
         {/* Title */}
         <div className="p2pStatusActionRow">
           <div className="p2pStatusActionTitle">
@@ -551,8 +550,6 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
             <h2 className="p2pTitle">
               {isPendingReview ? (
                 <>Review trade request</>
-              ) : trade.status === 10 ? (
-                <>{trade.current_status?.status_text ?? "Appealed"}</>
               ) : isBuyerDispatched ? (
                 <>Buyer has paid — verify &amp; release amount <i className="fa-regular fa-circle-question text-xs" /> <span className="p2pTimer">{pad(mm)}:{pad(ss)}</span></>
               ) : (
@@ -587,6 +584,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
           </div>
         </div> */}
       </div>
+      )}
 
       {hasTopActions && <div className="p2pMobileTopActions">{renderTopActions()}</div>}
 
@@ -689,17 +687,9 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
       )}
 
       {!confirmPayment && trade.status === 10 && (
-        <div className="p2pStepWrap mt-3">
-          <div className="p2pCard p-3">
-            <div className="p2pStepTitle">Order in admin review</div>
-            {(trade.current_status?.note ?? trade.notes) && (
-              <p className="p2pMuted p2pSmall mt-2 mb-0">{trade.current_status?.note ?? trade.notes}</p>
-            )}
-            <Link href={backToP2PHref} className="p2pPrimaryBtn d-inline-block mt-3">
-              Back to Marketplace
-            </Link>
-          </div>
-        </div>
+        <Link href={backToP2PHref} className="p2pPrimaryBtn d-inline-block mt-3">
+          Back to Marketplace
+        </Link>
       )}
 
       {/* ── COMPLETED ── */}

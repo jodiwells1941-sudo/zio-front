@@ -796,15 +796,123 @@
 .p2pChatNotice{
   display:flex;
   align-items:center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 6px 10px;
   background: rgba(255,255,255,.03);
   border-bottom: 1px solid rgba(255,255,255,.06);
   color: rgba(255,255,255,.72);
   font-size: 12px;
 }
-.p2pNoticeClose{
-  color: rgba(255,255,255,.8);
+.p2pNoticeIcon { flex: none; color: #fbbf24; }
+.p2pNoticePreview {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.p2pNoticeMore,
+.p2pNoticeClose {
+  flex: none;
+  min-height: 28px;
+  padding: 0 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.p2pNoticeMore { color: #fbbf24; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.p2pNoticeClose { width: 28px; color: #cbd5e1; }
+.p2pNoticeMore:hover,
+.p2pNoticeClose:hover { background: #ffffff12; }
+.p2pNoticeMore:focus-visible,
+.p2pNoticeClose:focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+.p2pNoticeDialog {
+  --notice-accent: #fbbf24;
+  width: min(520px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid #767d8b;
+  border-radius: 14px;
+  background: #171b24;
+  color: #f1f5f9;
+  box-shadow: 0 24px 60px #0009;
+}
+.p2pNoticeDialog::backdrop { background: #080b14bf; backdrop-filter: blur(4px); }
+.p2pNoticeDialogHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 42px 8px 12px;
+  background: #242936;
+}
+.p2pNoticeDialogHeader > div { padding-inline-start: 10px; border-inline-start: 1px solid #ffffff30; }
+.p2pNoticeDialogHeader .p2pNoticeClose {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ffffff30;
+  border-radius: 9px;
+}
+.p2pNoticeDialogIcon { flex: none; color: var(--notice-accent); font-size: clamp(20px, 5vw, 30px); }
+.p2pNoticeDialogHeader h2 { margin: 0; padding: 0; font-size: clamp(17px, 4vw, 21px); line-height: 1.2; font-weight: 800; }
+.p2pNoticeDialogHeader p { margin: 2px 0 0; padding: 0; color: #c1c9d7; font-size: 11px; line-height: 1.35; }
+.p2pNoticeDialogContent { display: grid; gap: 7px; padding: 10px 12px 12px; }
+.p2pNoticeRule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid #ffffff29;
+  border-radius: 12px;
+  background: #ffffff04;
+}
+.p2pNoticeRuleWarning { border-color: #fbbf2440; background: linear-gradient(#fbbf241a, #fbbf2409); }
+.p2pNoticeRuleIcon {
+  display: grid;
+  flex: none;
+  width: clamp(28px, 8vw, 38px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(#ffffff17, #ffffff06);
+  color: var(--notice-accent);
+  font-size: clamp(15px, 4vw, 21px);
+}
+.p2pNoticeRuleCopy { min-width: 0; padding-inline-start: 10px; border-inline-start: 1px solid #ffffff26; }
+.p2pNoticeRuleCopy h3 { margin: 0 0 4px; padding: 0; font-size: 14px; line-height: 1.2; font-weight: 800; }
+.p2pNoticeRuleCopy h3 span { color: var(--notice-accent); }
+.p2pNoticeRuleCopy p { margin: 0; padding: 0; color: #e2e8f0; font-size: 12px; line-height: 1.4; }
+.p2pNoticeDialogContent .p2pNoticeProofReminder { margin: 0; padding: 2px 0; line-height: 1.3; color: #b6c0d0; font-size: 10px; text-align: center; }
+.p2pNoticeDialog .p2pNoticeAcknowledge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  justify-self: center;
+  width: min(100%, 200px);
+  text-align: center;
+  min-height: 36px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1px solid #ffe39a;
+  border-radius: 12px;
+  background: linear-gradient(#ffe08f, #f2ad26);
+  color: #211705;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.p2pNoticeAcknowledge:hover { filter: brightness(1.08); }
+.p2pNoticeAcknowledge:focus-visible { outline: 2px solid var(--notice-accent); outline-offset: 3px; }
+@media (max-width: 420px) {
+  .p2pNoticeDialogContent { padding-inline: 8px; }
+  .p2pNoticeRule { gap: 8px; padding-inline: 8px; }
+  .p2pNoticeRuleCopy { padding-inline-start: 8px; }
 }
 .p2pFetchBar{
   width: 100%;

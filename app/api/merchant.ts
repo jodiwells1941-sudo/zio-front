@@ -219,3 +219,20 @@ export const createMerchantAppeal = async (payload: CreateAppealPayload) => {
   });
   return response?.data;
 };
+
+export const getLocalAppealOrders = async (signal?: AbortSignal): Promise<{ data: AppealOrderLookup[] }> => {
+  const response = await apiClient.get('/user/merchant/local-appeal-orders', { signal });
+  return response.data;
+};
+
+export const createLocalAppeal = async (payload: Pick<CreateAppealPayload, 'order_id' | 'type' | 'description'> & { proofs: File[] }) => {
+  const form = new FormData();
+  form.append('order_id', payload.order_id);
+  form.append('type', payload.type);
+  form.append('description', payload.description);
+  for (const file of payload.proofs) form.append('proofs[]', file);
+  const response = await apiClient.post('/user/merchant/local-appeal-create', form, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+  return response.data;
+};
