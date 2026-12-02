@@ -5,12 +5,14 @@ import { useCallback, useEffect, useState } from "react";
 import { getLocalOrderHistory } from "@/app/api/trade";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
+import { maskOrderId } from "./my-orders/orderListUi";
 import "./localHistory.css";
+import "./localBuySell.css";
 
 type Side = "buy" | "sell";
 type Row = {
   id: number; order_id: string; side: Side; order_side: Side; status: string;
-  counterparty: string | null; asset: string | null; fiat: string | null;
+  asset: string | null; fiat: string | null;
   asset_amount: string | number; fiat_amount: string | number; unit_price: string | number;
   bonus_amount: string | number | null; charge_amount: string | number | null;
   asset_total: number; payment_method: string | null;
@@ -28,9 +30,15 @@ type HistoryPayload = {
   total: number; settled: Summary[];
 };
 
+const moneyFormatOptions = {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+  roundingMode: "trunc",
+} as const;
+const moneyFormat = new Intl.NumberFormat(undefined, moneyFormatOptions);
 const money = (value: number | string | null | undefined, currency?: string | null) => {
   const amount = Number(value ?? 0);
-  return `${Number.isFinite(amount) ? amount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 8 }) : "0.00"} ${currency || ""}`.trim();
+  return `${moneyFormat.format(Number.isFinite(amount) ? amount : 0)} ${currency || ""}`.trim();
 };
 const dateTime = (value: string | null) => value ? new Date(value).toLocaleString() : "—";
 const statusLabel = (value: string) => ({ payment_sent: "Payment sent", payment_received: "Payment confirmed" }[value] || value.replaceAll("_", " "));
@@ -92,7 +100,6 @@ export default function LocalHistory() {
 
     <nav className="local-history-tabs" aria-label="History pages">
       <Link className="active" href="/dashboard/local-buy-sell/history">Buy &amp; Sell History</Link>
-      <Link href="/dashboard/local-buy-sell/payment-history">Payment History</Link>
     </nav>
 
     <form className="local-history-filters" onSubmit={applyFilters}>
@@ -119,27 +126,69 @@ export default function LocalHistory() {
       </div>)}
     </section>
 
-    <section className="local-history-list" aria-label={title}>
-      <div className="local-history-list-title"><strong>{title}</strong><span>{loading ? "Loading…" : `${payload?.records?.total ?? 0} records`}</span></div>
-      {!loading && rows.length === 0 && <div className="local-history-empty">No orders match these filters.</div>}
-      <div className="local-history-grid">
-        {rows.map(row => {
-          const asset = row.asset || "asset";
-          const fiat = row.fiat || "fiat";
-          const path = `/dashboard/local-buy-sell/my-orders/${row.order_side === "buy" ? "buy-view" : "sell-view"}/?trade_id=${row.id}`;
-          return <article className="local-history-row" key={row.id}>
-            <div className="local-history-row-top"><span className={`local-history-side ${row.side}`}>{row.side === "buy" ? "Buy" : "Sell"}</span><Link href={path}>{row.order_id} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link><span className={`local-history-status ${row.status}`}>{statusLabel(row.status)}</span></div>
-            <div className="local-history-row-body">
-              <div><small>Order created</small><strong>{dateTime(row.created_at)}</strong></div>
-              <div><small>Counterparty</small><strong>{row.counterparty || "—"}</strong></div>
-              <div><small>{row.side === "buy" ? "Asset received on completion" : "Asset paid on completion"}</small><strong className={row.side === "buy" ? "local-history-yellow" : "local-history-red"}>{money(row.asset_total, asset)}</strong><em>{row.side === "buy" ? `Base ${money(row.asset_amount, asset)} + bonus ${money(row.bonus_amount, asset)}` : `Base ${money(row.asset_amount, asset)} + fee ${money(row.charge_amount, asset)}`}</em></div>
-              <div><small>{row.side === "buy" ? "Fiat payable" : "Fiat receivable"}</small><strong>{money(row.fiat_amount, fiat)}</strong><em>Rate {money(row.unit_price, fiat)} / {asset}</em></div>
-            </div>
-          </article>;
-        })}
-      </div>
+    <section className="lbs-card lbs-history-card local-history-orders" aria-label={title} aria-busy={loading}>
+      <header className="lbs-card-head">
+        <span className="lbs-card-icon" aria-hidden="true"><i className="fa-solid fa-clock-rotate-left" /></span>
+        <h2 className="lbs-card-title">{title}</h2>
+        <span className="local-history-record-count ms-auto" role="status">{loading ? "Loading…" : `${payload?.records?.total ?? 0} records`}</span>
+      </header>
+      {rows.length === 0 ? (
+        <div className="lbs-card-empty">{loading ? "Loading orders…" : error ? "Could not load orders." : "No orders match these filters."}</div>
+      ) : (
+        <div className="lbs-card-scroll">
+          <table className="lbs-history-table" aria-label={title}>
+            <thead>
+              <tr>
+                <th scope="col">Order ID</th>
+                <th scope="col">Type</th>
+                <th scope="col" className="lbs-history-money">Amount</th>
+                <th scope="col" className="lbs-history-money">Price / Asset</th>
+                <th scope="col" className="lbs-history-money">Asset Amount</th>
+                <th scope="col" className="lbs-history-money">Fee / Bonus</th>
+                <th scope="col" className="lbs-history-money">Total Asset</th>
+                <th scope="col">Method</th>
+                <th scope="col">Status</th>
+                <th scope="col">Order Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(row => {
+                const isBuy = row.side === "buy";
+                const asset = row.asset === "USDT" ? "USD" : row.asset;
+                const path = `/dashboard/local-buy-sell/my-orders/${row.order_side === "buy" ? "buy-view" : "sell-view"}/?trade_id=${row.id}`;
+                return (
+                  <tr key={row.id}>
+                    <th scope="row"><Link className="local-history-order-link" href={path}>{maskOrderId(row.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link></th>
+                    <td><span className={`lbs-type-badge lbs-type-badge--${row.side}`}>{isBuy ? "Buy" : "Sell"}</span></td>
+                    <td className="lbs-history-money">{money(row.fiat_amount, row.fiat)}</td>
+                    <td className="lbs-history-money">{money(row.unit_price, row.fiat)}</td>
+                    <td className="lbs-history-money">{money(row.asset_amount, asset)}</td>
+                    <td className="lbs-history-money">
+                      <span className={isBuy ? "lbs-history-bonus" : "lbs-history-fee"}>
+                        <span className="visually-hidden">{isBuy ? "Bonus " : "Fee "}</span>
+                        {isBuy ? "+" : "−"}{money(Math.abs(Number(isBuy ? row.bonus_amount : row.charge_amount)), asset)}
+                      </span>
+                    </td>
+                    <td className="lbs-history-money"><strong title={isBuy ? "Asset received on completion" : "Asset paid on completion"}>{money(row.asset_total, asset)}</strong></td>
+                    <td>{row.payment_method || "—"}</td>
+                    <td><span className={`lbs-history-status local-history-order-status ${row.status}`}>{statusLabel(row.status)}</span></td>
+                    <td>{row.created_at ? <time dateTime={row.created_at}>{dateTime(row.created_at)}</time> : "—"}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {pageCount > 1 && (
+        <nav className="lbs-recent-pagination" aria-label="Order history pages">
+          <span>Page {page} of {pageCount}</span>
+          <div className="lbs-recent-pages">
+            <button type="button" disabled={page <= 1 || loading} onClick={() => { setPage(p => p - 1); setLoading(true); }} aria-label="Previous page"><i className="fa-solid fa-chevron-left" aria-hidden="true" /></button>
+            <button type="button" disabled={page >= pageCount || loading} onClick={() => { setPage(p => p + 1); setLoading(true); }} aria-label="Next page"><i className="fa-solid fa-chevron-right" aria-hidden="true" /></button>
+          </div>
+        </nav>
+      )}
     </section>
-
-    {pageCount > 1 && <div className="local-history-pagination"><button type="button" disabled={page <= 1} onClick={() => { setPage(p => p - 1); setLoading(true); }}>Previous</button><span>Page {page} of {pageCount}</span><button type="button" disabled={page >= pageCount} onClick={() => { setPage(p => p + 1); setLoading(true); }}>Next</button></div>}
   </main>;
 }

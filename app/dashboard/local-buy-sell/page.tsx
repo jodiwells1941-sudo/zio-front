@@ -1,4 +1,5 @@
 'use client';
+import RiskNoticeDialog from "@/components/dashboard/p2p/RiskNoticeDialog";
 import closeStyles from "@/components/dashboard/LocalDialogClose.module.css";
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import countryList from 'react-select-country-list';
@@ -317,7 +318,7 @@ function Panel({
             )}
             <span className="lbs-panel-benefit lbs-panel-benefit--gold"><i className="fa-solid fa-bolt" aria-hidden="true" />Instant</span>
             <span className="lbs-panel-benefit lbs-panel-benefit--blue"><i className="fa-solid fa-shield-halved" aria-hidden="true" />Verified</span>
-            <span className="lbs-panel-benefit lbs-panel-benefit--green fs-6 py-2 d-none d-md-block"><i className="fa-solid fa-users fs-6" aria-hidden="true" /><span className='text-warning'>{b.total}</span> Offers</span>
+            <span className="lbs-panel-benefit lbs-panel-benefit--blue"><i className="fa-solid fa-users" aria-hidden="true" /><span className='text-warning fs-10 mt-1'>{b.total}</span> Offers</span>
           </div>
         </div>
         <div className="lbs-panel-art" aria-hidden="true">
@@ -485,6 +486,7 @@ export default function Page() {
   const [createRates, setCreateRates] = useState<{ buy: number | null; sell: number | null }>({ buy: null, sell: null });
   const [currencyPromptOpen, setCurrencyPromptOpen] = useState(false);
   const [currencyPromptSelection, setCurrencyPromptSelection] = useState('');
+  const riskNoticeDialog = useRef<HTMLDialogElement>(null);
   const [filterMethods, setFilterMethods] = useState<string[]>([]);
   const [amt, setAmt] = useState({ min: '', max: '' });
   const [sortBy, setSortBy] = useState<OfferView>('all');
@@ -919,6 +921,7 @@ export default function Page() {
     }
     handleChange(currencyPromptSelection);
     setCurrencyPromptOpen(false);
+    riskNoticeDialog.current?.showModal();
   };
 
   const handleSearch = () => {
@@ -965,6 +968,7 @@ export default function Page() {
   /* ───────────────── Render ───────────────── */
   return (
     <main className="lbs bg-navy-blue rounded">
+      <RiskNoticeDialog noticeDialog={riskNoticeDialog} />
       {currencyPromptOpen && (
         <div className="lbs-currency-prompt-overlay">
           <section

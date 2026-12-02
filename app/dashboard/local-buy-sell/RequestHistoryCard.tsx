@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { getMyLocalAds, type P2pAdsData } from '@/app/api/p2padsapi';
 
-const fiatFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const usdFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
+const moneyFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 type HistoryAd = P2pAdsData & {
   advertised_fiat_amount: number;
@@ -88,8 +87,7 @@ export default function RequestHistoryCard() {
                 <th scope="col" className="lbs-history-money">Amount</th>
                 <th scope="col" className="lbs-history-money">Price / USD</th>
                 <th scope="col" className="lbs-history-money">USD Amount</th>
-                <th scope="col" className="lbs-history-money">Fee</th>
-                <th scope="col" className="lbs-history-money">Bonus</th>
+                <th scope="col" className="lbs-history-money">Fee / Bonus</th>
                 <th scope="col" className="lbs-history-money">Total USD</th>
                 <th scope="col">Payment Method</th>
                 <th scope="col">Time Limit</th>
@@ -102,17 +100,22 @@ export default function RequestHistoryCard() {
                   <th scope="row">#{ad.id}</th>
                   <td><span className={`lbs-type-badge lbs-type-badge--${ad.type}`}>{ad.type === 'buy' ? 'Buy' : 'Sell'}</span></td>
                   <td>{ad.with_fiat}</td>
-                  <td className="lbs-history-money">{fiatFormat.format(ad.advertised_fiat_amount)} {ad.with_fiat}</td>
-                  <td className="lbs-history-money">{fiatFormat.format(ad.fixed_price)} {ad.with_fiat}</td>
-                  <td className="lbs-history-money">{usdFormat.format(ad.total_amount)} USD</td>
-                  <td className="lbs-history-money">{usdFormat.format(ad.history_fee_amount)} USD</td>
-                  <td className="lbs-history-money" title={ad.type === 'buy' ? 'Buy bonuses are credited when an order settles' : undefined}>
-                    {usdFormat.format(ad.history_bonus_amount)} USD
+                  <td className="lbs-history-money">{moneyFormat.format(ad.advertised_fiat_amount)} {ad.with_fiat}</td>
+                  <td className="lbs-history-money">{moneyFormat.format(ad.fixed_price)} {ad.with_fiat}</td>
+                  <td className="lbs-history-money">{moneyFormat.format(ad.total_amount)} USD</td>
+                  <td className="lbs-history-money">
+                    {ad.type === 'buy' ? (
+                      <span className="lbs-history-bonus" title="Estimated from current bonus tiers. Bonus is credited when an order settles.">
+                        <span className="visually-hidden">Bonus </span>+{moneyFormat.format(Math.abs(ad.history_bonus_amount))} USD
+                      </span>
+                    ) : (
+                      <span className="lbs-history-fee"><span className="visually-hidden">Fee </span>−{moneyFormat.format(Math.abs(ad.history_fee_amount))} USD</span>
+                    )}
                   </td>
-                  <td className="lbs-history-money"><strong>{usdFormat.format(ad.history_total_usd)} USD</strong></td>
+                  <td className="lbs-history-money"><strong>{moneyFormat.format(ad.history_total_usd)} USD</strong></td>
                   <td>{ad.payment_method?.sell_method?.name ?? '—'}</td>
                   <td>{ad.payment_time_limit ? `${ad.payment_time_limit} min` : '—'}</td>
-                  <td><span className="lbs-history-status" data-active={ad.status}>{ad.status ? 'Active' : 'Inactive'}</span></td>
+                  <td><span className="lbs-history-status">Pending</span></td>
                 </tr>
               ))}
             </tbody>

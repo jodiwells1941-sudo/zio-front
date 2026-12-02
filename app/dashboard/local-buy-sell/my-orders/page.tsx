@@ -39,6 +39,9 @@ interface Trade {
   price_label?: string | null;
   cryptoAmount: string;
   cryptoValue: string;
+  bonus_amount?: number | string | null;
+  charge_amount?: number | string | null;
+  ad_fee_amount?: number | string | null;
   counterparty: string;
   unread_messages_count?: number;
   pending_time_limit?: string | null;
@@ -47,6 +50,25 @@ interface Trade {
   status_text: string;
   ad_status?: boolean;
   isCustomer: boolean;
+}
+
+const adjustmentFormat = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function OrderAdjustment({ trade }: { trade: Trade }) {
+  if (trade.record_kind === 'ad') return <span className="text-white-50">—</span>;
+
+  const isBuy = trade.type === 'Buy';
+  const isPrepaidFee = trade.order_side === 'buy' && trade.isCustomer;
+  const amount = Number((isBuy ? trade.bonus_amount : isPrepaidFee ? trade.ad_fee_amount : trade.charge_amount) ?? 0);
+  const asset = trade.asset?.toUpperCase();
+  const currency = !asset || asset === 'USDT' ? 'USD' : asset;
+
+  return (
+    <span className={`local-order-adjustment ${isBuy ? 'local-order-bonus' : 'local-order-fee'}`}>
+      <span className="visually-hidden">{isBuy ? 'Bonus ' : 'Fee '}</span>
+      {isBuy ? '+' : '−'}{adjustmentFormat.format(Math.abs(amount))} {currency}
+    </span>
+  );
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -533,6 +555,7 @@ export default function Page() {
                   <th>Ad Reference</th>
                   <th>Price</th>
                   <th>Amount</th>
+                  <th>Bonus / Fee</th>
                   <th>Counterparty</th>
                   <th>Status</th>
                   <th>Next Step</th>
@@ -544,7 +567,7 @@ export default function Page() {
                   <Fragment key={`${group.priority}-${group.adId ?? 'no-ad'}-${group.trades[0].id}`}>
                     {group.adId && group.trades.length > 1 && (
                       <tr className="local-order-ad-group-row">
-                        <td colSpan={9}>
+                        <td colSpan={10}>
                           <span className="local-order-ad-group-title">
                             <i className="fa-solid fa-layer-group" aria-hidden="true" />
                             Same advertisement · {formatAdReference(group.adId)}
@@ -608,6 +631,7 @@ export default function Page() {
                         <div>{trade.cryptoAmount}</div>
                         <div className="trade-crypto-sub">{trade.cryptoValue}</div>
                       </td>
+                      <td><OrderAdjustment trade={trade} /></td>
 
                       {/* Counterparty */}
                       <td>
@@ -687,6 +711,11 @@ export default function Page() {
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">Total Quantity</span>
                     <span>{trade.cryptoValue}</span>
+                  </div>
+
+                  <div className="d-flex justify-content-between mt-3">
+                    <span className="text-white-50">Bonus / Fee</span>
+                    <OrderAdjustment trade={trade} />
                   </div>
 
                   <div className="d-flex justify-content-between mt-3">

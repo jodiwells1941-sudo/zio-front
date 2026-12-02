@@ -78,3 +78,11 @@
 @media(max-width:767px){.local-payment-row .local-history-row-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){.local-history-tabs a{padding:10px 7px;font-size:11px}.local-history-row-body{grid-template-columns:1fr}}
 @media(max-width:390px){.local-payment-row .local-history-row-body{grid-template-columns:1fr}}
+.local-history-orders { min-width: 0; }
+.local-history-record-count { color: var(--lh-muted); font-size: 11px; white-space: nowrap; }
+.local-history-order-link { color: #e5e9f0; font-weight: 700; text-decoration: none; }
+.local-history-order-link:hover { color: #fbbf24; }
+.local-history-order-link i { margin-inline-start: 3px; font-size: 10px; }
+.local-history-orders .local-history-order-status { text-transform: capitalize; }
+.local-history-orders .local-history-order-status.completed { background: #34d39919; color: #86efac; }
+.local-history-orders .local-history-order-status:is(.cancelled, .rejected, .refunded) { background: #fb71851c; color: #fda4af; }

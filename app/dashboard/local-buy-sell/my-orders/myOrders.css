@@ -64,6 +64,9 @@
 .local-orders-page .trades-table th { padding: 12px; border-bottom: 1px solid var(--lo-line); color: var(--lo-muted); font-size: 11px; }
 .local-orders-page .trades-table td { padding: 12px; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #f8fafc; font-size: 12px; }
 .local-orders-page .trades-table tbody tr:hover { background: rgba(251, 191, 36, .045); }
+.local-orders-page .local-order-adjustment { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.local-orders-page .local-order-bonus { color: #86efac; }
+.local-orders-page .local-order-fee { color: #fb7185; }
 .local-orders-page .trade-date { display: inline-block; margin-top: 4px; color: var(--lo-muted); font-size: 11px; white-space: nowrap; }
 .local-orders-page .local-order-status { display: inline-flex; align-items: center; max-width: 100%; padding: 5px 9px; border: 1px solid rgba(var(--status-rgb), .3); border-radius: 999px; background: rgba(var(--status-rgb), .13); color: var(--status-color); font-size: 11px; font-weight: 750; line-height: 1.25; white-space: nowrap; }
 .local-orders-page .local-order-status-stack { display: flex; align-items: flex-start; flex-direction: column; gap: 5px; }
