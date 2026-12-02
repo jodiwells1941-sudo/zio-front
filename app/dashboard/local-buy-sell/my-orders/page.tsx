@@ -345,7 +345,7 @@ export default function Page() {
 
   const renderActions = (trade: Trade) => {
     if (trade.record_kind === 'ad') {
-      return <span className="text-muted">No order yet</span>;
+      return <span className="local-order-empty-label">No order yet</span>;
     }
 
     const sl = trade.status_list ?? [];
@@ -553,13 +553,13 @@ export default function Page() {
                   <th>Type / Date</th>
                   <th>Order ID</th>
                   <th>Ad Reference</th>
-                  <th>Price</th>
-                  <th>Amount</th>
-                  <th>Bonus / Fee</th>
+                  <th className="trade-money-cell">Price</th>
+                  <th className="trade-money-cell">Amount</th>
+                  <th className="trade-money-cell">Bonus / Fee</th>
                   <th>Counterparty</th>
                   <th>Status</th>
                   <th>Next Step</th>
-                  <th>Action</th>
+                  <th className="text-center">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -580,7 +580,7 @@ export default function Page() {
                     )}
                     {group.trades.map(trade => {
                       return (
-                        <tr key={`${trade.record_kind ?? 'order'}-${trade.id}`}>
+                        <tr className="local-order-table-row" data-side={trade.type.toLowerCase()} key={`${trade.record_kind ?? 'order'}-${trade.id}`}>
 
                       {/* Type / Date */}
                       <td className="trade-type-date">
@@ -594,7 +594,7 @@ export default function Page() {
                       <td>
                         <div className="trade-order-cell">
                           {trade.record_kind === 'ad' ? (
-                            <span className="local-order-no-ad-reference">No order yet</span>
+                            <span className="local-order-no-ad-reference local-order-empty-label">No order yet</span>
                           ) : (
                             <>
                               <Link href={getTradeDetailsPath(trade)} className="trade-link ms-2">
@@ -615,7 +615,6 @@ export default function Page() {
                       <td>
                         {getTradeAdReference(trade) ? (
                           <span className="local-order-ad-reference">
-                            <i className="fa-solid fa-link" aria-hidden="true" />
                             {getTradeAdReference(trade)}
                           </span>
                         ) : (
@@ -624,20 +623,20 @@ export default function Page() {
                       </td>
                       
                       {/* Price */}
-                      <td>{trade.price_label && <small className="trade-crypto-sub d-block">{trade.price_label}</small>}{trade.price}</td>
+                      <td className="trade-money-cell">{trade.price_label && <small className="trade-crypto-sub d-block">{trade.price_label}</small>}{trade.price}</td>
 
                       {/* Fiat / Crypto */}
-                      <td>
+                      <td className="trade-money-cell">
                         <div>{trade.cryptoAmount}</div>
                         <div className="trade-crypto-sub">{trade.cryptoValue}</div>
                       </td>
-                      <td><OrderAdjustment trade={trade} /></td>
+                      <td className="trade-money-cell"><OrderAdjustment trade={trade} /></td>
 
                       {/* Counterparty */}
                       <td>
                         <div className="trade-counterparty-cell">
                           {trade.record_kind === 'ad' ? (
-                            <span className="text-muted">{trade.counterparty}</span>
+                            <span className="local-order-empty-label">{trade.counterparty}</span>
                           ) : (
                             <Link href={`/dashboard/local-buy-sell/chat-list?trade_id=${trade.id}`} className="trade-link">
                               {trade.counterparty}
@@ -660,7 +659,7 @@ export default function Page() {
                       </td>
 
                       {/* Action — driven by status_list so approve/reject match detail API */}
-                      <td>{renderActions(trade)}</td>
+                      <td className="text-center">{renderActions(trade)}</td>
 
                         </tr>
                       );
@@ -722,7 +721,7 @@ export default function Page() {
                     <span className="text-white-50">Order ID</span>
                     <div className="trade-order-cell">
                       {trade.record_kind === 'ad' ? (
-                        <span className="text-white-50">No order yet</span>
+                        <span className="local-order-empty-label">No order yet</span>
                       ) : (
                         <>
                           <Link href={getTradeDetailsPath(trade)} className="text-xs">

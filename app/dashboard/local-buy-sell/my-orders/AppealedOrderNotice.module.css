@@ -1,0 +1,119 @@
+.notice {
+  --appeal-accent: #fbbf24;
+  --appeal-rgb: 251, 191, 36;
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid rgba(var(--appeal-rgb), .4);
+  border-radius: 14px;
+  color: #f8fafc;
+}
+.sell {
+  --appeal-accent: #fb7185;
+  --appeal-rgb: 251, 113, 133;
+}
+.header, .hero { display: flex; align-items: center; gap: 10px; }
+.header { flex-wrap: wrap; padding-bottom: 10px; border-bottom: 1px solid rgba(var(--appeal-rgb), .23); }
+.order { font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
+.order i { margin-inline-end: 4px; color: var(--appeal-accent); }
+.side, .review { padding: 4px 8px; border: 1px solid; border-radius: 999px; font-size: 10px; font-weight: 750; white-space: nowrap; }
+.side { color: var(--appeal-accent); border-color: rgba(var(--appeal-rgb), .37); background: rgba(var(--appeal-rgb), .13); }
+.review { margin-inline-start: auto; color: #86efac; border-color: #86efac66; background: #86efac12; }
+.hero { padding: 3px 0; gap: 14px; }
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid rgba(var(--appeal-rgb), .55);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--appeal-rgb), .2), transparent);
+  color: var(--appeal-accent);
+  font-size: 26px;
+}
+.hero .title { margin: 0; padding: 0; color: #f8fafc; font-size: clamp(16px, 3vw, 22px); line-height: 1.2; font-weight: 800; }
+.title i { color: #86efac; font-size: .7em; }
+.hero .subtitle { margin: 4px 0 0; padding: 0; color: #cbd5e1; font-size: 12px; }
+.notice .details {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.2fr;
+  margin: 0;
+  padding: 8px 0;
+  border: 1px solid rgba(var(--appeal-rgb), .23);
+  border-radius: 9px;
+  background: rgba(var(--appeal-rgb), .07);
+}
+.details > div { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 2px 8px; }
+.details > div + div { border-inline-start: 1px solid rgba(var(--appeal-rgb), .2); }
+.details i { flex: none; color: var(--appeal-accent); font-size: 15px; }
+.details dt { color: #cbd5e1; font-size: 10px; font-weight: 500; }
+.details dd { margin: 0; color: var(--appeal-accent); font-size: 11px; font-weight: 700; overflow-wrap: anywhere; }
+.details time { color: #f8fafc; }
+.warning { display: flex; align-items: flex-start; gap: 8px; padding: 8px 10px; border: 1px solid #fbbf243b; border-radius: 8px; background: #fbbf240d; color: #ffe3a1; font-size: 12px; line-height: 1.45; }
+.warning i { margin-top: 2px; color: #fbbf24; }
+.warning p, .notice .note { margin: 0; padding: 0; }
+.notice .note { color: #cbd5e1; font-size: 12px; overflow-wrap: anywhere; }
+
+@media (max-width: 420px) {
+  .notice { padding: 10px; gap: 9px; }
+  .icon { width: 44px; height: 44px; font-size: 19px; }
+  .details > div { align-items: flex-start; gap: 4px; padding-inline: 5px; }
+  .details i { font-size: 11px; }
+}
+
+.notice {
+  gap: 12px;
+  padding: 16px;
+  box-shadow: 0 8px 24px #0002;
+}
+
+.header {
+  gap: 8px;
+  padding-bottom: 12px;
+  border-color: #ffffff14;
+}
+
+.order { color: #e2e8f0; font-size: 12px; }
+.review { display: inline-flex; align-items: center; gap: 4px; }
+
+.hero { gap: 12px; padding-block: 2px; }
+.icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 13px;
+  background: rgba(var(--appeal-rgb), .11);
+  font-size: 21px;
+}
+.hero .title { font-size: clamp(17px, 3vw, 21px); }
+.hero .subtitle { margin-top: 3px; line-height: 1.4; }
+
+.notice .details {
+  gap: 1px;
+  padding: 0;
+  overflow: hidden;
+  border-color: #ffffff14;
+  background: #ffffff14;
+}
+.details > div { padding: 9px 10px; background: #20252e; }
+.details > div + div { border: 0; }
+.notice .details :is(dt, dd) {
+  margin: 0;
+  padding: 0;
+  line-height: 1.2;
+}
+
+.notice .warning {
+  padding: 8px 10px;
+  border-color: #fbbf242a;
+  border-inline-start: 2px solid #fbbf24;
+  background: #fbbf240a;
+}
+.warning strong { display: block; color: #fde19d; font-size: 11px; }
+.notice .warning p { margin: 2px 0 0; color: #d2c9b4; font-size: 11px; line-height: 1.4; }
+
+@media (max-width: 420px) {
+  .notice { padding: 11px; gap: 9px; }
+  .details > div { padding: 7px 6px; }
+}
