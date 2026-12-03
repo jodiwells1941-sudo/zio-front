@@ -437,9 +437,9 @@ export default function Page() {
                       {/* Type / Date */}
                       <td className="trade-type-date">
                         <span className={trade.type === 'Buy' ? 'trade-type-buy' : 'trade-type-sell'}>
-                          {trade.type} {trade.asset}
+                          {trade.type} {trade.asset === 'USDT' ? 'USD' : trade.asset}
                         </span>
-                        <time className="trade-date" dateTime={trade.created_at ?? undefined} title={trade.created_at ?? trade.date}>{formatRelativeTime(trade, nowMs)}</time>
+                        <time className="trade-date d-block" dateTime={trade.created_at ?? undefined} title={trade.created_at ?? trade.date}>{formatRelativeTime(trade, nowMs)}</time>
                       </td>
 
                       {/* Order ID */}
@@ -557,7 +557,7 @@ export default function Page() {
                         <OrderUnreadBadge count={trade.unread_messages_count} />
                       </Link>
                     </div>
-                    <time className="trade-date" dateTime={trade.created_at ?? undefined} title={trade.created_at ?? trade.date}>{formatRelativeTime(trade, nowMs)}</time>
+                    <time className="trade-date d-block" dateTime={trade.created_at ?? undefined} title={trade.created_at ?? trade.date}>{formatRelativeTime(trade, nowMs)}</time>
                   </div>
 
                   {/* Mobile action buttons */}

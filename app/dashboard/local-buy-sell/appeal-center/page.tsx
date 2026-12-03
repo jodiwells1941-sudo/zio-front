@@ -4,6 +4,8 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Link from "next/link";
+import { maskOrderId } from "../my-orders/orderListUi";
 import {
   getMerchantAppeals,
   getMerchantAppealStats,
@@ -505,12 +507,13 @@ export default function AppealCenterPage() {
 
             {!loading && !error && appeals.length > 0 && (
               <div className="appeal-table-wrapper">
-                <table className="appeal-table">
+                <table className="appeal-table local-appeal-history-table">
                   <thead>
                     <tr>
+                      <th>Order Type</th>
                       <th>Appeal ID</th>
                       <th>Order ID</th>
-                      <th>Type</th>
+                      <th>Issue</th>
                       <th>Filed By</th>
                       <th>Amount</th>
                       <th>Status</th>
@@ -518,61 +521,60 @@ export default function AppealCenterPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {appeals.map((a) => (
-                      <tr
-                        key={a.id}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => router.push(`/dashboard/local-buy-sell/my-orders/${a.viewer_side === 'seller' ? 'sell-view' : 'buy-view'}?trade_id=${a.p2p_order_id}`)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            router.push(`/dashboard/local-buy-sell/my-orders/${a.viewer_side === 'seller' ? 'sell-view' : 'buy-view'}?trade_id=${a.p2p_order_id}`);
-                          }
-                        }}
-                        style={{ cursor: "pointer" }}
-                      >
-                        <td>
-                          <span className="appeal-id">APL-{String(a.id).padStart(4, "0")}</span>
-                        </td>
-                        <td>
-                          <span className="order-id">#{a.order_id}</span>
-                        </td>
-                        <td>
-                          <span className="appeal-type">
-                            <i className="fa-solid fa-scale-balanced" />
-                            {a.type}
-                          </span>
-                        </td>
-                        <td>
-                          <div className="appeal-user">
-                            <div className="appeal-user-avatar">
-                              <Image
-                                src={normalizeImageUrl(a.user_image)}
-                                alt={a.customer || "User"}
-                                width={40}
-                                height={40}
-                                unoptimized
-                              />
+                    {appeals.map((a) => {
+                      const side = a.viewer_side === "seller" ? "sell" : a.viewer_side === "buyer" ? "buy" : null;
+                      const href = `/dashboard/local-buy-sell/my-orders/${side === "sell" ? "sell-view" : "buy-view"}?trade_id=${a.p2p_order_id}`;
+                      return (
+                        <tr key={a.id} onClick={() => router.push(href)}>
+                          <td>
+                            {side ? <span className="local-appeal-history-side" data-side={side}>{side === "buy" ? "Buy" : "Sell"}</span> : "—"}
+                          </td>
+                          <td>
+                            <span className="appeal-id">APL-{String(a.id).padStart(4, "0")}</span>
+                          </td>
+                          <td>
+                            {a.order_id ? (
+                              <Link className="local-appeal-history-order" href={href} onClick={event => event.stopPropagation()}>
+                                {maskOrderId(a.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" />
+                              </Link>
+                            ) : "—"}
+                          </td>
+                          <td>
+                            <span className="appeal-type">
+                              <i className="fa-solid fa-scale-balanced" />
+                              {a.type}
+                            </span>
+                          </td>
+                          <td>
+                            <div className="appeal-user">
+                              <div className="appeal-user-avatar">
+                                <Image
+                                  src={normalizeImageUrl(a.user_image)}
+                                  alt={a.customer || "User"}
+                                  width={40}
+                                  height={40}
+                                  unoptimized
+                                />
+                              </div>
+                              <div className="appeal-user-info">
+                                <div className="appeal-user-name">{a.customer || "Unknown User"}</div>
+                                <div className="appeal-user-client">With {a.client || "counterparty"}</div>
+                              </div>
                             </div>
-                            <div className="appeal-user-info">
-                              <div className="appeal-user-name">{a.customer || "Unknown User"}</div>
-                              <div className="appeal-user-client">With {a.client || "counterparty"}</div>
+                          </td>
+                          <td>
+                            <span className="appeal-amount">{a.amount}</span>
+                          </td>
+                          <td>{renderStatusBadge(a.status_text || a.status)}</td>
+                          <td>
+                            <div className="appeal-date">
+                              <i className="fa-regular fa-calendar" />
+                              {a.date}
                             </div>
-                          </div>
-                        </td>
-                        <td>
-                          <span className="appeal-amount">{a.amount}</span>
-                        </td>
-                        <td>{renderStatusBadge(a.status_text || a.status)}</td>
-                        <td>
-                          <div className="appeal-date">
-                            <i className="fa-regular fa-calendar" />
-                            {a.date}
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
+                          </td>
+                        </tr>
+                      );
+                    })}
                   </tbody>
                 </table>
               </div>

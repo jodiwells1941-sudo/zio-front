@@ -20,6 +20,7 @@ export type P2pAdsData = {
   ad_create_type: "local" | "merchant";
 
   total_amount: number;
+  orders_exists?: boolean;
 
   order_limit_min: number;
   order_limit_max: number;
@@ -175,7 +176,7 @@ export const deleteAd = async (id: number) => {
 
 
 // get local ads 
-export const getMyLocalAds = async (params?: { type?: 'buy' | 'sell'; status?: boolean; page?: number; without_orders?: boolean }) => {
+export const getMyLocalAds = async (params?: { type?: 'buy' | 'sell'; status?: boolean; page?: number; per_page?: number; without_orders?: boolean }) => {
   const response = await apiClient.get('/user/p2p/local/my-ads', { params });
   return response?.data;
 };

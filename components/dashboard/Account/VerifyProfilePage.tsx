@@ -545,7 +545,7 @@ export default function VerifyProfilePage() {
 
         {/* Personal information — editable */}
         <div className="vp-card">
-          <div className="vp-card-title"><i className="fa-solid fa-file-pen" /> Personal Information</div>
+          <div className="vp-card-title"><i className="fa-solid fa-file-pen" /> Personal Information </div>
 
           <div className="row">
             <div className="col-md-6">
@@ -557,7 +557,7 @@ export default function VerifyProfilePage() {
                       type="text"
                       name="name"
                       id="authName"
-                      placeholder="Devon Lane"
+                      placeholder="Full name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                     />

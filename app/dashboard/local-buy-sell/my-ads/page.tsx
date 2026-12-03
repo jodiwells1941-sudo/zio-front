@@ -10,6 +10,10 @@ import QuickSellModal from '../create-ad/QuickSellModal';
 import PaymentMethodIcon from '../PaymentMethodIcon';
 
 type Kind = 'buy' | 'sell';
+const TAB_LABELS = { all: 'All', buy: 'Buy Ads', sell: 'Sell Ads' } as const;
+type AdTab = keyof typeof TAB_LABELS;
+const AD_TABS: AdTab[] = ['all', 'buy', 'sell'];
+const ADS_PER_PAGE = 10;
 type Bucket = { items: P2pAdsData[]; page: number; last: number; total: number; loading: boolean };
 
 const EMPTY: Bucket = { items: [], page: 1, last: 1, total: 0, loading: true };
@@ -34,7 +38,10 @@ function AdRow({ ad, busy, onToggle, onEdit, onDelete }: {
   const price = Number(ad.fixed_price);
   return (
     <div className="ma-row">
-      <div className="ma-ad">
+      <div data-label="Type">
+        <span className={`ma-type-badge ma-type-badge--${ad.type}`}>{ad.type === 'buy' ? 'Buy' : 'Sell'}</span>
+      </div>
+      <div className="ma-ad" data-label="Ad">
         <b>Ad #{ad.id}</b>
         <small>{new Date(ad.created_at).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}</small>
       </div>
@@ -54,7 +61,8 @@ function AdRow({ ad, busy, onToggle, onEdit, onDelete }: {
             ad.payment_method?.sell_method?.icon_url ??
             ad.payment_method?.sell_method?.icon_image
           }
-          size={28}
+          size={23}
+          fallbackMode="brand"
           className="ma-mico"
         />
         {method}
@@ -71,13 +79,17 @@ function AdRow({ ad, busy, onToggle, onEdit, onDelete }: {
         />
         <span className={`ma-status-label ${ad.status ? 'is-active' : ''}`}>{ad.status ? 'Active' : 'Inactive'}</span>
       </div>
-      <div className="ma-actions" data-label="Actions">
-        <button type="button" className="ma-icon" title="Edit" aria-label={`Edit ad ${ad.id}`} onClick={() => onEdit(ad)}>
-          <i className="fa-solid fa-pen" />
-        </button>
-        <button type="button" className="ma-icon ma-icon--danger" title="Delete" aria-label={`Delete ad ${ad.id}`} onClick={() => onDelete(ad)}>
-          <i className="fa-solid fa-trash" />
-        </button>
+      <div className="ma-actions" data-label={ad.orders_exists === false ? "Actions" : undefined}>
+        {ad.orders_exists === false && (
+          <>
+            <button type="button" className="ma-icon" title="Edit" aria-label={`Edit ad ${ad.id}`} onClick={() => onEdit(ad)}>
+              <i className="fa-solid fa-pen" />
+            </button>
+            <button type="button" className="ma-icon ma-icon--danger" title="Delete" aria-label={`Delete ad ${ad.id}`} onClick={() => onDelete(ad)}>
+              <i className="fa-solid fa-trash" />
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
@@ -85,8 +97,8 @@ function AdRow({ ad, busy, onToggle, onEdit, onDelete }: {
 
 /* ───────────── Page ───────────── */
 export default function LocalMyAds() {
-  const [tab, setTab] = useState<Kind>('buy');
-  const [data, setData] = useState<Record<Kind, Bucket>>({ buy: EMPTY, sell: EMPTY });
+  const [tab, setTab] = useState<AdTab>('buy');
+  const [data, setData] = useState<Record<AdTab, Bucket>>({ all: EMPTY, buy: EMPTY, sell: EMPTY });
   const [toggling, setToggling] = useState<number | null>(null);
   const [toDelete, setToDelete] = useState<P2pAdsData | null>(null);
   const [deleting, setDeleting] = useState(false);
@@ -94,13 +106,13 @@ export default function LocalMyAds() {
   // Modal state — create or edit
   const [modal, setModal] = useState<{ kind: Kind; editId?: number } | null>(null);
 
-  const load = useCallback(async (type: Kind, page = 1) => {
+  const load = useCallback(async (type: AdTab, page = 1) => {
     setData(p => ({ ...p, [type]: { ...p[type], loading: true } }));
     try {
-      const res = await getMyLocalAds({ type, page });
+      const res = await getMyLocalAds({ type: type === 'all' ? undefined : type, page, per_page: ADS_PER_PAGE });
       const d = res?.data;
       const raw: P2pAdsData[] = Array.isArray(d) ? d : d?.data ?? [];
-      const items = raw.filter(a => a.type === type && isLocal(a));
+      const items = raw.filter(a => isLocal(a) && (type === 'all' || a.type === type));
       setData(p => ({
         ...p,
         [type]: {
@@ -118,8 +130,7 @@ export default function LocalMyAds() {
   }, []);
 
   const reloadAll = useCallback(() => {
-    load('buy', 1);
-    load('sell', 1);
+    for (const type of AD_TABS) void load(type);
   }, [load]);
 
   useEffect(() => { reloadAll(); }, [reloadAll]);
@@ -128,13 +139,13 @@ export default function LocalMyAds() {
     setToggling(ad.id);
     try {
       await toggleAdStatus(ad.id);
-      setData(p => ({
-        ...p,
-        [ad.type]: {
-          ...p[ad.type],
-          items: p[ad.type].items.map(a => (a.id === ad.id ? { ...a, status: !a.status } : a)),
-        },
-      }));
+      setData(previous => {
+        const update = (bucket: Bucket) => ({
+          ...bucket,
+          items: bucket.items.map(item => item.id === ad.id ? { ...item, status: !ad.status } : item),
+        });
+        return { ...previous, all: update(previous.all), [ad.type]: update(previous[ad.type]) };
+      });
       toast.success(ad.status ? 'Ad deactivated.' : 'Ad activated.');
     } catch (e) {
       toast.error(apiMsg(e, 'Could not change the status.'));
@@ -149,11 +160,13 @@ export default function LocalMyAds() {
     try {
       await deleteAd(toDelete.id);
       toast.success('Ad deleted.');
-      const t = toDelete.type;
-      const b = data[t];
-      const page = b.items.length === 1 && b.page > 1 ? b.page - 1 : b.page;
+      const affectedTabs = ['all', toDelete.type] as const;
       setToDelete(null);
-      await load(t, page);
+      await Promise.all(affectedTabs.map(type => {
+        const bucket = data[type];
+        const lastPage = Math.max(1, Math.ceil((bucket.total - 1) / ADS_PER_PAGE));
+        return load(type, Math.min(bucket.page, lastPage));
+      }));
     } catch (e) {
       toast.error(apiMsg(e, 'Could not delete the ad.'));
     } finally {
@@ -162,6 +175,8 @@ export default function LocalMyAds() {
   };
 
   const cur = data[tab];
+  const createKind: Kind = tab === 'sell' ? 'sell' : 'buy';
+  const panelTitle = tab === 'all' ? 'All Ads' : TAB_LABELS[tab];
 
   return (
     <div className={`ma ma--${tab}`}>
@@ -181,91 +196,88 @@ export default function LocalMyAds() {
         </div>
       </div>
 
-      {/* Action buttons — Create Buy / Create Sell */}
-      <div className="ma-actions-bar">
-        <button
-          type="button"
-          className="ma-cta ma-cta--buy"
-          onClick={() => setModal({ kind: 'buy' })}
-        >
-          <span className="ma-cta-icon">
-            <i className="fa-solid fa-cart-shopping" />
-          </span>
-          <span className="ma-cta-text">
-            <b>Create Buy Ad</b>
-            <small>Post a buy request</small>
-          </span>
-          <i className="fa-solid fa-plus ma-cta-plus" />
-        </button>
-
-        <button
-          type="button"
-          className="ma-cta ma-cta--sell"
-          onClick={() => setModal({ kind: 'sell' })}
-        >
-          <span className="ma-cta-icon">
-            <i className="fa-solid fa-arrow-up-from-bracket" />
-          </span>
-          <span className="ma-cta-text">
-            <b>Create Sell Ad</b>
-            <small>Post a sell request</small>
-          </span>
-          <i className="fa-solid fa-plus ma-cta-plus" />
-        </button>
-      </div>
-
-      {/* Tabs */}
-      <div className="ma-tabs" role="tablist" aria-label="Ad type">
-        {(['buy', 'sell'] as Kind[]).map(k => (
+      <div className="ma-list-toolbar">
+        {/* Action buttons — Create Buy / Create Sell */}
+        <div className="ma-actions-bar">
           <button
-            key={k}
             type="button"
-            id={`ma-tab-${k}`}
-            role="tab"
-            aria-controls="ma-ads-panel"
-            aria-selected={tab === k}
-            className={`ma-tab ma-tab--${k} ${tab === k ? 'is-active' : ''}`}
-            onClick={() => setTab(k)}
+            className="ma-cta ma-cta--buy"
+            onClick={() => setModal({ kind: 'buy' })}
           >
-            {k === 'buy' ? 'Buy Ads' : 'Sell Ads'}
-            <span className="ma-count">{data[k].loading && !data[k].total ? '…' : data[k].total}</span>
+            <span className="ma-cta-icon">
+              <i className="fa-solid fa-cart-shopping" />
+            </span>
+            <span className="ma-cta-text">
+              <b>Create Buy Request</b>
+            </span>
+            <i className="fa-solid fa-plus ma-cta-plus" />
           </button>
-        ))}
+
+          <button
+            type="button"
+            className="ma-cta ma-cta--sell"
+            onClick={() => setModal({ kind: 'sell' })}
+          >
+            <span className="ma-cta-icon">
+              <i className="fa-solid fa-arrow-up-from-bracket" />
+            </span>
+            <span className="ma-cta-text">
+              <b>Create Sell Request</b>
+            </span>
+            <i className="fa-solid fa-plus ma-cta-plus" />
+          </button>
+        </div>
+
+        {/* Tabs */}
+        <div className="ma-tabs" role="tablist" aria-label="Ad type">
+          {AD_TABS.map(k => (
+            <button
+              key={k}
+              type="button"
+              id={`ma-tab-${k}`}
+              role="tab"
+              aria-controls="ma-ads-panel"
+              aria-selected={tab === k}
+              className={`ma-tab ma-tab--${k} ${tab === k ? 'is-active' : ''}`}
+              onClick={() => setTab(k)}
+            >
+              {TAB_LABELS[k]}
+              <span className="ma-count">{data[k].loading && !data[k].total ? '…' : data[k].total}</span>
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Table */}
       <section className="ma-panel" id="ma-ads-panel" role="tabpanel" aria-labelledby={`ma-tab-${tab}`}>
         <div className="ma-panel-head">
-          <div>
-            <span className="ma-panel-eyebrow">YOUR LISTINGS</span>
-            <h3>{tab === 'buy' ? 'Buy ads' : 'Sell ads'}</h3>
-          </div>
+          <h3>{panelTitle}</h3>
           <span className="ma-panel-total">{cur.total} {cur.total === 1 ? 'ad' : 'ads'}</span>
         </div>
         <div className="pf-scroll">
           <div className="ma-table">
             <div className="ma-row ma-row--head">
-              <div>Ad</div><div>Price</div><div>Amount</div><div>Order limit</div><div>Payment</div><div>Status</div><div>Actions</div>
+              <div>Type</div><div>Ad</div><div>Price</div><div>Amount</div><div>Order limit</div><div>Payment</div><div>Status</div><div>Actions</div>
             </div>
 
             {cur.loading && [0, 1, 2].map(i => (
               <div key={i} className="ma-row ma-skel">
-                <span /><span /><span /><span /><span /><span /><span />
+                <span /><span /><span /><span /><span /><span /><span /><span />
               </div>
             ))}
 
             {!cur.loading && cur.items.length === 0 && (
               <div className="ma-empty">
                 <i className="fa-regular fa-folder-open" />
-                <b>No {tab} ads yet</b>
+                <b>{tab === 'all' ? 'No ads yet' : `No ${tab} ads yet`}</b>
                 <p>Requests you create from the marketplace will show up here.</p>
                 <button
                   type="button"
-                  className={`ma-create ma-create--${tab}`}
-                  onClick={() => setModal({ kind: tab })}
+                  className={`ma-create ma-create--${createKind}`}
+                  onClick={() => setModal({ kind: createKind })}
                 >
                   <i className="fa-solid fa-plus" />
-                  Create {tab === 'buy' ? 'Buy' : 'Sell'} Ad
+                  Create {createKind === 'buy' ? 'Buy' : 'Sell'} Request
                 </button>
               </div>
             )}
@@ -284,11 +296,11 @@ export default function LocalMyAds() {
         </div>
 
         {cur.last > 1 && (
-          <div className="ma-pager">
+          <nav className="ma-pager" aria-label={`${panelTitle} pagination`}>
             <button type="button" disabled={cur.page <= 1 || cur.loading} onClick={() => load(tab, cur.page - 1)}>Previous</button>
-            <span>Page {cur.page} of {cur.last}</span>
+            <span aria-live="polite">Page {cur.page} of {cur.last}</span>
             <button type="button" disabled={cur.page >= cur.last || cur.loading} onClick={() => load(tab, cur.page + 1)}>Next</button>
-          </div>
+          </nav>
         )}
       </section>
 
