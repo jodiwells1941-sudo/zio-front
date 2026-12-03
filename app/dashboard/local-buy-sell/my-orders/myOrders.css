@@ -66,7 +66,22 @@
 .local-orders-page .local-order-table-row { --order-row-rgb: 251, 191, 36; }
 .local-orders-page .local-order-table-row[data-side="sell"] { --order-row-rgb: 251, 113, 133; }
 .local-orders-page .local-order-table-row > td:first-child { box-shadow: inset 2px 0 rgba(var(--order-row-rgb), .58); }
-.local-orders-page .trades-table .trade-type-date > span { font-size: 13px; font-weight: 750; }
+.local-orders-page .trades-table .trade-type-date > :is(.trade-type-buy, .trade-type-sell) {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #fbbf24;
+  color: #241900;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.local-orders-page .trades-table .trade-type-date > .trade-type-sell {
+  background: #fb7185;
+  color: #300b14;
+}
 .local-orders-page .trades-table .trade-money-cell { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .local-orders-page .trades-table tbody .local-order-table-row:nth-child(even) { background: #ffffff05; }
 .local-orders-page .trades-table :is(.trade-date, .trade-crypto-sub) { margin-top: 2px; line-height: 1.15; }

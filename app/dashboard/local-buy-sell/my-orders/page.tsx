@@ -585,7 +585,7 @@ export default function Page() {
                       {/* Type / Date */}
                       <td className="trade-type-date">
                         <span className={trade.type === 'Buy' ? 'trade-type-buy' : 'trade-type-sell'}>
-                          {trade.type} {trade.asset}
+                          {trade.type} {trade.asset === 'USDT' ? 'USD' : trade.asset}
                         </span>
                         <time className="trade-date w-100 mt-0 pt-0" dateTime={trade.created_at ?? undefined} title={trade.created_at ?? trade.date}>{formatRelativeTime(trade, nowMs)}</time>
                       </td>

@@ -30682,3 +30682,17 @@ span {
 .appeal-create-page .local-appeal-order-link { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid #fbbf2440; border-radius: 7px; color: #fbbf24; font-size: 12px; }
 .appeal-create-page .local-appeal-order-link:hover { background: #fbbf2417; color: #ffe093; }
 .appeal-create-page :is(.local-appeal-order-select, .local-appeal-order-link):focus-visible { outline: 2px solid #fbbf24; outline-offset: 2px; }
+
+.local-appeal-history-table { min-width: 850px; background: #191d24; }
+.local-appeal-history-table thead { background: linear-gradient(105deg, #fbbf240a, transparent 65%), #20242b; }
+.local-appeal-history-table th { height: auto; padding: 10px 12px; color: #c1cbd9; font-size: 11px; font-weight: 700; }
+.local-appeal-history-table td { height: auto; padding: 8px 12px; }
+.local-appeal-history-table tbody tr { cursor: pointer; }
+.local-appeal-history-table tbody tr:nth-child(even) { background: #ffffff03; }
+.local-appeal-history-table tbody tr:hover { background: #fbbf240c; }
+.local-appeal-history-order { color: #e5edf8; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.local-appeal-history-order:hover { color: #fbbf24; }
+.local-appeal-history-order i { margin-inline-start: 3px; font-size: 9px; }
+.local-appeal-history-side { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+.local-appeal-history-side[data-side="buy"] { background: #fbbf24; color: #241900; }
+.local-appeal-history-side[data-side="sell"] { background: #fb7185; color: #300b14; }

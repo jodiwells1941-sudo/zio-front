@@ -139,8 +139,8 @@ export default function LocalHistory() {
           <table className="lbs-history-table" aria-label={title}>
             <thead>
               <tr>
-                <th scope="col">Order ID</th>
                 <th scope="col">Type</th>
+                <th scope="col">Order ID</th>
                 <th scope="col" className="lbs-history-money">Amount</th>
                 <th scope="col" className="lbs-history-money">Price / Asset</th>
                 <th scope="col" className="lbs-history-money">Asset Amount</th>
@@ -158,8 +158,8 @@ export default function LocalHistory() {
                 const path = `/dashboard/local-buy-sell/my-orders/${row.order_side === "buy" ? "buy-view" : "sell-view"}/?trade_id=${row.id}`;
                 return (
                   <tr key={row.id}>
-                    <th scope="row"><Link className="local-history-order-link" href={path}>{maskOrderId(row.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link></th>
                     <td><span className={`lbs-type-badge lbs-type-badge--${row.side}`}>{isBuy ? "Buy" : "Sell"}</span></td>
+                    <th scope="row"><Link className="local-history-order-link" href={path}>{maskOrderId(row.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link></th>
                     <td className="lbs-history-money">{money(row.fiat_amount, row.fiat)}</td>
                     <td className="lbs-history-money">{money(row.unit_price, row.fiat)}</td>
                     <td className="lbs-history-money">{money(row.asset_amount, asset)}</td>
