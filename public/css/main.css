@@ -6096,25 +6096,25 @@ span {
 .merchant-route-shell :is(.earnings-summary-card, .earnings-panel, .merchant-panel,
 .level-card, .review-stat-card, .review-card, .merchant-card, .merchant-setting-card,
 .account-card, .appeal-card, .appeal-stat-card) {
-  border-color: rgba(251,191,36,.21) !important;
+  border-color: rgba(156, 236, 254,.21) !important;
   background: linear-gradient(145deg, #211d15, #131419) !important;
   box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035);
 }
 .merchant-route-shell :is(.earnings-summary-card, .level-card, .review-stat-card,
 .review-card, .merchant-card, .merchant-setting-card, .appeal-card):hover {
-  border-color: rgba(251,191,36,.55) !important;
+  border-color: rgba(156, 236, 254,.55) !important;
 }
 .merchant-route-shell :is(.earnings-tabs button.active, .merchant-settings-tabs button.active,
 .merchant-route-shell .review-tabs button.active, .merchant-route-shell .appeal-tab.active) {
   color: #1b1405;
-  border-color: #fbbf24;
-  background: linear-gradient(135deg, #ffe38a, #fbbf24);
+  border-color: #9cecfe;
+  background: linear-gradient(135deg, #9cecfe, #9cecfe);
 }
 .merchant-route-shell :is(.earnings-summary-icon, .level-badge, .review-stat-icon,
 .setting-header-icon, .appeal-icon) {
-  color: #ffe48d !important;
-  border-color: rgba(251,191,36,.35) !important;
-  background: rgba(251,191,36,.13) !important;
+  color: #9cecfe !important;
+  border-color: rgba(156, 236, 254,.35) !important;
+  background: rgba(156, 236, 254,.13) !important;
 }
 .affiliate-wrapper .cta-banner-wrapper .content-box .app-download-btns {
   display: flex;
@@ -6147,54 +6147,54 @@ span {
 .merchant-route-shell .application-top {
   margin-bottom: 12px;
   padding: 14px 16px 0;
-  border: 1px solid rgba(251, 191, 36, .24);
+  border: 1px solid rgba(156, 236, 254, .24);
   border-bottom: 0;
   border-radius: 14px 14px 0 0;
-  background: radial-gradient(100% 130% at 8% 0, rgba(251,191,36,.15), transparent 55%), linear-gradient(145deg, #251d0e, #121318);
+  background: radial-gradient(100% 130% at 8% 0, rgba(156, 236, 254,.15), transparent 55%), linear-gradient(145deg, #17232a, #121318);
 }
 
-.merchant-route-shell .application-heading h1 { color: #fff7df; font-weight: 750; }
+.merchant-route-shell .application-heading h1 { color: #9cecfe; font-weight: 750; }
 .merchant-route-shell .application-heading p,
-.merchant-route-shell .application-guide-btn small { color: #c6bda9; }
-.merchant-route-shell .verified-title { color: #fbbf24; }
+.merchant-route-shell .application-guide-btn small { color: #9cecfe; }
+.merchant-route-shell .verified-title { color: #9cecfe; }
 
 .merchant-route-shell .application-guide-btn {
-  border-color: rgba(251, 191, 36, .32);
+  border-color: rgba(156, 236, 254, .32);
   border-radius: 10px;
   background: linear-gradient(145deg, #201b10, #111319);
   box-shadow: inset 0 1px rgba(255,255,255,.04);
 }
 .merchant-route-shell .guide-info-icon {
-  color: #ffe38a;
-  border-color: rgba(251, 191, 36, .5);
-  background: rgba(251, 191, 36, .1);
+  color: #9cecfe;
+  border-color: rgba(156, 236, 254, .5);
+  background: rgba(156, 236, 254, .1);
 }
 
 .merchant-route-shell .merchant-progress {
   margin: 18px 0 0;
   padding: 13px 15px 16px;
-  border-top: 1px solid rgba(251, 191, 36, .14);
+  border-top: 1px solid rgba(156, 236, 254, .14);
 }
 .merchant-route-shell .progress-circle {
-  color: #d3c9b7;
-  border-color: rgba(251, 191, 36, .22);
+  color: #9cecfe;
+  border-color: rgba(156, 236, 254, .22);
   background: #191816;
 }
 .merchant-route-shell .progress-item.active .progress-circle,
 .merchant-route-shell .progress-item.completed .progress-circle {
-  color: #211706;
-  border-color: rgba(251, 191, 36, .85);
-  background: linear-gradient(135deg, #ffe28a, #fbbf24);
-  box-shadow: 0 0 16px rgba(251,191,36,.26);
+  color: #10232b;
+  border-color: rgba(156, 236, 254, .85);
+  background: linear-gradient(135deg, #9cecfe, #9cecfe);
+  box-shadow: 0 0 16px rgba(156, 236, 254,.26);
 }
 .merchant-route-shell .progress-item.active .progress-title,
-.merchant-route-shell .progress-item.completed .progress-title { color: #fcd76b; }
-.merchant-route-shell .progress-connector { background: rgba(251, 191, 36, .17); }
-.merchant-route-shell .progress-connector.completed { background: linear-gradient(90deg, #d99910, #fbbf24); }
+.merchant-route-shell .progress-item.completed .progress-title { color: #9cecfe; }
+.merchant-route-shell .progress-connector { background: rgba(156, 236, 254, .17); }
+.merchant-route-shell .progress-connector.completed { background: linear-gradient(90deg, #9cecfe, #9cecfe); }
 
 .merchant-route-shell .application-card {
   padding: 18px;
-  border-color: rgba(251, 191, 36, .21);
+  border-color: rgba(156, 236, 254, .21);
   border-radius: 0 0 14px 14px;
   background: linear-gradient(145deg, #191914, #101216);
   box-shadow: 0 16px 38px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
@@ -6206,7 +6206,7 @@ span {
 .merchant-route-shell .application-card .card-heading h2,
 .merchant-route-shell .field-label { color: #f2eadc; }
 .merchant-route-shell .card-heading p,
-.merchant-route-shell .field-helper { color: #b8ae9c; }
+.merchant-route-shell .field-helper { color: #9cecfe; }
 .merchant-route-shell .field-label b,
 .merchant-route-shell .document-card-header h3 b { color: #ff7c87; }
 
@@ -6216,7 +6216,7 @@ span {
 .merchant-route-shell .phone-code,
 .merchant-route-shell .phone-number input {
   color: #f8f2e8;
-  border-color: rgba(251, 191, 36, .25);
+  border-color: rgba(156, 236, 254, .25);
   border-radius: 8px;
   background: #111216;
 }
@@ -6224,76 +6224,76 @@ span {
 .merchant-route-shell .field-group textarea:focus,
 .merchant-route-shell .select-input-wrapper select:focus,
 .merchant-route-shell .phone-number input:focus {
-  border-color: #fbbf24;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, .12);
+  border-color: #9cecfe;
+  box-shadow: 0 0 0 3px rgba(156, 236, 254, .12);
 }
 
 .merchant-route-shell .side-illustration,
 .merchant-route-shell .document-upload-card,
 .merchant-route-shell .document-guidelines {
-  border-color: rgba(251, 191, 36, .24);
+  border-color: rgba(156, 236, 254, .24);
   border-radius: 11px;
-  background: radial-gradient(circle at 50% 15%, rgba(251,191,36,.12), transparent 50%), #15140f;
+  background: radial-gradient(circle at 50% 15%, rgba(156, 236, 254,.12), transparent 50%), #15140f;
 }
 .merchant-route-shell .side-icon-art,
 .merchant-route-shell .upload-icon,
 .merchant-route-shell .upload-zone strong,
 .merchant-route-shell .guideline-illustration,
-.merchant-route-shell .guideline-illustration span { color: #fbbf24; }
+.merchant-route-shell .guideline-illustration span { color: #9cecfe; }
 .merchant-route-shell .side-icon-art span,
 .merchant-route-shell .benefit-icon,
 .merchant-route-shell .document-icon-small,
 .merchant-route-shell .important-icon {
-  color: #fff3cf;
-  background: linear-gradient(145deg, #8e5d09, #3d2505);
-  box-shadow: 0 0 15px rgba(251,191,36,.18);
+  color: #9cecfe;
+  background: linear-gradient(145deg, #39788a, #17232a);
+  box-shadow: 0 0 15px rgba(156, 236, 254,.18);
 }
 
 .merchant-route-shell .application-info-bar,
 .merchant-route-shell .important-note {
-  border-color: rgba(251, 191, 36, .27);
-  background: linear-gradient(90deg, rgba(100,68,8,.26), rgba(25,22,15,.44));
+  border-color: rgba(156, 236, 254, .27);
+  background: linear-gradient(90deg, rgba(156, 236, 254,.26), rgba(25,22,15,.44));
 }
 .merchant-route-shell .application-info-bar > span,
-.merchant-route-shell .important-note strong { color: #ffe184; }
+.merchant-route-shell .important-note strong { color: #9cecfe; }
 
 .merchant-route-shell .benefit-card {
-  border-color: rgba(251, 191, 36, .17);
+  border-color: rgba(156, 236, 254, .17);
   border-radius: 11px;
   background: linear-gradient(145deg, #201b13, #151519);
 }
-.merchant-route-shell .benefit-card:hover { border-color: rgba(251, 191, 36, .58); }
-.merchant-route-shell .benefit-card h3 { color: #fff4d6; }
-.merchant-route-shell .benefit-card p { color: #baaf9d; }
+.merchant-route-shell .benefit-card:hover { border-color: rgba(156, 236, 254, .58); }
+.merchant-route-shell .benefit-card h3 { color: #9cecfe; }
+.merchant-route-shell .benefit-card p { color: #9cecfe; }
 
 .merchant-route-shell .payment-methods button,
 .merchant-route-shell .upload-zone {
-  color: #d4c9b5;
-  border-color: rgba(251, 191, 36, .22);
+  color: #9cecfe;
+  border-color: rgba(156, 236, 254, .22);
   background: #111216;
 }
 .merchant-route-shell .payment-methods button.selected,
 .merchant-route-shell .upload-zone:hover {
-  color: #ffe38a;
-  border-color: #fbbf24;
-  background: rgba(112, 75, 6, .24);
+  color: #9cecfe;
+  border-color: #9cecfe;
+  background: rgba(156, 236, 254, .24);
 }
 
 .merchant-route-shell .application-footer {
   margin-top: 12px;
   padding: 13px 16px;
-  border: 1px solid rgba(251, 191, 36, .18);
+  border: 1px solid rgba(156, 236, 254, .18);
   border-radius: 12px;
   background: #121216;
 }
 .merchant-route-shell .application-next-btn,
 .merchant-route-shell .application-submit-btn {
   color: #1a1304;
-  border-color: rgba(251,191,36,.7);
-  background: linear-gradient(135deg, #ffe18a, #fbbf24);
+  border-color: rgba(156, 236, 254,.7);
+  background: linear-gradient(135deg, #9cecfe, #9cecfe);
 }
 .merchant-route-shell .application-prev-btn {
-  color: #ddd2c0;
+  color: #9cecfe;
   border-color: rgba(255,255,255,.13);
   background: #1b1d24;
 }
@@ -7351,15 +7351,15 @@ span {
   --merchant-bg-2: #15171f;
   --merchant-card: #211a0d;
   --merchant-card-2: #15171f;
-  --merchant-border: rgba(251, 191, 36, .22);
-  --merchant-primary: #fbbf24;
-  --merchant-primary-light: #ffe38a;
-  --merchant-primary-dark: #d9960b;
+  --merchant-border: rgba(156, 236, 254, .22);
+  --merchant-primary: #9cecfe;
+  --merchant-primary-light: #9cecfe;
+  --merchant-primary-dark: #9cecfe;
   --merchant-purple: #f66b78;
   --merchant-purple-light: #ff9ba6;
   --merchant-text: #f4f8fc;
   --merchant-muted: #9eafc2;
-  background: radial-gradient(90% 45% at 50% 0, rgba(251, 191, 36, .07), transparent 70%);
+  background: radial-gradient(90% 45% at 50% 0, rgba(156, 236, 254, .07), transparent 70%);
   color: var(--merchant-text);
 }
 
@@ -7369,13 +7369,13 @@ span {
   --merchant-shell-bg: #0b0d12;
   --merchant-shell-surface: #211a0d;
   --merchant-shell-surface-2: #15171f;
-  --merchant-shell-line: rgba(251, 191, 36, .24);
+  --merchant-shell-line: rgba(156, 236, 254, .24);
   --merchant-shell-text: #f5f1e9;
-  --merchant-shell-muted: #b8ad9d;
+  --merchant-shell-muted: #9cecfe;
   min-height: 100%;
   color: var(--merchant-shell-text);
   background:
-    radial-gradient(75% 35% at 50% 0, rgba(251, 191, 36, .07), transparent 72%),
+    radial-gradient(75% 35% at 50% 0, rgba(156, 236, 254, .07), transparent 72%),
     linear-gradient(180deg, #11100d 0%, #0b0d12 100%);
 }
 
@@ -7401,29 +7401,29 @@ span {
 .merchant-route-shell :is(input, select, textarea, .merchant-date-btn,
 .earnings-date-picker, .chart-filter, .level-date-btn, .level-history-btn) {
   color: #e7f4f8;
-  border-color: rgba(251, 191, 36, .24);
+  border-color: rgba(156, 236, 254, .24);
   background: rgba(12, 13, 17, .8);
 }
 
 .merchant-route-shell :is(input, select, textarea):focus {
-  border-color: rgba(251, 191, 36, .72);
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, .12);
+  border-color: rgba(156, 236, 254, .72);
+  box-shadow: 0 0 0 3px rgba(156, 236, 254, .12);
   outline: none;
 }
 
 .merchant-route-shell :is(.merchant-primary-btn, .settings-save-btn,
 .download-report-btn, .application-next-btn, .merchant-purple-btn) {
-  border-color: rgba(251, 191, 36, .58);
+  border-color: rgba(156, 236, 254, .58);
   color: #1b1405;
-  background: linear-gradient(135deg, #ffe38a, #fbbf24);
-  box-shadow: 0 8px 20px rgba(251, 191, 36, .16);
+  background: linear-gradient(135deg, #9cecfe, #9cecfe);
+  box-shadow: 0 8px 20px rgba(156, 236, 254, .16);
 }
 
 .merchant-route-shell :is(.merchant-primary-btn, .settings-save-btn,
 .download-report-btn, .application-next-btn, .merchant-purple-btn):hover {
   color: #1b1405;
   filter: brightness(1.06);
-  box-shadow: 0 10px 24px rgba(251, 191, 36, .24);
+  box-shadow: 0 10px 24px rgba(156, 236, 254, .24);
 }
 
 .merchant-route-shell :is(h1, h2, h3, h4, h5, .panel-title, .section-title) {
@@ -7438,7 +7438,7 @@ span {
   background: rgba(6, 17, 29, .82);
 }
 
-.merchant-route-shell :is(table th, .merchant-table th) { color: #fcd66b; }
+.merchant-route-shell :is(table th, .merchant-table th) { color: #9cecfe; }
 .merchant-route-shell :is(table td, .merchant-table td) { color: #d1dfe8; }
 .merchant-route-shell :is(table tbody tr:hover, .merchant-table tbody tr:hover) {
   background: rgba(80, 198, 224, .07);
@@ -22758,7 +22758,7 @@ span {
   --purple-dark: #7bcfe1;
 
   --green: #19d66b;
-  --yellow: #f3b51b;
+  --yellow: #9cecfe;
 
   width: 100%;
   min-height: 100%;
@@ -24375,7 +24375,7 @@ span {
 }
 
 .merchant-panel h2 span {
-  color: #f4c400;
+  color: #9cecfe;
 }
 
 .progress-target {
@@ -24920,7 +24920,7 @@ span {
   --ms-purple-2: #7bcfe1;
   --ms-purple-light: #c3f5ff;
 
-  --ms-yellow: #f6c51b;
+  --ms-yellow: #9cecfe;
   --ms-green: #18d978;
   --ms-red: #ff4d68;
 
@@ -26054,7 +26054,7 @@ span {
   --mrv-purple-soft: rgba(156, 236, 254, 0.12);
 
   --mrv-green: #18d978;
-  --mrv-yellow: #ffc928;
+  --mrv-yellow: #9cecfe;
   --mrv-red: #ff3e55;
   --mrv-blue: #69b7ff;
 
@@ -26254,8 +26254,8 @@ span {
 
 .merchant-reviews-v2 .review-stat-card.yellow .review-stat-icon {
   color: var(--mrv-yellow);
-  background: rgba(255,201,40,0.09);
-  border-color: rgba(255,201,40,0.14);
+  background: rgba(156, 236, 254,0.09);
+  border-color: rgba(156, 236, 254,0.14);
 }
 
 .merchant-reviews-v2 .review-stat-card.red .review-stat-icon {
@@ -26281,7 +26281,7 @@ span {
 
 .merchant-reviews-v2 .stat-stars {
   margin-top: 5px;
-  color: #ffc400;
+  color: #9cecfe;
   font-size: 14px;
   letter-spacing: 2px;
 }
@@ -26470,7 +26470,7 @@ span {
 
 .merchant-reviews-v2 .donut-stars {
   margin-top: 6px;
-  color: #ffc400;
+  color: #9cecfe;
   font-size: 11px;
   letter-spacing: 1px;
 }
@@ -26736,7 +26736,7 @@ span {
 
 .merchant-reviews-v2 .highlight-icon.yellow {
   color: var(--mrv-yellow);
-  background: rgba(255,201,40,0.1);
+  background: rgba(156, 236, 254,0.1);
 }
 
 .merchant-reviews-v2 .highlight-icon.red {
@@ -26877,7 +26877,7 @@ span {
 }
 
 .merchant-reviews-v2 .review-stars {
-  color: #ffc400;
+  color: #9cecfe;
   font-size: 13px;
   letter-spacing: 1px;
 }
@@ -27516,7 +27516,7 @@ span {
 }
 
 .merchant-review-stars {
-  color: #ffc400;
+  color: #9cecfe;
 
   font-size: 14px;
   letter-spacing: 1px;
@@ -28849,7 +28849,7 @@ span {
   }
 }
 
-/* Final merchant colour authority: Local Buy & Sell gold / red theme. */
+/* Final merchant colour authority: Merchant cyan / red theme. */
 .merchant-route-shell .merchant-application {
   color: #f6f1e8;
   background: transparent;
@@ -28857,34 +28857,34 @@ span {
 .merchant-route-shell .application-top {
   margin-bottom: 12px;
   padding: 14px 16px 0;
-  border: 1px solid rgba(251,191,36,.24);
+  border: 1px solid rgba(156, 236, 254,.24);
   border-bottom: 0;
   border-radius: 14px 14px 0 0;
-  background: radial-gradient(100% 130% at 8% 0, rgba(251,191,36,.15), transparent 55%), linear-gradient(145deg, #251d0e, #121318);
+  background: radial-gradient(100% 130% at 8% 0, rgba(156, 236, 254,.15), transparent 55%), linear-gradient(145deg, #17232a, #121318);
 }
 .merchant-route-shell .application-heading h1,
 .merchant-route-shell .application-card .card-heading h2,
-.merchant-route-shell .field-label { color: #fff4d6; }
+.merchant-route-shell .field-label { color: #9cecfe; }
 .merchant-route-shell .application-heading p,
 .merchant-route-shell .card-heading p,
-.merchant-route-shell .field-helper { color: #b9af9e; }
+.merchant-route-shell .field-helper { color: #9cecfe; }
 .merchant-route-shell .application-guide-btn {
-  border-color: rgba(251,191,36,.34);
+  border-color: rgba(156, 236, 254,.34);
   border-radius: 10px;
   background: linear-gradient(145deg, #201b10, #111319);
 }
-.merchant-route-shell .guide-info-icon { color: #ffe38a; border-color: rgba(251,191,36,.55); background: rgba(251,191,36,.1); }
-.merchant-route-shell .merchant-progress { margin: 18px 0 0; padding: 13px 15px 16px; border-top: 1px solid rgba(251,191,36,.14); }
-.merchant-route-shell .progress-circle { color: #d3c9b7; border-color: rgba(251,191,36,.22); background: #191816; }
+.merchant-route-shell .guide-info-icon { color: #9cecfe; border-color: rgba(156, 236, 254,.55); background: rgba(156, 236, 254,.1); }
+.merchant-route-shell .merchant-progress { margin: 18px 0 0; padding: 13px 15px 16px; border-top: 1px solid rgba(156, 236, 254,.14); }
+.merchant-route-shell .progress-circle { color: #9cecfe; border-color: rgba(156, 236, 254,.22); background: #191816; }
 .merchant-route-shell .progress-item.active .progress-circle,
-.merchant-route-shell .progress-item.completed .progress-circle { color: #211706; border-color: rgba(251,191,36,.85); background: linear-gradient(135deg,#ffe28a,#fbbf24); box-shadow: 0 0 16px rgba(251,191,36,.26); }
+.merchant-route-shell .progress-item.completed .progress-circle { color: #10232b; border-color: rgba(156, 236, 254,.85); background: linear-gradient(135deg,#9cecfe,#9cecfe); box-shadow: 0 0 16px rgba(156, 236, 254,.26); }
 .merchant-route-shell .progress-item.active .progress-title,
-.merchant-route-shell .progress-item.completed .progress-title { color: #fcd76b; }
-.merchant-route-shell .progress-connector { background: rgba(251,191,36,.17); }
-.merchant-route-shell .progress-connector.completed { background: linear-gradient(90deg,#d99910,#fbbf24); }
+.merchant-route-shell .progress-item.completed .progress-title { color: #9cecfe; }
+.merchant-route-shell .progress-connector { background: rgba(156, 236, 254,.17); }
+.merchant-route-shell .progress-connector.completed { background: linear-gradient(90deg,#9cecfe,#9cecfe); }
 .merchant-route-shell .application-card {
   padding: 18px;
-  border-color: rgba(251,191,36,.21);
+  border-color: rgba(156, 236, 254,.21);
   border-radius: 0 0 14px 14px;
   background: linear-gradient(145deg,#191914,#101216);
   box-shadow: 0 16px 38px rgba(0,0,0,.2), inset 0 1px rgba(255,255,255,.035);
@@ -28894,75 +28894,75 @@ span {
 .merchant-route-shell .field-group textarea,
 .merchant-route-shell .select-input-wrapper select,
 .merchant-route-shell .phone-code,
-.merchant-route-shell .phone-number input { color: #f8f2e8; border-color: rgba(251,191,36,.25); border-radius: 8px; background: #111216; }
+.merchant-route-shell .phone-number input { color: #f8f2e8; border-color: rgba(156, 236, 254,.25); border-radius: 8px; background: #111216; }
 .merchant-route-shell .field-input-wrapper input:focus,
 .merchant-route-shell .field-group textarea:focus,
 .merchant-route-shell .select-input-wrapper select:focus,
-.merchant-route-shell .phone-number input:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.12); }
+.merchant-route-shell .phone-number input:focus { border-color: #9cecfe; box-shadow: 0 0 0 3px rgba(156, 236, 254,.12); }
 .merchant-route-shell .side-illustration,
 .merchant-route-shell .document-upload-card,
-.merchant-route-shell .document-guidelines { border-color: rgba(251,191,36,.24); border-radius: 11px; background: radial-gradient(circle at 50% 15%,rgba(251,191,36,.12),transparent 50%),#15140f; }
+.merchant-route-shell .document-guidelines { border-color: rgba(156, 236, 254,.24); border-radius: 11px; background: radial-gradient(circle at 50% 15%,rgba(156, 236, 254,.12),transparent 50%),#15140f; }
 .merchant-route-shell .side-icon-art,
 .merchant-route-shell .upload-icon,
 .merchant-route-shell .upload-zone strong,
 .merchant-route-shell .guideline-illustration,
-.merchant-route-shell .guideline-illustration span { color: #fbbf24; }
+.merchant-route-shell .guideline-illustration span { color: #9cecfe; }
 .merchant-route-shell .side-icon-art span,
 .merchant-route-shell .benefit-icon,
 .merchant-route-shell .document-icon-small,
-.merchant-route-shell .important-icon { color: #fff3cf; background: linear-gradient(145deg,#8e5d09,#3d2505); box-shadow: 0 0 15px rgba(251,191,36,.18); }
+.merchant-route-shell .important-icon { color: #9cecfe; background: linear-gradient(145deg,#39788a,#17232a); box-shadow: 0 0 15px rgba(156, 236, 254,.18); }
 .merchant-route-shell .application-info-bar,
-.merchant-route-shell .important-note { border-color: rgba(251,191,36,.27); background: linear-gradient(90deg,rgba(100,68,8,.26),rgba(25,22,15,.44)); }
-.merchant-route-shell .benefit-card { border-color: rgba(251,191,36,.17); border-radius: 11px; background: linear-gradient(145deg,#201b13,#151519); }
-.merchant-route-shell .benefit-card:hover { border-color: rgba(251,191,36,.58); }
-.merchant-route-shell .benefit-card h3 { color: #fff4d6; }
-.merchant-route-shell .benefit-card p { color: #baaf9d; }
+.merchant-route-shell .important-note { border-color: rgba(156, 236, 254,.27); background: linear-gradient(90deg,rgba(156, 236, 254,.26),rgba(25,22,15,.44)); }
+.merchant-route-shell .benefit-card { border-color: rgba(156, 236, 254,.17); border-radius: 11px; background: linear-gradient(145deg,#201b13,#151519); }
+.merchant-route-shell .benefit-card:hover { border-color: rgba(156, 236, 254,.58); }
+.merchant-route-shell .benefit-card h3 { color: #9cecfe; }
+.merchant-route-shell .benefit-card p { color: #9cecfe; }
 .merchant-route-shell .payment-methods button,
-.merchant-route-shell .upload-zone { color: #d4c9b5; border-color: rgba(251,191,36,.22); background: #111216; }
+.merchant-route-shell .upload-zone { color: #9cecfe; border-color: rgba(156, 236, 254,.22); background: #111216; }
 .merchant-route-shell .payment-methods button.selected,
-.merchant-route-shell .upload-zone:hover { color: #ffe38a; border-color: #fbbf24; background: rgba(112,75,6,.24); }
-.merchant-route-shell .application-footer { margin-top: 12px; padding: 13px 16px; border: 1px solid rgba(251,191,36,.18); border-radius: 12px; background: #121216; }
+.merchant-route-shell .upload-zone:hover { color: #9cecfe; border-color: #9cecfe; background: rgba(156, 236, 254,.24); }
+.merchant-route-shell .application-footer { margin-top: 12px; padding: 13px 16px; border: 1px solid rgba(156, 236, 254,.18); border-radius: 12px; background: #121216; }
 .merchant-route-shell .application-next-btn,
-.merchant-route-shell .application-submit-btn { color: #1a1304; border-color: rgba(251,191,36,.7); background: linear-gradient(135deg,#ffe18a,#fbbf24); }
-.merchant-route-shell .application-prev-btn { color: #ddd2c0; border-color: rgba(255,255,255,.13); background: #1b1d24; }
+.merchant-route-shell .application-submit-btn { color: #1a1304; border-color: rgba(156, 236, 254,.7); background: linear-gradient(135deg,#9cecfe,#9cecfe); }
+.merchant-route-shell .application-prev-btn { color: #9cecfe; border-color: rgba(255,255,255,.13); background: #1b1d24; }
 
 .merchant-route-shell :is(.merchant-earnings-page, .merchant-level-page, .merchant-settings-page, .merchant-reviews-v2, .merchant-profile-page, .appeal-page) { color: #f5f0e7; }
-.merchant-route-shell :is(.earnings-summary-card, .earnings-panel, .merchant-panel, .level-card, .review-stat-card, .review-card, .merchant-card, .merchant-setting-card, .account-card, .appeal-card, .appeal-stat-card) { border-color: rgba(251,191,36,.21) !important; background: linear-gradient(145deg,#211d15,#131419) !important; box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035); }
-.merchant-route-shell :is(.earnings-summary-card, .level-card, .review-stat-card, .review-card, .merchant-card, .merchant-setting-card, .appeal-card):hover { border-color: rgba(251,191,36,.55) !important; }
-.merchant-route-shell :is(.earnings-tabs button.active, .merchant-settings-tabs button.active, .review-tabs button.active, .appeal-tab.active) { color: #1b1405; border-color: #fbbf24; background: linear-gradient(135deg,#ffe38a,#fbbf24); }
-.merchant-route-shell :is(.earnings-summary-icon, .level-badge, .review-stat-icon, .setting-header-icon, .appeal-icon) { color: #ffe48d !important; border-color: rgba(251,191,36,.35) !important; background: rgba(251,191,36,.13) !important; }
+.merchant-route-shell :is(.earnings-summary-card, .earnings-panel, .merchant-panel, .level-card, .review-stat-card, .review-card, .merchant-card, .merchant-setting-card, .account-card, .appeal-card, .appeal-stat-card) { border-color: rgba(156, 236, 254,.21) !important; background: linear-gradient(145deg,#211d15,#131419) !important; box-shadow: 0 12px 30px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035); }
+.merchant-route-shell :is(.earnings-summary-card, .level-card, .review-stat-card, .review-card, .merchant-card, .merchant-setting-card, .appeal-card):hover { border-color: rgba(156, 236, 254,.55) !important; }
+.merchant-route-shell :is(.earnings-tabs button.active, .merchant-settings-tabs button.active, .review-tabs button.active, .appeal-tab.active) { color: #1b1405; border-color: #9cecfe; background: linear-gradient(135deg,#9cecfe,#9cecfe); }
+.merchant-route-shell :is(.earnings-summary-icon, .level-badge, .review-stat-icon, .setting-header-icon, .appeal-icon) { color: #9cecfe !important; border-color: rgba(156, 236, 254,.35) !important; background: rgba(156, 236, 254,.13) !important; }
 
 /* Pending merchant approval — colourful Local Buy & Sell treatment. */
 .merchant-route-shell .pending-approval-card {
   padding: 28px;
-  border-color: rgba(251,191,36,.38);
+  border-color: rgba(156, 236, 254,.38);
   border-radius: 16px;
   background:
-    radial-gradient(circle at 7% 42%, rgba(251,191,36,.16), transparent 29%),
+    radial-gradient(circle at 7% 42%, rgba(156, 236, 254,.16), transparent 29%),
     radial-gradient(circle at 90% 16%, rgba(246,107,120,.12), transparent 25%),
     linear-gradient(135deg,#231b0d,#121318 60%,#1b0e11);
   box-shadow: 0 18px 42px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.055);
 }
 .merchant-route-shell .pending-approval-card::before {
   height: 2px;
-  background: linear-gradient(90deg,transparent,#fbbf24 22%,#ffe38a 50%,#f66b78 78%,transparent);
+  background: linear-gradient(90deg,transparent,#9cecfe 22%,#9cecfe 50%,#f66b78 78%,transparent);
 }
-.merchant-route-shell .pending-approval-glow { background: rgba(251,191,36,.16); }
+.merchant-route-shell .pending-approval-glow { background: rgba(156, 236, 254,.16); }
 .merchant-route-shell .pending-approval-icon {
-  border-color: rgba(251,191,36,.62);
-  background: linear-gradient(145deg,rgba(251,191,36,.26),rgba(104,64,4,.22));
-  box-shadow: 0 0 26px rgba(251,191,36,.18), inset 0 1px rgba(255,255,255,.08);
+  border-color: rgba(156, 236, 254,.62);
+  background: linear-gradient(145deg,rgba(156, 236, 254,.26),rgba(156, 236, 254,.22));
+  box-shadow: 0 0 26px rgba(156, 236, 254,.18), inset 0 1px rgba(255,255,255,.08);
 }
-.merchant-route-shell .pending-approval-icon i { color: #ffe38a; }
+.merchant-route-shell .pending-approval-icon i { color: #9cecfe; }
 .merchant-route-shell .pending-approval-badge {
-  border-color: rgba(251,191,36,.42);
+  border-color: rgba(156, 236, 254,.42);
   border-radius: 99px;
-  background: rgba(251,191,36,.12);
-  color: #ffe38a;
+  background: rgba(156, 236, 254,.12);
+  color: #9cecfe;
 }
-.merchant-route-shell .pending-status-dot { background: #fbbf24; box-shadow: 0 0 9px rgba(251,191,36,.8); }
-.merchant-route-shell .pending-approval-info h2 { color: #fff4d7; font-size: 21px; font-weight: 750; }
-.merchant-route-shell .pending-approval-info p { color: #c9bcaa; }
+.merchant-route-shell .pending-status-dot { background: #9cecfe; box-shadow: 0 0 9px rgba(156, 236, 254,.8); }
+.merchant-route-shell .pending-approval-info h2 { color: #9cecfe; font-size: 21px; font-weight: 750; }
+.merchant-route-shell .pending-approval-info p { color: #9cecfe; }
 .merchant-route-shell .pending-approval-note {
   border-color: rgba(246,107,120,.28);
   border-radius: 8px;
@@ -28970,17 +28970,17 @@ span {
   color: #dfc3c6;
 }
 .merchant-route-shell .pending-approval-note i { color: #ff9ba6; }
-.merchant-route-shell .pending-approval-progress { border-top-color: rgba(251,191,36,.2); }
-.merchant-route-shell .pending-progress-header { color: #d7cbb9; }
-.merchant-route-shell .pending-progress-header strong { color: #fcd66b; }
+.merchant-route-shell .pending-approval-progress { border-top-color: rgba(156, 236, 254,.2); }
+.merchant-route-shell .pending-progress-header { color: #9cecfe; }
+.merchant-route-shell .pending-progress-header strong { color: #9cecfe; }
 .merchant-route-shell .pending-progress-track { background: rgba(0,0,0,.35); }
 .merchant-route-shell .pending-progress-fill {
-  background: linear-gradient(90deg,#d99309,#fbbf24,#ffe38a);
-  box-shadow: 0 0 12px rgba(251,191,36,.42);
+  background: linear-gradient(90deg,#9cecfe,#9cecfe,#9cecfe);
+  box-shadow: 0 0 12px rgba(156, 236, 254,.42);
 }
 .merchant-route-shell .pending-progress-steps { color: #8f8579; }
-.merchant-route-shell .pending-progress-steps .active { color: #eadfcf; }
-.merchant-route-shell .pending-progress-steps .active i { color: #fbbf24; }
+.merchant-route-shell .pending-progress-steps .active { color: #9cecfe; }
+.merchant-route-shell .pending-progress-steps .active i { color: #9cecfe; }
 
 @media (max-width: 767px) {
   .merchant-route-shell .pending-approval-card { padding: 20px; border-radius: 13px; }
@@ -28992,42 +28992,42 @@ span {
   --earnings-bg: #0d0e12;
   --earnings-panel: #211d15;
   --earnings-panel-2: #17171a;
-  --earnings-border: rgba(251,191,36,.20);
+  --earnings-border: rgba(156, 236, 254,.20);
   --earnings-text: #f8f1e6;
-  --earnings-muted: #b9ad9b;
-  --earnings-muted-2: #8e8375;
-  --purple: #fbbf24;
-  --purple-light: #ffe38a;
-  --purple-dark: #d9950c;
-  --yellow: #fbbf24;
+  --earnings-muted: #9cecfe;
+  --earnings-muted-2: #39788a;
+  --purple: #9cecfe;
+  --purple-light: #9cecfe;
+  --purple-dark: #9cecfe;
+  --yellow: #9cecfe;
 }
 .merchant-route-shell .merchant-level-page {
   --level-bg: #0d0e12;
   --level-panel: #211d15;
-  --level-border: rgba(251,191,36,.20);
-  --level-primary: #fbbf24;
-  --level-primary-light: #ffe38a;
+  --level-border: rgba(156, 236, 254,.20);
+  --level-primary: #9cecfe;
+  --level-primary-light: #9cecfe;
 }
 .merchant-route-shell .merchant-settings-page {
   --settings-bg: #0d0e12;
   --settings-card: #211d15;
-  --settings-border: rgba(251,191,36,.20);
-  --settings-primary: #fbbf24;
+  --settings-border: rgba(156, 236, 254,.20);
+  --settings-primary: #9cecfe;
 }
 .merchant-route-shell .merchant-reviews-v2 {
   --review-bg: #0d0e12;
   --review-card: #211d15;
-  --review-border: rgba(251,191,36,.20);
-  --review-primary: #fbbf24;
+  --review-border: rgba(156, 236, 254,.20);
+  --review-primary: #9cecfe;
 }
 .merchant-route-shell .merchant-profile-page {
   --merchant-bg: #0d0e12;
   --merchant-card: #211d15;
   --merchant-card-light: #17171a;
   --merchant-card-hover: #292316;
-  --merchant-primary: #fbbf24;
-  --merchant-primary-light: #ffe38a;
-  --merchant-border: rgba(251,191,36,.20);
+  --merchant-primary: #9cecfe;
+  --merchant-primary-light: #9cecfe;
+  --merchant-border: rgba(156, 236, 254,.20);
 }
 
 .merchant-route-shell :is(.merchant-earnings-page, .merchant-level-page, .merchant-settings-page, .merchant-reviews-v2, .merchant-profile-page, .appeal-page, .p2pPage) {
@@ -29038,34 +29038,34 @@ span {
 .merchant-route-shell :is(.earnings-page-header, .merchant-level-header, .merchant-settings-header, .merchant-page-header, .appeal-header) {
   margin-bottom: 16px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(251,191,36,.17);
+  border-bottom: 1px solid rgba(156, 236, 254,.17);
 }
 .merchant-route-shell :is(.earnings-page-header h1, .merchant-level-header h1, .merchant-settings-header h1, .merchant-page-header h1, .appeal-title) {
-  color: #fff3d8 !important;
+  color: #9cecfe !important;
   font-weight: 750;
 }
-.merchant-route-shell :is(.earnings-page-header p, .merchant-level-header p, .merchant-settings-header p, .merchant-page-header p, .appeal-description) { color: #baae9d !important; }
+.merchant-route-shell :is(.earnings-page-header p, .merchant-level-header p, .merchant-settings-header p, .merchant-page-header p, .appeal-description) { color: #9cecfe !important; }
 
 .merchant-route-shell :is(.earnings-tabs, .merchant-settings-tabs, .review-tabs, .appeal-tabs) {
-  border-color: rgba(251,191,36,.18);
+  border-color: rgba(156, 236, 254,.18);
   background: #151519;
 }
-.merchant-route-shell :is(.earnings-tabs button, .merchant-settings-tabs button, .review-tabs button, .appeal-tab) { color: #c7baa7; }
-.merchant-route-shell :is(.earnings-tabs button:hover, .merchant-settings-tabs button:hover, .review-tabs button:hover, .appeal-tab:hover) { color: #ffe38a; }
+.merchant-route-shell :is(.earnings-tabs button, .merchant-settings-tabs button, .review-tabs button, .appeal-tab) { color: #9cecfe; }
+.merchant-route-shell :is(.earnings-tabs button:hover, .merchant-settings-tabs button:hover, .review-tabs button:hover, .appeal-tab:hover) { color: #9cecfe; }
 
 .merchant-route-shell :is(.outline-purple-btn, .merchant-outline-btn, .level-history-btn, .merchant-date-btn, .earnings-date-picker, .download-report-btn, .appeal-retry-btn) {
-  color: #f9dfa0 !important;
-  border-color: rgba(251,191,36,.4) !important;
-  background: rgba(76,51,5,.20) !important;
+  color: #9cecfe !important;
+  border-color: rgba(156, 236, 254,.4) !important;
+  background: rgba(156, 236, 254,.20) !important;
 }
 .merchant-route-shell :is(.outline-purple-btn:hover, .merchant-outline-btn:hover, .level-history-btn:hover, .merchant-date-btn:hover, .earnings-date-picker:hover, .download-report-btn:hover, .appeal-retry-btn:hover) {
-  border-color: #fbbf24 !important;
-  background: rgba(251,191,36,.15) !important;
+  border-color: #9cecfe !important;
+  background: rgba(156, 236, 254,.15) !important;
 }
 
 .merchant-route-shell .p2pPage .container-lg { max-width: 1440px; }
 .merchant-route-shell .p2pPage .trades-section {
-  border: 1px solid rgba(251,191,36,.20);
+  border: 1px solid rgba(156, 236, 254,.20);
   border-radius: 14px;
   background: linear-gradient(145deg,#211d15,#131419);
   box-shadow: 0 14px 32px rgba(0,0,0,.18);
@@ -29084,7 +29084,7 @@ span {
   border-radius: .375rem !important;
   background-color: #2a2d34 !important; /* bg-navy-blue */
   background-image: linear-gradient(145deg, rgba(255,255,255,.025), rgba(0,0,0,.11)) !important;
-  border-color: rgba(251,191,36,.19) !important;
+  border-color: rgba(156, 236, 254,.19) !important;
 }
 .merchant-route-shell :is(.benefit-card, .merchant-step, .side-illustration,
 .document-upload-card, .document-guidelines, .quick-action, .summary-item,
@@ -29093,15 +29093,15 @@ span {
   border-radius: .375rem !important;
   background-color: #212529 !important; /* bg-dark */
   background-image: linear-gradient(145deg, rgba(255,255,255,.018), rgba(0,0,0,.14)) !important;
-  border-color: rgba(251,191,36,.17) !important;
+  border-color: rgba(156, 236, 254,.17) !important;
 }
 .merchant-route-shell :is(.dashboard-card, .merchant-section, .application-card,
 .earnings-panel, .merchant-panel, .review-card, .merchant-card,
 .merchant-setting-card, .trades-section):hover {
-  border-color: rgba(251,191,36,.44) !important;
+  border-color: rgba(156, 236, 254,.44) !important;
 }
 
-/* Final unified merchant surfaces: navy/dark everywhere, gold only as accent. */
+/* Final unified merchant surfaces: navy/dark with cyan accents. */
 .merchant-route-shell {
   background: #1d1e24 !important;
 }
@@ -29120,7 +29120,7 @@ span {
 .trades-section, .pending-approval-card, .merchant-hero, .merchant-cta) {
   background-color: #2a2d34 !important; /* bg-navy-blue */
   background-image: linear-gradient(145deg, rgba(255,255,255,.028), rgba(0,0,0,.13)) !important;
-  border-color: rgba(251,191,36,.22) !important;
+  border-color: rgba(156, 236, 254,.22) !important;
 }
 .merchant-route-shell :is(.benefit-card, .merchant-step, .side-illustration,
 .document-upload-card, .document-guidelines, .quick-action, .summary-item,
@@ -29130,20 +29130,20 @@ span {
 .phone-number input) {
   background-color: #212529 !important; /* bg-dark */
   background-image: none !important;
-  border-color: rgba(251,191,36,.17) !important;
+  border-color: rgba(156, 236, 254,.17) !important;
 }
 .merchant-route-shell .merchant-hero::before,
-.merchant-route-shell .cta-glow { background: rgba(251,191,36,.14) !important; }
-.merchant-route-shell .merchant-cta { border-color: rgba(251,191,36,.30) !important; }
-.merchant-route-shell .merchant-cta :is(h2, p, .secure-text) { color: #f3eadb !important; }
+.merchant-route-shell .cta-glow { background: rgba(156, 236, 254,.14) !important; }
+.merchant-route-shell .merchant-cta { border-color: rgba(156, 236, 254,.30) !important; }
+.merchant-route-shell .merchant-cta :is(h2, p, .secure-text) { color: #9cecfe !important; }
 .merchant-route-shell :is(.merchant-heading, .earnings-page-header, .merchant-level-header,
-.merchant-settings-header, .merchant-page-header, .appeal-header) { border-color: rgba(251,191,36,.18) !important; }
+.merchant-settings-header, .merchant-page-header, .appeal-header) { border-color: rgba(156, 236, 254,.18) !important; }
 
-/* Merchant landing — Local Buy & Sell gold / red themed onboarding. */
+/* Merchant landing — Merchant cyan / red themed onboarding. */
 .merchant-route-shell .merchant-page {
-  --merchant-primary: #fbbf24;
-  --merchant-primary-light: #ffe38a;
-  --merchant-primary-dark: #d99108;
+  --merchant-primary: #9cecfe;
+  --merchant-primary-light: #9cecfe;
+  --merchant-primary-dark: #9cecfe;
   --merchant-purple: #f66b78;
   --merchant-purple-light: #ff9ba6;
   padding: 0;
@@ -29157,76 +29157,77 @@ span {
 .merchant-route-shell .merchant-heading {
   margin: 0 0 14px;
   padding: 0 2px 15px;
-  border-bottom: 1px solid rgba(251,191,36,.18);
+  border-bottom: 1px solid rgba(156, 236, 254,.18);
 }
 .merchant-route-shell .merchant-heading-icon {
-  color: #261903;
-  border-color: rgba(251,191,36,.7);
-  background: linear-gradient(135deg,#fff2bf,#fbbf24);
-  box-shadow: 0 0 22px rgba(251,191,36,.2), inset 0 1px rgba(255,255,255,.65);
+  color: #10232b;
+  border-color: rgba(156, 236, 254,.7);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 0 22px rgba(156, 236, 254,.2), inset 0 1px rgba(255,255,255,.65);
 }
-.merchant-route-shell .merchant-heading h1 { color: #fff5dd; font-weight: 750; }
-.merchant-route-shell .merchant-heading p { color: #b9ad9a; }
-.merchant-route-shell .merchant-heading strong { color: #fcd56d; }
+.merchant-route-shell .merchant-heading h1 { color: #9cecfe; font-weight: 750; }
+.merchant-route-shell .merchant-heading p { color: #9cecfe; }
+.merchant-route-shell .merchant-heading strong { color: #9cecfe; }
 
 .merchant-route-shell .merchant-hero {
   min-height: 255px;
-  border-color: rgba(251,191,36,.32);
+  border-color: rgba(156, 236, 254,.32);
   border-radius: 16px;
   background:
     radial-gradient(circle at 73% 58%, rgba(246,107,120,.19), transparent 25%),
-    radial-gradient(circle at 31% 15%, rgba(251,191,36,.14), transparent 40%),
-    linear-gradient(112deg, #221a0b, #15140f 58%, #170c10);
+    radial-gradient(circle at 31% 15%, rgba(156, 236, 254,.14), transparent 40%),
+    linear-gradient(112deg, #17232a, #15140f 58%, #170c10);
   box-shadow: 0 18px 42px rgba(0,0,0,.25), inset 0 1px rgba(255,255,255,.05);
 }
-.merchant-route-shell .merchant-hero::before { background: rgba(251,191,36,.16); }
+.merchant-route-shell .merchant-hero::before { background: rgba(156, 236, 254,.16); }
 .merchant-route-shell .merchant-hero-content { padding: 30px; }
-.merchant-route-shell .merchant-hero-content h2 { color: #fff3d4; font-size: 21px; font-weight: 750; }
-.merchant-route-shell .merchant-hero-content li { color: #d7cdbc; font-size: 14px; }
+.merchant-route-shell .merchant-hero-content h2 { color: #9cecfe; font-size: 21px; font-weight: 750; }
+.merchant-route-shell .merchant-hero-content li { color: #9cecfe; font-size: 14px; }
 .merchant-route-shell .merchant-hero-content li i,
-.merchant-route-shell .merchant-hero-content li strong { color: #fcd56c; }
-.merchant-route-shell .hero-glow { background: rgba(251,191,36,.53); }
-.merchant-route-shell .store-body { border-color: rgba(255,226,138,.78); background: linear-gradient(90deg,#5e430d,#d89a13 50%,#3b2805); }
-.merchant-route-shell .store-roof { border-color: rgba(255,226,138,.92); background: #fbbf24; }
-.merchant-route-shell .store-roof span:nth-child(odd) { background: #fff1be; }
-.merchant-route-shell .store-roof span:nth-child(even) { background: #e8ad22; }
-.merchant-route-shell .store-window { color: #ffe388; border-color: rgba(255,226,138,.84); background: #221707; }
-.merchant-route-shell .store-sign { color: #301e04; border-color: rgba(255,226,138,.88); background: linear-gradient(135deg,#fff3c6,#fbbf24); }
-.merchant-route-shell .coin-three { border-color: #ff9ba6; background: linear-gradient(135deg,#f66b78,#9f2431); box-shadow: 0 0 16px rgba(246,107,120,.42); }
+.merchant-route-shell .merchant-hero-content li strong { color: #9cecfe; }
+.merchant-route-shell .hero-glow { background: rgba(156, 236, 254,.53); }
+.merchant-route-shell .store-body { border-color: rgba(156, 236, 254,.78); background: linear-gradient(90deg,#39788a,#9cecfe 50%,#17232a); }
+.merchant-route-shell .store-roof { border-color: rgba(156, 236, 254,.92); background: #9cecfe; }
+.merchant-route-shell .store-roof span:nth-child(odd) { background: #9cecfe; }
+.merchant-route-shell .store-roof span:nth-child(even) { background: #9cecfe; }
+.merchant-route-shell .store-window { color: #9cecfe; border-color: rgba(156, 236, 254,.84); background: #17232a; }
+.merchant-route-shell .store-sign { color: #10232b; border-color: rgba(156, 236, 254,.88); background: linear-gradient(135deg,#9cecfe,#9cecfe); }
+.merchant-route-shell .coin-three { border-color: #9cecfe; background: linear-gradient(135deg,#9cecfe,#39788a); box-shadow: 0 0 16px #9cecfe50; }
+.merchant-route-shell .coin-three span { color: #10232b; }
 
 .merchant-route-shell .merchant-section {
   margin-top: 14px;
   padding: 17px;
-  border-color: rgba(251,191,36,.19);
+  border-color: rgba(156, 236, 254,.19);
   border-radius: 15px;
   background: linear-gradient(145deg,#1d1b16,#121318);
   box-shadow: 0 12px 28px rgba(0,0,0,.15), inset 0 1px rgba(255,255,255,.025);
 }
-.merchant-route-shell .merchant-section > h3 { color: #fff2d3; font-size: 16px; font-weight: 750; }
+.merchant-route-shell .merchant-section > h3 { color: #9cecfe; font-size: 16px; font-weight: 750; }
 .merchant-route-shell .benefit-card {
   min-height: 155px;
   padding: 16px;
-  border-color: rgba(251,191,36,.2);
-  background: radial-gradient(circle at 50% 0, rgba(251,191,36,.09), transparent 54%), linear-gradient(145deg,#241d12,#141419);
+  border-color: rgba(156, 236, 254,.2);
+  background: radial-gradient(circle at 50% 0, rgba(156, 236, 254,.09), transparent 54%), linear-gradient(145deg,#241d12,#141419);
 }
-.merchant-route-shell .benefit-card h4 { color: #fff3d8; font-weight: 700; }
-.merchant-route-shell .benefit-card p { color: #bcae98; font-size: 13px; }
-.merchant-route-shell .benefit-card p strong { color: #fcd15c; }
+.merchant-route-shell .benefit-card h4 { color: #9cecfe; font-weight: 700; }
+.merchant-route-shell .benefit-card p { color: #9cecfe; font-size: 13px; }
+.merchant-route-shell .benefit-card p strong { color: #9cecfe; }
 .merchant-route-shell .benefit-icon {
-  color: #fff4d0;
-  background: linear-gradient(145deg,#a86f0b,#4c2e04);
-  box-shadow: 0 0 16px rgba(251,191,36,.19);
+  color: #9cecfe;
+  background: linear-gradient(145deg,#39788a,#39788a);
+  box-shadow: 0 0 16px rgba(156, 236, 254,.19);
 }
 .merchant-route-shell .merchant-step {
   min-height: 195px;
-  border-color: rgba(251,191,36,.18);
+  border-color: rgba(156, 236, 254,.18);
   border-radius: 12px;
   background: linear-gradient(145deg,#171713,#111217);
 }
-.merchant-route-shell .step-icon { color: #251704; border-color: rgba(251,191,36,.7); background: linear-gradient(135deg,#fff0b7,#fbbf24); box-shadow: 0 0 16px rgba(251,191,36,.17); }
-.merchant-route-shell .merchant-step h4 { color: #fff1d2; font-weight: 700; }
-.merchant-route-shell .merchant-step p { color: #b9ad9c; font-size: 13px; }
-.merchant-route-shell .step-arrow { color: #fbbf24; }
+.merchant-route-shell .step-icon { color: #10232b; border-color: rgba(156, 236, 254,.7); background: linear-gradient(135deg,#9cecfe,#9cecfe); box-shadow: 0 0 16px rgba(156, 236, 254,.17); }
+.merchant-route-shell .merchant-step h4 { color: #9cecfe; font-weight: 700; }
+.merchant-route-shell .merchant-step p { color: #9cecfe; font-size: 13px; }
+.merchant-route-shell .step-arrow { color: #9cecfe; }
 
 .merchant-route-shell .merchant-cta {
   margin-top: 14px;
@@ -29240,10 +29241,10 @@ span {
 .merchant-route-shell .secure-text { color: #d1b8ba; }
 .merchant-route-shell .merchant-cta .merchant-primary-btn {
   min-width: 176px;
-  border-color: rgba(251,191,36,.72);
-  color: #211603;
-  background: linear-gradient(135deg,#ffe58d,#fbbf24);
-  box-shadow: 0 9px 22px rgba(251,191,36,.22);
+  border-color: rgba(156, 236, 254,.72);
+  color: #10232b;
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 9px 22px rgba(156, 236, 254,.22);
 }
 
 @media (max-width: 767px) {
@@ -29257,61 +29258,61 @@ span {
 /* Merchant application: Security Deposit step. */
 .merchant-route-shell .deposit-layout .application-card,
 .merchant-route-shell .deposit-payment .payment-card {
-  border: 1px solid rgba(251,191,36,.24);
+  border: 1px solid rgba(156, 236, 254,.24);
   border-radius: 12px;
   background: #2a2d34;
   box-shadow: 0 12px 28px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035);
 }
 .merchant-route-shell .deposit-information {
   padding: 16px;
-  border-color: rgba(251,191,36,.28);
+  border-color: rgba(156, 236, 254,.28);
   border-radius: 10px;
-  background: linear-gradient(145deg, rgba(251,191,36,.08), transparent 48%), #212529;
+  background: linear-gradient(145deg, rgba(156, 236, 254,.08), transparent 48%), #212529;
 }
-.merchant-route-shell .deposit-information h3 { color: #ffe6a0; font-weight: 700; }
+.merchant-route-shell .deposit-information h3 { color: #9cecfe; font-weight: 700; }
 .merchant-route-shell .required-deposit,
 .merchant-route-shell .deposit-purpose {
-  border-color: rgba(251,191,36,.18);
+  border-color: rgba(156, 236, 254,.18);
   border-radius: 9px;
   background: #181a20;
 }
 .merchant-route-shell .required-deposit > small,
-.merchant-route-shell .deposit-purpose > strong { color: #b9ad9b; }
-.merchant-route-shell .deposit-amount strong { color: #fff3d5; font-size: 24px; }
-.merchant-route-shell .deposit-amount > span:last-child { color: #fbd56c; font-weight: 700; }
+.merchant-route-shell .deposit-purpose > strong { color: #9cecfe; }
+.merchant-route-shell .deposit-amount strong { color: #9cecfe; font-size: 24px; }
+.merchant-route-shell .deposit-amount > span:last-child { color: #9cecfe; font-weight: 700; }
 .merchant-route-shell .deposit-shield {
-  color: #241803;
-  border: 1px solid rgba(251,191,36,.68);
-  background: linear-gradient(135deg,#ffe58e,#fbbf24);
-  box-shadow: 0 7px 16px rgba(251,191,36,.18);
+  color: #10232b;
+  border: 1px solid rgba(156, 236, 254,.68);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 7px 16px rgba(156, 236, 254,.18);
 }
 .merchant-route-shell .required-deposit > b { color: #63e8a3; }
-.merchant-route-shell .purpose-row { color: #d8cebd; }
-.merchant-route-shell .purpose-row i { color: #fbbf24; }
+.merchant-route-shell .purpose-row { color: #9cecfe; }
+.merchant-route-shell .purpose-row i { color: #9cecfe; }
 
 .merchant-route-shell .deposit-step > div {
-  color: #241803;
-  border: 1px solid rgba(251,191,36,.72);
-  background: linear-gradient(135deg,#fff0b7,#fbbf24);
-  box-shadow: 0 0 16px rgba(251,191,36,.18);
+  color: #10232b;
+  border: 1px solid rgba(156, 236, 254,.72);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 0 16px rgba(156, 236, 254,.18);
 }
-.merchant-route-shell .deposit-step strong { color: #fff1d2; font-weight: 700; }
-.merchant-route-shell .deposit-step p { color: #b9ae9c; }
-.merchant-route-shell .deposit-arrow { color: #fbbf24; }
+.merchant-route-shell .deposit-step strong { color: #9cecfe; font-weight: 700; }
+.merchant-route-shell .deposit-step p { color: #9cecfe; }
+.merchant-route-shell .deposit-arrow { color: #9cecfe; }
 
-.merchant-route-shell .deposit-payment .card-heading h2 { color: #fff2d2; }
-.merchant-route-shell .deposit-payment .card-heading p { color: #b9ae9c; }
+.merchant-route-shell .deposit-payment .card-heading h2 { color: #9cecfe; }
+.merchant-route-shell .deposit-payment .card-heading p { color: #9cecfe; }
 .merchant-route-shell .pay-box {
-  border-color: rgba(251,191,36,.28);
+  border-color: rgba(156, 236, 254,.28);
   border-radius: 9px;
-  background: linear-gradient(105deg, rgba(251,191,36,.13), transparent 70%), #181a20;
+  background: linear-gradient(105deg, rgba(156, 236, 254,.13), transparent 70%), #181a20;
 }
-.merchant-route-shell .pay-box small { color: #b9ae9c; }
-.merchant-route-shell .pay-box strong { color: #fff3d8; font-size: 17px; }
-.merchant-route-shell .usd-dot { color: #241803; background: #fbbf24; }
-.merchant-route-shell .payment-status { border-top-color: rgba(251,191,36,.18); }
-.merchant-route-shell .payment-status strong { color: #f6ebd8; }
-.merchant-route-shell .payment-status small { color: #af9f8a; }
+.merchant-route-shell .pay-box small { color: #9cecfe; }
+.merchant-route-shell .pay-box strong { color: #9cecfe; font-size: 17px; }
+.merchant-route-shell .usd-dot { color: #10232b; background: #9cecfe; }
+.merchant-route-shell .payment-status { border-top-color: rgba(156, 236, 254,.18); }
+.merchant-route-shell .payment-status strong { color: #9cecfe; }
+.merchant-route-shell .payment-status small { color: #39788a; }
 .merchant-route-shell .payment-status > .paid-status {
   color: #6beaa7;
   border-color: rgba(43,208,115,.36);
@@ -29321,11 +29322,11 @@ span {
 .merchant-route-shell .deposit-payment .merchant-purple-btn {
   width: 100%;
   margin-top: 4px;
-  color: #211603;
-  border-color: rgba(251,191,36,.72);
+  color: #10232b;
+  border-color: rgba(156, 236, 254,.72);
   border-radius: 9px;
-  background: linear-gradient(135deg,#ffe58d,#fbbf24);
-  box-shadow: 0 9px 20px rgba(251,191,36,.18);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 9px 20px rgba(156, 236, 254,.18);
 }
 .merchant-route-shell .deposit-payment .application-info-bar { margin-top: 14px; }
 
@@ -29340,7 +29341,7 @@ span {
 .merchant-route-shell .review-page { color: #f5efe5; }
 .merchant-route-shell .review-card,
 .merchant-route-shell .review-section {
-  border: 1px solid rgba(251,191,36,.22);
+  border: 1px solid rgba(156, 236, 254,.22);
   border-radius: 12px;
   background: #2a2d34;
   box-shadow: 0 10px 25px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.03);
@@ -29349,10 +29350,10 @@ span {
 .merchant-route-shell .review-header {
   margin-bottom: 15px;
   padding-bottom: 13px;
-  border-bottom: 1px solid rgba(251,191,36,.16);
+  border-bottom: 1px solid rgba(156, 236, 254,.16);
 }
-.merchant-route-shell .review-header h2 { color: #fff3d7; font-size: 19px; font-weight: 750; }
-.merchant-route-shell .review-header p { color: #b9ae9c; }
+.merchant-route-shell .review-header h2 { color: #9cecfe; font-size: 19px; font-weight: 750; }
+.merchant-route-shell .review-header p { color: #9cecfe; }
 .merchant-route-shell .review-good {
   color: #63e8a2;
   border: 1px solid rgba(43,208,115,.35);
@@ -29367,65 +29368,65 @@ span {
   background: #212529;
   box-shadow: none;
 }
-.merchant-route-shell .review-section-header { margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px dashed rgba(251,191,36,.18); }
+.merchant-route-shell .review-section-header { margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px dashed rgba(156, 236, 254,.18); }
 .merchant-route-shell .review-section-header > div > span {
-  color: #241803;
-  border: 1px solid rgba(251,191,36,.66);
-  background: linear-gradient(135deg,#fff0b7,#fbbf24);
+  color: #10232b;
+  border: 1px solid rgba(156, 236, 254,.66);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
 }
 .merchant-route-shell .review-section-header strong,
-.merchant-route-shell .review-section > h3 { color: #fff1d2; font-weight: 700; }
+.merchant-route-shell .review-section > h3 { color: #9cecfe; font-weight: 700; }
 .merchant-route-shell .review-section-header button {
-  color: #ffe38a;
-  border-color: rgba(251,191,36,.38);
+  color: #9cecfe;
+  border-color: rgba(156, 236, 254,.38);
   border-radius: 7px;
-  background: rgba(251,191,36,.08);
+  background: rgba(156, 236, 254,.08);
 }
-.merchant-route-shell .review-section-header button:hover { border-color: #fbbf24; background: rgba(251,191,36,.15); }
+.merchant-route-shell .review-section-header button:hover { border-color: #9cecfe; background: rgba(156, 236, 254,.15); }
 .merchant-route-shell .review-row { margin-bottom: 9px; }
-.merchant-route-shell .review-row span { color: #b9ad9c; }
-.merchant-route-shell .review-row span i { color: #fbbf24; }
+.merchant-route-shell .review-row span { color: #9cecfe; }
+.merchant-route-shell .review-row span i { color: #9cecfe; }
 .merchant-route-shell .review-row strong { color: #f5eddf; }
-.merchant-route-shell .document-review-row { color: #c3b8a6; }
-.merchant-route-shell .document-review-row span i { color: #fbbf24; }
-.merchant-route-shell .document-review-row strong { color: #f1e5d2; }
-.merchant-route-shell .documents-valid { border-top-color: rgba(251,191,36,.16); color: #69e9a6; }
+.merchant-route-shell .document-review-row { color: #9cecfe; }
+.merchant-route-shell .document-review-row span i { color: #9cecfe; }
+.merchant-route-shell .document-review-row strong { color: #9cecfe; }
+.merchant-route-shell .documents-valid { border-top-color: rgba(156, 236, 254,.16); color: #69e9a6; }
 .merchant-route-shell .documents-valid span { color: #70ecaa; background: rgba(43,208,115,.1); }
 
 .merchant-route-shell .review-bottom-grid { gap: 12px; margin-top: 12px; }
 .merchant-route-shell .big-security-icon {
-  color: #251903;
-  border: 1px solid rgba(251,191,36,.68);
-  background: linear-gradient(135deg,#fff0b7,#fbbf24);
-  box-shadow: 0 0 20px rgba(251,191,36,.18);
+  color: #10232b;
+  border: 1px solid rgba(156, 236, 254,.68);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 0 20px rgba(156, 236, 254,.18);
 }
-.merchant-route-shell .security-summary small { color: #b9ae9c; }
-.merchant-route-shell .security-summary strong { color: #f9efdf; }
+.merchant-route-shell .security-summary small { color: #9cecfe; }
+.merchant-route-shell .security-summary strong { color: #9cecfe; }
 .merchant-route-shell .security-summary strong i,
 .merchant-route-shell .security-summary b { color: #66e6a3; }
-.merchant-route-shell .security-summary > div > span { color: #fbd56d; }
+.merchant-route-shell .security-summary > div > span { color: #9cecfe; }
 .merchant-route-shell .deposit-completed { color: #66e7a3; border: 1px solid rgba(43,208,115,.3); border-radius: 99px; background: rgba(43,208,115,.1); }
-.merchant-route-shell .review-benefit { border-color: rgba(251,191,36,.18); border-radius: 9px; background: #191b20; }
-.merchant-route-shell .review-benefit > div { color: #241803; background: linear-gradient(135deg,#fff0b7,#fbbf24); }
-.merchant-route-shell .review-benefit strong { color: #fff0d2; }
-.merchant-route-shell .review-benefit span { color: #b9ad9c; }
+.merchant-route-shell .review-benefit { border-color: rgba(156, 236, 254,.18); border-radius: 9px; background: #191b20; }
+.merchant-route-shell .review-benefit > div { color: #10232b; background: linear-gradient(135deg,#9cecfe,#9cecfe); }
+.merchant-route-shell .review-benefit strong { color: #9cecfe; }
+.merchant-route-shell .review-benefit span { color: #9cecfe; }
 
 .merchant-route-shell .important-review-note {
-  border-color: rgba(251,191,36,.28);
+  border-color: rgba(156, 236, 254,.28);
   border-radius: 10px;
-  background: linear-gradient(90deg,rgba(251,191,36,.12),transparent 70%), #212529;
+  background: linear-gradient(90deg,rgba(156, 236, 254,.12),transparent 70%), #212529;
 }
-.merchant-route-shell .blue-info { color: #251903; background: #fbbf24; }
-.merchant-route-shell .important-review-note strong { color: #ffe28b; }
-.merchant-route-shell .important-review-note p { color: #c1b5a3; }
-.merchant-route-shell .agreement { color: #d5c9b8; }
-.merchant-route-shell .custom-checkbox { border-color: rgba(251,191,36,.55); background: #17171a; }
-.merchant-route-shell .agreement input:checked + .custom-checkbox { color: #241803; background: #fbbf24; }
-.merchant-route-shell .agreement a { color: #fcd56d; }
-.merchant-route-shell .secure-submit { border: 1px solid rgba(251,191,36,.24); background: #212529; }
-.merchant-route-shell .secure-submit > div { color: #fbbf24; }
-.merchant-route-shell .secure-submit strong { color: #f7eddf; }
-.merchant-route-shell .secure-submit small { color: #b9ad9c; }
+.merchant-route-shell .blue-info { color: #10232b; background: #9cecfe; }
+.merchant-route-shell .important-review-note strong { color: #9cecfe; }
+.merchant-route-shell .important-review-note p { color: #9cecfe; }
+.merchant-route-shell .agreement { color: #9cecfe; }
+.merchant-route-shell .custom-checkbox { border-color: rgba(156, 236, 254,.55); background: #17171a; }
+.merchant-route-shell .agreement input:checked + .custom-checkbox { color: #10232b; background: #9cecfe; }
+.merchant-route-shell .agreement a { color: #9cecfe; }
+.merchant-route-shell .secure-submit { border: 1px solid rgba(156, 236, 254,.24); background: #212529; }
+.merchant-route-shell .secure-submit > div { color: #9cecfe; }
+.merchant-route-shell .secure-submit strong { color: #9cecfe; }
+.merchant-route-shell .secure-submit small { color: #9cecfe; }
 
 @media (max-width: 991px) {
   .merchant-route-shell .review-grid { grid-template-columns: 1fr 1fr; }
@@ -29486,8 +29487,8 @@ span {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #241803;
-  background: linear-gradient(135deg,#fff0b7,#fbbf24);
+  color: #10232b;
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
   font-size: 15px;
 }
 .merchant-route-shell .review-benefit > div {
@@ -29511,9 +29512,9 @@ span {
 
 .merchant-route-shell .documents-valid.is-valid { color: #69e9a6; }
 .merchant-route-shell .documents-valid.is-valid span { color: #70ecaa; background: rgba(43,208,115,.1); }
-.merchant-route-shell .documents-valid.is-incomplete { color: #ffbd58; }
-.merchant-route-shell .documents-valid.is-incomplete span { color: #ffcf78; background: rgba(251,191,36,.11); }
-.merchant-route-shell .documents-valid.is-incomplete > i { color: #fbbf24; }
+.merchant-route-shell .documents-valid.is-incomplete { color: #9cecfe; }
+.merchant-route-shell .documents-valid.is-incomplete span { color: #9cecfe; background: rgba(156, 236, 254,.11); }
+.merchant-route-shell .documents-valid.is-incomplete > i { color: #9cecfe; }
 
 .merchant-route-shell .important-review-note { margin-top: 0; min-height: 70px; }
 .merchant-route-shell .agreement { min-height: 30px; margin-top: 0; }
@@ -29525,12 +29526,12 @@ span {
 }
 .merchant-route-shell .application-footer {
   margin-top: 0;
-  border: 1px solid rgba(251,191,36,.20);
+  border: 1px solid rgba(156, 236, 254,.20);
   border-radius: 12px;
   background: #18191f;
 }
-.merchant-route-shell .mini-progress span { background: #4a4033; }
-.merchant-route-shell .mini-progress span.active { background: linear-gradient(90deg,#d9950c,#fbbf24); }
+.merchant-route-shell .mini-progress span { background: #39788a; }
+.merchant-route-shell .mini-progress span.active { background: linear-gradient(90deg,#9cecfe,#9cecfe); }
 
 @media (max-width: 991px) {
   .merchant-route-shell .review-bottom-grid { grid-template-columns: 1fr; }
@@ -29551,14 +29552,14 @@ span {
   align-items: center;
   gap: 16px;
   padding: 13px 15px;
-  border: 1px solid rgba(251,191,36,.20);
+  border: 1px solid rgba(156, 236, 254,.20);
   border-radius: 11px;
-  background: linear-gradient(100deg, rgba(251,191,36,.07), transparent 55%), #212529;
+  background: linear-gradient(100deg, rgba(156, 236, 254,.07), transparent 55%), #212529;
 }
 .merchant-route-shell .review-confirmation .agreement {
   min-height: 42px;
   margin: 0;
-  color: #eee3d3;
+  color: #9cecfe;
   font-size: 14px;
   line-height: 1.55;
 }
@@ -29567,28 +29568,28 @@ span {
   height: 21px;
   flex-basis: 21px;
   border-radius: 6px;
-  border-color: rgba(251,191,36,.72);
+  border-color: rgba(156, 236, 254,.72);
   background: #16171c;
 }
 .merchant-route-shell .review-confirmation .agreement input:checked + .custom-checkbox {
-  color: #251903;
-  background: #fbbf24;
-  box-shadow: 0 0 12px rgba(251,191,36,.25);
+  color: #10232b;
+  background: #9cecfe;
+  box-shadow: 0 0 12px rgba(156, 236, 254,.25);
 }
-.merchant-route-shell .review-confirmation .agreement a { color: #ffdc74; font-weight: 700; }
+.merchant-route-shell .review-confirmation .agreement a { color: #9cecfe; font-weight: 700; }
 .merchant-route-shell .review-confirmation .secure-submit {
   width: 230px;
   min-height: 54px;
   float: none;
   margin: 0;
   padding: 9px 12px;
-  border-color: rgba(251,191,36,.30);
+  border-color: rgba(156, 236, 254,.30);
   border-radius: 9px;
   background: #191a20;
 }
 .merchant-route-shell .review-confirmation .secure-submit > div { font-size: 23px; }
-.merchant-route-shell .review-confirmation .secure-submit strong { color: #fff0cb; }
-.merchant-route-shell .review-confirmation .secure-submit small { color: #b6aa99; }
+.merchant-route-shell .review-confirmation .secure-submit strong { color: #9cecfe; }
+.merchant-route-shell .review-confirmation .secure-submit small { color: #9cecfe; }
 .merchant-route-shell .review-page > .field-error { margin: -5px 0 0; }
 .merchant-route-shell .application-footer {
   min-height: 76px;
@@ -29606,7 +29607,7 @@ span {
   border-radius: 8px;
   font-weight: 750;
 }
-.merchant-route-shell .application-step-counter { color: #f3e6d4; font-weight: 700; }
+.merchant-route-shell .application-step-counter { color: #9cecfe; font-weight: 700; }
 
 @media (max-width: 767px) {
   .merchant-route-shell .review-confirmation { grid-template-columns: 1fr; gap: 10px; }
@@ -29620,7 +29621,7 @@ span {
 /* Merchant application: Basic Information step. */
 .merchant-route-shell .application-card--basic {
   padding: 18px;
-  border-color: rgba(251,191,36,.24);
+  border-color: rgba(156, 236, 254,.24);
   border-radius: 12px;
   background: #2a2d34;
 }
@@ -29631,12 +29632,12 @@ span {
   gap: 18px;
   margin-bottom: 18px;
   padding-bottom: 13px;
-  border-bottom: 1px solid rgba(251,191,36,.16);
+  border-bottom: 1px solid rgba(156, 236, 254,.16);
 }
 .merchant-route-shell .application-card--basic > .card-heading h2 {
   position: relative;
   padding-left: 12px;
-  color: #fff2d2;
+  color: #9cecfe;
   font-size: 18px;
   font-weight: 750;
 }
@@ -29647,13 +29648,13 @@ span {
   left: 0;
   width: 3px;
   border-radius: 8px;
-  background: #fbbf24;
+  background: #9cecfe;
   content: "";
 }
 .merchant-route-shell .application-card--basic > .card-heading p {
   max-width: 340px;
   margin-top: 2px;
-  color: #b9ae9c;
+  color: #9cecfe;
   text-align: right;
 }
 .merchant-route-shell .basic-information-grid { align-items: stretch; }
@@ -29667,7 +29668,7 @@ span {
 .merchant-route-shell .basic-form-column .field-group:last-child { margin-bottom: 0; }
 .merchant-route-shell .basic-form-column .field-label,
 .merchant-route-shell .basic-form-column .input-wrapper > label {
-  color: #f0e5d3;
+  color: #9cecfe;
   font-size: 13px;
   font-weight: 700;
 }
@@ -29676,15 +29677,15 @@ span {
 .merchant-route-shell .basic-form-column .phone-input-container,
 .merchant-route-shell .basic-form-column .input-single {
   min-height: 48px;
-  border-color: rgba(251,191,36,.22);
+  border-color: rgba(156, 236, 254,.22);
   border-radius: 9px;
   background: #212529;
 }
 .merchant-route-shell .basic-form-column .field-group textarea { min-height: 72px; }
 .merchant-route-shell .basic-form-column .field-input-wrapper input:focus,
 .merchant-route-shell .basic-form-column .field-group textarea:focus {
-  border-color: #fbbf24;
-  box-shadow: 0 0 0 3px rgba(251,191,36,.11);
+  border-color: #9cecfe;
+  box-shadow: 0 0 0 3px rgba(156, 236, 254,.11);
 }
 .merchant-route-shell .basic-form-column .field-success { color: #62e6a1; }
 .merchant-route-shell .basic-information-aside { display: flex; }
@@ -29693,15 +29694,15 @@ span {
   min-height: 100%;
   justify-content: center;
   padding: 20px;
-  border-color: rgba(251,191,36,.25);
+  border-color: rgba(156, 236, 254,.25);
   border-radius: 11px;
-  background: radial-gradient(circle at 50% 22%,rgba(251,191,36,.14),transparent 38%), #212529;
+  background: radial-gradient(circle at 50% 22%,rgba(156, 236, 254,.14),transparent 38%), #212529;
 }
 .merchant-route-shell .basic-information-aside .side-icon-art {
   width: 126px;
   height: 94px;
   margin-bottom: 10px;
-  color: #fbbf24;
+  color: #9cecfe;
   font-size: 60px;
 }
 .merchant-route-shell .basic-information-aside .side-icon-art span {
@@ -29709,18 +29710,18 @@ span {
   height: 46px;
   right: 3px;
   bottom: 0;
-  color: #fff0bd;
-  background: linear-gradient(145deg,#9b6508,#472b04);
+  color: #9cecfe;
+  background: linear-gradient(145deg,#39788a,#39788a);
 }
-.merchant-route-shell .basic-information-aside .side-illustration h3 { color: #fff1d1; font-size: 15px; font-weight: 750; }
-.merchant-route-shell .basic-information-aside .side-illustration p { color: #bcae9b; line-height: 1.55; }
+.merchant-route-shell .basic-information-aside .side-illustration h3 { color: #9cecfe; font-size: 15px; font-weight: 750; }
+.merchant-route-shell .basic-information-aside .side-illustration p { color: #9cecfe; line-height: 1.55; }
 .merchant-route-shell .application-card--basic .application-info-bar {
   min-height: 42px;
   margin-top: 16px;
   padding: 10px 12px;
-  border-color: rgba(251,191,36,.24);
+  border-color: rgba(156, 236, 254,.24);
   border-radius: 9px;
-  background: linear-gradient(90deg,rgba(251,191,36,.10),transparent 65%), #212529;
+  background: linear-gradient(90deg,rgba(156, 236, 254,.10),transparent 65%), #212529;
 }
 
 @media (max-width: 991px) {
@@ -29737,14 +29738,14 @@ span {
 .merchant-route-shell .merchant-success-page {
   min-height: min(580px, 72vh);
   padding: 28px 16px;
-  background: radial-gradient(circle at 50% 18%,rgba(251,191,36,.10),transparent 40%);
+  background: radial-gradient(circle at 50% 18%,rgba(156, 236, 254,.10),transparent 40%);
 }
 .merchant-route-shell .merchant-success-card {
   position: relative;
   overflow: hidden;
   width: min(100%, 500px);
   padding: 34px 32px 30px;
-  border-color: rgba(251,191,36,.38);
+  border-color: rgba(156, 236, 254,.38);
   border-radius: 18px;
   background: linear-gradient(145deg,#2a2d34,#1a1b20);
   box-shadow: 0 24px 65px rgba(0,0,0,.34), inset 0 1px rgba(255,255,255,.05);
@@ -29755,7 +29756,7 @@ span {
   left: 18%;
   right: 18%;
   height: 2px;
-  background: linear-gradient(90deg,transparent,#fbbf24,transparent);
+  background: linear-gradient(90deg,transparent,#9cecfe,transparent);
   content: "";
 }
 .merchant-route-shell .success-eyebrow {
@@ -29764,10 +29765,10 @@ span {
   gap: 7px;
   margin-bottom: 18px;
   padding: 6px 10px;
-  border: 1px solid rgba(251,191,36,.30);
+  border: 1px solid rgba(156, 236, 254,.30);
   border-radius: 999px;
-  color: #ffe18a;
-  background: rgba(251,191,36,.10);
+  color: #9cecfe;
+  background: rgba(156, 236, 254,.10);
   font-size: 11px;
   font-weight: 750;
   letter-spacing: .04em;
@@ -29777,39 +29778,39 @@ span {
   width: 78px;
   height: 78px;
   margin-bottom: 18px;
-  color: #fff7de;
+  color: #9cecfe;
   border: 1px solid rgba(43,208,115,.60);
   background: linear-gradient(145deg,#1ea760,#10603b);
   box-shadow: 0 0 0 7px rgba(43,208,115,.08), 0 0 28px rgba(43,208,115,.22);
   font-size: 30px;
 }
-.merchant-route-shell .merchant-success-card h1 { color: #fff3d6; font-size: 24px; font-weight: 750; }
-.merchant-route-shell .merchant-success-card p { color: #d6caba; font-size: 14px; }
-.merchant-route-shell .merchant-success-card > span { color: #b6aa9a; font-size: 13px; line-height: 1.6; }
+.merchant-route-shell .merchant-success-card h1 { color: #9cecfe; font-size: 24px; font-weight: 750; }
+.merchant-route-shell .merchant-success-card p { color: #9cecfe; font-size: 14px; }
+.merchant-route-shell .merchant-success-card > span { color: #9cecfe; font-size: 13px; line-height: 1.6; }
 .merchant-route-shell .success-review-note {
   display: flex;
   align-items: flex-start;
   gap: 9px;
   margin: 18px 0;
   padding: 11px 12px;
-  border: 1px solid rgba(251,191,36,.20);
+  border: 1px solid rgba(156, 236, 254,.20);
   border-radius: 10px;
   background: #212529;
-  color: #cfc2b0;
+  color: #9cecfe;
   text-align: left;
   font-size: 12px;
   line-height: 1.5;
 }
-.merchant-route-shell .success-review-note > i { margin-top: 2px; color: #fbbf24; }
-.merchant-route-shell .success-review-note strong { display: block; color: #ffe9ab; font-size: 12px; }
+.merchant-route-shell .success-review-note > i { margin-top: 2px; color: #9cecfe; }
+.merchant-route-shell .success-review-note strong { display: block; color: #9cecfe; font-size: 12px; }
 .merchant-route-shell .merchant-success-card .merchant-purple-btn {
   width: 100%;
   min-height: 45px;
-  color: #221704;
-  border-color: rgba(251,191,36,.72);
+  color: #10232b;
+  border-color: rgba(156, 236, 254,.72);
   border-radius: 9px;
-  background: linear-gradient(135deg,#ffe58c,#fbbf24);
-  box-shadow: 0 10px 22px rgba(251,191,36,.18);
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  box-shadow: 0 10px 22px rgba(156, 236, 254,.18);
   font-weight: 750;
 }
 @media (max-width: 575px) {
@@ -29832,58 +29833,58 @@ span {
   align-items: center;
   gap: 9px;
   padding: 28px;
-  border: 1px solid rgba(251,191,36,.28);
+  border: 1px solid rgba(156, 236, 254,.28);
   border-radius: 14px;
   background: #2a2d34;
   box-shadow: 0 16px 34px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.04);
 }
-.merchant-route-shell .merchant-application-route-loading i { color: #fbbf24; font-size: 28px; }
-.merchant-route-shell .merchant-application-route-loading strong { color: #fff0d2; }
-.merchant-route-shell .merchant-application-route-loading span { color: #b8ac9c; font-size: 13px; }
+.merchant-route-shell .merchant-application-route-loading i { color: #9cecfe; font-size: 28px; }
+.merchant-route-shell .merchant-application-route-loading strong { color: #9cecfe; }
+.merchant-route-shell .merchant-application-route-loading span { color: #9cecfe; font-size: 13px; }
 .merchant-route-shell .merchant-application-guard-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 6px; }
 .merchant-route-shell .merchant-application-guard-actions .merchant-primary-btn { min-width: 140px; }
-.merchant-route-shell .merchant-application-verify-link { min-height: 36px; padding: 0 14px; border: 1px solid rgba(251,191,36,.42); border-radius: 8px; color: #ffe6a0; background: rgba(251,191,36,.07); font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease; }
-.merchant-route-shell .merchant-application-verify-link:hover { border-color: rgba(251,191,36,.72); background: rgba(251,191,36,.14); }
+.merchant-route-shell .merchant-application-verify-link { min-height: 36px; padding: 0 14px; border: 1px solid rgba(156, 236, 254,.42); border-radius: 8px; color: #9cecfe; background: rgba(156, 236, 254,.07); font-size: 12px; font-weight: 700; transition: background .18s ease, border-color .18s ease; }
+.merchant-route-shell .merchant-application-verify-link:hover { border-color: rgba(156, 236, 254,.72); background: rgba(156, 236, 254,.14); }
 
-/* Merchant dashboard — Local Buy & Sell navy/dark surface with gold accents. */
+/* Merchant dashboard — Local Buy & Sell navy/dark surface with cyan accents. */
 .merchant-route-shell .merchant-dashboard { width: min(100%, 1440px); margin: 0 auto; padding: 18px 16px 30px; color: #f4ecdf; }
-.merchant-route-shell .dashboard-header { margin-bottom: 18px; padding: 0 2px 16px; border-bottom: 1px solid rgba(251,191,36,.17); }
-.merchant-route-shell .dashboard-brand-icon { width: 58px; height: 58px; color: #261a03; border-color: rgba(251,191,36,.72); background: linear-gradient(135deg,#fff1b9,#fbbf24); box-shadow: 0 0 22px rgba(251,191,36,.2); }
-.merchant-route-shell .dashboard-brand h5 { color: #fff3d6; font-size: 25px; font-weight: 750; }
-.merchant-route-shell .dashboard-brand p { color: #b9ad9b; }
-.merchant-route-shell .dashboard-profile-btn { min-height: 42px; color: #241803; border-color: rgba(251,191,36,.65); border-radius: 9px; background: linear-gradient(135deg,#ffe58d,#fbbf24); box-shadow: 0 9px 20px rgba(251,191,36,.18); }
+.merchant-route-shell .dashboard-header { margin-bottom: 18px; padding: 0 2px 16px; border-bottom: 1px solid rgba(156, 236, 254,.17); }
+.merchant-route-shell .dashboard-brand-icon { width: 58px; height: 58px; color: #10232b; border-color: rgba(156, 236, 254,.72); background: linear-gradient(135deg,#9cecfe,#9cecfe); box-shadow: 0 0 22px rgba(156, 236, 254,.2); }
+.merchant-route-shell .dashboard-brand h5 { color: #9cecfe; font-size: 25px; font-weight: 750; }
+.merchant-route-shell .dashboard-brand p { color: #9cecfe; }
+.merchant-route-shell .dashboard-profile-btn { min-height: 42px; color: #10232b; border-color: rgba(156, 236, 254,.65); border-radius: 9px; background: linear-gradient(135deg,#9cecfe,#9cecfe); box-shadow: 0 9px 20px rgba(156, 236, 254,.18); }
 .merchant-route-shell .merchant-stats > [class*="col"] { display: flex; }
-.merchant-route-shell .stat-card { width: 100%; min-height: 132px; padding: 17px 16px 14px; border: 1px solid rgba(251,191,36,.22); border-radius: 12px; background: linear-gradient(145deg,#2a2d34,#202229)!important; box-shadow: 0 12px 26px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035); }
-.merchant-route-shell .stat-card::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 4px 4px 0 0; background: rgba(251,191,36,.68); }
-.merchant-route-shell .stat-card-icon { width: 34px; height: 34px; float: right; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(251,191,36,.34); border-radius: 9px; color: #fbd66f; background: rgba(251,191,36,.1); }
-.merchant-route-shell .stat-title { color: #b9ae9b; font-size: 13px; }
-.merchant-route-shell .stat-value { color: #fff3d7; font-size: 23px; font-weight: 750; }
-.merchant-route-shell .stat-bottom { color: #d2c5b3; }
-.merchant-route-shell .dashboard-card { border: 1px solid rgba(251,191,36,.20); border-radius: 12px; background: #2a2d34!important; box-shadow: 0 12px 26px rgba(0,0,0,.15); }
-.merchant-route-shell .dashboard-card .card-heading { padding-bottom: 11px; border-bottom: 1px solid rgba(251,191,36,.13); }
-.merchant-route-shell .dashboard-card .card-heading h3 { color: #fff0d2; font-size: 15px; font-weight: 750; }
-.merchant-route-shell .small-select { color: #f3e6d4; border-color: rgba(251,191,36,.28); background: #15171c; border-radius: 8px; }
-.merchant-route-shell .chart-legend { color: #d2c6b5; }
-.merchant-route-shell .legend-purple, .merchant-route-shell .legend-yellow { background: #fbbf24; }
-.merchant-route-shell .chart-bar { background: linear-gradient(to top,#b97907,#ffe18a); }
-.merchant-route-shell .line-point { border-color: #fbbf24; background: #201b10; box-shadow: 0 0 7px rgba(251,191,36,.45); }
-.merchant-route-shell .line-point::before { background: #fbbf24; }
-.merchant-route-shell .summary-item { border-color: rgba(251,191,36,.12); background: #212529!important; border-radius: 8px; margin-bottom: 6px; padding-inline: 8px; }
-.merchant-route-shell .summary-icon.yellow { color: #ffe18a; background: rgba(251,191,36,.16); }
-.merchant-route-shell .ads-ring { background: conic-gradient(#fbbf24 0 50%,#f66b78 50% 100%); }
+.merchant-route-shell .stat-card { width: 100%; min-height: 132px; padding: 17px 16px 14px; border: 1px solid rgba(156, 236, 254,.22); border-radius: 12px; background: linear-gradient(145deg,#2a2d34,#202229)!important; box-shadow: 0 12px 26px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035); }
+.merchant-route-shell .stat-card::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 4px 4px 0 0; background: rgba(156, 236, 254,.68); }
+.merchant-route-shell .stat-card-icon { width: 34px; height: 34px; float: right; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(156, 236, 254,.34); border-radius: 9px; color: #9cecfe; background: rgba(156, 236, 254,.1); }
+.merchant-route-shell .stat-title { color: #9cecfe; font-size: 13px; }
+.merchant-route-shell .stat-value { color: #9cecfe; font-size: 23px; font-weight: 750; }
+.merchant-route-shell .stat-bottom { color: #9cecfe; }
+.merchant-route-shell .dashboard-card { border: 1px solid rgba(156, 236, 254,.20); border-radius: 12px; background: #2a2d34!important; box-shadow: 0 12px 26px rgba(0,0,0,.15); }
+.merchant-route-shell .dashboard-card .card-heading { padding-bottom: 11px; border-bottom: 1px solid rgba(156, 236, 254,.13); }
+.merchant-route-shell .dashboard-card .card-heading h3 { color: #9cecfe; font-size: 15px; font-weight: 750; }
+.merchant-route-shell .small-select { color: #9cecfe; border-color: rgba(156, 236, 254,.28); background: #15171c; border-radius: 8px; }
+.merchant-route-shell .chart-legend { color: #9cecfe; }
+.merchant-route-shell .legend-purple, .merchant-route-shell .legend-yellow { background: #9cecfe; }
+.merchant-route-shell .chart-bar { background: linear-gradient(to top,#9cecfe,#9cecfe); }
+.merchant-route-shell .line-point { border-color: #9cecfe; background: #201b10; box-shadow: 0 0 7px rgba(156, 236, 254,.45); }
+.merchant-route-shell .line-point::before { background: #9cecfe; }
+.merchant-route-shell .summary-item { border-color: rgba(156, 236, 254,.12); background: #212529!important; border-radius: 8px; margin-bottom: 6px; padding-inline: 8px; }
+.merchant-route-shell .summary-icon.yellow { color: #9cecfe; background: rgba(156, 236, 254,.16); }
+.merchant-route-shell .ads-ring { background: conic-gradient(#9cecfe 0 50%,#f66b78 50% 100%); }
 .merchant-route-shell .ads-ring::after { background: #212529; }
-.merchant-route-shell .manage-ads { height: 36px; border: 1px solid rgba(251,191,36,.7); border-radius: 8px; color: #241803; background: linear-gradient(135deg,#ffe58d,#fbbf24); }
+.merchant-route-shell .manage-ads { height: 36px; border: 1px solid rgba(156, 236, 254,.7); border-radius: 8px; color: #10232b; background: linear-gradient(135deg,#9cecfe,#9cecfe); }
 .merchant-route-shell .quick-actions { padding: 16px; }
-.merchant-route-shell .quick-action { min-height: 76px; border-color: rgba(251,191,36,.16)!important; background: #212529!important; }
-.merchant-route-shell .quick-action > span { color: #261a03; background: linear-gradient(135deg,#fff0b7,#fbbf24); }
-.merchant-route-shell .quick-action:hover { border-color: rgba(251,191,36,.58)!important; transform: translateY(-2px); }
+.merchant-route-shell .quick-action { min-height: 76px; border-color: rgba(156, 236, 254,.16)!important; background: #212529!important; }
+.merchant-route-shell .quick-action > span { color: #10232b; background: linear-gradient(135deg,#9cecfe,#9cecfe); }
+.merchant-route-shell .quick-action:hover { border-color: rgba(156, 236, 254,.58)!important; transform: translateY(-2px); }
 .merchant-route-shell .merchant-table { font-size: 13px; }
 .merchant-route-shell .merchant-table thead { background: #15171c; }
-.merchant-route-shell .merchant-table th { color: #fbd66f; }
-.merchant-route-shell .merchant-table td { color: #e5d9c8; }
-.merchant-route-shell .usd-icon { color: #251903; background: #fbbf24; }
+.merchant-route-shell .merchant-table th { color: #9cecfe; }
+.merchant-route-shell .merchant-table td { color: #9cecfe; }
+.merchant-route-shell .usd-icon { color: #10232b; background: #9cecfe; }
 .merchant-route-shell .completed-badge { color: #66e8a3; border: 1px solid rgba(43,208,115,.3); background: rgba(43,208,115,.1); }
-.merchant-route-shell .view-all { color: #fcd56b; font-weight: 700; }
+.merchant-route-shell .view-all { color: #9cecfe; font-weight: 700; }
 @media (max-width: 767px) {
   .merchant-route-shell .merchant-dashboard { padding: 12px 9px 24px; }
   .merchant-route-shell .dashboard-header { gap: 12px; }
@@ -29897,73 +29898,92 @@ span {
 /* Merchant profile — clearer account hierarchy in the shared Local Buy & Sell theme. */
 .merchant-route-shell .merchant-profile-page { min-height: auto; color: #f4ecdf; background: transparent; }
 .merchant-route-shell .merchant-profile-container { max-width: 1440px; padding: 18px 16px 32px; }
-.merchant-route-shell .merchant-page-header { align-items: center; margin-bottom: 18px; padding: 0 2px 16px; border-bottom-color: rgba(251,191,36,.18); }
-.merchant-route-shell .merchant-page-header h1 { color: #fff3d8; font-size: 26px; font-weight: 750; }
-.merchant-route-shell .merchant-page-header p { color: #baae9d; }
-.merchant-route-shell .merchant-profile-page .merchant-outline-btn { min-height: 42px; color: #271a04!important; border-color: rgba(251,191,36,.65)!important; border-radius: 9px; background: linear-gradient(135deg,#ffe58c,#fbbf24)!important; box-shadow: 0 9px 20px rgba(251,191,36,.16); font-weight: 750; }
+.merchant-route-shell .merchant-page-header { align-items: center; margin-bottom: 18px; padding: 0 2px 16px; border-bottom-color: rgba(156, 236, 254,.18); }
+.merchant-route-shell .merchant-page-header h1 { color: #9cecfe; font-size: 26px; font-weight: 750; }
+.merchant-route-shell .merchant-page-header p { color: #9cecfe; }
+.merchant-route-shell .merchant-profile-page .merchant-outline-btn { min-height: 42px; color: #10232b!important; border-color: rgba(156, 236, 254,.65)!important; border-radius: 9px; background: linear-gradient(135deg,#9cecfe,#9cecfe)!important; box-shadow: 0 9px 20px rgba(156, 236, 254,.16); font-weight: 750; }
 .merchant-route-shell .merchant-profile-grid { grid-template-columns: minmax(0,1fr) 285px; gap: 16px; }
-.merchant-route-shell .merchant-profile-page .merchant-card { border: 1px solid rgba(251,191,36,.20)!important; border-radius: 12px!important; background: linear-gradient(145deg,#2a2d34,#212329)!important; box-shadow: 0 12px 28px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035); }
-.merchant-route-shell .merchant-profile-page .merchant-card::before { background: radial-gradient(circle at 8% 0%,rgba(251,191,36,.10),transparent 31%); }
-.merchant-route-shell .merchant-profile-page .merchant-card:hover { transform: translateY(-1px); border-color: rgba(251,191,36,.42)!important; }
+.merchant-route-shell .merchant-profile-page .merchant-card { border: 1px solid rgba(156, 236, 254,.20)!important; border-radius: 12px!important; background: linear-gradient(145deg,#2a2d34,#212329)!important; box-shadow: 0 12px 28px rgba(0,0,0,.16), inset 0 1px rgba(255,255,255,.035); }
+.merchant-route-shell .merchant-profile-page .merchant-card::before { background: radial-gradient(circle at 8% 0%,rgba(156, 236, 254,.10),transparent 31%); }
+.merchant-route-shell .merchant-profile-page .merchant-card:hover { transform: translateY(-1px); border-color: rgba(156, 236, 254,.42)!important; }
 .merchant-route-shell .merchant-profile-card { padding: 22px 22px 0; }
 .merchant-route-shell .merchant-profile-top { min-height: 118px; gap: 22px; }
-.merchant-route-shell .merchant-avatar { background: linear-gradient(135deg,#ffe9a0,#fbbf24); box-shadow: 0 0 0 4px rgba(251,191,36,.10),0 0 28px rgba(251,191,36,.16); }
-.merchant-route-shell .merchant-avatar-fallback { color: #ffe8a0; background: linear-gradient(145deg,#272016,#121318); }
-.merchant-route-shell .merchant-avatar-edit-btn { border-color: rgba(251,191,36,.7); background: #211b10; color: #ffe48a; }
+.merchant-route-shell .merchant-avatar { background: linear-gradient(135deg,#9cecfe,#9cecfe); box-shadow: 0 0 0 4px rgba(156, 236, 254,.10),0 0 28px rgba(156, 236, 254,.16); }
+.merchant-route-shell .merchant-avatar-fallback { color: #9cecfe; background: linear-gradient(145deg,#272016,#121318); }
+.merchant-route-shell .merchant-avatar-edit-btn { border-color: rgba(156, 236, 254,.7); background: #211b10; color: #9cecfe; }
 .merchant-route-shell .top-rated-badge { justify-content: center; margin-top: 9px; border-color: rgba(43,208,115,.42); border-radius: 7px; background: rgba(43,208,115,.09); color: #6ce5a3; font-weight: 700; }
-.merchant-route-shell .top-rated-badge.status-pending { border-color: rgba(251,191,36,.42); background: rgba(251,191,36,.10); color: #ffe18a; }
+.merchant-route-shell .top-rated-badge.status-pending { border-color: rgba(156, 236, 254,.42); background: rgba(156, 236, 254,.10); color: #9cecfe; }
 .merchant-route-shell .top-rated-badge.status-rejected { border-color: rgba(246,107,120,.44); background: rgba(246,107,120,.10); color: #ff9ca6; }
-.merchant-route-shell .merchant-name-row h2 { color: #fff3d8; font-size: 23px; font-weight: 750; }
+.merchant-route-shell .merchant-name-row h2 { color: #9cecfe; font-size: 23px; font-weight: 750; }
 .merchant-route-shell .merchant-meta-grid { gap: 30px; margin-top: 14px; }
-.merchant-route-shell .merchant-meta-item span { color: #ac9f8e; }
-.merchant-route-shell .merchant-meta-item strong { color: #f1e3cf; font-weight: 650; }
-.merchant-route-shell .merchant-stats-row { margin-top: 20px; border-color: rgba(251,191,36,.17); border-radius: 9px 9px 0 0; background: #17191e; }
-.merchant-route-shell .merchant-stat { border-right-color: rgba(251,191,36,.12); }
-.merchant-route-shell .merchant-stat span { color: #b8aa99; }
-.merchant-route-shell .merchant-stat strong { color: #fff0d2; font-size: 21px; font-weight: 750; }
+.merchant-route-shell .merchant-profile-tier {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--tier-color, #9cecfe);
+}
+.merchant-route-shell .merchant-profile-tier > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.merchant-route-shell .merchant-profile-tier .merchant-meta-item { gap: 3px; }
+.merchant-route-shell .merchant-profile-tier .merchant-meta-item :is(strong, span) {
+  color: inherit;
+}
+.merchant-route-shell .merchant-meta-item span { color: #39788a; }
+.merchant-route-shell .merchant-meta-item strong { color: #9cecfe; font-weight: 650; }
+.merchant-route-shell .merchant-stats-row { margin-top: 20px; border-color: rgba(156, 236, 254,.17); border-radius: 9px 9px 0 0; background: #17191e; }
+.merchant-route-shell .merchant-stat { border-right-color: rgba(156, 236, 254,.12); }
+.merchant-route-shell .merchant-stat span { color: #9cecfe; }
+.merchant-route-shell .merchant-stat strong { color: #9cecfe; font-size: 21px; font-weight: 750; }
 .merchant-route-shell .business-info-card,.merchant-route-shell .verification-card,.merchant-route-shell .performance-card { padding: 20px 22px; }
-.merchant-route-shell .merchant-section-header { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(251,191,36,.13); }
-.merchant-route-shell .merchant-section-header h3,.merchant-route-shell .merchant-card > h3 { color: #fff0d2; font-size: 16px; font-weight: 750; }
-.merchant-route-shell .merchant-small-edit { border-color: rgba(251,191,36,.40); border-radius: 7px; background: rgba(251,191,36,.09); color: #ffe18a; font-weight: 700; }
-.merchant-route-shell .merchant-small-edit:hover { border-color: #fbbf24; background: rgba(251,191,36,.17); color: #fff2c2; }
-.merchant-route-shell .business-column + .business-column { border-left-color: rgba(251,191,36,.13); }
-.merchant-route-shell .info-item-icon { border: 1px solid rgba(251,191,36,.20); background: rgba(251,191,36,.11); color: #fbd66f; }
-.merchant-route-shell .info-item-content > span { color: #b6a998; }
-.merchant-route-shell .info-item-content > strong { color: #f1e4d2; font-weight: 650; }
-.merchant-route-shell .field-group input,.merchant-route-shell .field-group textarea,.merchant-route-shell .phone-input-container { color: #f5e9d8; border-color: rgba(251,191,36,.25); border-radius: 8px; background: #17191e; }
-.merchant-route-shell .field-group input:focus,.merchant-route-shell .field-group textarea:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(251,191,36,.1); }
+.merchant-route-shell .merchant-section-header { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid rgba(156, 236, 254,.13); }
+.merchant-route-shell .merchant-section-header h3,.merchant-route-shell .merchant-card > h3 { color: #9cecfe; font-size: 16px; font-weight: 750; }
+.merchant-route-shell .merchant-small-edit { border-color: rgba(156, 236, 254,.40); border-radius: 7px; background: rgba(156, 236, 254,.09); color: #9cecfe; font-weight: 700; }
+.merchant-route-shell .merchant-small-edit:hover { border-color: #9cecfe; background: rgba(156, 236, 254,.17); color: #9cecfe; }
+.merchant-route-shell .business-column + .business-column { border-left-color: rgba(156, 236, 254,.13); }
+.merchant-route-shell .info-item-icon { border: 1px solid rgba(156, 236, 254,.20); background: rgba(156, 236, 254,.11); color: #9cecfe; }
+.merchant-route-shell .info-item-content > span { color: #9cecfe; }
+.merchant-route-shell .info-item-content > strong { color: #9cecfe; font-weight: 650; }
+.merchant-route-shell .field-group input,.merchant-route-shell .field-group textarea,.merchant-route-shell .phone-input-container { color: #9cecfe; border-color: rgba(156, 236, 254,.25); border-radius: 8px; background: #17191e; }
+.merchant-route-shell .field-group input:focus,.merchant-route-shell .field-group textarea:focus { border-color: #9cecfe; box-shadow: 0 0 0 3px rgba(156, 236, 254,.1); }
 .merchant-route-shell .verification-grid { column-gap: 40px; }
-.merchant-route-shell .verification-item { border-bottom-color: rgba(251,191,36,.12); }
-.merchant-route-shell .verification-icon { background: linear-gradient(145deg,rgba(251,191,36,.24),rgba(118,75,6,.20)); color: #ffe18a; }
-.merchant-route-shell .verification-content > span { color: #d1c5b3; }
-.merchant-route-shell .verification-value strong { color: #f4e6d2; font-weight: 700; }
-.merchant-route-shell .performance-filter { border-color: rgba(251,191,36,.25); border-radius: 7px; background: #17191e; color: #eadcca; }
-.merchant-route-shell .performance-item { border-right-color: rgba(251,191,36,.12); }
-.merchant-route-shell .performance-item > span { color: #b5a896; }
-.merchant-route-shell .performance-item > strong { color: #fff0d2; font-size: 17px; font-weight: 750; }
-.merchant-route-shell .performance-item > small { color: #938878; }
+.merchant-route-shell .verification-item { border-bottom-color: rgba(156, 236, 254,.12); }
+.merchant-route-shell .verification-icon { background: linear-gradient(145deg,rgba(156, 236, 254,.24),rgba(156, 236, 254,.20)); color: #9cecfe; }
+.merchant-route-shell .verification-content > span { color: #9cecfe; }
+.merchant-route-shell .verification-value strong { color: #9cecfe; font-weight: 700; }
+.merchant-route-shell .performance-filter { border-color: rgba(156, 236, 254,.25); border-radius: 7px; background: #17191e; color: #9cecfe; }
+.merchant-route-shell .performance-item { border-right-color: rgba(156, 236, 254,.12); }
+.merchant-route-shell .performance-item > span { color: #9cecfe; }
+.merchant-route-shell .performance-item > strong { color: #9cecfe; font-size: 17px; font-weight: 750; }
+.merchant-route-shell .performance-item > small { color: #39788a; }
 .merchant-route-shell .completion-card,.merchant-route-shell .level-card,.merchant-route-shell .quick-actions-card { padding: 20px; }
-.merchant-route-shell .completion-circle { background: conic-gradient(#2bd073 0deg 260deg,#fbbf24 260deg 360deg); box-shadow: 0 0 30px rgba(43,208,115,.16); }
+.merchant-route-shell .completion-circle { background: conic-gradient(#2bd073 0deg 260deg,#9cecfe 260deg 360deg); box-shadow: 0 0 30px rgba(43,208,115,.16); }
 .merchant-route-shell .completion-circle::before { background: #17191e; }
-.merchant-route-shell .completion-circle-inner strong { color: #fff2d8; font-size: 18px; font-weight: 750; }
-.merchant-route-shell .completion-circle-inner span,.merchant-route-shell .completion-card p { color: #bcae9b; }
-.merchant-route-shell .sidebar-purple-btn { min-height: 39px; border-color: rgba(251,191,36,.52); border-radius: 8px; background: rgba(251,191,36,.11); color: #ffe18a; font-weight: 750; }
-.merchant-route-shell .sidebar-purple-btn:hover { border-color: #fbbf24; background: rgba(251,191,36,.19); color: #fff4d1; }
-.merchant-route-shell .level-icon { color: #fbbf24; filter: drop-shadow(0 0 13px rgba(251,191,36,.26)); }
-.merchant-route-shell .level-star { color: #fff3ba; }
+.merchant-route-shell .completion-circle-inner strong { color: #9cecfe; font-size: 18px; font-weight: 750; }
+.merchant-route-shell .completion-circle-inner span,.merchant-route-shell .completion-card p { color: #9cecfe; }
+.merchant-route-shell .sidebar-purple-btn { min-height: 39px; border-color: rgba(156, 236, 254,.52); border-radius: 8px; background: rgba(156, 236, 254,.11); color: #9cecfe; font-weight: 750; }
+.merchant-route-shell .sidebar-purple-btn:hover { border-color: #9cecfe; background: rgba(156, 236, 254,.19); color: #9cecfe; }
+.merchant-route-shell .level-icon { color: #9cecfe; filter: drop-shadow(0 0 13px rgba(156, 236, 254,.26)); }
+.merchant-route-shell .level-star { color: #9cecfe; }
 .merchant-route-shell .level-info strong { color: #71eaa9; }
-.merchant-route-shell .level-info p,.merchant-route-shell .xp-row strong { color: #b7aa99; }
+.merchant-route-shell .level-info p,.merchant-route-shell .xp-row strong { color: #9cecfe; }
 .merchant-route-shell .xp-progress { background: #17191e; }
-.merchant-route-shell .xp-progress span { background: linear-gradient(90deg,#cf880b,#fbbf24,#ffe28a); }
+.merchant-route-shell .xp-progress span { background: linear-gradient(90deg,#9cecfe,#9cecfe,#9cecfe); }
 .merchant-route-shell .quick-actions-list { margin-top: 12px; }
-.merchant-route-shell .quick-actions-card .quick-action { min-height: 52px; margin-bottom: 7px; padding: 8px 9px; border: 1px solid rgba(251,191,36,.14); border-radius: 8px; background: #212529!important; color: #eadfce; }
-.merchant-route-shell .quick-actions-card .quick-action:hover { padding-left: 12px; color: #fff0cb; border-color: rgba(251,191,36,.5); transform: none; }
-.merchant-route-shell .quick-action-icon { border-radius: 8px; background: linear-gradient(135deg,#ffe8a1,#fbbf24); color: #261a03; }
-.merchant-route-shell .action-arrow { color: #fbd66f; }
-.merchant-route-shell .merchant-active-tier { --tier-color:#fbbf24; padding:20px; overflow:hidden; background:radial-gradient(circle at 90% 0%,color-mix(in srgb,var(--tier-color) 18%,transparent),transparent 55%),linear-gradient(145deg,#292b32,#1b1e24)!important; border-color:color-mix(in srgb,var(--tier-color) 46%,transparent)!important; }
+.merchant-route-shell .quick-actions-card .quick-action { min-height: 52px; margin-bottom: 7px; padding: 8px 9px; border: 1px solid rgba(156, 236, 254,.14); border-radius: 8px; background: #212529!important; color: #9cecfe; }
+.merchant-route-shell .quick-actions-card .quick-action:hover { padding-left: 12px; color: #9cecfe; border-color: rgba(156, 236, 254,.5); transform: none; }
+.merchant-route-shell .quick-action-icon { border-radius: 8px; background: linear-gradient(135deg,#9cecfe,#9cecfe); color: #10232b; }
+.merchant-route-shell .action-arrow { color: #9cecfe; }
+.merchant-route-shell .merchant-active-tier { --tier-color:#9cecfe; padding:20px; overflow:hidden; background:radial-gradient(circle at 90% 0%,color-mix(in srgb,var(--tier-color) 18%,transparent),transparent 55%),linear-gradient(145deg,#292b32,#1b1e24)!important; border-color:color-mix(in srgb,var(--tier-color) 46%,transparent)!important; }
 .merchant-route-shell .merchant-active-tier--bronze { --tier-color:#d99462; }
 .merchant-route-shell .merchant-active-tier--silver { --tier-color:#bbc9df; }
-.merchant-route-shell .merchant-active-tier--gold { --tier-color:#fbbf24; }
+.merchant-route-shell .merchant-active-tier--gold { --tier-color:#9cecfe; }
 .merchant-route-shell .merchant-active-tier--platinum { --tier-color:#bf83f6; }
 .merchant-route-shell .merchant-active-tier--diamond { --tier-color:#67d7fa; }
 .merchant-route-shell .merchant-active-tier--emerald { --tier-color:#58e1a2; }
@@ -29971,17 +29991,17 @@ span {
 .merchant-route-shell .merchant-active-tier--sapphire,.merchant-route-shell .merchant-active-tier--indigo { --tier-color:#8299ff; }
 .merchant-route-shell .merchant-active-tier--amethyst { --tier-color:#d29afd; }
 .merchant-route-shell .merchant-active-tier--teal,.merchant-route-shell .merchant-active-tier--cyan { --tier-color:#5edbd5; }
-.merchant-route-shell .merchant-active-tier--orange { --tier-color:#ffa85c; }
+.merchant-route-shell .merchant-active-tier--orange { --tier-color:#9cecfe; }
 .merchant-route-shell .merchant-tier-heading,.merchant-route-shell .merchant-tier-identity,.merchant-route-shell .merchant-tier-benefits > div,.merchant-route-shell .merchant-tier-change { display:flex; align-items:center; justify-content:space-between; }
-.merchant-route-shell .merchant-tier-heading { gap:8px; color:#dfd5c5; font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; }
+.merchant-route-shell .merchant-tier-heading { gap:8px; color:#9cecfe; font-size:12px; font-weight:750; text-transform:uppercase; letter-spacing:.08em; }
 .merchant-route-shell .merchant-tier-heading small { display:inline-flex; align-items:center; gap:5px; color:#71eaa9; font-size:10px; letter-spacing:0; text-transform:none; }
 .merchant-route-shell .merchant-tier-identity { justify-content:flex-start; gap:12px; padding:18px 0; }
 .merchant-route-shell .merchant-tier-icon { display:grid; place-items:center; flex:none; width:52px; height:52px; border:1px solid color-mix(in srgb,var(--tier-color) 65%,transparent); border-radius:14px; background:color-mix(in srgb,var(--tier-color) 17%,#17191e); color:var(--tier-color); font-size:25px; box-shadow:0 0 22px color-mix(in srgb,var(--tier-color) 15%,transparent); }
 .merchant-route-shell .merchant-tier-identity strong { display:block; color:var(--tier-color); font-size:21px; line-height:1.2; }
-.merchant-route-shell .merchant-tier-identity p { margin:4px 0 0; color:#b9aa97; font-size:12px; }
+.merchant-route-shell .merchant-tier-identity p { margin:4px 0 0; color:#9cecfe; font-size:12px; }
 .merchant-route-shell .merchant-tier-benefits { padding:4px 0 12px; border-top:1px solid rgba(255,255,255,.09); }
 .merchant-route-shell .merchant-tier-benefits > div { gap:10px; padding:9px 0; border-bottom:1px dashed rgba(255,255,255,.08); font-size:12px; }
-.merchant-route-shell .merchant-tier-benefits span { color:#bdb2a4; }
+.merchant-route-shell .merchant-tier-benefits span { color:#9cecfe; }
 .merchant-route-shell .merchant-tier-benefits strong { color:#f5eee2; font-size:12px; text-align:right; }
 .merchant-route-shell .merchant-tier-change { width:100%; min-height:39px; padding:0 13px; border:1px solid color-mix(in srgb,var(--tier-color) 55%,transparent); border-radius:8px; background:color-mix(in srgb,var(--tier-color) 14%,#16191d); color:var(--tier-color); font-size:12px; font-weight:750; transition:background .18s,border-color .18s; }
 .merchant-route-shell .merchant-tier-change:hover { background:color-mix(in srgb,var(--tier-color) 24%,#16191d); border-color:var(--tier-color); }
@@ -29999,13 +30019,13 @@ span {
 }
 .merchant-route-shell .merchant-level-page .level-card.selected {
   border-width: 2px;
-  border-color: var(--tier-accent, #fbbf24);
-  box-shadow: 0 0 0 1px color-mix(in srgb,var(--tier-accent,#fbbf24) 24%,transparent), 0 12px 28px color-mix(in srgb,var(--tier-accent,#fbbf24) 12%,transparent);
+  border-color: var(--tier-accent, #9cecfe);
+  box-shadow: 0 0 0 1px color-mix(in srgb,var(--tier-accent,#9cecfe) 24%,transparent), 0 12px 28px color-mix(in srgb,var(--tier-accent,#9cecfe) 12%,transparent);
 }
-.merchant-route-shell .merchant-level-page .level-card.selected .level-badge { border-color: var(--tier-accent,#fbbf24); color: var(--tier-accent,#fbbf24); }
+.merchant-route-shell .merchant-level-page .level-card.selected .level-badge { border-color: var(--tier-accent,#9cecfe); color: var(--tier-accent,#9cecfe); }
 .merchant-route-shell .merchant-level-page .level-card.bronze { --tier-accent:#cd895b; }
 .merchant-route-shell .merchant-level-page .level-card.silver { --tier-accent:#b5c3d8; }
-.merchant-route-shell .merchant-level-page .level-card.gold { --tier-accent:#f5bd22; }
+.merchant-route-shell .merchant-level-page .level-card.gold { --tier-accent:#9cecfe; }
 .merchant-route-shell .merchant-level-page .level-card.platinum { --tier-accent:#b65bfa; }
 .merchant-route-shell .merchant-level-page .level-card.diamond { --tier-accent:#39b9f2; }
 .merchant-route-shell .merchant-level-page .level-card.emerald { --tier-accent:#34d399; }
@@ -30014,10 +30034,10 @@ span {
 .merchant-route-shell .merchant-level-page .level-card.amethyst { --tier-accent:#bf71ff; }
 .merchant-route-shell .merchant-level-page .level-card.teal { --tier-accent:#2dd4bf; }
 .merchant-route-shell .merchant-level-page .level-card.cyan { --tier-accent:#31c6e8; }
-.merchant-route-shell .merchant-level-page .level-card.orange { --tier-accent:#fb923c; }
+.merchant-route-shell .merchant-level-page .level-card.orange { --tier-accent:#9cecfe; }
 .merchant-route-shell .merchant-level-page .level-card.rose { --tier-accent:#f472b6; }
 .merchant-route-shell .merchant-level-page .level-card.indigo { --tier-accent:#818cf8; }
-.merchant-route-shell .merchant-level-page .level-card.selected .requirement-item i { color:var(--tier-accent,#fbbf24); }
+.merchant-route-shell .merchant-level-page .level-card.selected .requirement-item i { color:var(--tier-accent,#9cecfe); }
 .merchant-route-shell .merchant-level-page .level-cards {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -30039,7 +30059,7 @@ span {
   line-height: 1.4;
   border-width: 1px;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--tier-accent, #fbbf24) 34%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tier-accent, #9cecfe) 34%, transparent) !important;
   border-radius: 12px !important;
   background: linear-gradient(150deg, #2a2d34, #22252c) !important;
   color: #f5f0e7;
@@ -30048,16 +30068,16 @@ span {
 }
 .merchant-route-shell .merchant-level-page .level-card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--tier-accent, #fbbf24) 70%, transparent) !important;
+  border-color: color-mix(in srgb, var(--tier-accent, #9cecfe) 70%, transparent) !important;
 }
 .merchant-route-shell .merchant-level-page .level-card.selected {
   border-width: 2px;
   padding: 15px !important;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--tier-accent, #fbbf24) 12%, #2a2d34), #22252c) !important;
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tier-accent, #fbbf24) 10%, transparent), 0 12px 28px rgba(0,0,0,.2);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tier-accent, #9cecfe) 12%, #2a2d34), #22252c) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tier-accent, #9cecfe) 10%, transparent), 0 12px 28px rgba(0,0,0,.2);
 }
 .merchant-route-shell .merchant-level-page .level-card:focus-visible {
-  outline: 3px solid color-mix(in srgb, var(--tier-accent, #fbbf24) 58%, white);
+  outline: 3px solid color-mix(in srgb, var(--tier-accent, #9cecfe) 58%, white);
   outline-offset: 3px;
 }
 .merchant-route-shell .merchant-level-page .level-card-top {
@@ -30077,7 +30097,7 @@ span {
   margin: 0 0 9px;
   padding-top: 12px;
   border-top: 1px solid rgba(255,255,255,.08);
-  color: #c5b9a8;
+  color: #9cecfe;
   font-size: 12px;
   font-weight: 700;
 }
@@ -30102,7 +30122,7 @@ span {
   line-height: 1.45;
 }
 .merchant-route-shell .merchant-level-page .requirement-item span { flex: 1; min-width: 0; }
-.merchant-route-shell .merchant-level-page .requirement-item i { flex: 0 0 auto; color: var(--tier-accent, #fbbf24); }
+.merchant-route-shell .merchant-level-page .requirement-item i { flex: 0 0 auto; color: var(--tier-accent, #9cecfe); }
 .merchant-route-shell .merchant-level-page .tier-select-hint {
   display: flex;
   align-items: center;
@@ -30110,7 +30130,7 @@ span {
   gap: 8px;
   margin-top: auto;
   padding-top: 13px;
-  color: var(--tier-accent, #fbbf24);
+  color: var(--tier-accent, #9cecfe);
   font-size: 11px;
   font-weight: 700;
 }
@@ -30122,15 +30142,15 @@ span {
   gap: 8px;
   min-height: 40px;
   padding: 8px 12px;
-  border: 1px solid rgba(251,191,36,.24);
+  border: 1px solid rgba(156, 236, 254,.24);
   border-radius: 9px;
-  background: rgba(251,191,36,.07);
-  color: #f6d67d;
+  background: rgba(156, 236, 254,.07);
+  color: #9cecfe;
   font-size: 12px;
   font-weight: 650;
 }
-.merchant-route-shell .merchant-level-page .merchant-tier-managed-badge i { color: #fbbf24; }
-.merchant-route-shell .merchant-level-page .tier-benefits-note { margin: 12px 0 0; color: #b7aa99; font-size: 11px; line-height: 1.5; }
+.merchant-route-shell .merchant-level-page .merchant-tier-managed-badge i { color: #9cecfe; }
+.merchant-route-shell .merchant-level-page .tier-benefits-note { margin: 12px 0 0; color: #9cecfe; font-size: 11px; line-height: 1.5; }
 .merchant-tier-empty {
   display: flex;
   align-items: center;
@@ -30139,28 +30159,28 @@ span {
   min-height: 92px;
   margin-bottom: 18px;
   padding: 18px;
-  border: 1px dashed rgba(251,191,36,.28);
+  border: 1px dashed rgba(156, 236, 254,.28);
   border-radius: 12px;
   background: rgba(33,37,41,.62);
-  color: #c5b9a8;
+  color: #9cecfe;
   font-size: 13px;
   text-align: center;
 }
-.merchant-tier-empty > i { color: #fbbf24; font-size: 18px; }
-.merchant-tier-spinner { width: 17px; height: 17px; border: 2px solid rgba(251,191,36,.25); border-top-color: #fbbf24; border-radius: 50%; animation: merchant-tier-spin .75s linear infinite; }
+.merchant-tier-empty > i { color: #9cecfe; font-size: 18px; }
+.merchant-tier-spinner { width: 17px; height: 17px; border: 2px solid rgba(156, 236, 254,.25); border-top-color: #9cecfe; border-radius: 50%; animation: merchant-tier-spin .75s linear infinite; }
 @keyframes merchant-tier-spin { to { transform: rotate(360deg); } }
 .merchant-tier-note {
   margin: 16px 0 0;
   padding: 12px 14px;
-  border-left: 3px solid #fbbf24;
+  border-left: 3px solid #9cecfe;
   border-radius: 0 8px 8px 0;
-  background: rgba(251,191,36,.07);
-  color: #bfb3a3;
+  background: rgba(156, 236, 254,.07);
+  color: #9cecfe;
   font-size: 12px;
   line-height: 1.55;
 }
 .merchant-route-shell .merchant-level-page .selected-tier-detail {
-  border-color: rgba(251,191,36,.2);
+  border-color: rgba(156, 236, 254,.2);
   background: rgba(33,37,41,.74);
 }
 .merchant-route-shell .merchant-level-page .benefit-row {
@@ -30170,8 +30190,8 @@ span {
 .merchant-route-shell .merchant-level-page .primary-level-btn {
   min-height: 42px;
   border-radius: 8px;
-  background: linear-gradient(120deg, #ffe38a, #fbbf24);
-  color: #211704;
+  background: linear-gradient(120deg, #9cecfe, #9cecfe);
+  color: #10232b;
   font-weight: 750;
 }
 @media (max-width: 1199px) {
@@ -30187,41 +30207,44 @@ span {
   .merchant-route-shell .merchant-level-page .selected-tier-details { grid-template-columns: 1fr; }
   .merchant-route-shell .merchant-level-page .selected-tier-refund { grid-column: auto; }
 }
-.merchant-route-shell .level-selected-label { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid color-mix(in srgb,var(--tier-accent,#fbbf24) 35%,transparent); border-radius:999px; background:color-mix(in srgb,var(--tier-accent,#fbbf24) 10%,transparent); color:var(--tier-accent,#fbbf24); font-size:12px; font-weight:700; }
+.merchant-route-shell .level-selected-label { display:inline-flex; align-items:center; gap:7px; padding:6px 10px; border:1px solid color-mix(in srgb,var(--tier-accent,#9cecfe) 35%,transparent); border-radius:999px; background:color-mix(in srgb,var(--tier-accent,#9cecfe) 10%,transparent); color:var(--tier-accent,#9cecfe); font-size:12px; font-weight:700; }
 .merchant-route-shell .selected-tier-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:20px; }
-.merchant-route-shell .selected-tier-detail { display:flex; align-items:center; gap:11px; min-height:70px; padding:13px; border:1px solid rgba(251,191,36,.16); border-radius:9px; background:rgba(255,255,255,.025); }
-.merchant-route-shell .selected-tier-detail > i { color:var(--tier-accent,#fbbf24); font-size:18px; }
-.merchant-route-shell .selected-tier-detail > span { flex:1; color:#b8ac9b; font-size:12px; }
-.merchant-route-shell .selected-tier-detail > strong { color:#fff0d2; font-size:14px; text-align:right; }
+.merchant-route-shell .selected-tier-detail { display:flex; align-items:center; gap:11px; min-height:70px; padding:13px; border:1px solid rgba(156, 236, 254,.16); border-radius:9px; background:rgba(255,255,255,.025); }
+.merchant-route-shell .selected-tier-detail > i { color:var(--tier-accent,#9cecfe); font-size:18px; }
+.merchant-route-shell .selected-tier-detail > span { flex:1; color:#9cecfe; font-size:12px; }
+.merchant-route-shell .selected-tier-detail > strong { color:#9cecfe; font-size:14px; text-align:right; }
 .merchant-route-shell .selected-tier-refund { grid-column:1/-1; display:flex; align-items:center; gap:7px; color:#34d399; font-size:12px; }
 @media(max-width:575px) { .merchant-route-shell .selected-tier-details { grid-template-columns:1fr; } }
+.merchant-route-shell .merchant-level-page .level-card {
+  border-color: color-mix(in srgb, var(--tier-accent, #9cecfe) 35%, transparent) !important;
+}
 .merchant-route-shell .merchant-level-page .level-card.selected {
-  border: 3px solid #fbbf24 !important;
+  border: 3px solid var(--tier-accent, #9cecfe) !important;
   padding: 14px !important;
-  background: linear-gradient(150deg, rgba(251,191,36,.16), #25272d 72%) !important;
-  box-shadow: 0 0 0 2px rgba(251,191,36,.15), 0 0 22px rgba(251,191,36,.2), inset 0 0 18px rgba(251,191,36,.06) !important;
-}
-.merchant-route-shell .merchant-level-page .level-card.selected .level-badge {
-  border: 2px solid #fbbf24 !important;
-  color: #ffd86a !important;
-  background: rgba(251,191,36,.18) !important;
-  box-shadow: 0 0 14px rgba(251,191,36,.18);
-}
-.merchant-route-shell .merchant-level-page .level-card.selected .requirement-item i,
-.merchant-route-shell .merchant-level-page .level-card.selected .tier-select-hint,
-.merchant-route-shell .merchant-level-page .level-selected-label { color: #fbbf24 !important; }
-.merchant-route-shell .merchant-level-page .level-selected-label {
-  border-color: rgba(251,191,36,.58) !important;
-  background: rgba(251,191,36,.12) !important;
-}
-.merchant-route-shell .merchant-level-page .level-card.selected:focus-visible {
-  outline: 3px solid #ffe38a;
-  outline-offset: 3px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--tier-accent, #9cecfe) 16%, #25272d), #25272d 72%) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--tier-accent, #9cecfe) 15%, transparent),
+    0 0 22px color-mix(in srgb, var(--tier-accent, #9cecfe) 20%, transparent) !important;
 }
 .merchant-route-shell .merchant-level-page .level-card .level-badge {
-  color: var(--tier-accent, #fbbf24);
-  border-color: color-mix(in srgb, var(--tier-accent, #fbbf24) 48%, transparent);
-  background: color-mix(in srgb, var(--tier-accent, #fbbf24) 12%, #212529);
+  color: var(--tier-accent, #9cecfe) !important;
+  border-color: color-mix(in srgb, var(--tier-accent, #9cecfe) 48%, transparent) !important;
+  background: color-mix(in srgb, var(--tier-accent, #9cecfe) 12%, #212529) !important;
+}
+.merchant-route-shell .merchant-level-page .level-card.selected .level-badge {
+  border: 2px solid var(--tier-accent, #9cecfe) !important;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--tier-accent, #9cecfe) 18%, transparent);
+}
+.merchant-route-shell .merchant-level-page .level-card :is(.requirements-title, .requirement-item i, .tier-select-hint, .current-level-badge) {
+  color: var(--tier-accent, #9cecfe) !important;
+}
+.merchant-route-shell .merchant-level-page .level-card .current-level-badge {
+  border-color: color-mix(in srgb, var(--tier-accent, #9cecfe) 48%, transparent);
+  background: color-mix(in srgb, var(--tier-accent, #9cecfe) 12%, transparent);
+}
+.merchant-route-shell .merchant-level-page .level-selected-label {
+  color: #9cecfe !important;
+  border-color: rgba(156, 236, 254, .58) !important;
+  background: rgba(156, 236, 254, .12) !important;
 }
 .merchant-route-shell .merchant-level-page .level-cards { gap: 14px; margin-bottom: 18px; }
 .merchant-route-shell .merchant-level-page .level-card { min-height: 210px; padding: 16px !important; }
@@ -30240,7 +30263,7 @@ span {
 .merchant-route-shell .merchant-level-page .tier-guidance-panel {
   height: 100%;
   padding: 20px;
-  border: 1px solid rgba(251,191,36,.19);
+  border: 1px solid rgba(156, 236, 254,.19);
   border-radius: 12px;
   background: linear-gradient(145deg, #222832, #1b2028) !important;
 }
@@ -30255,18 +30278,18 @@ span {
 .merchant-route-shell .merchant-level-page .tier-section-heading h2,
 .merchant-route-shell .merchant-level-page .tier-benefits-panel h2 {
   margin: 3px 0 0;
-  color: #fff4dd;
+  color: #9cecfe;
   font-size: 17px;
   font-weight: 750;
 }
 .merchant-route-shell .merchant-level-page .tier-panel-eyebrow {
-  color: #eabf50;
+  color: #9cecfe;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .1em;
 }
 .merchant-route-shell .merchant-level-page .tier-progress-value {
-  color: #fbbf24;
+  color: #9cecfe;
   font-size: 27px;
   font-weight: 800;
   line-height: 1;
@@ -30282,33 +30305,48 @@ span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #d9920b, #fbbf24, #ffe18a);
-  box-shadow: 0 0 14px rgba(251,191,36,.35);
+  background: linear-gradient(90deg, #9cecfe, #9cecfe, #9cecfe);
+  box-shadow: 0 0 14px rgba(156, 236, 254,.35);
   transition: width .3s ease;
 }
 .merchant-route-shell .merchant-level-page .tier-requirements-intro { margin: 10px 0 0; color: #b5b8bd; font-size: 12px; line-height: 1.5; }
 .merchant-route-shell .merchant-level-page .tier-progress-track { margin: 12px 0 16px; }
 .merchant-route-shell .merchant-level-page .tier-requirements-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
-.merchant-route-shell .merchant-level-page .tier-requirement-card { min-width: 0; padding: 14px; border: 1px solid rgba(251,191,36,.2); border-radius: 10px; background: linear-gradient(145deg,#20252d,#1a1e25); }
+.merchant-route-shell .merchant-level-page .tier-requirement-card { min-width: 0; padding: 14px; border: 1px solid rgba(156, 236, 254,.2); border-radius: 10px; background: linear-gradient(145deg,#20252d,#1a1e25); }
 .merchant-route-shell .merchant-level-page .tier-requirement-card-heading { display: flex; align-items: center; gap: 10px; min-width: 0; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.07); }
-.merchant-route-shell .merchant-level-page .tier-requirement-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(251,191,36,.32); border-radius: 9px; background: rgba(251,191,36,.1); color: #fbbf24; }
+.merchant-route-shell .merchant-level-page .tier-requirement-icon { display: grid; flex: 0 0 34px; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(156, 236, 254,.32); border-radius: 9px; background: rgba(156, 236, 254,.1); color: #9cecfe; }
 .merchant-route-shell .merchant-level-page .tier-requirement-card-heading > span:last-child { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-.merchant-route-shell .merchant-level-page .tier-requirement-card-heading small { color: #d7ad48; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
-.merchant-route-shell .merchant-level-page .tier-requirement-card-heading strong { color: #f4ead8; font-size: 12px; overflow-wrap: anywhere; }
+.merchant-route-shell .merchant-level-page .tier-requirement-card-heading small { color: #9cecfe; font-size: 9px; font-weight: 800; letter-spacing: .08em; }
+.merchant-route-shell .merchant-level-page .tier-requirement-card-heading strong { color: #9cecfe; font-size: 12px; overflow-wrap: anywhere; }
 .merchant-route-shell .merchant-level-page .tier-requirement-values { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; padding: 12px 0 9px; }
 .merchant-route-shell .merchant-level-page .tier-requirement-values > span { display: flex; flex-direction: column; gap: 5px; color: #aeb4bc; font-size: 10px; }
-.merchant-route-shell .merchant-level-page .tier-requirement-values strong { color: #fff1d1; font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
-.merchant-route-shell .merchant-level-page .tier-requirement-status { display: flex; align-items: flex-start; gap: 7px; min-height: 30px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.06); color: #f0c35c; font-size: 10px; font-weight: 650; line-height: 1.45; }
+.merchant-route-shell .merchant-level-page .tier-requirement-values strong { color: #9cecfe; font-size: 13px; font-weight: 750; overflow-wrap: anywhere; }
+.merchant-route-shell .merchant-level-page .tier-deposit-difference {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 8px;
+  padding: 8px;
+  border: 1px solid rgba(156, 236, 254, .22);
+  border-radius: 7px;
+  background: rgba(156, 236, 254, .07);
+  color: #9cecfe;
+  font-size: 11px;
+}
+.merchant-route-shell .merchant-level-page .tier-deposit-difference strong { font-size: 13px; }
+.merchant-route-shell .merchant-level-page .tier-requirement-status { display: flex; align-items: flex-start; gap: 7px; min-height: 30px; padding-top: 9px; border-top: 1px solid rgba(255,255,255,.06); color: #9cecfe; font-size: 10px; font-weight: 650; line-height: 1.45; }
 .merchant-route-shell .merchant-level-page .tier-requirement-status i { margin-top: 1px; flex: 0 0 auto; }
 .merchant-route-shell .merchant-level-page .tier-requirement-status.is-met { color: #48d49a; }
-.merchant-route-shell .merchant-level-page .tier-current-prerequisite { margin-top: 13px; padding: 11px 12px; border: 1px solid rgba(251,191,36,.2); border-radius: 9px; background: rgba(251,191,36,.055); }
+.merchant-route-shell .merchant-level-page .tier-current-prerequisite { margin-top: 13px; padding: 11px 12px; border: 1px solid rgba(156, 236, 254,.2); border-radius: 9px; background: rgba(156, 236, 254,.055); }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite.is-met { border-color: rgba(52,211,153,.28); background: rgba(6,95,70,.09); }
-.merchant-route-shell .merchant-level-page .tier-current-prerequisite-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #e9c45f; font-size: 10px; font-weight: 700; }
+.merchant-route-shell .merchant-level-page .tier-current-prerequisite-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: #9cecfe; font-size: 10px; font-weight: 700; }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite.is-met .tier-current-prerequisite-heading { color: #63dda8; }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite-heading > span { display: flex; align-items: center; gap: 7px; }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite-heading > strong { font-size: 13px; }
 .merchant-route-shell .merchant-level-page .tier-prerequisite-track { height: 5px; margin: 8px 0 6px; overflow: hidden; border-radius: 99px; background: #15191f; }
-.merchant-route-shell .merchant-level-page .tier-prerequisite-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#d9920b,#fbbf24); transition: width .25s ease; }
+.merchant-route-shell .merchant-level-page .tier-prerequisite-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#9cecfe,#9cecfe); transition: width .25s ease; }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite.is-met .tier-prerequisite-track span { background: linear-gradient(90deg,#059669,#34d399); }
 .merchant-route-shell .merchant-level-page .tier-current-prerequisite > small { color: #aaa99f; font-size: 9px; line-height: 1.4; }
 .merchant-route-shell .merchant-level-page .tier-activation-footer {
@@ -30329,10 +30367,10 @@ span {
   gap: 8px;
   min-height: 42px;
   padding: 0 16px;
-  border: 1px solid #fbbf24;
+  border: 1px solid #9cecfe;
   border-radius: 9px;
-  background: linear-gradient(135deg,#ffe38a,#fbbf24);
-  color: #211704;
+  background: linear-gradient(135deg,#9cecfe,#9cecfe);
+  color: #10232b;
   font-size: 12px;
   font-weight: 800;
   transition: filter .18s ease, transform .18s ease, opacity .18s ease;
@@ -30354,10 +30392,10 @@ span {
 .merchant-route-shell .merchant-level-page .selected-tier-detail > span { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .merchant-route-shell .merchant-level-page .selected-tier-detail > span strong { color: #eee5d8; font-size: 12px; }
 .merchant-route-shell .merchant-level-page .selected-tier-detail > span small { color: #a9aead; font-size: 10px; line-height: 1.4; }
-.merchant-route-shell .merchant-level-page .selected-tier-detail > b { color: #f4c45a; font-size: 12px; }
+.merchant-route-shell .merchant-level-page .selected-tier-detail > b { color: #9cecfe; font-size: 12px; }
 .merchant-route-shell .merchant-level-page .selected-tier-detail > b.is-met { color: #45d69a; }
 .merchant-route-shell .merchant-level-page .selected-tier-refund { margin-top: 12px; }
-.merchant-route-shell .merchant-level-page .tier-data-note { margin: 12px 0 0; color: #b8aa98; font-size: 11px; }
+.merchant-route-shell .merchant-level-page .tier-data-note { margin: 12px 0 0; color: #9cecfe; font-size: 11px; }
 .merchant-route-shell .merchant-level-page .tier-benefits-panel .panel-title-row { margin-bottom: 12px; }
 .merchant-route-shell .merchant-level-page .tier-benefits-panel .level-selected-label { flex-shrink: 0; }
 .merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-row {
@@ -30370,8 +30408,8 @@ span {
   border-bottom: 1px solid rgba(255,255,255,.07);
 }
 .merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-title { display: flex; align-items: center; gap: 9px; color: #d4d0c8; font-size: 12px; }
-.merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-title i { width: 16px; color: #f1bd45; text-align: center; }
-.merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-row > strong { color: #fff1ce; font-size: 13px; white-space: nowrap; }
+.merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-title i { width: 16px; color: #9cecfe; text-align: center; }
+.merchant-route-shell .merchant-level-page .tier-benefits-panel .benefit-row > strong { color: #9cecfe; font-size: 13px; white-space: nowrap; }
 .merchant-route-shell .merchant-level-page .tier-benefits-note { margin: 11px 0 0; color: #a9aead; font-size: 10px; }
 .merchant-route-shell .merchant-level-page .tier-snapshot-panel,
 .merchant-route-shell .merchant-level-page .tier-guidance-panel { height: auto; margin-top: 14px; }
@@ -30389,17 +30427,17 @@ span {
 .merchant-route-shell .merchant-level-page .tier-snapshot-item:first-child { padding-left: 0; }
 .merchant-route-shell .merchant-level-page .tier-snapshot-item:last-child { padding-right: 0; border-right: 0; }
 .merchant-route-shell .merchant-level-page .tier-snapshot-icon,
-.merchant-route-shell .merchant-level-page .tier-guidance-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(251,191,36,.35); border-radius: 50%; background: rgba(251,191,36,.08); color: #fbbf24; }
+.merchant-route-shell .merchant-level-page .tier-guidance-icon { display: grid; flex: 0 0 40px; width: 40px; height: 40px; place-items: center; border: 1px solid rgba(156, 236, 254,.35); border-radius: 50%; background: rgba(156, 236, 254,.08); color: #9cecfe; }
 .merchant-route-shell .merchant-level-page .tier-snapshot-icon.green { color: #35d399; border-color: rgba(53,211,153,.45); background: rgba(53,211,153,.08); }
 .merchant-route-shell .merchant-level-page .tier-snapshot-icon.blue { color: #53c6f2; border-color: rgba(83,198,242,.45); background: rgba(83,198,242,.08); }
 .merchant-route-shell .merchant-level-page .tier-snapshot-icon.purple { color: #c17af3; border-color: rgba(193,122,243,.45); background: rgba(193,122,243,.08); }
 .merchant-route-shell .merchant-level-page .tier-snapshot-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
 .merchant-route-shell .merchant-level-page .tier-snapshot-copy small { color: #a9b2bd; font-size: 11px; }
-.merchant-route-shell .merchant-level-page .tier-snapshot-copy strong { color: #fff2d9; font-size: 17px; overflow-wrap: anywhere; }
+.merchant-route-shell .merchant-level-page .tier-snapshot-copy strong { color: #9cecfe; font-size: 17px; overflow-wrap: anywhere; }
 .merchant-route-shell .merchant-level-page .tier-guidance-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
 .merchant-route-shell .merchant-level-page .tier-guidance-item { display: flex; align-items: flex-start; gap: 11px; min-width: 0; padding: 14px; border: 1px solid rgba(255,255,255,.08); border-radius: 9px; background: #1d222a; }
 .merchant-route-shell .merchant-level-page .tier-guidance-icon { flex-basis: 34px; width: 34px; height: 34px; }
-.merchant-route-shell .merchant-level-page .tier-guidance-item h3 { margin: 1px 0 6px; color: #f4ead8; font-size: 12px; font-weight: 750; }
+.merchant-route-shell .merchant-level-page .tier-guidance-item h3 { margin: 1px 0 6px; color: #9cecfe; font-size: 12px; font-weight: 750; }
 .merchant-route-shell .merchant-level-page .tier-guidance-item p { margin: 0; color: #aeb4bb; font-size: 11px; line-height: 1.5; }
 @media(max-width: 767px) {
   .merchant-route-shell .merchant-level-page .tier-snapshot-grid { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 14px; }
@@ -30421,33 +30459,33 @@ span {
 }
 
 /* Merchant orders */
-.merchant-route-shell .merchant-orders-page { color: #f3eadb; }
-.merchant-route-shell .merchant-orders-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 17px; border-bottom: 1px solid rgba(251,191,36,.18); }
-.merchant-route-shell .merchant-orders-heading-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(251,191,36,.45); border-radius: 12px; color: #fbbf24; background: rgba(251,191,36,.11); font-size: 19px; }
-.merchant-route-shell .merchant-orders-heading h1 { margin: 0 0 3px; color: #fff3d5; font-size: clamp(21px, 2vw, 27px); font-weight: 750; }
+.merchant-route-shell .merchant-orders-page { color: #9cecfe; }
+.merchant-route-shell .merchant-orders-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 17px; border-bottom: 1px solid rgba(156, 236, 254,.18); }
+.merchant-route-shell .merchant-orders-heading-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(156, 236, 254,.45); border-radius: 12px; color: #9cecfe; background: rgba(156, 236, 254,.11); font-size: 19px; }
+.merchant-route-shell .merchant-orders-heading h1 { margin: 0 0 3px; color: #9cecfe; font-size: clamp(21px, 2vw, 27px); font-weight: 750; }
 .merchant-route-shell .merchant-orders-heading p { margin: 0; color: #b8b2a8; font-size: 13px; }
-.merchant-route-shell .merchant-orders-page .trades-section { padding: 18px; border: 1px solid rgba(251,191,36,.20); border-radius: 14px; background: #2a2d34; overflow-x: visible; }
-.merchant-route-shell .merchant-orders-overview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid rgba(251,191,36,.22); border-radius: 10px; background: linear-gradient(110deg,rgba(251,191,36,.13),rgba(251,191,36,.025) 65%); }
+.merchant-route-shell .merchant-orders-page .trades-section { padding: 18px; border: 1px solid rgba(156, 236, 254,.20); border-radius: 14px; background: #2a2d34; overflow-x: visible; }
+.merchant-route-shell .merchant-orders-overview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid rgba(156, 236, 254,.22); border-radius: 10px; background: linear-gradient(110deg,rgba(156, 236, 254,.13),rgba(156, 236, 254,.025) 65%); }
 .merchant-route-shell .merchant-orders-overview > div { display: flex; align-items: center; gap: 12px; }
-.merchant-route-shell .merchant-orders-overview-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; color: #fbbf24; background: rgba(251,191,36,.14); }
-.merchant-route-shell .merchant-orders-overview strong { display: block; color: #fff0cd; font-size: 14px; }
-.merchant-route-shell .merchant-orders-overview small { display: block; margin-top: 2px; color: #b9afa0; font-size: 12px; }
-.merchant-route-shell .merchant-orders-count { flex: 0 0 auto; padding: 6px 10px; border: 1px solid rgba(251,191,36,.33); border-radius: 20px; color: #fbd66f; background: #201e19; font-size: 12px; font-weight: 750; }
+.merchant-route-shell .merchant-orders-overview-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; color: #9cecfe; background: rgba(156, 236, 254,.14); }
+.merchant-route-shell .merchant-orders-overview strong { display: block; color: #9cecfe; font-size: 14px; }
+.merchant-route-shell .merchant-orders-overview small { display: block; margin-top: 2px; color: #9cecfe; font-size: 12px; }
+.merchant-route-shell .merchant-orders-count { flex: 0 0 auto; padding: 6px 10px; border: 1px solid rgba(156, 236, 254,.33); border-radius: 20px; color: #9cecfe; background: #201e19; font-size: 12px; font-weight: 750; }
 .merchant-route-shell .merchant-orders-page .trades-filter-tabs { flex-wrap: wrap; gap: 8px; }
-.merchant-route-shell .merchant-orders-page .filter-tab-btn { border-color: rgba(251,191,36,.22); border-radius: 8px; color: #d3c7b4; background: #1e2229; }
-.merchant-route-shell .merchant-orders-page .filter-tab-btn.active { border-color: #fbbf24; color: #241905; background: #fbbf24; font-weight: 750; }
-.merchant-route-shell .merchant-orders-page .trades-filter-bar { gap: 10px; padding: 12px; border: 1px solid rgba(251,191,36,.13); border-radius: 10px; background: #20242b; }
-.merchant-route-shell .merchant-orders-page .trades-filter-bar .btn-primary { border-color: #fbbf24; color: #271b04; background: #fbbf24; font-weight: 750; }
-.merchant-route-shell .merchant-orders-page .trades-actions .btn-warning { border-color: #fbbf24; color: #241903; background: #fbbf24; font-weight: 750; }
-.merchant-route-shell .merchant-orders-page .trades-actions .btn-outline-secondary { border-color: rgba(251,191,36,.27); color: #e8d7b5; background: #1b1f25 !important; }
-.merchant-route-shell .merchant-orders-page .btn-reset { border-color: rgba(251,191,36,.25); border-radius: 7px; color: #fbd66f; }
-.merchant-route-shell .merchant-orders-table-wrap { overflow-x: auto; border: 1px solid rgba(251,191,36,.13); border-radius: 10px; }
+.merchant-route-shell .merchant-orders-page .filter-tab-btn { border-color: rgba(156, 236, 254,.22); border-radius: 8px; color: #9cecfe; background: #1e2229; }
+.merchant-route-shell .merchant-orders-page .filter-tab-btn.active { border-color: #9cecfe; color: #10232b; background: #9cecfe; font-weight: 750; }
+.merchant-route-shell .merchant-orders-page .trades-filter-bar { gap: 10px; padding: 12px; border: 1px solid rgba(156, 236, 254,.13); border-radius: 10px; background: #20242b; }
+.merchant-route-shell .merchant-orders-page .trades-filter-bar .btn-primary { border-color: #9cecfe; color: #10232b; background: #9cecfe; font-weight: 750; }
+.merchant-route-shell .merchant-orders-page .trades-actions .btn-warning { border-color: #9cecfe; color: #10232b; background: #9cecfe; font-weight: 750; }
+.merchant-route-shell .merchant-orders-page .trades-actions .btn-outline-secondary { border-color: rgba(156, 236, 254,.27); color: #9cecfe; background: #1b1f25 !important; }
+.merchant-route-shell .merchant-orders-page .btn-reset { border-color: rgba(156, 236, 254,.25); border-radius: 7px; color: #9cecfe; }
+.merchant-route-shell .merchant-orders-table-wrap { overflow-x: auto; border: 1px solid rgba(156, 236, 254,.13); border-radius: 10px; }
 .merchant-route-shell .merchant-orders-page .trades-table { min-width: 880px; }
-.merchant-route-shell .merchant-orders-page .trades-table th { padding: 12px 10px; color: #fbd66f; background: #171b21; }
-.merchant-route-shell .merchant-orders-page .trades-table td { padding: 13px 10px; border-color: rgba(251,191,36,.10); }
+.merchant-route-shell .merchant-orders-page .trades-table th { padding: 12px 10px; color: #9cecfe; background: #171b21; }
+.merchant-route-shell .merchant-orders-page .trades-table td { padding: 13px 10px; border-color: rgba(156, 236, 254,.10); }
 .merchant-route-shell .merchant-orders-page .trades-table tbody tr:nth-child(even) { background: rgba(17,20,26,.22); }
-.merchant-route-shell .merchant-orders-page .trades-table tbody tr:hover { background: rgba(251,191,36,.055); }
-.merchant-route-shell .merchant-orders-page .trade-link { color: #ffe39a; }
+.merchant-route-shell .merchant-orders-page .trades-table tbody tr:hover { background: rgba(156, 236, 254,.055); }
+.merchant-route-shell .merchant-orders-page .trade-link { color: #9cecfe; }
 .merchant-route-shell .merchant-orders-order-cell { display: grid; gap: 5px; }
 .merchant-route-shell .merchant-orders-order-cell small,
 .merchant-route-shell .merchant-orders-fiat { display: block; color: #aaa8a6; font-size: 11px; }
@@ -30456,24 +30494,24 @@ span {
 .merchant-route-shell .merchant-orders-side--sell { color: #62e3aa; background: rgba(43,208,115,.12); }
 .merchant-route-shell .merchant-orders-side--buy { color: #ff929b; background: rgba(247,100,113,.12); }
 .merchant-route-shell .merchant-orders-page .trade-status-cell > span { display: inline-block; padding: 5px 8px; border-radius: 6px; font-size: 11px; font-weight: 750; white-space: nowrap; }
-.merchant-route-shell .merchant-orders-page .trade-status-pending { border: 1px solid rgba(251,191,36,.35); color: #ffcf55; background: rgba(251,191,36,.12); }
+.merchant-route-shell .merchant-orders-page .trade-status-pending { border: 1px solid rgba(156, 236, 254,.35); color: #9cecfe; background: rgba(156, 236, 254,.12); }
 .merchant-route-shell .merchant-orders-page .trade-status-approved { border: 1px solid rgba(99,197,232,.32); color: #8bdcf3; background: rgba(99,197,232,.10); }
 .merchant-route-shell .merchant-orders-page .trade-status-progress { border: 1px solid rgba(167,126,239,.32); color: #ccb1ff; background: rgba(167,126,239,.10); }
 .merchant-route-shell .merchant-orders-page .trade-status-completed { border: 1px solid rgba(78,215,143,.32); color: #7ce4ab; background: rgba(78,215,143,.10); }
 .merchant-route-shell .merchant-orders-page .trade-status-cancelled { border: 1px solid rgba(247,100,113,.32); color: #ff9da5; background: rgba(247,100,113,.10); }
 .merchant-route-shell .merchant-orders-page .merchant-orders-actions .btn { min-height: 31px; padding: 5px 9px; font-size: 12px; font-weight: 700; }
 .merchant-route-shell .merchant-orders-empty { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 145px; margin: 0; color: #bdb6aa; font-size: 13px; }
-.merchant-route-shell .merchant-orders-empty i { color: #fbbf24; }
+.merchant-route-shell .merchant-orders-empty i { color: #9cecfe; }
 .merchant-route-shell .merchant-orders-error { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding: 10px 12px; border: 1px solid rgba(249,105,116,.35); border-radius: 8px; color: #ffb4b8; background: rgba(249,105,116,.09); font-size: 12px; }
-.merchant-route-shell .merchant-orders-error button { border: 0; color: #ffd978; background: transparent; font-weight: 750; }
+.merchant-route-shell .merchant-orders-error button { border: 0; color: #9cecfe; background: transparent; font-weight: 750; }
 .merchant-route-shell .merchant-orders-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-.merchant-route-shell .merchant-order-view { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 31px; padding: 5px 10px; border: 1px solid rgba(251,191,36,.52); border-radius: 7px; color: #ffe08b; background: rgba(251,191,36,.10); font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.merchant-route-shell .merchant-order-view:hover { color: #231906; background: #fbbf24; }
-.merchant-route-shell .merchant-order-status--pending { color: #fbd66f; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.10); }
+.merchant-route-shell .merchant-order-view { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 31px; padding: 5px 10px; border: 1px solid rgba(156, 236, 254,.52); border-radius: 7px; color: #9cecfe; background: rgba(156, 236, 254,.10); font-size: 12px; font-weight: 750; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.merchant-route-shell .merchant-order-view:hover { color: #10232b; background: #9cecfe; }
+.merchant-route-shell .merchant-order-status--pending { color: #9cecfe; border-color: rgba(156, 236, 254,.35); background: rgba(156, 236, 254,.10); }
 .merchant-route-shell .merchant-order-status--approved { color: #8edcf3; border-color: rgba(110,211,247,.35); background: rgba(110,211,247,.10); }
 .merchant-route-shell .merchant-order-status--cancelled,
 .merchant-route-shell .merchant-order-status--rejected { color: #ff9299; border-color: rgba(255,107,120,.35); background: rgba(255,107,120,.10); }
-.merchant-route-shell .merchant-order-mobile-card { padding: 16px; border: 1px solid rgba(251,191,36,.22); border-radius: 11px; color: #eee4d3; background: #20242b; }
+.merchant-route-shell .merchant-order-mobile-card { padding: 16px; border: 1px solid rgba(156, 236, 254,.22); border-radius: 11px; color: #9cecfe; background: #20242b; }
 @media (max-width: 767px) { .merchant-route-shell .merchant-orders-page .trades-section { padding: 12px; } .merchant-route-shell .merchant-orders-heading p { line-height: 1.45; } .merchant-route-shell .merchant-orders-overview { align-items: flex-start; } .merchant-route-shell .merchant-orders-overview small { line-height: 1.4; } }
 
 .appeal-create-page .local-appeal-label {
@@ -30696,3 +30734,198 @@ span {
 .local-appeal-history-side { display: inline-flex; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
 .local-appeal-history-side[data-side="buy"] { background: #fbbf24; color: #241900; }
 .local-appeal-history-side[data-side="sell"] { background: #fb7185; color: #300b14; }
+
+.merchant-route-shell {
+  --merchant-accent: #9cecfe;
+  --merchant-accent-rgb: 156, 236, 254;
+  --accent-yellow: var(--merchant-accent);
+  --warning: var(--merchant-accent);
+  --info-bg: rgba(var(--merchant-accent-rgb), .1);
+  --condition-bg: rgba(var(--merchant-accent-rgb), .03);
+  --hover-bg: rgba(var(--merchant-accent-rgb), .05);
+  --hover-bg-row: rgba(var(--merchant-accent-rgb), .03);
+  --yellow-glow: rgba(var(--merchant-accent-rgb), .3);
+  --yellow-ring: rgba(var(--merchant-accent-rgb), .1);
+  --bs-warning: var(--merchant-accent);
+  --bs-warning-rgb: var(--merchant-accent-rgb);
+}
+.merchant-route-shell .gold-status-icon {
+  border-color: rgba(var(--merchant-accent-rgb), .65);
+  background: radial-gradient(circle, var(--merchant-accent), #39788a 85%);
+  box-shadow: 0 0 20px rgba(var(--merchant-accent-rgb), .22);
+  color: #10232b;
+}
+.merchant-route-shell :is(.appeal-id, .appeal-status-pending, .appeal-type i, .appeal-date i) {
+  color: var(--merchant-accent);
+}
+.merchant-route-shell .appeal-status-pending {
+  border-color: rgba(var(--merchant-accent-rgb), .32);
+  background: rgba(var(--merchant-accent-rgb), .12);
+}
+.merchant-route-shell .btn-warning {
+  --bs-btn-color: #10232b;
+  --bs-btn-bg: var(--merchant-accent);
+  --bs-btn-border-color: var(--merchant-accent);
+  --bs-btn-hover-color: #10232b;
+  --bs-btn-hover-bg: #b8f2fe;
+  --bs-btn-hover-border-color: #b8f2fe;
+  --bs-btn-active-color: #10232b;
+  --bs-btn-active-bg: #b8f2fe;
+  --bs-btn-active-border-color: #b8f2fe;
+  --bs-btn-disabled-color: #10232b;
+  --bs-btn-disabled-bg: var(--merchant-accent);
+  --bs-btn-disabled-border-color: var(--merchant-accent);
+}
+
+.merchant-route-shell .merchant-document-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 10px;
+  margin: 12px 0 6px;
+}
+.merchant-route-shell .merchant-document-field {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #9cecfe38;
+  border-radius: 9px;
+  background: #9cecfe0a;
+  overflow-wrap: anywhere;
+}
+.merchant-route-shell .merchant-document-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #9cecfe38;
+  border-radius: 8px;
+  background: #9cecfe0a;
+  color: #9cecfe;
+}
+.merchant-route-shell .merchant-document-status.is-verified { color: #86efac; }
+
+.merchant-route-shell .merchant-application :is(.field-input-wrapper input, .field-group textarea, .rs__input, .rs__single-value) {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff;
+}
+.merchant-route-shell .merchant-document-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.merchant-route-shell .merchant-document-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border: 1px solid #9cecfe38;
+  border-radius: 7px;
+  background: #1d232c;
+  color: #d4e2ea;
+  font-size: 12px;
+}
+.merchant-route-shell .merchant-document-tabs button[aria-pressed="true"] {
+  border-color: #9cecfe;
+  background: #9cecfe20;
+  color: #9cecfe;
+}
+
+.merchant-route-shell .deposit-layout .card-heading {
+  display: grid;
+  justify-content: start;
+  align-items: start;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.merchant-route-shell .deposit-layout .card-heading :is(h2, p) { margin: 0; padding: 0; line-height: 1.35; }
+.merchant-route-shell .deposit-layout .card-heading h2 { font-size: 17px; font-weight: 750; }
+.merchant-route-shell .deposit-layout .card-heading h2 i { margin-inline-end: 4px; color: #9cecfe; }
+.merchant-route-shell .deposit-layout .card-heading p { color: #becbd7; font-size: 12px; }
+.merchant-route-shell .deposit-layout .deposit-information { padding: 12px; }
+.merchant-route-shell .deposit-layout .deposit-information h3 { margin: 0 0 10px; padding: 0; }
+.merchant-route-shell .deposit-layout .deposit-info-grid { gap: 10px; }
+.merchant-route-shell .deposit-layout .deposit-purpose { grid-column: 1 / -1; }
+.merchant-route-shell .deposit-layout .payment-status small { color: #a9c5d0; }
+
+.merchant-route-shell .review-missing-documents {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.merchant-route-shell .review-missing-documents li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid rgba(248, 113, 113, .28);
+  border-radius: 8px;
+  background: rgba(248, 113, 113, .08);
+  color: #fca5a5;
+  font-size: .78rem;
+}
+
+.merchant-route-shell .review-missing-documents b {
+  color: #fecaca;
+  font-size: .7rem;
+}
+
+.merchant-route-shell .review-deposit-amount {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid rgba(156, 236, 254, .24);
+  border-radius: 10px;
+  background: linear-gradient(110deg, rgba(156, 236, 254, .11), rgba(156, 236, 254, .025));
+  color: #9cecfe;
+}
+
+.merchant-route-shell .review-deposit-amount > i {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(156, 236, 254, .15);
+}
+
+.merchant-route-shell .review-deposit-amount span,
+.merchant-route-shell .review-deposit-amount strong {
+  display: block;
+}
+
+.merchant-route-shell .review-deposit-amount span { font-size: .75rem; }
+.merchant-route-shell .review-deposit-amount strong { font-size: 1.25rem; }
+
+.merchant-route-shell .review-deposit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.merchant-route-shell .review-deposit-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: #b8c4ce;
+  font-size: .72rem;
+}
+
+.merchant-route-shell .review-deposit-meta .is-ready {
+  border-color: rgba(102, 231, 163, .28);
+  background: rgba(102, 231, 163, .08);
+  color: #66e7a3;
+}

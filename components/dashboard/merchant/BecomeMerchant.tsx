@@ -55,7 +55,7 @@ const steps = [
   },
   {
     number: "4",
-    title: "Start Trading",
+    title: "Start Deal",
     icon: "fa-solid fa-store",
     description: "Create ads and start earning commission on orders.",
   },
@@ -141,7 +141,7 @@ export default function BecomeMerchant() {
           </div>
 
           <div className="coin coin-three">
-            <span>₮</span>
+            <span>$</span>
           </div>
 
           <div className="hero-glow" />

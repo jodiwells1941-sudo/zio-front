@@ -115,7 +115,7 @@ export default function MerchantLevel() {
   const activeTierIndex = visibleLevels.findIndex(level => level.id === activeTierId);
   const activeTierConfigMissing = Boolean(activeTierId && activeTierIndex < 0);
   const activeTier = activeTierIndex >= 0 ? visibleLevels[activeTierIndex] : undefined;
-  const nextTier = visibleLevels[activeTierIndex + 1] ?? (activeTierIndex === -1 ? visibleLevels[0] : undefined);
+  const nextTier = activeTierConfigMissing ? undefined : visibleLevels[activeTierIndex + 1];
   const activeTierDepositTarget = activeTier?.securityDepositRequired ? Number(activeTier.securityDepositAmount ?? 0) : 0;
   const activeOrderProgress = activeTier && Number(activeTier.minOrdersCompleted ?? 0) > 0
     ? Math.min(100, completedOrders / Number(activeTier.minOrdersCompleted) * 100)
@@ -123,13 +123,16 @@ export default function MerchantLevel() {
   const activeDepositProgress = activeTierDepositTarget > 0
     ? Math.min(100, currentDeposit / activeTierDepositTarget * 100)
     : 100;
-  const activeTierProgress = Math.round((activeOrderProgress + activeDepositProgress) / 2);
   const activeTierRequirementsMet = !activeTier || (
     completedOrders >= Number(activeTier.minOrdersCompleted ?? 0) && currentDeposit >= activeTierDepositTarget
   );
+  const activeTierProgress = activeTierRequirementsMet
+    ? 100
+    : Math.min(99, Math.round((activeOrderProgress + activeDepositProgress) / 2));
   const selectedIsNextTier = Boolean(selectedLevel && nextTier && selectedLevel.id === nextTier.id);
   const selectedOrdersMet = completedOrders >= orderTarget;
-  const depositToCharge = Math.max(0, depositTarget - currentDeposit);
+  const depositToCharge = Math.max(0, Math.round((depositTarget - currentDeposit) * 100) / 100);
+  const depositWalletShortfall = Math.max(0, Math.round((depositToCharge - walletBalance) * 100) / 100);
   const depositCanBeFunded = walletBalance >= depositToCharge;
   const orderProgress = orderTarget > 0 ? Math.min(100, completedOrders / orderTarget * 100) : 100;
   const depositProgress = depositTarget <= 0 || currentDeposit >= depositTarget
@@ -138,9 +141,8 @@ export default function MerchantLevel() {
       ? 100
       : Math.min(100, currentDeposit / depositTarget * 100);
   const requirementProgress = Math.round((orderProgress + depositProgress) / 2);
-  const canActivateSelectedTier = Boolean(
-    merchantData && selectedLevel && !activeTierConfigMissing && selectedIsNextTier && selectedOrdersMet && activeTierRequirementsMet && depositCanBeFunded
-  );
+  const showActivationOption = Boolean(merchantData && selectedIsNextTier && activeTierRequirementsMet);
+  const canActivateSelectedTier = showActivationOption && selectedOrdersMet && depositCanBeFunded;
   const activationHint = !merchantData
     ? "An approved merchant account is required to activate a tier."
     : !selectedLevel
@@ -158,8 +160,8 @@ export default function MerchantLevel() {
               : !selectedOrdersMet
                 ? `Complete ${Math.max(0, orderTarget - completedOrders).toLocaleString()} more orders to qualify.`
                 : !depositCanBeFunded
-                  ? `Add ${(depositToCharge - walletBalance).toLocaleString()} USD to your wallet for the refundable deposit.`
-                  : `Ready to activate ${selectedLevel.name}. The refundable deposit will be reserved during activation.`;
+                  ? `Add ${depositWalletShortfall.toLocaleString()} USD to your wallet for the security deposit.`
+                  : `Ready to activate ${selectedLevel.name}.`;
 
   const activateSelectedTier = async () => {
     if (!selectedLevel || !canActivateSelectedTier || activationLoading) return;
@@ -308,12 +310,18 @@ export default function MerchantLevel() {
                   <span><small>SECURITY REQUIREMENT</small><strong>Security deposit</strong></span>
                 </div>
                 <div className="tier-requirement-values">
-                  <span>Required<strong>{selectedLevel ? (selectedLevel.securityDepositRequired ? `${depositTarget.toLocaleString()} USD` : "Not required") : "—"}</strong></span>
-                  <span>Your deposit<strong>{merchantData ? `${currentDeposit.toLocaleString()} USD` : "—"}</strong></span>
+                  <span>Required for this tier<strong>{selectedLevel ? (selectedLevel.securityDepositRequired ? `${depositTarget.toLocaleString()} USD` : "Not required") : "—"}</strong></span>
+                  <span>Already reserved<strong>{merchantData ? `${currentDeposit.toLocaleString()} USD` : "—"}</strong></span>
                 </div>
+                {selectedLevel && merchantData && (
+                  <div className="tier-deposit-difference">
+                    <span>Additional deposit on activation</span>
+                    <strong>{depositToCharge.toLocaleString(undefined, { minimumFractionDigits: 2 })} USD</strong>
+                  </div>
+                )}
                 <div className={`tier-requirement-status ${merchantData && depositProgress >= 100 ? "is-met" : ""}`}>
                   <i className={`fa-solid ${merchantData && depositProgress >= 100 ? "fa-circle-check" : "fa-circle-info"}`} aria-hidden="true" />
-                  {!selectedLevel ? "Select a tier to see its requirement" : !selectedLevel.securityDepositRequired ? "No deposit required for this tier" : !merchantData ? "Your current deposit is unavailable" : currentDeposit >= depositTarget ? "Deposit requirement met" : depositCanBeFunded ? `Funds available; ${(depositToCharge).toLocaleString()} USD will be reserved on activation` : `Add ${(depositToCharge - walletBalance).toLocaleString()} USD to your wallet`}
+                  {!selectedLevel ? "Select a tier to see its requirement" : !selectedLevel.securityDepositRequired ? "No deposit required for this tier" : !merchantData ? "Your current deposit is unavailable" : depositToCharge === 0 ? "Your existing deposit covers this tier" : depositCanBeFunded ? "Your wallet covers the additional deposit" : `Add ${depositWalletShortfall.toLocaleString()} USD to your wallet`}
                 </div>
               </article>
             </div>
@@ -335,10 +343,12 @@ export default function MerchantLevel() {
             {activationMessage && <div className="tier-activation-alert is-success" role="status">{activationMessage}</div>}
             <div className="tier-activation-footer">
               <p>{activationHint}</p>
-              <button type="button" className="tier-activate-button" onClick={activateSelectedTier} disabled={!canActivateSelectedTier || activationLoading}>
-                <i className={`fa-solid ${activationLoading ? "fa-spinner fa-spin" : activeTierId === selectedLevel?.id ? "fa-check" : "fa-arrow-up"}`} aria-hidden="true" />
-                {activationLoading ? "Activating…" : activeTierId === selectedLevel?.id ? "Active Tier" : "Activate Tier"}
-              </button>
+              {showActivationOption && (
+                <button type="button" className="tier-activate-button" onClick={activateSelectedTier} disabled={!canActivateSelectedTier || activationLoading}>
+                  <i className={`fa-solid ${activationLoading ? "fa-spinner fa-spin" : "fa-arrow-up"}`} aria-hidden="true" />
+                  {activationLoading ? "Activating…" : "Activate Tier"}
+                </button>
+              )}
             </div>
           </div>
         </div>

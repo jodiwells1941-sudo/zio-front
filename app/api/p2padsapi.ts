@@ -24,9 +24,11 @@ export type P2pAdsData = {
 
   order_limit_min: number;
   order_limit_max: number;
+  effective_order_limit_max?: number;
 
   payment_method_id: number;
   payment_time_limit: number;
+  payment_methods?: Pick<P2pAdsData["payment_method"], "id" | "sell_method_id" | "sell_method" | "is_active">[];
 
   terms: string[];
   remarks: string | null;
@@ -77,6 +79,19 @@ export type P2pAdsData = {
   };
 };
 
+export function getEffectiveOrderMaximum(ad: P2pAdsData): number {
+  return Math.min(Number(ad.effective_order_limit_max ?? ad.order_limit_max), Number(ad.total_amount));
+}
+
+export function formatMerchantAdLimits(ad: P2pAdsData): string {
+  const format = (amount: number) => (amount * ad.fixed_price).toLocaleString(undefined, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
+  return `${format(ad.order_limit_min)} – ${format(getEffectiveOrderMaximum(ad))} ${ad.with_fiat}`;
+}
+
 export interface P2pAdPayload {
   type: 'buy' | 'sell';
   asset: string;
@@ -88,6 +103,7 @@ export interface P2pAdPayload {
   order_limit_max: number;
   payment_method_id: number;
   payment_time_limit: string;
+  payment_method_ids?: number[];
   terms?: string[];
   remarks?: string;
   auto_reply?: string;

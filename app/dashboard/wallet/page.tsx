@@ -76,7 +76,7 @@ export default function WalletPage(): JSX.Element {
             </div>
 
             <div className={`tab-content ${activeTab === 'tab3' ? 'active' : ''}`} id="tab3">
-              <P2PLayout activeP2PTab={activeP2PTab} setActiveP2PTab={setActiveP2PTab} />
+              <P2PLayout isActive={activeTab === 'tab3'} activeP2PTab={activeP2PTab} setActiveP2PTab={setActiveP2PTab} />
             </div>
 
             <div className={`tab-content ${activeTab === 'tab4' ? 'active' : ''}`} id="tab4">

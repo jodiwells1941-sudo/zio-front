@@ -3,9 +3,12 @@
 import { walletSettingsDataApi } from "@/app/api/auth";
 import { getUserPaymentMethods } from "@/app/api/common";
 import { getBonusFeesSettings } from "@/app/api/merchant";
-import { P2pAdsData } from "@/app/api/p2padsapi";
+import { formatMerchantAdLimits, getEffectiveOrderMaximum, P2pAdsData } from "@/app/api/p2padsapi";
 import { generateTrade } from "@/app/api/trade";
 import Link from "next/link";
+import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import paymentStyles from "@/components/dashboard/ads/CheckoutPaymentMethods.module.css";
+import type { UserPaymentMethod } from "@/types/P2PProfileTypes";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
@@ -23,12 +26,16 @@ export default function AddSellModel({ onClose, ad }: Props) {
   const router = useRouter();
   const marketPrice = Number(ad.market_price ?? ad.fixed_price);
 
+  const adMethods = getAdPaymentMethods(ad);
+  const orderMaximum = getEffectiveOrderMaximum(ad);
+  const maxFiat = Number((orderMaximum * marketPrice).toFixed(2));
+  const [amountSource, setAmountSource] = useState<'fiat' | 'asset'>('asset');
   const [sellAmount,   setSellAmount]   = useState('');
   const [receiveAmt,   setReceiveAmt]   = useState('');
   const [errors,       setErrors]       = useState<{ paymentMethodId?: string }>({});
   const [paymentMethodId, setPaymentMethodId] = useState<number>(0);
   const [submitting,   setSubmitting]   = useState(false);
-  const [methods,        setMethods]        = useState<any[]>([]);
+  const [methods,        setMethods]        = useState<UserPaymentMethod[]>([]);
   const [loadingMethods, setLoadingMethods] = useState(false);
   const [charge, setCharge] = useState(0);
   const [platformCharge, setPlatformCharge] = useState(0);
@@ -96,12 +103,22 @@ export default function AddSellModel({ onClose, ad }: Props) {
     }
   }, [ad]);
 
-  const handleAll = () => setSellAmount(String(ad.total_amount));
+  const handleAll = () => {
+    setAmountSource('asset');
+    setSellAmount(String(orderMaximum));
+    setReceiveAmt((orderMaximum * marketPrice).toFixed(2));
+  };
+  const availableMethods = ad.payment_methods?.length ? methods.filter(method =>
+    method.is_active && method.currency_name?.toUpperCase() === ad.with_fiat.toUpperCase()
+    && adMethods.some(offered => offered.sell_method_id === method.sell_method_id)
+  ) : methods;
 
   // ─── Fee & net receivable calculation ───────────────────────────────────────
 
-  const grossReceive = Number(receiveAmt) || 0;
-  const sellValue = Number(sellAmount || 0);
+  const sellValue = Math.round((amountSource === 'fiat'
+    ? (Number(receiveAmt) === maxFiat ? orderMaximum : Number(receiveAmt) / marketPrice)
+    : Number(sellAmount)) * 1e8) / 1e8 || 0;
+  const grossReceive = sellValue * marketPrice;
   const feeDeducted = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * charge / 100) / Number(ad.fixed_price) : 0, [grossReceive, charge, ad.fixed_price]);
   const platformFee = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * platformCharge / 100) / Number(ad.fixed_price) : 0, [grossReceive, platformCharge, ad.fixed_price]);
   const walletDebit = sellValue + feeDeducted + platformFee;
@@ -110,18 +127,12 @@ export default function AddSellModel({ onClose, ad }: Props) {
 
   const sellerName   = ad.merchant.full_name          ?? 'Unknown';
   const sellerAvatar = ad.merchant.avatar         ?? '';
-  const methodName   = ad.payment_method?.sell_method?.name
-                    ?? ad.payment_method?.sell_method?.name
-                    ?? 'N/A';
-  // const walletNumber = ad.payment_method?.sell_method?.walletNumber ?? ad.payment_method?.bankName ?? '';
-  const walletNumber = ad.payment_method?.field_values?.walletNumber ?? ad.payment_method?.field_values?.bankName ?? '';
-
   // ─── Submit ────────────────────────────────────────────────────────────────
 
   const handleSell = async () => {
-    const cryptoQty = parseFloat(String(sellAmount).replace(/,/g, "").trim());
+    const cryptoQty = sellValue;
 
-    if (paymentMethodId === 0) {
+    if (!availableMethods.some(method => method.id === paymentMethodId)) {
       setErrors({ paymentMethodId: 'Please select a payment method.' });
       toast.error('Please select a payment method.');
       return;
@@ -134,9 +145,9 @@ export default function AddSellModel({ onClose, ad }: Props) {
       return;
     }
 
-    if (cryptoQty < ad.order_limit_min || cryptoQty > ad.order_limit_max) {
+    if (cryptoQty < ad.order_limit_min || cryptoQty > orderMaximum) {
       toast.error(
-        `Amount must be between ${ad.order_limit_min} and ${ad.order_limit_max} ${ad.asset}`,
+        `Amount must be between ${ad.order_limit_min} and ${orderMaximum} ${ad.asset}`,
       );
       return;
     }
@@ -146,7 +157,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
       const res = await generateTrade({
         type: 'sell',
         user_sell_method_id: ad.id,   // p2p_ad_id — backend validates against p2_p_ads table
-        amount: Math.round(cryptoQty * 1e8) / 1e8,
+        amount: cryptoQty,
         payment_method_id: paymentMethodId,
       });
 
@@ -212,9 +223,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
                   <span className="text-white-50 text-lg">Order Limit</span>
-                  <span className="val">
-                    {(ad.order_limit_min * marketPrice).toLocaleString()} – {(ad.order_limit_max * marketPrice).toLocaleString()} {ad.with_fiat}
-                  </span>
+                  <span className="val">{formatMerchantAdLimits(ad)}</span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
                   <span className="text-white-50 text-lg">Price Type</span>
@@ -276,9 +285,10 @@ export default function AddSellModel({ onClose, ad }: Props) {
                   <input
                     type="number"
                     className="input text-light placeholder-texr-color"
-                    placeholder={`${ad.order_limit_min} - ${ad.order_limit_max}`}
+                    placeholder="0.00"
                     value={sellAmount}
                     onChange={e => {
+                      setAmountSource('asset');
                       setSellAmount(e.target.value);
                       setReceiveAmt((Number(e.target.value) * marketPrice).toFixed(2));
                     }}
@@ -289,9 +299,6 @@ export default function AddSellModel({ onClose, ad }: Props) {
                     <span className="currency"><i className="fa-solid fa-coins iconWhite" /></span>
                     <span className="ccyText">{ad.asset}</span>
                   </div>
-                </div>
-                <div className="text-sm fw-6 text-danger">
-                  Order Limits: {ad.with_fiat} {(ad.order_limit_min * marketPrice).toFixed(2)} – {ad.with_fiat} {(ad.order_limit_max * marketPrice).toFixed(2)}
                 </div>
                 {charge > 0 && (
                   <div className="text-sm fw-6 text-warning pt-2">
@@ -309,6 +316,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
                     className="input text-light placeholder-texr-color"
                     value={receiveAmt}
                     onChange={e => {
+                      setAmountSource('fiat');
                       setReceiveAmt(e.target.value);
                       setSellAmount((Number(e.target.value) / marketPrice).toFixed(2));
                     }}
@@ -341,28 +349,32 @@ export default function AddSellModel({ onClose, ad }: Props) {
                 )}
               </div>
 
-              {/* Select Payment Method */}
-              <div className="d-flex justify-content-end">
-                <Link href="/dashboard/p2p-profile/" className="text-sm text-primary mt-2 p-3 bg-light-white text-xs text-white-50">
-                  <i className="fa-solid fa-plus text-xs" aria-hidden="true"></i>
-                  Add payment method
-                </Link>
-              </div>
-              <div className="mb-4 w-100">
-                <label>Select Payment Method <span className="text-danger fs-4">*</span></label>
-                <select
-                  className={`select-custom form-control-custom w-100 ${errors.paymentMethodId ? 'is-invalid' : ''}`}
-                  value={paymentMethodId}
-                  onChange={e => setPaymentMethodId(Number(e.target.value))}
-                  disabled={loadingMethods}
-                >
-                  <option value={0}>{loadingMethods ? 'Loading...' : 'Select Payment Method'}</option>
-                  {methods.map(m => (
-                    <option key={m.id} value={m.id}>
-                      {m?.method_name} - {m?.walletNumber} {m?.bankName}
-                    </option>
+              <div className={`${paymentStyles.section} ${paymentStyles.sell}`}>
+                <div className={paymentStyles.heading}>
+                  <span>Payment Method</span>
+                  <Link href="/dashboard/p2p-profile/" className={paymentStyles.add}>
+                    <i className="fa-solid fa-plus" aria-hidden="true" /> Add method
+                  </Link>
+                </div>
+                <div className={paymentStyles.options} role="group" aria-label="Choose one payment method">
+                  {availableMethods.map(method => (
+                    <button type="button" key={method.id} className={paymentStyles.option}
+                      aria-pressed={paymentMethodId === method.id}
+                      onClick={() => {
+                        setPaymentMethodId(method.id);
+                        setErrors({});
+                      }}>
+                      <PaymentMethodLabel method={method} />
+                      {paymentMethodId === method.id && <i className="fa-solid fa-check" aria-hidden="true" />}
+                    </button>
                   ))}
-                </select>
+                  {!availableMethods.length && <small className={paymentStyles.empty}>{loadingMethods ? 'Loading…' : 'Add a receiving method accepted by this ad.'}</small>}
+                </div>
+                {!loadingMethods && !availableMethods.length && adMethods.length > 0 && (
+                  <div className={paymentStyles.accepted}>
+                    {adMethods.map(method => <PaymentMethodLabel key={method.id} method={method} />)}
+                  </div>
+                )}
                 {errors.paymentMethodId && (
                   <div className="invalid-feedback d-block">{errors.paymentMethodId}</div>
                 )}

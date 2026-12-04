@@ -9,10 +9,6 @@ import React, {
 } from "react";
 import ReactSelect from "react-select";
 import countryList from "react-select-country-list";
-import {
-  allCountries,
-  type CountryTelephoneData,
-} from "country-telephone-data";
 import { toast } from "react-toastify";
 import { submitMerchantApplicationApi, getMerchantDepositAmountApi } from "@/app/api/merchant";
 import { walletSettingsDataApi, profileVerificationApi } from "@/app/api/auth";
@@ -52,8 +48,6 @@ type ApplicationData = {
   // Step 1
   fullName: string;
   email: string;
-  phoneCountryCode: string;
-  phone: string;
   country: string;
   address: string;
 };
@@ -83,31 +77,15 @@ const STEPS = [
 const initialData: ApplicationData = {
   fullName: "",
   email: "",
-  phoneCountryCode: "+880",
-  phone: "",
   country: "Bangladesh",
   address: "",
 };
-
-/* =========================================================
-   DOCUMENTS (Step 2) — mirrors VerifyProfilePage exactly:
-   four document TYPES (passport / driving licence / national
-   id / other govt. doc), each with a front & back SIDE. Each
-   side holds a `file` (newly selected, not yet submitted), a
-   `preview` (object URL for a new file, or the full server
-   URL for a side that already exists), and `isExisting` (true
-   when it came from the server rather than a fresh selection
-   in this session). If a side already exists it's shown as a
-   preview; otherwise an upload zone is shown for that side.
-========================================================= */
 
 type DocType = "passport" | "driving_license" | "national_id" | "other_document";
 type Side = "front" | "back";
 
 interface DocumentSideState {
   file: File | null;
-  preview: string | null;
-  isExisting: boolean;
 }
 
 interface DocumentState {
@@ -117,53 +95,15 @@ interface DocumentState {
 
 type DocumentsState = Record<DocType, DocumentState>;
 
-const DOCUMENT_TYPES: {
-  id: DocType;
-  /** Prefix that maps to <prefix>_front_image / <prefix>_back_image in the API */
-  apiPrefix: string;
-  icon: string;
-  title: string;
-  sub: string;
-  color: string;
-}[] = [
-  {
-    id: "passport",
-    apiPrefix: "passport",
-    icon: "fas fa-passport",
-    title: "Passport",
-    sub: "International travel document",
-    color: "#3b82f6",
-  },
-  {
-    id: "driving_license",
-    apiPrefix: "driving_license",
-    icon: "fas fa-car",
-    title: "Driving Licence",
-    sub: "Government issued ID",
-    color: "#8b5cf6",
-  },
-  {
-    id: "national_id",
-    apiPrefix: "national_id",
-    icon: "fas fa-id-card",
-    title: "National ID",
-    sub: "National identity card",
-    color: "#22c55e",
-  },
-  {
-    id: "other_document",
-    apiPrefix: "other_document",
-    icon: "fas fa-file-alt",
-    title: "Other Govt. Doc",
-    sub: "Any government document",
-    color: "#f7a600",
-  },
+const DOCUMENT_TYPES: { id: DocType; apiPrefix: string; title: string }[] = [
+  { id: "passport", apiPrefix: "passport", title: "Passport" },
+  { id: "driving_license", apiPrefix: "driving_license", title: "Driving Licence" },
+  { id: "national_id", apiPrefix: "national_id", title: "National ID" },
+  { id: "other_document", apiPrefix: "other_document", title: "Other Government Document" },
 ];
 
 const emptyDocSide = (): DocumentSideState => ({
   file: null,
-  preview: null,
-  isExisting: false,
 });
 
 const emptyDocumentState = (): DocumentState => ({
@@ -178,12 +118,6 @@ const EMPTY_DOCUMENTS: DocumentsState = DOCUMENT_TYPES.reduce(
   },
   {} as DocumentsState
 );
-
-const storageUrl = (path: string | null | undefined): string | null => {
-  if (!path) return null;
-  if (path.startsWith("http")) return path;
-  return `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${path}`;
-};
 
 /* =========================================================
    PER-STEP VALIDATION
@@ -205,7 +139,6 @@ function validateStepOne(data: ApplicationData): FieldErrors {
     errors.email = "Enter a valid email address.";
   }
 
-  if (!data.phone.trim()) errors.phone = "Phone number is required.";
   if (!data.country.trim()) errors.country = "Country is required.";
   if (!data.address.trim()) errors.address = "Address is required.";
 
@@ -278,6 +211,8 @@ export default function MerchantApplication() {
   const [documents, setDocuments] =
     useState<DocumentsState>(EMPTY_DOCUMENTS);
 
+  const [documentStatus, setDocumentStatus] = useState<DocumentStatus>("missing");
+  const [savedDocumentTypes, setSavedDocumentTypes] = useState<DocType[]>([]);
   const [documentsLoading, setDocumentsLoading] =
     useState(true);
 
@@ -378,59 +313,23 @@ export default function MerchantApplication() {
     }
   }, [hasSufficientBalance, depositPaid]);
 
-  /*
-   * -------------------------------------------------------
-   * LOAD EXISTING DOCUMENTS (Step 2)
-   * -------------------------------------------------------
-   * If a merchant has a draft/previous application with
-   * documents already uploaded on the server, fetch them here
-   * the same way VerifyProfilePage loads its saved documents,
-   * and mark them `isExisting: true` so Step 2 shows a preview
-   * instead of an upload zone for that side.
-   *
-   * There's no such endpoint wired up yet in this file — add
-   * one (e.g. `getMerchantApplicationApi()`) and map its
-   * response into `documents` below when it's available. Until
-   * then every document simply starts empty for a fresh
-   * upload.
-   */
   useEffect(() => {
-    const loadExistingDocuments = async () => {
-      setDocumentsLoading(true);
-      try {
-        // Try to reuse profile verification document fields if present —
-        // many deployments store user document images under the same
-        // keys (e.g. passport_front_image). This lets us show any
-        // already-uploaded files to the merchant applicant without
-        // requiring a dedicated merchant-docs endpoint.
-        const res = await profileVerificationApi();
-        const doc = res?.document;
-
-        if (doc && typeof doc === "object") {
-          setDocuments((prev) => {
-            const next = { ...prev };
-
-            DOCUMENT_TYPES.forEach(({ id, apiPrefix }) => {
-              const frontUrl = storageUrl((doc as Record<string, any>)[`${apiPrefix}_front_image`]);
-              const backUrl = storageUrl((doc as Record<string, any>)[`${apiPrefix}_back_image`]);
-
-              next[id] = {
-                front: { file: null, preview: frontUrl, isExisting: !!frontUrl },
-                back:  { file: null, preview: backUrl,  isExisting: !!backUrl },
-              };
-            });
-
-            return next;
-          });
-        }
-      } catch {
-        // Non-fatal — merchant may not have a draft yet.
-      } finally {
-        setDocumentsLoading(false);
+    let cancelled = false;
+    profileVerificationApi().then(response => {
+      if (cancelled) return;
+      const doc = response?.document;
+      if (!doc) return;
+      const saved = DOCUMENT_TYPES.filter(({ apiPrefix }) => doc[`${apiPrefix}_front_image`] || doc[`${apiPrefix}_back_image`]);
+      setSavedDocumentTypes(saved.map(({ id }) => id));
+      if (saved.length) {
+        setDocumentStatus(doc.status === "approved" ? "verified" : doc.status === "rejected" ? "rejected" : "pending");
       }
-    };
-
-    loadExistingDocuments();
+    }).catch(() => {
+      if (!cancelled) setDocumentStatus("unavailable");
+    }).finally(() => {
+      if (!cancelled) setDocumentsLoading(false);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   /*
@@ -439,9 +338,7 @@ export default function MerchantApplication() {
    * -------------------------------------------------------
    * Restores whatever step the user last completed along with
    * every field they had already filled in. Uploaded files
-   * themselves can't survive localStorage, so Step 2 relies on
-   * `isExisting` documents fetched from the server (above) or
-   * the user re-attaching files in this session.
+   * themselves can't survive localStorage.
    */
 
   useEffect(() => {
@@ -499,9 +396,6 @@ export default function MerchantApplication() {
         fullName:
           prev.fullName || currentUser.name || currentUser.fullName || "",
         email: prev.email || currentUser.email || "",
-        phoneCountryCode:
-          prev.phoneCountryCode || currentUser.phone_country_code || prev.phoneCountryCode,
-        phone: prev.phone || currentUser.phone || currentUser.mobile || "",
         country: prev.country || currentUser.country || "",
         address: prev.address || currentUser.address || "",
       }));
@@ -598,6 +492,10 @@ export default function MerchantApplication() {
     const file = e.target.files?.[0];
     e.target.value = "";
     if (!file) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024) {
+      toast.error("Choose a JPG, PNG or WebP image up to 5 MB.");
+      return;
+    }
 
     setDocuments((prev) => ({
       ...prev,
@@ -605,8 +503,6 @@ export default function MerchantApplication() {
         ...prev[activeDocType],
         [activeSide]: {
           file,
-          preview: URL.createObjectURL(file),
-          isExisting: false,
         },
       },
     }));
@@ -784,14 +680,10 @@ export default function MerchantApplication() {
       // from previous steps with the final state.
       const formData = new FormData();
 
-      Object.entries(data).forEach(([key, value]) => {
-        formData.append(key, value);
-      });
+      for (const key of ["fullName", "email", "country", "address"] as const) {
+        formData.append(key, data[key]);
+      }
 
-      // Only newly-selected files need to be (re)sent — sides that
-      // were already on the server (`isExisting`) don't need re-upload.
-      // Field names match VerifyProfilePage's convention:
-      // `${apiPrefix}_front_image` / `${apiPrefix}_back_image`.
       DOCUMENT_TYPES.forEach(({ id, apiPrefix }) => {
         const doc = documents[id];
         if (doc.front.file) {
@@ -1010,10 +902,10 @@ export default function MerchantApplication() {
           <StepDocuments
             documents={documents}
             documentsLoading={documentsLoading}
+            documentStatus={documentStatus}
+            savedDocumentTypes={savedDocumentTypes}
             activeDocType={activeDocType}
-            activeSide={activeSide}
             setActiveDocType={setActiveDocType}
-            setActiveSide={setActiveSide}
             fieldErrors={fieldErrors}
             onUpload={triggerDocUpload}
             onRemove={removeDocument}
@@ -1036,6 +928,11 @@ export default function MerchantApplication() {
           <StepReview
             data={data}
             documents={documents}
+            documentStatus={documentStatus}
+            documentsLoading={documentsLoading}
+            savedDocumentTypes={savedDocumentTypes}
+            requiredDepositAmount={requiredDepositAmount}
+            depositInfoLoading={depositInfoLoading}
             depositPaid={depositPaid}
             agreed={agreed}
             setAgreed={(value) => {
@@ -1062,7 +959,7 @@ export default function MerchantApplication() {
         <input
           ref={docInputRef}
           type="file"
-          accept="*/*"
+          accept="image/jpeg,image/png,image/webp"
           style={{ display: "none" }}
           onChange={handleDocUpload}
         />
@@ -1345,27 +1242,6 @@ function StepOne({
                     setCountryTouched(true);
                     updateData("country", selected?.label ?? "");
 
-                    // Auto-select phone country code when a country is chosen.
-                    // Match by ISO2 code rather than country name — the two
-                    // libraries don't always spell country names the same way
-                    // (e.g. "South Korea" vs "Korea, Republic of"), but the
-                    // ISO2 code is stable and shared between both datasets.
-                    try {
-                      if (selected?.value) {
-                        const iso2 = selected.value.toLowerCase();
-
-                        const match = allCountries.find(
-                          (c: CountryTelephoneData) =>
-                            String(c.iso2).toLowerCase() === iso2
-                        );
-
-                        if (match && match.dialCode) {
-                          updateData("phoneCountryCode", `+${match.dialCode}`);
-                        }
-                      }
-                    } catch (e) {
-                      // ignore lookup errors
-                    }
                   }}
                   onBlur={() => setCountryTouched(true)}
                   placeholder="Select Country"
@@ -1392,19 +1268,7 @@ function StepOne({
               }
             />
 
-            <PhoneInput
-              label="Phone Number"
-              required
-              countryCode={data.phoneCountryCode}
-              phone={data.phone}
-              error={fieldErrors.phone}
-              onCountryCodeChange={(value) =>
-                updateData("phoneCountryCode", value)
-              }
-              onPhoneChange={(value) =>
-                updateData("phone", value)
-              }
-            />
+
           </div>
 
           <div className="col-lg-4 basic-information-aside">
@@ -1430,327 +1294,83 @@ function StepOne({
   );
 }
 
-/* =========================================================
-   STEP 2 — DOCUMENT VERIFICATION
-   ---------------------------------------------------------
-   Same pattern as VerifyProfilePage: compact tabs pick the
-   document TYPE (Passport / Driving Licence / National ID /
-   Other Govt. Doc), and both the front and back SIDE panels
-   are shown side by side underneath. Each side shows its
-   existing/preview image if one is already on file, or an
-   upload zone if it hasn't been provided yet.
-========================================================= */
+type DocumentStatus = "missing" | "verified" | "pending" | "rejected" | "unavailable";
+
+function DocumentStatusMessage({ status }: { status: DocumentStatus }) {
+  const messages = {
+    missing: "No verification document attached.",
+    verified: "Your document is verified.",
+    pending: "Your document is under review.",
+    rejected: "Your document was not approved. Upload a new document.",
+    unavailable: "Document status could not be loaded.",
+  };
+  return (
+    <p className={`merchant-document-status${status === "verified" ? " is-verified" : ""}`} role="status">
+      <i className={`fa-solid ${status === "verified" ? "fa-circle-check" : "fa-circle-info"}`} aria-hidden="true" />
+      {messages[status]}
+    </p>
+  );
+}
 
 function StepDocuments({
-  documents,
-  documentsLoading,
-  activeDocType,
-  activeSide,
-  setActiveDocType,
-  setActiveSide,
-  fieldErrors,
-  onUpload,
-  onRemove,
+  documents, documentsLoading, documentStatus, savedDocumentTypes, activeDocType, setActiveDocType, fieldErrors, onUpload, onRemove,
 }: {
   documents: DocumentsState;
   documentsLoading: boolean;
+  documentStatus: DocumentStatus;
+  savedDocumentTypes: DocType[];
   activeDocType: DocType;
-  activeSide: Side;
   setActiveDocType: (docType: DocType) => void;
-  setActiveSide: (side: Side) => void;
   fieldErrors: FieldErrors;
   onUpload: (docType: DocType, side: Side) => void;
   onRemove: (docType: DocType, side: Side) => void;
 }) {
-  if (documentsLoading) {
-    return (
-      <div className="application-card" style={{ textAlign: "center", padding: "60px 0" }}>
-        <i className="fas fa-spinner fa-spin" style={{ fontSize: 24 }} />
-        <p style={{ marginTop: 10 }}>Checking for previously uploaded documents…</p>
-      </div>
-    );
-  }
-
-  const activeDocMeta = DOCUMENT_TYPES.find((d) => d.id === activeDocType) ?? DOCUMENT_TYPES[0];
-  const activeDocState = documents[activeDocType];
-
+  const selectedStatus = savedDocumentTypes.includes(activeDocType) || documentStatus === "unavailable"
+    ? documentStatus
+    : "missing";
+  const canUpload = selectedStatus === "missing" || selectedStatus === "rejected";
   return (
     <div className="application-card">
-
-      <div className="card-heading">
-        <h2>
-          Document Verification
-        </h2>
-
-        <p>
-          Choose a document type below, then upload the front and back sides. Anything already on file is shown automatically — no need to re-upload it.
-        </p>
-      </div>
-
-      {/* Document type tabs */}
-      <div
-        style={{
-          display: "flex",
-          flexWrap: "wrap",
-          gap: 8,
-          marginBottom: 18,
-        }}
-      >
-        {DOCUMENT_TYPES.map((tab) => {
-          const doc = documents[tab.id];
-          const complete = !!(doc.front.preview || doc.back.preview);
-          const isActive = activeDocType === tab.id;
-
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setActiveDocType(tab.id)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "8px 14px",
-                borderRadius: 999,
-                border: `1px solid ${isActive ? tab.color : "rgba(255,255,255,0.12)"}`,
-                background: isActive ? `${tab.color}12` : "transparent",
-                color: isActive ? tab.color : "rgba(255,255,255,0.7)",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-              }}
-            >
-              <i className={tab.icon} />
-              {tab.title}
-              {complete && (
-                <i
-                  className="fa-solid fa-circle-check"
-                  style={{ color: "#22c55e", fontSize: 12 }}
-                />
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {fieldErrors[activeDocType] && (
-        <FieldError message={fieldErrors[activeDocType]} />
-      )}
-
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          marginBottom: 18,
-          padding: "10px 12px",
-          border: "1px solid rgba(255,255,255,0.08)",
-          borderRadius: 12,
-          background: "rgba(9, 18, 31, 0.5)",
-        }}
-      >
-        <div
-          style={{
-            width: 42,
-            height: 42,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: "50%",
-            background: `${activeDocMeta.color}1f`,
-            color: activeDocMeta.color,
-            fontSize: 18,
-          }}
-        >
-          <i className={activeDocMeta.icon} />
-        </div>
-
-        <div style={{ lineHeight: 1.3 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: "#f4f7fb" }}>
-            {activeDocMeta.title}
-            <span style={{ color: "#ffb703", marginLeft: 4 }}>*</span>
-          </div>
-          <div style={{ fontSize: 12, color: "#8ea0b6", marginTop: 2 }}>
-            {activeDocMeta.sub}
-          </div>
-        </div>
-      </div>
-
-      {/* Front / back panels for the active document type */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          gap: 16,
-        }}
-      >
-        {(["front", "back"] as Side[]).map((side) => {
-          const sideState = activeDocState[side];
-          const hasImage = !!sideState.preview;
-          const isSelected = activeSide === side;
-
-          return (
-            <div
-              key={side}
-              onClick={() => setActiveSide(side)}
-              style={{
-                border: `1px solid ${isSelected ? activeDocMeta.color : "rgba(255,255,255,0.08)"}`,
-                borderRadius: 12,
-                padding: 14,
-                cursor: "pointer",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  marginBottom: 10,
-                }}
-              >
-                <span style={{ fontSize: 12, fontWeight: 600, opacity: 0.8 }}>
-                  <i className={side === "front" ? "fas fa-id-card" : "fas fa-id-card-alt"} style={{ marginRight: 6 }} />
-                  {side === "front" ? "Front side" : "Back side"}
-                </span>
-
-                {hasImage && (
-                  <small style={{ color: sideState.isExisting ? "#22c55e" : "#f7a600" }}>
-                    {sideState.isExisting ? "Already on file" : "Ready to submit"}
-                  </small>
+      <div className="card-heading"><h2>Document Verification</h2></div>
+      {documentsLoading ? <p role="status">Checking document status…</p> : (
+        <>
+          <div className="merchant-document-tabs" role="group" aria-label="Document type">
+            {DOCUMENT_TYPES.map(doc => (
+              <button key={doc.id} type="button" aria-pressed={activeDocType === doc.id}
+                onClick={() => setActiveDocType(doc.id)}>
+                {doc.title}
+                {savedDocumentTypes.includes(doc.id) && (
+                  <i className={`fa-solid ${documentStatus === "verified" ? "fa-circle-check" : "fa-file-lines"}`} aria-hidden="true" />
                 )}
-              </div>
-
-              {hasImage ? (
-                <div className="upload-zone" style={{ position: "relative" }}>
-                  {/* Render image previews for image files, otherwise show a generic file box */}
-                  {typeof sideState.preview === "string" && /\.(jpe?g|png|webp|gif|svg)$/i.test(sideState.preview) ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={sideState.preview as string}
-                      alt={`${activeDocMeta.title} ${side}`}
-                      style={{
-                        width: "100%",
-                        height: "100%",
-                        objectFit: "cover",
-                        borderRadius: 8,
-                      }}
-                    />
-                  ) : (
-                    <div style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      gap: 12,
-                      height: 160,
-                      borderRadius: 8,
-                      background: "rgba(255,255,255,0.02)",
-                    }}>
-                      <i className="fa-solid fa-file" style={{ fontSize: 28 }} />
-                      <div style={{ textAlign: "left" }}>
-                        <div style={{ fontSize: 13, fontWeight: 700 }}>{sideState.file ? (sideState.file as File).name : "Attached document"}</div>
-                        <div style={{ fontSize: 12, opacity: 0.6 }}>{sideState.isExisting ? "Already on file" : "Ready to submit"}</div>
+              </button>
+            ))}
+          </div>
+          {!canUpload ? <DocumentStatusMessage status={selectedStatus} /> : (
+            <>
+              {selectedStatus === "rejected" && <DocumentStatusMessage status={selectedStatus} />}
+              <div className="merchant-document-fields">
+                {(["front", "back"] as const).map(side => {
+                  const file = documents[activeDocType][side].file;
+                  return (
+                    <div className="merchant-document-field" key={side}>
+                      <strong>{side === "front" ? "Front side" : "Back side"}</strong>
+                      {file && <span>{file.name}</span>}
+                      <div className="d-flex align-items-center flex-wrap gap-2">
+                        <button type="button" className="btn btn-warning btn-sm" onClick={() => onUpload(activeDocType, side)}>
+                          {file ? "Replace file" : "Upload image"}
+                        </button>
+                        {file && <button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => onRemove(activeDocType, side)}>Remove</button>}
                       </div>
                     </div>
-                  )}
-
-                  <div
-                    style={{
-                      position: "absolute",
-                      top: 8,
-                      right: 8,
-                      display: "flex",
-                      gap: 6,
-                    }}
-                  >
-                    <button
-                      type="button"
-                      className="doc-action-btn"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onUpload(activeDocType, side);
-                      }}
-                      title="Replace"
-                    >
-                      <i className="fa-solid fa-rotate" />
-                    </button>
-
-                    {!sideState.isExisting && (
-                      <button
-                        type="button"
-                        className="doc-action-btn"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onRemove(activeDocType, side);
-                        }}
-                        title="Remove"
-                      >
-                        <i className="fa-solid fa-trash" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ) : (
-                <div
-                  className="upload-zone"
-                  style={{
-                    cursor: "pointer",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 6,
-                    textAlign: "center",
-                  }}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onUpload(activeDocType, side);
-                  }}
-                >
-                  <i className="fas fa-cloud-upload-alt" style={{ fontSize: 22 }} />
-                  <span>Click to upload</span>
-                  <small style={{ opacity: 0.7, lineHeight: 1.5 }}>
-                    {activeDocMeta.title === "Passport"
-                      ? "Upload a clear photo of your NID card or Passport."
-                      : `Upload a clear photo of your ${activeDocMeta.title.toLowerCase()}.`}
-                  </small>
-                  <small style={{ opacity: 0.5 }}>Any file type · Max 5MB</small>
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
-
-      <ul className="vp-tips mt-3">
-        {[
-          "Document must not be expired",
-          "All four corners clearly visible",
-          "No blur, glare, or shadows on text",
-          "Upload both front and back sides where applicable",
-          "Original document only — no photocopies",
-        ].map((t) => (
-          <li key={t}><i className="fas fa-circle" /> {t}</li>
-        ))}
-      </ul>
-
-      <div className="important-note">
-
-        <div className="important-icon">
-          <i className="fa-solid fa-info" />
-        </div>
-
-        <div>
-          <strong>
-            Important Note
-          </strong>
-
-          <p>
-            Your application will be reviewed by our team within 24 hours. You will be notified via email and dashboard.
-          </p>
-        </div>
-
-      </div>
-
+                  );
+                })}
+              </div>
+              <small>JPG, PNG or WebP · Up to 5 MB per image</small>
+              <FieldError message={fieldErrors[activeDocType]} />
+            </>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -1792,8 +1412,8 @@ function StepDeposit({
 
         <div className="application-card">
 
-          <div className="card-heading">
-            <h2>Security Deposit</h2>
+          <div className="card-heading deposit-section-heading">
+            <h2><i className="fa-solid fa-shield-halved" aria-hidden="true" /> Security Deposit</h2>
 
             <p>
               A security deposit helps us maintain a safe and trusted P2P marketplace.
@@ -1811,7 +1431,7 @@ function StepDeposit({
               <div className="required-deposit">
 
                 <small>
-                  Required Amount
+                  Security Deposit Amount
                 </small>
 
                 <div className="deposit-amount">
@@ -1911,7 +1531,7 @@ function StepDeposit({
 
             <DepositStep
               icon="fa-solid fa-store"
-              title="Start Trading"
+              title="Start Deal"
               text="Once verified, you can create ads and trade."
             />
 
@@ -1950,7 +1570,7 @@ function StepDeposit({
           <div className="payment-card">
 
             <div className="card-heading">
-              <h2>No Deposit Needed</h2>
+              <h2><i className="fa-solid fa-circle-check" aria-hidden="true" /> No Separate Deposit Needed</h2>
 
               <p>
                 Your wallet balance already covers the required security deposit.
@@ -2008,7 +1628,7 @@ function StepDeposit({
 
             <div className="pay-box">
               <small>
-                Required Deposit Amount
+                Security Deposit Amount
               </small>
 
               <strong>
@@ -2047,6 +1667,11 @@ function StepDeposit({
 function StepReview({
   data,
   documents,
+  documentStatus,
+  documentsLoading,
+  savedDocumentTypes,
+  requiredDepositAmount,
+  depositInfoLoading,
   depositPaid,
   agreed,
   setAgreed,
@@ -2055,6 +1680,11 @@ function StepReview({
 }: {
   data: ApplicationData;
   documents: DocumentsState;
+  documentStatus: DocumentStatus;
+  documentsLoading: boolean;
+  savedDocumentTypes: DocType[];
+  requiredDepositAmount: number;
+  depositInfoLoading: boolean;
   depositPaid: boolean;
   agreed: boolean;
   setAgreed: (
@@ -2065,13 +1695,10 @@ function StepReview({
     step: Step
   ) => void;
 }) {
-  const allDocumentsUploaded = DOCUMENT_TYPES.every(({ id }) => {
-    const doc = documents[id];
-    return (
-      (doc.front.file || doc.front.isExisting) ||
-      (doc.back.file || doc.back.isExisting)
-    );
-  });
+  const hasNewDocuments = DOCUMENT_TYPES.some(({ id }) => documents[id].front.file || documents[id].back.file);
+  const missingDocuments = DOCUMENT_TYPES.filter(({ id }) =>
+    !savedDocumentTypes.includes(id) && !documents[id].front.file && !documents[id].back.file
+  );
 
   return (
     <div className="review-page">
@@ -2107,12 +1734,6 @@ function StepReview({
             rows={[
               ["Full Name", data.fullName],
               ["Email", data.email],
-              [
-                "Phone Number",
-                data.phone
-                  ? `${data.phoneCountryCode} ${data.phone}`
-                  : "",
-              ],
               ["Country", data.country],
             ]}
           />
@@ -2127,34 +1748,28 @@ function StepReview({
               }
             />
 
-            {DOCUMENT_TYPES.map((doc) => {
-              const state = documents[doc.id];
-              const frontDone = !!(state.front.file || state.front.isExisting);
-              const backDone = !!(state.back.file || state.back.isExisting);
-
-              return (
-                <DocumentReview
-                  key={doc.id}
-                  title={doc.title}
-                  uploaded={frontDone || backDone}
-                  detail={
-                    frontDone && backDone
-                      ? "Front & back"
-                      : frontDone
-                      ? "Front only"
-                      : backDone
-                      ? "Back only"
-                      : undefined
-                  }
-                />
-              );
-            })}
-
-            <div className={`documents-valid ${allDocumentsUploaded ? "is-valid" : "is-incomplete"}`}>
-              <i className={`fa-solid ${allDocumentsUploaded ? "fa-circle-check" : "fa-circle-exclamation"}`} />
-              {allDocumentsUploaded ? "All documents uploaded" : "Some documents are missing"}
-              <span>{allDocumentsUploaded ? "Valid" : "Incomplete"}</span>
-            </div>
+            {documentsLoading ? (
+              <p className="merchant-document-status" role="status">Checking document status…</p>
+            ) : (
+              <>
+                {hasNewDocuments ? (
+                  <p className="merchant-document-status">Documents attached for review.</p>
+                ) : documentStatus !== "missing" && (
+                  <DocumentStatusMessage status={documentStatus} />
+                )}
+                {documentStatus !== "unavailable" && missingDocuments.length > 0 && (
+                  <ul className="review-missing-documents" aria-label="Documents not submitted">
+                    {missingDocuments.map(({ id, title }) => (
+                      <li key={id}>
+                        <i className="fa-solid fa-circle-exclamation" aria-hidden="true" />
+                        <span>{title}</span>
+                        <b>Not submitted</b>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            )}
 
           </div>
 
@@ -2174,42 +1789,23 @@ function StepReview({
             }
           />
 
-          <div className="security-summary">
-
-            <div className="big-security-icon">
-              <i className="fa-solid fa-shield-halved" />
-            </div>
-
+          <div className="review-deposit-amount">
+            <i className="fa-solid fa-wallet" aria-hidden="true" />
             <div>
-              <small>
-                Deposit Status
-              </small>
-
-              <strong>
-                <i className="fa-solid fa-circle-check" />
-                {depositPaid ? "Satisfied" : "Pending"}
-              </strong>
-
-              <small>
-                Network
-              </small>
-
-              <span>
-                TRC20 (Tron)
-              </span>
-
-              <b>
-                100% Refundable
-              </b>
+              <span>Security Deposit Amount</span>
+              <strong>{depositInfoLoading ? "Loading…" : `${requiredDepositAmount.toFixed(2)} USD`}</strong>
             </div>
-
           </div>
 
-          <div className="deposit-completed">
-            <i className="fa-solid fa-check" />
-            {depositPaid
-              ? "Ready to Submit"
-              : "Pending"}
+          <div className="review-deposit-meta">
+            <span className={depositPaid ? "is-ready" : undefined}>
+              <i className={`fa-solid ${depositPaid ? "fa-circle-check" : "fa-clock"}`} aria-hidden="true" />
+              {depositPaid ? "Ready to submit" : "Deposit pending"}
+            </span>
+            <span className="is-ready">
+              <i className="fa-solid fa-rotate-left" aria-hidden="true" />
+              100% refundable
+            </span>
           </div>
 
         </div>
@@ -2236,7 +1832,7 @@ function StepReview({
 
             <ReviewBenefit
               icon="fa-solid fa-shield-halved"
-              title="Secure Trading"
+              title="Start Deal"
               text="& Protection"
             />
 
@@ -2447,77 +2043,6 @@ function Textarea({
           )
         }
       />
-
-      <FieldError message={error} />
-
-    </div>
-  );
-}
-
-/* =========================================================
-   PHONE INPUT (matches Account page's phone-input-container)
-========================================================= */
-
-function PhoneInput({
-  label,
-  required,
-  countryCode,
-  phone,
-  error,
-  onCountryCodeChange,
-  onPhoneChange,
-}: {
-  label: string;
-  required?: boolean;
-  countryCode: string;
-  phone: string;
-  error?: string;
-  onCountryCodeChange: (value: string) => void;
-  onPhoneChange: (value: string) => void;
-}) {
-  return (
-    <div className="field-group">
-
-      <label className="field-label">
-        {label}
-
-        {required && <b>*</b>}
-      </label>
-
-      <div className={`phone-input-container ${error ? "has-error" : ""}`}>
-        <div className="country-code">
-          <select className="bg-transparent"
-            value={countryCode}
-            onChange={(event) =>
-              onCountryCodeChange(event.target.value)
-            }
-          >
-            {allCountries.map((country: CountryTelephoneData) => (
-              <option key={country.iso2} value={`+${country.dialCode}`}>
-                 (+{country.dialCode})
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="divider" />
-
-        <input
-          className="bg-transparent ps-2"
-          type="text"
-          placeholder="(555) 123-4567"
-          value={phone}
-          style={
-            {
-              color: "#e3e8ef",
-              "--placeholder-color": "#778aa5",
-            } as React.CSSProperties
-          }
-          onChange={(event) =>
-            onPhoneChange(event.target.value)
-          }
-        />
-      </div>
 
       <FieldError message={error} />
 
@@ -2799,41 +2324,6 @@ function ReviewBenefit({
         <strong>{title}</strong>
         <span>{text}</span>
       </div>
-    </div>
-  );
-}
-
-function DocumentReview({
-  title,
-  uploaded,
-  detail,
-}: {
-  title: string;
-  uploaded: boolean;
-  detail?: string;
-}) {
-  return (
-    <div className="document-review-row">
-
-      <span>
-        <i className="fa-regular fa-id-card" />
-        {title}
-      </span>
-
-      <strong>
-        {uploaded
-          ? (detail ?? "Uploaded")
-          : "Missing"}
-      </strong>
-
-      <i
-        className={
-          uploaded
-            ? "fa-solid fa-circle-check"
-            : "fa-solid fa-circle-xmark"
-        }
-      />
-
     </div>
   );
 }
