@@ -1,12 +1,13 @@
 'use client';
 
-import { createUserPaymentMethod, getUserPaymentMethods } from '@/app/api/common';
+import { createUserPaymentMethod, getUserPaymentMethods, updateUserPaymentMethod } from '@/app/api/common';
 import { StepErrors } from '@/app/dashboard/ads/AdsPage';
 import { ModalMode, PaymentFormData, UserPaymentMethod } from '@/types/P2PProfileTypes';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { toast } from 'react-toastify';
 import PaymentModal from '../p2pProfile/Paymentmodal';
+import PaymentMethodLabel from './PaymentMethodLabel';
 
 const CURRENCIES = [
   { code: 'USD', name: 'US Dollar', icon: '$' },
@@ -30,7 +31,8 @@ interface StepTwoProps {
     orderLimitMin: number;
     orderLimitMax: number;
     paymentTimeLimit: string;
-    paymentMethodId: number;
+    paymentMethodId?: number;
+    paymentMethodIds?: number[];
     type: 'buy' | 'sell';
     fixedPrice?: number;
     withFlat?: string;
@@ -41,9 +43,13 @@ interface StepTwoProps {
 }
 
 export default function StepTwo({ formData, onFormChange, errors = {}, compact = false, maximumAssetAmount }: StepTwoProps) {
+  const maximumErrorId = useId();
+  const paymentOptionsId = useId();
+  const paymentPickerButton = useRef<HTMLButtonElement>(null);
+  const [paymentPickerOpen, setPaymentPickerOpen] = useState(false);
   const [modalMode,      setModalMode]      = useState<ModalMode | null>(null);
   const [editTarget,     setEditTarget]     = useState<UserPaymentMethod | undefined>();
-  const [methods,        setMethods]        = useState<any[]>([]);
+  const [methods,        setMethods]        = useState<UserPaymentMethod[]>([]);
   const [loadingMethods, setLoadingMethods] = useState(false);
   const [saving,         setSaving]         = useState(false);
 
@@ -161,14 +167,27 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
   // ─── Handle modal submit (add / edit) ──────────────────────────────────────
 
   const handleModalSubmit = async (data: PaymentFormData) => {
+    if (saving) return;
     setSaving(true);
     try {
       if (modalMode === 'add') {
         const res = await createUserPaymentMethod(data);
         toast.success('Payment method added successfully.');
         setMethods(prev => [res.data, ...prev]);
+      } else if (modalMode === 'edit' && editTarget) {
+        const res = await updateUserPaymentMethod(editTarget.id, data);
+        const updatedMethod: UserPaymentMethod = res.data;
+        setMethods(prev => prev.map(method => method.id === editTarget.id ? updatedMethod : method));
+        const matchesCurrency = updatedMethod.currency_name?.toUpperCase() === formData.withFlat?.toUpperCase();
+        if (!matchesCurrency) {
+          onFormChange({ paymentMethodIds: selectedMethodIds.filter(id => id !== editTarget.id) });
+        } else if (updatedMethod.sell_method_id !== editTarget.sell_method_id) {
+          const duplicateIds = selectedMethods.filter(method => method.sell_method_id === updatedMethod.sell_method_id)
+            .map(method => method.id);
+          onFormChange({ paymentMethodIds: selectedMethodIds.filter(id => !duplicateIds.includes(id)) });
+        }
+        toast.success('Payment method updated successfully.');
       }
-      // If you add edit support: else if (modalMode === 'edit') { ... }
       closeModal();
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? e?.message ?? 'Save failed.');
@@ -185,6 +204,36 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
       onSubmit={handleModalSubmit}
     />
   );
+
+  const selectedMethodIds = formData.paymentMethodIds ?? [];
+  const availableMethods = methods.filter(method =>
+    method.is_active && method.currency_name?.toUpperCase() === formData.withFlat?.toUpperCase()
+  );
+  const selectedMethods = selectedMethodIds
+    .map(id => availableMethods.find(method => method.id === id))
+    .filter(method => method !== undefined);
+  const selectedMethodTypes = new Set(selectedMethods.map(method => method.sell_method_id));
+  const unselectedMethods = availableMethods.filter(method => !selectedMethodIds.includes(method.id)
+    && (selectedMethodIds.length < 5 || selectedMethodTypes.has(method.sell_method_id)));
+  const paymentPickerDisabled = loadingMethods || !unselectedMethods.length;
+  const paymentPickerText = loadingMethods ? 'Loading methods…' : !formData.withFlat ? 'Select a currency first'
+    : !availableMethods.length ? 'No active methods for this currency'
+    : !unselectedMethods.length && selectedMethodIds.length >= 5 ? '5 methods selected'
+    : !unselectedMethods.length ? 'All available methods selected' : 'Select payment method';
+
+  const selectPaymentMethod = (method: UserPaymentMethod) => {
+    const matchingIds = selectedMethods.filter(selected => selected.sell_method_id === method.sell_method_id)
+      .map(selected => selected.id);
+    onFormChange({
+      paymentMethodIds: matchingIds.length
+        ? selectedMethodIds.filter(id => !matchingIds.includes(id) || id === matchingIds[0])
+          .map(id => id === matchingIds[0] ? method.id : id)
+        : [...selectedMethodIds, method.id],
+    });
+  };
+  const maxOrderError = compact && price > 0 && (
+    Math.round(formData.orderLimitMax * 1e8) > Math.round(Number(formData.totalAmount) * 1e8)
+  ) ? 'Maximum order amount cannot exceed the total ad amount.' : errors.orderLimitMax;
 
   return (
     <>
@@ -301,9 +350,11 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
                   </span>
                   <input
                     type="number"
-                    className={`form-control-custom ps-5 bg-dark ${errors.orderLimitMax ? 'is-invalid' : ''}`}
+                    className={`form-control-custom ps-5 bg-dark ${maxOrderError ? 'is-invalid border-danger' : ''}`}
                     value={orderLimitMaxInput}
                     aria-label="Maximum order amount"
+                    aria-invalid={Boolean(maxOrderError)}
+                    aria-describedby={maxOrderError ? maximumErrorId : undefined}
                     disabled={compact && price <= 0}
                     onChange={e => handleOrderLimitMaxInputChange(e.target.value)}
                     style={{ paddingLeft: 26 }}
@@ -311,8 +362,8 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
                 </div>
                 {limitInputSuffixLabel}
               </div>
-              {errors.orderLimitMax
-                ? <div className="invalid-feedback d-block">{errors.orderLimitMax}</div>
+              {maxOrderError
+                ? <div id={maximumErrorId} className="invalid-feedback d-block" role="alert">{maxOrderError}</div>
                 : <div className="help-text">≈ {maxHelpEquivalent} {limitHelpSuffixLabel}</div>
               }
             </div>
@@ -333,33 +384,112 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
         <div className="mb-4">
           <div className={compact ? 'merchant-ad-payment-label' : undefined}>
             <label>{compact ? 'Payment Method' : 'Select Payment Method'} <span className="text-danger fs-4">*</span></label>
-            {compact && <button type="button" onClick={() => setModalMode('add')}>+ Add method</button>}
+            {compact && (
+              <button type="button" className="merchant-ad-add-method" onClick={() => setModalMode('add')}>
+                <i className="fa-solid fa-plus" aria-hidden="true" /> Add method
+              </button>
+            )}
           </div>
-          <select
-            aria-label="Payment method"
-            className={`select-custom form-control-custom w-100 w-md-25 d-block ${errors.paymentMethodId ? 'is-invalid' : ''}`}
-            value={formData.paymentMethodId}
-            onChange={e => onFormChange({ paymentMethodId: Number(e.target.value) })}
-            disabled={loadingMethods}
-          >
-            <option value={0}>{loadingMethods ? 'Loading...' : 'Select Payment Method'}</option>
-            {methods.map(m => (
-              <option key={m.id} value={m.id}>
-                {m?.method_name} - {m?.walletNumber} {m?.bankName}
-              </option>
-            ))}
-          </select>
-          {errors.paymentMethodId && (
-            <div className="invalid-feedback d-block">{errors.paymentMethodId}</div>
+          {compact ? (
+            <>
+              <div className="merchant-ad-method-picker"
+                onBlur={event => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setPaymentPickerOpen(false);
+                }}
+                onKeyDown={event => {
+                  if (event.key !== 'Escape' || !paymentPickerOpen) return;
+                  event.stopPropagation();
+                  setPaymentPickerOpen(false);
+                  paymentPickerButton.current?.focus();
+                }}>
+                <button
+                  ref={paymentPickerButton}
+                  type="button"
+                  className={`merchant-ad-method-trigger ${errors.paymentMethodIds ? 'is-invalid' : ''}`}
+                  aria-expanded={paymentPickerOpen && !paymentPickerDisabled}
+                  aria-controls={paymentOptionsId}
+                  disabled={paymentPickerDisabled}
+                  onClick={() => setPaymentPickerOpen(open => !open)}
+                >
+                  <i className="fa-regular fa-credit-card" aria-hidden="true" />
+                  <span>{paymentPickerText}</span>
+                  <i className="fa-solid fa-chevron-down" aria-hidden="true" />
+                </button>
+                <div id={paymentOptionsId} className="merchant-ad-method-menu" role="group"
+                  aria-label="Available payment methods" hidden={!paymentPickerOpen || paymentPickerDisabled}>
+                  {paymentPickerOpen && unselectedMethods.map(method => {
+                    const account = method.walletNumber || method.accountNumber
+                      || method.field_values?.walletNumber || method.field_values?.accountNumber;
+                    const replacesAccount = selectedMethodTypes.has(method.sell_method_id);
+                    return (
+                      <button key={method.id} type="button" title={replacesAccount ? 'Replace selected account' : 'Add to this ad'} onClick={() => {
+                        setPaymentPickerOpen(false);
+                        paymentPickerButton.current?.focus();
+                        selectPaymentMethod(method);
+                      }}>
+                        <PaymentMethodLabel method={method} />
+                        {account && <small>•••• {account.slice(-4)}</small>}
+                        <i className={`fa-solid ${replacesAccount ? 'fa-right-left' : 'fa-plus'}`} aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              {selectedMethods.length > 0 && (
+                <div className="merchant-ad-selected-methods" role="group" aria-label="Selected payment methods">
+                  {selectedMethods.map(method => (
+                    <div key={method.id} className="merchant-ad-selected-method">
+                      <PaymentMethodLabel method={method} iconOnly />
+                      <button type="button" aria-label={`Edit ${method.method_name}`} title={`Edit ${method.method_name}`}
+                        onClick={() => { setEditTarget(method); setModalMode('edit'); }}>
+                        <i className="fa-solid fa-pen" aria-hidden="true" />
+                      </button>
+                      <button type="button" aria-label={`Remove ${method.method_name} from this ad`} title="Remove from ad"
+                        onClick={() => onFormChange({ paymentMethodIds: selectedMethodIds.filter(id => id !== method.id) })}>
+                        <i className="fa-solid fa-xmark" aria-hidden="true" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {selectedMethodIds.some(id => !availableMethods.some(method => method.id === id)) && !loadingMethods && (
+                <button type="button" className="merchant-ad-max" onClick={() => onFormChange({
+                  paymentMethodIds: selectedMethodIds.filter(id => availableMethods.some(method => method.id === id)),
+                })}>Remove unavailable methods</button>
+              )}
+              {(errors.paymentMethodIds || errors.paymentMethodId) && (
+                <div className="invalid-feedback d-block">{errors.paymentMethodIds || errors.paymentMethodId}</div>
+              )}
+            </>
+          ) : (
+            <>
+              <select
+                aria-label="Payment method"
+                className={`select-custom form-control-custom w-100 w-md-25 d-block ${errors.paymentMethodId ? 'is-invalid' : ''}`}
+                value={formData.paymentMethodId ?? 0}
+                onChange={e => onFormChange({ paymentMethodId: Number(e.target.value) })}
+                disabled={loadingMethods}
+              >
+                <option value={0}>{loadingMethods ? 'Loading...' : 'Select Payment Method'}</option>
+                {methods.map(m => (
+                  <option key={m.id} value={m.id}>
+                    {m?.method_name} - {m?.walletNumber} {m?.bankName}
+                  </option>
+                ))}
+              </select>
+              {errors.paymentMethodId && (
+                <div className="invalid-feedback d-block">{errors.paymentMethodId}</div>
+              )}
+            </>
           )}
         </div>
 
         {/* Payment Time Limit */}
-        <div className="form-group-custom">
+        <div className={`form-group-custom ${compact ? 'merchant-ad-order-time' : ''}`}>
           <label>Order Time Limit <span className="text-danger fs-4">*</span></label>
           <select
             aria-label="Order time"
-            className={`select-custom form-control-custom w-100 w-md-25 ${errors.paymentTimeLimit ? 'is-invalid' : ''}`}
+            className={`select-custom form-control-custom w-100 ${compact ? '' : 'w-md-25'} ${errors.paymentTimeLimit ? 'is-invalid' : ''}`}
             value={formData.paymentTimeLimit}
             onChange={e => onFormChange({ paymentTimeLimit: e.target.value })}
           >

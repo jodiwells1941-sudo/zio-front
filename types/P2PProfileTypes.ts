@@ -51,6 +51,7 @@ export type UserPaymentMethod = {
   field_values: Record<string, string>;  // actual values
   name?: string;
   walletNumber?: string;
+  accountNumber?: string;
   bankName?: string;
   remarks?: string;
   qr_code?: string;

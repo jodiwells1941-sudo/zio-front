@@ -1,7 +1,9 @@
 "use client";
 
+import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import paymentStyles from "@/components/dashboard/ads/CheckoutPaymentMethods.module.css";
 import { getBonusFeesSettings } from "@/app/api/merchant";
-import { P2pAdsData } from "@/app/api/p2padsapi";
+import { formatMerchantAdLimits, getEffectiveOrderMaximum, P2pAdsData } from "@/app/api/p2padsapi";
 import { generateTrade } from "@/app/api/trade";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -25,6 +27,11 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
   const router = useRouter();
   const marketPrice = Number(ad.market_price ?? ad.fixed_price);
 
+  const methods = getAdPaymentMethods(ad);
+  const orderMaximum = getEffectiveOrderMaximum(ad);
+  const maxFiat = Number((orderMaximum * marketPrice).toFixed(2));
+  const [paymentMethodId, setPaymentMethodId] = useState(methods.length === 1 ? methods[0].id : 0);
+  const [amountSource, setAmountSource] = useState<'fiat' | 'asset'>('fiat');
   const [payAmount,   setPayAmount]   = useState('');
   const [receiveAmt,  setReceiveAmt]  = useState('');
   const [submitting,  setSubmitting]  = useState(false);
@@ -75,7 +82,8 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
 
   // Max crypto (asset) the ad allows; sync fiat from price.
   const handleAll = () => {
-    const maxCrypto = ad.order_limit_max;
+    const maxCrypto = orderMaximum;
+    setAmountSource('asset');
     setReceiveAmt(String(maxCrypto));
     setPayAmount((maxCrypto * marketPrice).toFixed(2));
     setFieldErrors({});
@@ -83,9 +91,12 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
 
   // ─── Bonus & final receivable calculation ───────────────────────────────────
 
-  const baseReceive  = Number(receiveAmt) || 0;
-  const bonusAmount  = useMemo(() => (baseReceive * bonus) / 100, [baseReceive, bonus]);
-  const platformChargeAmount = useMemo(() => (baseReceive * platformCharge) / 100, [baseReceive, platformCharge]);
+  const baseReceive = Math.round((amountSource === 'fiat'
+    ? (parseAmount(payAmount) === maxFiat ? orderMaximum : parseAmount(payAmount) / marketPrice)
+    : parseAmount(receiveAmt)) * 1e8) / 1e8 || 0;
+  const grossAtSavedRate = Number(ad.fixed_price) > 0 ? (baseReceive * marketPrice) / Number(ad.fixed_price) : 0;
+  const bonusAmount = useMemo(() => (grossAtSavedRate * bonus) / 100, [grossAtSavedRate, bonus]);
+  const platformChargeAmount = useMemo(() => (grossAtSavedRate * platformCharge) / 100, [grossAtSavedRate, platformCharge]);
   const totalReceive = useMemo(() => baseReceive + bonusAmount - platformChargeAmount, [baseReceive, bonusAmount, platformChargeAmount]);
 
   // ─── Submit ────────────────────────────────────────────────────────────────
@@ -106,27 +117,20 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
     }
     setFieldErrors({});
 
-    const payFiat = parseAmount(payAmount);
-    const recvCrypto = parseAmount(receiveAmt);
-    let assetQty = Number.NaN;
-    if (payFiat > 0) {
-      assetQty = payFiat / marketPrice;
-    } else if (recvCrypto > 0) {
-      assetQty = recvCrypto;
-    }
+    const assetQty = baseReceive;
 
     if (!(assetQty > 0)) {
       toast.error("Please enter how much you pay or how much crypto you receive.");
       return;
     }
-    if (assetQty < ad.order_limit_min || assetQty > ad.order_limit_max) {
+    if (assetQty < ad.order_limit_min || assetQty > orderMaximum) {
       toast.error(
-        `Amount must be between ${ad.order_limit_min} and ${ad.order_limit_max} ${ad.asset}`,
+        `Amount must be between ${ad.order_limit_min} and ${orderMaximum} ${ad.asset}`,
       );
       return;
     }
-    if (!ad.payment_method?.id) {
-      toast.error("This ad has no payment method.");
+    if (!methods.some(method => method.id === paymentMethodId)) {
+      toast.error("Choose one of the payment methods offered in this ad.");
       return;
     }
 
@@ -135,7 +139,8 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
       const res = await generateTrade({
         type: 'buy',
         user_sell_method_id: ad.id,
-        amount: Math.round(assetQty * 1e8) / 1e8,
+        amount: assetQty,
+        payment_method_id: paymentMethodId,
       });
 
       const tradeId = res?.data?.trade_id;
@@ -153,8 +158,6 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
 
   const sellerName   = ad.merchant?.full_name          ?? 'Unknown';
   const sellerAvatar = ad.merchant?.avatar         ?? '';
-  const methodName   = ad.payment_method?.sell_method?.name ?? ad.payment_method?.sell_method?.name ?? 'N/A';
-  // const methodName   = ad.payment_method?.field_values?.name ?? ad.payment_method?.field_values?.name ?? 'N/A';
 
   return (
     <div className="rt-modal-overlay overflow-auto my-5 mb-md-0" role="dialog" aria-modal="true">
@@ -207,19 +210,7 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
                   <span className="text-white-50 text-lg">Order Limit</span>
-                  <span className="val">
-                    {/* {ad.order_limit_min.toLocaleString()} – {ad.order_limit_max.toLocaleString()} {ad.asset} */}
-                    {(ad.order_limit_min * marketPrice).toLocaleString(undefined, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}{" "}
-                    –{" "}
-                    {(ad.order_limit_max * marketPrice).toLocaleString(undefined, {
-                      minimumFractionDigits: 2,
-                      maximumFractionDigits: 2,
-                    })}{" "}
-                    <b className="text-warning">{ad.with_fiat}</b>
-                  </span>
+                  <span className="val">{formatMerchantAdLimits(ad)}</span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
                   <span className="text-white-50 text-lg">Price Type</span>
@@ -275,10 +266,11 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                 <div className={`inputWrap ${fieldErrors.payAmount ? 'border border-danger' : ''}`}>
                   <input
                     className="input text-light placeholder-texr-color"
-                    placeholder={`${(ad.order_limit_min * marketPrice).toFixed(2)} - ${(ad.order_limit_max * marketPrice).toFixed(2)}`}
+                    placeholder="0.00"
                     type="number"
                     value={payAmount}
                     onChange={e => {
+                      setAmountSource('fiat');
                       setPayAmount(e.target.value);
                       setReceiveAmt((Number(e.target.value) / marketPrice).toFixed(2));
                       if (fieldErrors.payAmount || fieldErrors.receiveAmt) setFieldErrors({});
@@ -306,11 +298,12 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                     value={receiveAmt}
                     aria-label="you receive"
                     onChange={e => {
+                      setAmountSource('asset');
                       setReceiveAmt(e.target.value);
                       setPayAmount((Number(e.target.value) * marketPrice).toFixed(2));
                       if (fieldErrors.payAmount || fieldErrors.receiveAmt) setFieldErrors({});
                     }}
-                    placeholder={`${ad.order_limit_min} - ${ad.order_limit_max}`}
+                    placeholder="0.00"
                   />
                   <div className="inputRight">
                     <span className="usdtIcon"><i className="fa-solid fa-coins iconWhite" /></span>
@@ -350,11 +343,18 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                 )}
               </div>
 
-              <div className="methodRow">
-                <span className="fw-5 pb-1">Payment Method:</span>
-                <div className="methodChip py-3">
-                  <span className="methodIcon">i</span>
-                  <span>{methodName}</span>
+              <div className={paymentStyles.section}>
+                <div className={paymentStyles.heading}>Payment Method</div>
+                <div className={paymentStyles.options} role="group" aria-label="Choose one payment method">
+                  {methods.map(method => (
+                    <button type="button" key={method.id} className={paymentStyles.option}
+                      aria-pressed={paymentMethodId === method.id}
+                      onClick={() => setPaymentMethodId(method.id)}>
+                      <PaymentMethodLabel method={method} />
+                      {paymentMethodId === method.id && <i className="fa-solid fa-check" aria-hidden="true" />}
+                    </button>
+                  ))}
+                  {!methods.length && <small className={paymentStyles.empty}>No available payment methods.</small>}
                 </div>
               </div>
 

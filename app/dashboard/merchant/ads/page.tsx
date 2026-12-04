@@ -37,7 +37,10 @@ export default function Page() {
           totalAmount: String(ad.total_amount ?? ""),
           orderLimitMin: Number(ad.order_limit_min ?? 0),
           orderLimitMax: Number(ad.order_limit_max ?? 0),
-          paymentMethodId: Number(ad.payment_method_id ?? 0),
+          paymentMethodIds: [...new Set<number>([
+            ...(ad.payment_method_id ? [Number(ad.payment_method_id)] : []),
+            ...(ad.payment_methods ?? []).map((method: { id: number }) => method.id),
+          ])],
           paymentTimeLimit: String(ad.payment_time_limit ?? ""),
           terms: Array.isArray(ad.terms) ? ad.terms : [],
           remarks: ad.remarks ?? "",

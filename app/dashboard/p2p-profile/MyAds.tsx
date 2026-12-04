@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { getMyAds, deleteAd, P2pAdsData } from "@/app/api/p2padsapi";
 import { P2PTabKey } from "@/components/dashboard/wallet/types";
+import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PTabButton from "@/components/dashboard/wallet/components/P2PTabButton";
 import Link from "next/link";
 
@@ -12,7 +13,7 @@ type P2PCard = {
   id: number;
   name: string;
   platform: string;
-  methodName: string;
+  paymentMethods: ReturnType<typeof getAdPaymentMethods>;
   rate: number;
   limit: string;
   available: string;
@@ -28,18 +29,18 @@ const formatMoney = (value: number | string) => {
   return num.toFixed(2);
 };
 
-export default function MyAds() {
+export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) {
   const [activeP2PTab, setActiveP2PTab] =
-    useState<P2PTabKey>("wallet-balance");
+    useState<P2PTabKey | "all">(showAllTab ? "all" : "wallet-balance");
   const [ads, setAds] = useState<P2pAdsData[]>([]);
-  const [loading, setLoading] = useState(false);  
+  const [loading, setLoading] = useState(true);
 
   //  Map API → UI
   const mapAdToCard = (ad: P2pAdsData): P2PCard => ({
     id: ad.id,
     name: ad.merchant?.full_name || "Unknown",
     platform: `${ad.asset}/${ad.with_fiat}`,
-    methodName: ad.payment_method?.sell_method?.name || "N/A",
+    paymentMethods: getAdPaymentMethods(ad),
     rate: ad.fixed_price,
     limit: `${formatMoney(ad.order_limit_min * ad.fixed_price)} - ${formatMoney(ad.order_limit_max * ad.fixed_price)} ${ad.with_fiat}`,
     available: `${ad.total_amount} ${ad.asset}`,
@@ -50,37 +51,23 @@ export default function MyAds() {
     currency: ad.with_fiat,
   });
 
-  //  Fetch Ads
-  const getBuySellAds = async () => {
-    try {
-      setLoading(true);
-
-      const type =
-        activeP2PTab === "wallet-balance" ? "buy" : "sell";
-
-      const res = await getMyAds({ type });
-
-      setAds(res?.data?.data ?? []);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
+  const activeSide = activeP2PTab === "all" ? undefined : activeP2PTab === "wallet-balance" ? "buy" : "sell";
   useEffect(() => {
-    getBuySellAds();
-  }, [activeP2PTab]);
+    let cancelled = false;
+    setLoading(true);
+    getMyAds({ type: activeSide })
+      .then(res => { if (!cancelled) setAds(res?.data?.data ?? []); })
+      .catch(err => {
+        if (!cancelled) {
+          console.error(err);
+          setAds([]);
+        }
+      })
+      .finally(() => { if (!cancelled) setLoading(false); });
+    return () => { cancelled = true; };
+  }, [activeSide]);
 
-  // Transform data
-  const p2pCards = ads.map(mapAdToCard);
-
-  //  Filter by tab (extra safety)
-  const filteredCards = p2pCards.filter(
-    (c) =>
-      c.type ===
-      (activeP2PTab === "wallet-balance" ? "buy" : "sell")
-  );  
+  const filteredCards = ads.filter(ad => !activeSide || ad.type === activeSide).map(mapAdToCard);
 
   //  Delete handler
   const handleDelete = async (id: number) => {
@@ -120,20 +107,33 @@ export default function MyAds() {
 
         {/* Tabs */}
         <div className="d-flex justify-content-between mb-4">
-          <div className="wallet-tab-buttons mb-0">
+          {showAllTab ? (
+            <div className="merchant-ad-filters" role="group" aria-label="Filter merchant ads">
+              {([
+                { id: "all", label: "All", color: "all" },
+                { id: "wallet-balance", label: "Buy", color: "buy" },
+                { id: "wallet-add", label: "Sell", color: "sell" },
+              ] as const).map(tab => (
+                <button key={tab.id} type="button" data-side={tab.color}
+                  aria-pressed={activeP2PTab === tab.id} onClick={() => setActiveP2PTab(tab.id)}>
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          ) : <div className="wallet-tab-buttons mb-0">
             <P2PTabButton
               tab="wallet-balance"
               label="Buy"
-              activeTab={activeP2PTab}
+              activeTab={activeP2PTab === "all" ? "wallet-balance" : activeP2PTab}
               onChange={setActiveP2PTab}
             />
             <P2PTabButton
               tab="wallet-add"
               label="Sell"
-              activeTab={activeP2PTab}
+              activeTab={activeP2PTab === "all" ? "wallet-balance" : activeP2PTab}
               onChange={setActiveP2PTab}
             />
-          </div>
+          </div>}
         </div>
 
         {/* Content */}
@@ -177,7 +177,7 @@ export default function MyAds() {
                             >
                               {c.type}
                             </span>
-                            <div>{c.methodName}</div>
+                            <div className="d-flex flex-wrap gap-2">{c.paymentMethods.map(method => <PaymentMethodLabel key={method.id} method={method} />)}</div>
                           </div>
                           <small>{c.timeText}</small>
                         </div>

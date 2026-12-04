@@ -1,14 +1,16 @@
 "use client";
 
-import { getAllAds, P2pAdsData } from '@/app/api/p2padsapi';
-import { useEffect, useRef, useState } from 'react';
+import { formatMerchantAdLimits, getAllAds, P2pAdsData } from '@/app/api/p2padsapi';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { P2PTabKey } from '../types';
+import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PBuyModal from './P2PBuyModal';
 import P2PHeaderButton from './P2PHeaderButton';
 import P2PTabButton from './P2PTabButton';
 import RiskNoticeDialog from '../../p2p/RiskNoticeDialog';
 import styles from './WalletP2PCurrency.module.css';
 import AddSellModel from '../../p2p/AddSellModel';
+import { getTradeEcho } from '@/utils/tradeEcho';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -16,7 +18,6 @@ type P2PCard = {
   id: number;
   name: string;
   platform: string;
-  methodName: string;
   rate: number;
   limit: string;
   available: string;
@@ -170,7 +171,7 @@ export default function P2PLayout({
 }) {
   const [isModalOpen,  setIsModalOpen]  = useState(false);
   const [buyModalOpen, setBuyModalOpen] = useState(false);
-  const [selectedAd,   setSelectedAd]  = useState<P2pAdsData | null>(null);
+  const [selectedAdId, setSelectedAdId] = useState<number | null>(null);
 
   const [ads,     setAds]     = useState<P2pAdsData[]>([]);
   const [loading, setLoading] = useState(false);
@@ -223,21 +224,13 @@ export default function P2PLayout({
     setFilterMethod('');
   };
 
-  const formatMoney = (value: number | string) => {
-    const num = Number(value);
-    if (!Number.isFinite(num)) return '0.00';
-    return num.toFixed(2);
-  };
-
   // ── Map API → UI card ─────────────────────────────────────────────────────────
   const mapAdToCard = (ad: P2pAdsData): P2PCard => ({
     id:         ad.id,
     name:       ad.merchant?.full_name                        || 'Unknown',
     platform:   `${ad.asset}/${ad.with_fiat}`,
-    methodName: ad.payment_method?.sell_method?.name || 'N/A',
     rate:       Number(ad.market_price ?? ad.fixed_price),
-    // limit:      `${ad.order_limit_min} - ${ad.order_limit_max} ${ad.asset}`,
-    limit: `${formatMoney(ad.order_limit_min * Number(ad.market_price ?? ad.fixed_price))} - ${formatMoney(ad.order_limit_max * Number(ad.market_price ?? ad.fixed_price))} ${ad.with_fiat}`,
+    limit: formatMerchantAdLimits(ad),
     available:  `${ad.total_amount} ${ad.asset}`,
     timeText:   `${ad.payment_time_limit} min`,
     type:       ad.type,
@@ -247,11 +240,11 @@ export default function P2PLayout({
   });
 
   // ── Fetch ─────────────────────────────────────────────────────────────────────
-  const fetchAllAds = async (targetPage = 1) => {
+  const fetchAllAds = useCallback(async (targetPage = 1, background = false) => {
     if (!allFiltersSet) return;
     const requestId = ++latestAdsRequest.current;
     try {
-      setLoading(true);
+      if (!background) setLoading(true);
       // A BUY list is populated by merchants' SELL ads, and vice versa.
       const type = activeP2PTab === 'wallet-balance' ? 'buy' : 'sell';
       const res = await getAllAds({
@@ -283,7 +276,7 @@ export default function P2PLayout({
     } finally {
       if (requestId === latestAdsRequest.current) setLoading(false);
     }
-  };
+  }, [activeP2PTab, allFiltersSet, debouncedAmount, filterFiat, filterMethod]);
 
   // Reset to page 1 when any filter or tab changes
   useEffect(() => {
@@ -296,19 +289,44 @@ export default function P2PLayout({
       setMeta(null);
       setLoading(false);
     }
-  }, [isActive, activeP2PTab, filterFiat, filterMethod, debouncedAmount]);
+  }, [isActive, allFiltersSet, fetchAllAds]);
 
   useEffect(() => {
-    if (isActive && allFiltersSet && page > 1) fetchAllAds(page);
-  }, [page]);
+    if (!isActive || !allFiltersSet) return;
+    const refresh = () => { void fetchAllAds(page, true); };
+    const onMarketplaceUpdate = (event: { action?: string }) => {
+      if (event.action === 'merchant-ad.availability') refresh();
+    };
+    const channelName = 'local-marketplace';
+    const echo = getTradeEcho();
+    const channel = echo?.private(channelName);
+    channel?.listen('.p2p-local-marketplace.updated', onMarketplaceUpdate);
+    window.addEventListener('focus', refresh);
+
+    return () => {
+      window.removeEventListener('focus', refresh);
+      channel?.stopListening('.p2p-local-marketplace.updated', onMarketplaceUpdate);
+      echo?.leave(channelName);
+    };
+  }, [isActive, allFiltersSet, fetchAllAds, page]);
 
   const handlePageChange = (newPage: number) => {
     setPage(newPage);
+    void fetchAllAds(newPage);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   // ── Client-side card list ─────────────────────────────────────────────────────
   const p2pCards = ads.map(mapAdToCard);
+  const selectedAd = ads.find(ad => ad.id === selectedAdId);
+
+  useEffect(() => {
+    if (selectedAdId !== null && !selectedAd) {
+      setSelectedAdId(null);
+      setIsModalOpen(false);
+      setBuyModalOpen(false);
+    }
+  }, [selectedAdId, selectedAd]);
 
   const handleChange = (value: string) => {
     setFilterFiat(value);
@@ -364,7 +382,9 @@ export default function P2PLayout({
             </div>
           </div>
           <div className="payment-method">
-            <span className="method-name">{c.methodName}</span>
+            <div className="d-flex flex-wrap gap-2">
+              {getAdPaymentMethods(c.ad).map(method => <PaymentMethodLabel key={method.id} method={method} />)}
+            </div>
             <span className="time">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="10"></circle>
@@ -387,11 +407,11 @@ export default function P2PLayout({
             <p><strong>Available:</strong> {c.available}</p>
           </div>
           {isSell ? (
-            <button type="button" className="buy-btn" onClick={() => { setSelectedAd(c.ad); setIsModalOpen(true); }}>
+            <button type="button" className="buy-btn" onClick={() => { setSelectedAdId(c.ad.id); setIsModalOpen(true); }}>
               Sell
             </button>
           ) : (
-            <button type="button" className="buy-btn" onClick={() => { setSelectedAd(c.ad); setBuyModalOpen(true); }}>
+            <button type="button" className="buy-btn" onClick={() => { setSelectedAdId(c.ad.id); setBuyModalOpen(true); }}>
               Buy
             </button>
           )}

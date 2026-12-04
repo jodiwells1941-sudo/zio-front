@@ -31,7 +31,7 @@ export interface FormData {
   totalAmount: string;
   orderLimitMin: number;
   orderLimitMax: number;
-  paymentMethodId: number;
+  paymentMethodIds: number[];
   paymentTimeLimit: string;
   terms: string[];
   remarks: string;
@@ -71,8 +71,10 @@ function validateStep2(d: FormData): StepErrors {
     e.orderLimitMax = 'Maximum order limit is required.';
   if (d.orderLimitMin > 0 && d.orderLimitMax > 0 && d.orderLimitMin >= d.orderLimitMax)
     e.orderLimitMax = 'Maximum must be greater than minimum.';
-  if (!d.paymentMethodId)
-    e.paymentMethodId = 'Please select a payment method.';
+  if (!d.paymentMethodIds.length)
+    e.paymentMethodIds = 'Please select a payment method.';
+  if (Math.round(d.orderLimitMax * 1e8) > Math.round(Number(d.totalAmount) * 1e8))
+    e.orderLimitMax = 'Maximum order amount cannot exceed the total ad amount.';
   if (!d.paymentTimeLimit)
     e.paymentTimeLimit = 'Payment time limit is required.';
   return e;
@@ -92,7 +94,8 @@ function toPayload(d: FormData): P2pAdPayload {
     total_amount:         d.totalAmount,
     order_limit_min:      d.orderLimitMin,
     order_limit_max:      d.orderLimitMax,
-    payment_method_id:    d.paymentMethodId,
+    payment_method_id:    d.paymentMethodIds[0],
+    payment_method_ids:   d.paymentMethodIds,
     payment_time_limit:   d.paymentTimeLimit,
     terms:                d.terms,
     remarks:              d.remarks,
@@ -114,7 +117,7 @@ const DEFAULT_FORM: FormData = {
   totalAmount: '',
   orderLimitMin: 0,
   orderLimitMax: 0,
-  paymentMethodId: 0,
+  paymentMethodIds: [],
   paymentTimeLimit: '',
   terms: [],
   remarks: '',
@@ -186,7 +189,10 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
     }
     setFormData(prev => {
       if ((data.type && data.type !== prev.type) || (data.withFlat !== undefined && data.withFlat !== prev.withFlat)) {
-        return { ...prev, ...data, totalAmount: '', orderLimitMin: 0, orderLimitMax: 0 };
+        return {
+          ...prev, ...data, totalAmount: '', orderLimitMin: 0, orderLimitMax: 0,
+          ...(data.withFlat !== undefined && data.withFlat !== prev.withFlat ? { paymentMethodIds: [] } : {}),
+        };
       }
       if (data.fixedPrice !== undefined && data.fixedPrice > 0 && previousPrice > 0 &&
         data.fixedPrice !== previousPrice) {
@@ -277,7 +283,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         Object.entries(laravelErrors).forEach(([k, msgs]) => {
           // Convert snake_case key back to camelCase for matching
           const camel = k === 'with_fiat' ? 'withFlat' : k.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
-          flat[camel] = msgs[0];
+          flat[camel.startsWith('paymentMethodIds.') ? 'paymentMethodIds' : camel] = msgs[0];
         });
         setErrors(flat);
         toast.error('Please fix the highlighted errors.');
@@ -314,14 +320,14 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
           <p>Manage your buy and sell ads.</p>
         </div>
         <div className={styles.actions}>
-          <button type="button" className={styles.secondary} onClick={openAds} aria-pressed={!createdAd} disabled={submitting}>All Ads</button>
+          {createdAd && <button type="button" className={styles.secondary} onClick={openAds} disabled={submitting}>All Ads</button>}
           {!createdAd && <button type="button" className={styles.primary} disabled={submitting} onClick={() => { resetForm(); setCreatedAd(true); }}>
             <i className="fa-solid fa-plus" aria-hidden="true" /> Create Ad
           </button>}
         </div>
       </header>
 
-      {!createdAd ? <div className={styles.list}><MyAds /></div> : (
+      {!createdAd ? <div className={styles.list}><MyAds showAllTab /></div> : (
         <form className={`${styles.form} ${formData.type === 'sell' ? styles.sell : ''}`} onSubmit={handleSubmit} noValidate>
           <h2>{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h2>
           {activeTier && <p className={styles.tier}>

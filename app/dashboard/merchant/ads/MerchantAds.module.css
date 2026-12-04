@@ -42,6 +42,38 @@
 }
 .actions .secondary { color: #eef3f7; background: #191c22; border: 1px solid #48545f; }
 .list :global(.wallet-paymet-box-items) { margin-top: 0; }
+.list :global(.merchant-ad-filters) {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #39434d;
+  border-radius: 10px;
+  background: #191d24;
+}
+.list :global(.merchant-ad-filters button) {
+  --filter-color: #d7e0e9;
+  min-width: 58px;
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  color: var(--filter-color);
+  font-size: 13px;
+  font-weight: 700;
+}
+.list :global(.merchant-ad-filters button[data-side="buy"]) { --filter-color: #9cecfe; }
+.list :global(.merchant-ad-filters button[data-side="sell"]) { --filter-color: #fb7185; }
+.list :global(.merchant-ad-filters button:hover) {
+  border-color: color-mix(in srgb, var(--filter-color) 45%, transparent);
+}
+.list :global(.merchant-ad-filters button[aria-pressed="true"]) {
+  background: var(--filter-color);
+  border-color: var(--filter-color);
+  color: #171c23;
+}
+.list :global(.merchant-ad-filters button:focus-visible) {
+  outline: 2px solid var(--filter-color);
+  outline-offset: 2px;
+}
 .list :global(.wallet-wrap-area > .text-center) {
   margin: 0;
   background: #1b2027;
@@ -114,8 +146,24 @@
 .form :global(.order-limit-row > div) { min-width: 0; flex: 1; }
 .form :global(.order-limit-dash) { display: none; }
 .form :global(.merchant-ad-price-range) { grid-column: 3; color: #b5c0cb; font-size: 11px; }
-.form :global(.merchant-ad-payment-label) { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.form :global(.merchant-ad-payment-label button) { color: var(--ad-accent); font-size: 11px; }
+.form :global(.merchant-ad-payment-label) { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 29px; margin-bottom: 5px; }
+.form :global(.merchant-ad-payment-label label) { margin-bottom: 0; }
+.form :global(.merchant-ad-order-time > label) { display: flex; align-items: center; gap: 4px; min-height: 29px; }
+.form :global(.merchant-ad-add-method) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border: 1px solid color-mix(in srgb, var(--ad-accent) 42%, transparent);
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--ad-accent) 10%, transparent);
+  color: var(--ad-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.form :global(.merchant-ad-add-method:hover) {
+  background: color-mix(in srgb, var(--ad-accent) 20%, transparent);
+}
 .form :global(.help-text) { color: #aebac5; font-size: 11px; }
 .remarks { display: grid; gap: 5px; color: #eef3f7; font-size: 13px; }
 .remarks textarea { resize: vertical; color: inherit; background: #191c22; border: 1px solid #48545f; border-radius: 8px; padding: 8px; }
@@ -132,4 +180,85 @@
   .form :global(.step-one-container), .form :global(.step-two-container) { grid-template-columns: minmax(0, 1fr); }
   .form :global(.merchant-ad-price-range) { grid-column: 1; }
   .form :global(.order-limit-row) { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+}
+
+.form :global(.merchant-ad-selected-methods) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+.form :global(.merchant-ad-selected-method) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border: 1px solid #42505d;
+  border-radius: 7px;
+  background: #15191f;
+}
+.form :global(.merchant-ad-selected-method button) {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 5px;
+  color: #b9c5cf;
+  font-size: 12px;
+}
+.form :global(.merchant-ad-selected-method button:hover) {
+  background: color-mix(in srgb, var(--ad-accent) 12%, transparent);
+  color: var(--ad-accent);
+}
+
+.form :global(.merchant-ad-method-picker) { position: relative; }
+.form :global(.merchant-ad-method-trigger) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 11px;
+  text-align: left;
+  border: 1px solid #42505d;
+  border-radius: 8px;
+  background: #15191f;
+  color: #e8eef3;
+}
+.form :global(.merchant-ad-method-trigger span) { color: inherit; font-size: 13px; }
+.form :global(.merchant-ad-method-trigger i) { color: var(--ad-accent); font-size: 12px; }
+.form :global(.merchant-ad-method-trigger:disabled) { opacity: .7; cursor: default; }
+.form :global(.merchant-ad-method-trigger[aria-expanded="true"]) { border-color: var(--ad-accent); }
+.form :global(.merchant-ad-method-trigger.is-invalid) { border-color: #fb7185; }
+.form :global(.merchant-ad-method-menu) {
+  position: absolute;
+  inset: calc(100% + 5px) 0 auto;
+  z-index: 5;
+  max-height: 200px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid #42505d;
+  border-radius: 9px;
+  background: #1b2027;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .35);
+}
+.form :global(.merchant-ad-method-menu button) {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 38px;
+  padding: 6px 8px;
+  text-align: left;
+  border-radius: 6px;
+  color: #e8eef3;
+  font-size: 13px;
+}
+.form :global(.merchant-ad-method-menu button small) { margin-left: auto; font-size: 11px; color: #aab8c5; white-space: nowrap; }
+.form :global(.merchant-ad-method-menu button > i) { margin-left: auto; color: var(--ad-accent); font-size: 11px; }
+.form :global(.merchant-ad-method-menu button small + i) { margin-left: 0; }
+.form :global(.merchant-ad-method-menu button:hover),
+.form :global(.merchant-ad-method-menu button:focus-visible) {
+  background: color-mix(in srgb, var(--ad-accent) 12%, transparent);
 }
