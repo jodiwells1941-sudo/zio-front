@@ -11,11 +11,11 @@ import {
   AppealStats,
   PaginatedAppeals,
 } from "@/app/api/merchant";
-import { AppealLineChart, AppealDonutChart, ReasonSlice } from "./AppealCharts";
+import { AppealLineChart, AppealDonutChart, CHART_COLORS, ReasonSlice } from "./AppealCharts";
 
 // Palette cycled onto whatever reasons the backend actually returns —
 // real appeal types don't come with a color, so we assign one here.
-const REASON_COLORS = ["#a855f7", "#3b82f6", "#9cecfe", "#fb923c", "#ef4444", "#22c55e", "#06b6d4"];
+const REASON_COLORS = [CHART_COLORS.total, "#3b82f6", "#7aa9ff", "#fb923c", "#ef4444", "#22c55e", "#06b6d4"];
 
 // Fallback shown only if /appeal-stats fails to load (e.g. before the
 // migration has run in an environment) so the dashboard doesn't blank out.
@@ -108,14 +108,15 @@ interface StatCardProps {
   value: number | string;
   footnote?: string;
   footnoteColor?: string;
+  iconColor?: string;
 }
 
-function StatCard({ icon, iconBg, label, value, footnote, footnoteColor }: StatCardProps) {
+function StatCard({ icon, iconBg, label, value, footnote, footnoteColor, iconColor = "#fff" }: StatCardProps) {
   return (
     <div
       style={{
-        background: "#12141c",
-        border: "1px solid rgba(255,255,255,0.06)",
+        background: "#22262e",
+        border: "1px solid rgba(156,236,254,0.14)",
         borderRadius: 14,
         padding: "16px 18px",
         flex: "1 1 180px",
@@ -132,7 +133,7 @@ function StatCard({ icon, iconBg, label, value, footnote, footnoteColor }: StatC
           alignItems: "center",
           justifyContent: "center",
           marginBottom: 14,
-          color: "#fff",
+          color: iconColor,
           fontSize: 15,
         }}
       >
@@ -261,11 +262,11 @@ export default function AppealCenterPage() {
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  background: "linear-gradient(135deg,#7c3aed,#a855f7)",
+                  background: CHART_COLORS.total,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#fff",
+                  color: "#10232b",
                   fontSize: 18,
                   flexShrink: 0,
                 }}
@@ -309,9 +310,9 @@ export default function AppealCenterPage() {
                   gap: 8,
                   padding: "10px 16px",
                   borderRadius: 10,
-                  background: "linear-gradient(135deg,#7c3aed,#a855f7)",
+                  background: CHART_COLORS.total,
                   border: "none",
-                  color: "#fff",
+                  color: "#10232b",
                   fontSize: 13,
                   fontWeight: 600,
                 }}
@@ -328,17 +329,19 @@ export default function AppealCenterPage() {
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", margin: "18px 0" }}>
             <StatCard
               icon="fa-solid fa-comments"
-              iconBg="linear-gradient(135deg,#7c3aed,#a855f7)"
+              iconBg={CHART_COLORS.total}
+              iconColor="#10232b"
               label="Total Appeals"
               value={statsLoading ? "…" : totalCount ?? stats.total}
             />
             <StatCard
               icon="fa-solid fa-clock"
-              iconBg="#9cecfe"
+              iconBg={CHART_COLORS.pending}
+              iconColor="#10232b"
               label="Pending"
               value={statsLoading ? "…" : stats.pending}
               footnote={statsLoading ? undefined : `${pct(stats.pending)}% of total`}
-              footnoteColor="#9cecfe"
+              footnoteColor={CHART_COLORS.pending}
             />
             <StatCard
               icon="fa-solid fa-eye"
@@ -373,8 +376,8 @@ export default function AppealCenterPage() {
             <div
               style={{
                 flex: "2 1 420px",
-                background: "#12141c",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "#22262e",
+                border: "1px solid rgba(156,236,254,0.14)",
                 borderRadius: 14,
                 padding: 18,
                 minWidth: 320,
@@ -384,11 +387,11 @@ export default function AppealCenterPage() {
                 <h4 style={{ fontSize: 15, color: "#fff", margin: 0 }}>Appeal Overview</h4>
               </div>
               {statsLoading ? (
-                <div style={{ height: 260, display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.35)" }}>
+                <div style={{ height: 260, display: "flex", alignItems: "center", justifyContent: "center", color: "#a6b5c5" }}>
                   Loading…
                 </div>
               ) : stats.overview.length === 0 ? (
-                <div style={{ height: 260, display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.35)" }}>
+                <div style={{ height: 260, display: "flex", alignItems: "center", justifyContent: "center", color: "#a6b5c5" }}>
                   No appeals in the last 30 days.
                 </div>
               ) : (
@@ -399,8 +402,8 @@ export default function AppealCenterPage() {
             <div
               style={{
                 flex: "1 1 300px",
-                background: "#12141c",
-                border: "1px solid rgba(255,255,255,0.06)",
+                background: "#22262e",
+                border: "1px solid rgba(156,236,254,0.14)",
                 borderRadius: 14,
                 padding: 18,
                 minWidth: 280,
@@ -410,11 +413,11 @@ export default function AppealCenterPage() {
                 <h4 style={{ fontSize: 15, color: "#fff", margin: 0 }}>Appeal by Reason</h4>
               </div>
               {statsLoading ? (
-                <div style={{ height: 200, display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.35)" }}>
+                <div style={{ height: 200, display: "flex", alignItems: "center", justifyContent: "center", color: "#a6b5c5" }}>
                   Loading…
                 </div>
               ) : reasonSlices.length === 0 ? (
-                <div style={{ height: 200, display: "flex", alignItems: "center", justifyContent: "center", color: "rgba(255,255,255,0.35)" }}>
+                <div style={{ height: 200, display: "flex", alignItems: "center", justifyContent: "center", color: "#a6b5c5" }}>
                   No appeals to break down yet.
                 </div>
               ) : (
@@ -428,8 +431,8 @@ export default function AppealCenterPage() {
                   padding: "8px 0",
                   borderRadius: 8,
                   background: "transparent",
-                  border: "1px solid rgba(168,85,247,0.4)",
-                  color: "#a855f7",
+                  border: "1px solid rgba(156,236,254,0.4)",
+                  color: CHART_COLORS.total,
                   fontSize: 13,
                 }}
                 onClick={() => router.push("/dashboard/merchant/appeals?tab=reasons")}
@@ -457,7 +460,7 @@ export default function AppealCenterPage() {
               {/* <button
                 type="button"
                 onClick={() => router.push("/dashboard/merchant/appeals/all")}
-                style={{ background: "transparent", border: "none", color: "#a855f7", fontSize: 13 }}
+                style={{ background: "transparent", border: "none", color: CHART_COLORS.total, fontSize: 13 }}
               >
                 View All Appeals <i className="fa-solid fa-arrow-right ms-1" />
               </button> */}

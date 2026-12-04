@@ -1,5 +1,6 @@
 "use client";
 
+import { getTradeAssetLabel } from "@/components/dashboard/p2p/p2pOrderDisplay";
 import { getBonusFeesSettings, getMerchantAccount } from "@/app/api/merchant";
 import { getTrade, updateTradeStatus } from "@/app/api/trade";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
@@ -37,6 +38,7 @@ interface TradeData {
   customer_id: number;
   client_id: number;
   p2p_ad?: {
+    ad_create_type?: "local" | "merchant";
     asset: string;
     with_fiat: string;
     order_limit_min: number;
@@ -327,7 +329,7 @@ export default function BuyerPaymentCard() {
     ? Number(trade.receivable_amount || 0) * (1 + (bonusPercent / 100))
     : Number(trade.payable_amount || 0) * (1 - (sellFeePercent / 100));
   const totalAmountCurrency = trade.type === "buy"
-    ? trade.p2p_ad?.asset ?? "USDT"
+    ? getTradeAssetLabel(trade.p2p_ad)
     : withFiat || "BDT";
 
   // "From" is always the seller side, "To" is always the buyer side.
@@ -339,7 +341,7 @@ export default function BuyerPaymentCard() {
   const paymentModalDetails = [
     { label: `Fiat amount (${withFiat || "BDT"})`, value: `${withFiat || "BDT"} ${fiatAmountStr}` },
     { label: "Price", value: `${withFiat || "BDT"} ${price}` },
-    { label: `You receive (${trade.p2p_ad?.asset ?? "USDT"})`, value: `${cryptoAmountStr} ${trade.p2p_ad?.asset ?? "USDT"}` },
+    { label: `You receive (${getTradeAssetLabel(trade.p2p_ad)})`, value: `${cryptoAmountStr} ${getTradeAssetLabel(trade.p2p_ad)}` },
   ];
 
   // if (trade.type === "buy" && bonusPercent > 0) {
@@ -463,7 +465,7 @@ export default function BuyerPaymentCard() {
             assetAmount={Number(trade.receivable_amount)}
             price={Number(trade.user_price)}
             fiat={withFiat || "BDT"}
-            asset={trade.p2p_ad?.asset ?? "USD"}
+            asset={getTradeAssetLabel(trade.p2p_ad)}
             paymentMethod={methodName}
             fee={fee}
             bonus={bonus}
@@ -578,7 +580,7 @@ export default function BuyerPaymentCard() {
                   payWith={methodName}
                   orderType={trade.type === "buy" ? "Buy" : "Sell"}
                   type={trade.type}
-                  asset={trade.p2p_ad?.asset ?? "USDT"}
+                  asset={getTradeAssetLabel(trade.p2p_ad)}
                   fiatCurrency={withFiat}
                   fiatAmount={Number(trade.payable_amount)}
                   price={Number(trade.user_price)}

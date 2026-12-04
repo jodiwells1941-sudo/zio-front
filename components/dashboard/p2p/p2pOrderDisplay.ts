@@ -1,3 +1,5 @@
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
+
 /**
  * P2P API uses `payable_amount` = fiat total and `receivable_amount` = crypto (asset) amount.
  * The buyer always pays fiat and receives crypto; the seller locks/sends crypto and receives fiat.
@@ -12,7 +14,7 @@ export type P2pOrderAmountsInput = {
   type: string;
   /** True when the authenticated user is the seller (crypto side). */
   is_client: boolean;
-  p2p_ad?: { with_fiat?: string; asset?: string };
+  p2p_ad?: { with_fiat?: string; asset?: string; ad_create_type?: string };
 };
 
 function fmtFiat(n: number): string {
@@ -27,6 +29,12 @@ export function normalizeCryptoAsset(asset?: string | null): string {
   const normalizedAsset = asset?.trim();
   if (!normalizedAsset || normalizedAsset.toUpperCase() === "USD") return "USDT";
   return normalizedAsset;
+}
+
+export function getTradeAssetLabel(ad?: { asset?: string; ad_create_type?: string } | null): string {
+  return ad?.ad_create_type === "merchant"
+    ? formatUsdLabel(ad.asset?.trim() || "USD")
+    : ad?.asset ?? "USDT";
 }
 
 export function getCompletionThemeSide(
@@ -57,7 +65,9 @@ export type ViewerOrderAmountDisplay = {
 
 export function getViewerOrderAmountDisplay(trade: P2pOrderAmountsInput): ViewerOrderAmountDisplay {
   const fiat = trade.p2p_ad?.with_fiat ?? "BDT";
-  const asset = normalizeCryptoAsset(trade.p2p_ad?.asset);
+  const asset = trade.p2p_ad?.ad_create_type === "merchant"
+    ? getTradeAssetLabel(trade.p2p_ad)
+    : normalizeCryptoAsset(trade.p2p_ad?.asset);
   const fiatAmount = Number(trade.payable_amount);
   const cryptoAmount = Number(trade.receivable_amount);
   const fiatStr = fmtFiat(fiatAmount);

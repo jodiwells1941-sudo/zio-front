@@ -1,5 +1,6 @@
 "use client";
 
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import { getMerchantOrders, updateTradeStatus } from "@/app/api/trade";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -380,7 +381,7 @@ export default function MerchantOrderTable() {
                           </button>
                         </div><small>{trade.date}</small></div></td>
                       <td><span className={`merchant-orders-side merchant-orders-side--${trade.order_side ?? "buy"}`}>{trade.order_side === "sell" ? "Buy" : "Sell"} USD</span></td>
-                      <td><strong className="merchant-orders-amount">{trade.cryptoValue.replace(/\bUSDT\b/g, "USD")}</strong><small className="merchant-orders-fiat">{trade.cryptoAmount}</small></td>
+                      <td><strong className="merchant-orders-amount">{formatUsdLabel(trade.cryptoValue)}</strong><small className="merchant-orders-fiat">{trade.cryptoAmount}</small></td>
                       <td>{trade.price}{trade.merchant_tier && <small className="d-block text-white-50">Tier: <span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)} ({trade.merchant_tier.bonus_percent}%)</span> · <span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)} ({trade.merchant_tier.charge_percent}%)</span></small>}</td>
 
                       {/* Counterparty */}
@@ -437,7 +438,7 @@ export default function MerchantOrderTable() {
 
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">USD amount</span>
-                    <span>{trade.cryptoValue.replace(/\bUSDT\b/g, "USD")}</span>
+                    <span>{formatUsdLabel(trade.cryptoValue)}</span>
                   </div>
 
                   <div className="d-flex justify-content-between mt-3">

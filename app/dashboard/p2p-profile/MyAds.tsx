@@ -1,8 +1,10 @@
 "use client";
 
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import { getMyAds, deleteAd, P2pAdsData } from "@/app/api/p2padsapi";
+import MerchantAdAmountModal from "@/components/dashboard/ads/MerchantAdAmountModal";
 import { P2PTabKey } from "@/components/dashboard/wallet/types";
 import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PTabButton from "@/components/dashboard/wallet/components/P2PTabButton";
@@ -21,6 +23,7 @@ type P2PCard = {
   type: "buy" | "sell";
   userImage: string;
   currency: string;
+  ad: P2pAdsData;
 };
 
 const formatMoney = (value: number | string) => {
@@ -34,21 +37,23 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
     useState<P2PTabKey | "all">(showAllTab ? "all" : "wallet-balance");
   const [ads, setAds] = useState<P2pAdsData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [editingAd, setEditingAd] = useState<P2pAdsData | null>(null);
 
   //  Map API → UI
   const mapAdToCard = (ad: P2pAdsData): P2PCard => ({
     id: ad.id,
     name: ad.merchant?.full_name || "Unknown",
-    platform: `${ad.asset}/${ad.with_fiat}`,
+    platform: `${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}/${ad.with_fiat}`,
     paymentMethods: getAdPaymentMethods(ad),
     rate: ad.fixed_price,
     limit: `${formatMoney(ad.order_limit_min * ad.fixed_price)} - ${formatMoney(ad.order_limit_max * ad.fixed_price)} ${ad.with_fiat}`,
-    available: `${ad.total_amount} ${ad.asset}`,
+    available: `${ad.total_amount} ${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}`,
     timeText: `${ad.payment_time_limit} min`,
     type: ad.type,
     // userImage: ad.user?.avatar || "",
     userImage: ad.merchant?.avatar || "",
     currency: ad.with_fiat,
+    ad,
   });
 
   const activeSide = activeP2PTab === "all" ? undefined : activeP2PTab === "wallet-balance" ? "buy" : "sell";
@@ -203,12 +208,17 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
                           </p>
                         </div>
 
-                        <div className="d-flex gap-2">
-                            {/* <Link href={`/dashboard/ads?id=${c.id}`} */}
+                        <div className="d-flex flex-wrap justify-content-end gap-2">
+                            {showAllTab && (
+                              <button type="button" className="merchant-ad-amount-edit"
+                                aria-label="Edit ad amount" title="Edit amount" onClick={() => setEditingAd(c.ad)}>
+                                <i className="fa-solid fa-pen" aria-hidden="true" />
+                              </button>
+                            )}
                             <Link href={`/dashboard/merchant/ads?id=${c.id}`}
                               className="btn btn-primary btn-sm"
                             >
-                              Edit
+                              {showAllTab ? "Edit Ad" : "Edit"}
                             </Link>
                             <button
                                 className="btn btn-danger btn-sm"
@@ -228,6 +238,10 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
           </div>
         </div>
       </div>
+      {editingAd && <MerchantAdAmountModal key={editingAd.id} ad={editingAd} onClose={() => setEditingAd(null)}
+        onAmountChanged={(id, amount) => setAds(current => current.map(ad =>
+          ad.id === id ? { ...ad, total_amount: amount } : ad
+        ))} />}
     </div>
   );
 }

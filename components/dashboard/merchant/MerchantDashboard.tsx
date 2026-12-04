@@ -1,5 +1,6 @@
 "use client";
 
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import {
   getMerchantAccountData,
   getMerchantOrders,
@@ -23,7 +24,6 @@ const quickActions = [
 
 const MAX_BAR_HEIGHT = 150; // px — must match the chart's plotting-area height in CSS
 
-const displayUsd = (value: string | number) => String(value).replace(/\bUSDT\b/gi, "USD");
 
 export default function MerchantDashboard() {
   const router = useRouter();
@@ -451,7 +451,7 @@ export default function MerchantDashboard() {
 
                       <td>
                         <span className="usd-icon">$</span>
-                        {displayUsd(order.type)}
+                        {formatUsdLabel(order.type)}
                       </td>
 
                       <td>
@@ -460,7 +460,7 @@ export default function MerchantDashboard() {
                         </span>
                       </td>
 
-                      <td>{displayUsd(order.amount)}</td>
+                      <td>{formatUsdLabel(order.amount)}</td>
 
                       <td>{order.price}</td>
 

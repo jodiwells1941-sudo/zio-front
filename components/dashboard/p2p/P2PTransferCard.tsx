@@ -9,7 +9,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import OrderCompleted from "./OrderCompleted";
-import { getViewerOrderAmountDisplay } from "./p2pOrderDisplay";
+import { getTradeAssetLabel, getViewerOrderAmountDisplay } from "./p2pOrderDisplay";
 import P2PPendingAmmountCard from "./P2PPendingAmmountCard";
 import OrderDetailsCard from "../wallet/sell/OrderDetailsCard";
 import PendingTradeReview from "./PendingTradeReview";
@@ -60,6 +60,7 @@ export interface TradeData {
     user: { id: number; name: string; avatar: string } | null;
   } | null;
   p2p_ad: {
+    ad_create_type?: "local" | "merchant";
     asset: string;
     with_fiat: string;
     payment_time_limit: number;
@@ -314,7 +315,7 @@ function PaymentProofModal({
     ? Number(trade.receivable_amount || 0) * (1 + (bonusPercent / 100))
     : Number(trade.payable_amount || 0) * (1 - (sellFeePercent / 100));
   const totalAmountCurrency = trade?.type === "buy"
-    ? trade?.p2p_ad?.asset ?? "USDT"
+    ? getTradeAssetLabel(trade?.p2p_ad)
     : trade?.p2p_ad?.with_fiat ?? orderView?.fiat ?? "BDT";
 
   const handleSubmit = async () => {
@@ -531,7 +532,7 @@ export function PaymentInfoCard({
     : Number(trade.payable_amount || 0) * (1 - (sellFeePercent / 100));
 
   const totalAmountCurrency = trade.type === "buy"
-    ? trade.p2p_ad?.asset ?? "USDT"
+    ? getTradeAssetLabel(trade.p2p_ad)
     : trade.p2p_ad?.with_fiat ?? view.fiat ?? "BDT";
 
   return (

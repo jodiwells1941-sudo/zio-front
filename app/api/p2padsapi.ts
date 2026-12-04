@@ -178,6 +178,11 @@ export const updateMerchantAd = async (id: number, data: Partial<P2pAdPayload>) 
   return response?.data;
 };
 
+export const updateMerchantAdAmount = async (id: number, data: { total_amount: string; expected_total_amount: number }) => {
+  const response = await apiClient.put(`/user/p2p/merchant/ads/${id}/amount`, data);
+  return response?.data;
+};
+
 /** Toggle the status of an ad */
 export const toggleAdStatus = async (id: number) => {
   const response = await apiClient.patch(`/user/p2p/ads/${id}/toggle-status`);
