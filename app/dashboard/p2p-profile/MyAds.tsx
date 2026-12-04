@@ -3,7 +3,8 @@
 import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
-import { getMyAds, deleteAd, P2pAdsData } from "@/app/api/p2padsapi";
+import { toast } from "react-toastify";
+import { getMerchantAdAmountUnit, getMyAds, deleteAd, toggleAdStatus, P2pAdsData } from "@/app/api/p2padsapi";
 import MerchantAdAmountModal from "@/components/dashboard/ads/MerchantAdAmountModal";
 import { P2PTabKey } from "@/components/dashboard/wallet/types";
 import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
@@ -38,23 +39,29 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
   const [ads, setAds] = useState<P2pAdsData[]>([]);
   const [loading, setLoading] = useState(true);
   const [editingAd, setEditingAd] = useState<P2pAdsData | null>(null);
+  const [statusPending, setStatusPending] = useState<number[]>([]);
 
   //  Map API → UI
-  const mapAdToCard = (ad: P2pAdsData): P2PCard => ({
-    id: ad.id,
-    name: ad.merchant?.full_name || "Unknown",
-    platform: `${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}/${ad.with_fiat}`,
-    paymentMethods: getAdPaymentMethods(ad),
-    rate: ad.fixed_price,
-    limit: `${formatMoney(ad.order_limit_min * ad.fixed_price)} - ${formatMoney(ad.order_limit_max * ad.fixed_price)} ${ad.with_fiat}`,
-    available: `${ad.total_amount} ${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}`,
-    timeText: `${ad.payment_time_limit} min`,
-    type: ad.type,
-    // userImage: ad.user?.avatar || "",
-    userImage: ad.merchant?.avatar || "",
-    currency: ad.with_fiat,
-    ad,
-  });
+  const mapAdToCard = (ad: P2pAdsData): P2PCard => {
+    const { rate, currency } = getMerchantAdAmountUnit(ad);
+    return {
+      id: ad.id,
+      name: ad.merchant?.full_name || "Unknown",
+      platform: `${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}/${ad.with_fiat}`,
+      paymentMethods: getAdPaymentMethods(ad),
+      rate: ad.fixed_price,
+      limit: `${formatMoney(ad.order_limit_min * ad.fixed_price)} - ${formatMoney(ad.order_limit_max * ad.fixed_price)} ${ad.with_fiat}`,
+      available: showAllTab
+        ? Number.isFinite(rate) && rate > 0 ? `${formatMoney(Number(ad.total_amount) * rate)} ${currency}` : "—"
+        : formatMoney(ad.total_amount),
+      timeText: `${ad.payment_time_limit} min`,
+      type: ad.type,
+      // userImage: ad.user?.avatar || "",
+      userImage: ad.merchant?.avatar || "",
+      currency: ad.with_fiat,
+      ad,
+    };
+  };
 
   const activeSide = activeP2PTab === "all" ? undefined : activeP2PTab === "wallet-balance" ? "buy" : "sell";
   useEffect(() => {
@@ -73,6 +80,22 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
   }, [activeSide]);
 
   const filteredCards = ads.filter(ad => !activeSide || ad.type === activeSide).map(mapAdToCard);
+
+  const changeStatus = async (ad: P2pAdsData) => {
+    if (statusPending.includes(ad.id)) return;
+    setStatusPending(current => [...current, ad.id]);
+    try {
+      const response = await toggleAdStatus(ad.id, !ad.status);
+      setAds(current => current.map(item =>
+        item.id === ad.id ? { ...item, status: Boolean(response.data.status) } : item
+      ));
+    } catch (err) {
+      const response = (err as { response?: { data?: { message?: string } } }).response;
+      toast.error(response?.data?.message ?? "Could not update the ad status.");
+    } finally {
+      setStatusPending(current => current.filter(id => id !== ad.id));
+    }
+  };
 
   //  Delete handler
   const handleDelete = async (id: number) => {
@@ -153,7 +176,7 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
               <div className="row g-4">
                 {filteredCards.map((c) => (
                   <div key={c.id} className="col-lg-6">
-                    <div className="payment-card p-3 p-md-4 border border-secondary">
+                    <div className="payment-card p-3 p-md-4 border border-secondary" data-ad-side={c.type}>
 
                       {/* Header */}
                       <div className="card-header d-flex justify-content-between">
@@ -174,14 +197,21 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
 
                         <div className="payment-method text-end">
                           <div className="d-flex align-items-center justify-content-end gap-2">
-                            <span
-                              className={`badge rounded-pill px-2 py-1 text-uppercase ${
-                                c.type === "sell" ? "bg-danger" : "bg-success"
-                              }`}
-                              style={{ fontSize: "11px", letterSpacing: "0.5px" }}
-                            >
-                              {c.type}
-                            </span>
+                            {showAllTab ? (
+                              <span className="merchant-ad-side-badge">
+                                <i className={`fa-solid ${c.type === "buy" ? "fa-arrow-down" : "fa-arrow-up"}`} aria-hidden="true" />
+                                {c.type === "buy" ? "Buy" : "Sell"}
+                              </span>
+                            ) : (
+                              <span className={`badge rounded-pill px-2 py-1 text-uppercase ${c.type === "sell" ? "bg-danger" : "bg-success"}`}>
+                                {c.type}
+                              </span>
+                            )}
+                            {showAllTab && (
+                              <span className="merchant-ad-status-badge" data-active={Boolean(c.ad.status)} aria-live="polite">
+                                {c.ad.status ? "Active" : "Inactive"}
+                              </span>
+                            )}
                             <div className="d-flex flex-wrap gap-2">{c.paymentMethods.map(method => <PaymentMethodLabel key={method.id} method={method} />)}</div>
                           </div>
                           <small>{c.timeText}</small>
@@ -198,34 +228,43 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
                       </div>
 
                       {/* Footer */}
-                      <div className="card-footer d-flex justify-content-between align-items-center">
+                      <div className={`card-footer d-flex justify-content-between align-items-center${showAllTab ? " flex-wrap gap-2" : ""}`}>
                         <div>
                           <small>
                             <strong>Limit:</strong> {c.limit}
                           </small>
-                          <p className="mb-0">
-                            <strong>Available:</strong> {parseFloat(c.available).toFixed(2)}
-                          </p>
+                          <div className="merchant-ad-available">
+                            <p className="mb-0"><strong>Available:</strong> {c.available}</p>
+                            {showAllTab && <button type="button" className="merchant-ad-add-balance"
+                              onClick={() => setEditingAd(c.ad)}>
+                              <i className="fa-solid fa-plus" aria-hidden="true" /> Add Balance
+                            </button>}
+                          </div>
                         </div>
 
-                        <div className="d-flex flex-wrap justify-content-end gap-2">
-                            {showAllTab && (
-                              <button type="button" className="merchant-ad-amount-edit"
-                                aria-label="Edit ad amount" title="Edit amount" onClick={() => setEditingAd(c.ad)}>
-                                <i className="fa-solid fa-pen" aria-hidden="true" />
+                        <div className="d-flex flex-wrap align-items-center justify-content-end gap-2">
+                          {showAllTab && (
+                            <>
+                              <button type="button" className="merchant-ad-status" role="switch"
+                                aria-label={`${c.type === "buy" ? "Buy" : "Sell"} ad status`}
+                                aria-checked={Boolean(c.ad.status)}
+                                disabled={statusPending.includes(c.id)} onClick={() => void changeStatus(c.ad)}>
+                                <span className="merchant-ad-status-track" aria-hidden="true" />
+                                <span aria-hidden="true">{c.ad.status ? "On" : "Off"}</span>
                               </button>
-                            )}
-                            <Link href={`/dashboard/merchant/ads?id=${c.id}`}
-                              className="btn btn-primary btn-sm"
-                            >
-                              {showAllTab ? "Edit Ad" : "Edit"}
-                            </Link>
-                            <button
-                                className="btn btn-danger btn-sm"
-                                onClick={() => handleDelete(c.id)}
-                            >
-                                Delete
-                            </button>
+                            </>
+                          )}
+                          <Link href={`/dashboard/merchant/ads?id=${c.id}`}
+                            className={showAllTab ? "merchant-ad-amount-edit" : "btn btn-primary btn-sm"}
+                            aria-label={showAllTab ? "Edit ad" : undefined} title={showAllTab ? "Edit ad" : undefined}>
+                            {showAllTab ? <i className="fa-solid fa-pen-to-square" aria-hidden="true" /> : "Edit"}
+                          </Link>
+                          <button type="button"
+                            className={showAllTab ? "merchant-ad-amount-edit merchant-ad-delete" : "btn btn-danger btn-sm"}
+                            aria-label={showAllTab ? "Delete ad" : undefined} title={showAllTab ? "Delete ad" : undefined}
+                            onClick={() => handleDelete(c.id)}>
+                            {showAllTab ? <i className="fa-solid fa-trash-can" aria-hidden="true" /> : "Delete"}
+                          </button>
                         </div>
                       </div>
 
@@ -239,8 +278,8 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
         </div>
       </div>
       {editingAd && <MerchantAdAmountModal key={editingAd.id} ad={editingAd} onClose={() => setEditingAd(null)}
-        onAmountChanged={(id, amount) => setAds(current => current.map(ad =>
-          ad.id === id ? { ...ad, total_amount: amount } : ad
+        onAdChanged={(updated) => setAds(current => current.map(ad =>
+          ad.id === updated.id ? { ...ad, total_amount: updated.total_amount, type: updated.type, fixed_price: updated.fixed_price, with_fiat: updated.with_fiat } : ad
         ))} />}
     </div>
   );

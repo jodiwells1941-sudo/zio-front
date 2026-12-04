@@ -236,6 +236,9 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
   const maxOrderError = compact && price > 0 && (
     Math.round(formData.orderLimitMax * 1e8) > Math.round(Number(formData.totalAmount) * 1e8)
   ) ? 'Maximum order amount cannot exceed the total ad amount.' : errors.orderLimitMax;
+  const maxAllowedFiat = price > 0 && Number(totalAmountInput) > 0
+    ? Math.floor((Number(totalAmountInput) * (isSell ? price : 1)) * 100 + 1e-8) / 100
+    : 0;
 
   return (
     <>
@@ -334,7 +337,7 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
             <span className="order-limit-dash pb-4">-</span>
 
             <span>Max</span>
-            <div>
+            <div className={compact ? "merchant-ad-order-max-field" : undefined}>
               <div className="d-flex align-items-center gap-2">
                 <div style={{ position: 'relative' }}>
                   <span
@@ -366,8 +369,13 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
               </div>
               {maxOrderError
                 ? <div id={maximumErrorId} className="invalid-feedback d-block" role="alert">{maxOrderError}</div>
-                : <div className="help-text">≈ {maxHelpEquivalent} {limitHelpSuffixLabel}</div>
+                : ((!compact || (price > 0 && Number(orderLimitMaxInput) > 0)) && (
+                  <div className="help-text">≈ {maxHelpEquivalent} {limitHelpSuffixLabel}</div>
+                ))
               }
+              {compact && maxAllowedFiat > 0 && (
+                <div className="merchant-ad-order-max">Max allowed {maxAllowedFiat.toFixed(2)} {limitInputSuffixLabel}</div>
+              )}
             </div>
           </div>
         </div>

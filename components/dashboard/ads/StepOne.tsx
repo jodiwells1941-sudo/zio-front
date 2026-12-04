@@ -46,6 +46,7 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
   const [limitLoading, setLimitLoading] = useState(false);
   const [priceRangeError, setPriceRangeError] = useState<string | null>(null);
   const [limitError, setLimitError] = useState(false);
+  const [priceFocused, setPriceFocused] = useState(false);
 
   const handleTypeChange = (nextType: 'buy' | 'sell') => {
     if (nextType === formData.type) return;
@@ -196,7 +197,12 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
         {/* Fixed Price */}
         {formData.priceType === 'fixed' && (
           <div className="form-group-custom">
-            <label>{formData.type == 'buy' ? 'Buy Price' : 'Sell Price'} <span className="text-danger fs-4">*</span></label>
+            <div className={compact ? 'merchant-ad-price-heading' : undefined}>
+              <label>{formData.type === 'buy' ? 'Buy Price' : 'Sell Price'} <span className="text-danger fs-4">*</span></label>
+              {compact && limit && (
+                <small>Price range {formatLimit(limit.minimum_price)}–{formatLimit(limit.maximum_price)} {formData.withFlat}</small>
+              )}
+            </div>
             <div className={`number-input-group ${(errors.fixedPrice || priceRangeError) ? 'border border-danger rounded' : ''}`}>
               <button
                 className="number-input-btn"
@@ -209,7 +215,9 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
                 type="number"
                 aria-label={formData.type === 'buy' ? 'Buy Price' : 'Sell Price'}
                 className="number-input-display"
-                value={formData.fixedPrice}
+                value={compact && priceFocused && formData.fixedPrice === 0 ? '' : formData.fixedPrice}
+                onFocus={() => setPriceFocused(true)}
+                onBlur={() => setPriceFocused(false)}
                 onChange={e => onFormChange({ fixedPrice: parseFloat(e.target.value) || 0 })}
               />
               <button
@@ -250,7 +258,6 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
             {limit && limit.maximum_price !== null && <small>API {formatLimit(limit.base_rate)} + {formatLimit(limit.max_amount)}</small>}
           </div>
         </div>}
-        {compact && limit && <small className="merchant-ad-price-range">Price range {formatLimit(limit.minimum_price)}–{formatLimit(limit.maximum_price)} {formData.withFlat}</small>}
 
       </div>
 

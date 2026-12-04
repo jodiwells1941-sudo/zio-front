@@ -1,4 +1,5 @@
 import apiClient from "@/utils/apiClient";
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -178,14 +179,26 @@ export const updateMerchantAd = async (id: number, data: Partial<P2pAdPayload>) 
   return response?.data;
 };
 
-export const updateMerchantAdAmount = async (id: number, data: { total_amount: string; expected_total_amount: number }) => {
+export function getMerchantAdAmountUnit(ad: P2pAdsData) {
+  return ad.type === "buy"
+    ? { currency: ad.with_fiat, rate: Number(ad.fixed_price) }
+    : { currency: formatUsdLabel(ad.asset || "USD"), rate: 1 };
+}
+
+export const updateMerchantAdAmount = async (id: number, data: {
+  total_amount: string;
+  expected_total_amount: number;
+  expected_type?: P2pAdsData["type"];
+  expected_fixed_price?: number;
+  expected_with_fiat?: string;
+}) => {
   const response = await apiClient.put(`/user/p2p/merchant/ads/${id}/amount`, data);
   return response?.data;
 };
 
 /** Toggle the status of an ad */
-export const toggleAdStatus = async (id: number) => {
-  const response = await apiClient.patch(`/user/p2p/ads/${id}/toggle-status`);
+export const toggleAdStatus = async (id: number, status?: boolean) => {
+  const response = await apiClient.patch(`/user/p2p/ads/${id}/toggle-status`, status === undefined ? undefined : { status });
   return response?.data;
 };
 

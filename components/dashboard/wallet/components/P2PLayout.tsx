@@ -407,7 +407,7 @@ export default function P2PLayout({
             <p><strong>Available:</strong> {c.available}</p>
           </div>
           {isSell ? (
-            <button type="button" className="buy-btn" onClick={() => { setSelectedAdId(c.ad.id); setIsModalOpen(true); }}>
+            <button type="button" className="buy-btn" data-side="sell" onClick={() => { setSelectedAdId(c.ad.id); setIsModalOpen(true); }}>
               Sell
             </button>
           ) : (
@@ -549,7 +549,7 @@ export default function P2PLayout({
             <div className={styles.controls}>
               <div className="wallet-tab-buttons mb-0">
                 <P2PTabButton tab="wallet-add"     label="Buy"  activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
-                <P2PTabButton tab="wallet-balance" label="Sell" activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
+                <P2PTabButton tab="wallet-balance" label="Sell" activeTab={activeP2PTab} onChange={setActiveP2PTab} />
               </div>
               <div className={styles.currencySelect}>
                 <select aria-label="Select Currency" value={filterFiat} onChange={event => {

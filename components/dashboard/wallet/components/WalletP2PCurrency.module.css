@@ -5,6 +5,14 @@
   --bs-warning-rgb: var(--p2p-accent-rgb);
 }
 
+.p2p :global(.wallet-paymet-box-items .payment-card .card-footer .buy-btn[data-side="sell"]) {
+  background: #dc3545;
+  color: #fff;
+}
+.p2p :global(.wallet-paymet-box-items .payment-card .card-footer .buy-btn[data-side="sell"]:hover) {
+  background: #b92736;
+}
+
 .toolbar, .controls {
   display: flex;
   align-items: center;

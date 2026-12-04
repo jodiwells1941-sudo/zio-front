@@ -115,7 +115,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
         <MobileBottomNav />
 
-        <ClientWrapper /> 
+        <ClientWrapper showCustomCursor={false} />
       </div>
     </AuthProvider>
   )

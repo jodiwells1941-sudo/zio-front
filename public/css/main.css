@@ -9124,7 +9124,6 @@ background: linear-gradient(180deg, rgba(83,140,153,0.32) 0%, rgba(83,140,153,0.
 .wallet-main-wrapprr .wallet-paymet-box-items .payment-card {
   background-color: #2A2D34;
   border-radius: 12px;
-  /* padding: 18px; */
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -19099,24 +19098,15 @@ span {
 
 .deposit-arrow {
   margin-top: 23px;
-
   color: #8994a5;
-
   font-size: 15px;
 }
 
 .payment-card {
   padding: 14px;
-
-  border: 1px solid rgba(88, 56, 159, .25);
+  border: 1px solid #39434d;
   border-radius: 7px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(12, 10, 43, .95),
-      rgba(5, 17, 32, .98)
-    );
+  background:#1d1e24;
 }
 
 .pay-box {

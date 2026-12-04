@@ -17,11 +17,11 @@ const InitAnimations = dynamic(() => import("./InitAnimations"), {
 	ssr: false,
 });
 
-const ClientWrapper = () => {
+const ClientWrapper = ({ showCustomCursor = true }: { showCustomCursor?: boolean }) => {
 	return (
 		<>
 			{/* <NiceSelectWrapper /> */}
-			<CustomCursor />
+			{showCustomCursor && <CustomCursor />}
 			<ScrollProgress />
 			<CustomAnimations />
 			<InitAnimations />
