@@ -4,6 +4,7 @@ import { createUserPaymentMethod, getUserPaymentMethods } from '@/app/api/common
 import { StepErrors } from '@/app/dashboard/ads/AdsPage';
 import { ModalMode, PaymentFormData, UserPaymentMethod } from '@/types/P2PProfileTypes';
 import { useCallback, useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { toast } from 'react-toastify';
 import PaymentModal from '../p2pProfile/Paymentmodal';
 
@@ -22,6 +23,8 @@ const CURRENCIES = [
 ];
 
 interface StepTwoProps {
+  compact?: boolean;
+  maximumAssetAmount?: number;
   formData: {
     totalAmount: string;
     orderLimitMin: number;
@@ -37,7 +40,7 @@ interface StepTwoProps {
   errors?: StepErrors;
 }
 
-export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwoProps) {
+export default function StepTwo({ formData, onFormChange, errors = {}, compact = false, maximumAssetAmount }: StepTwoProps) {
   const [modalMode,      setModalMode]      = useState<ModalMode | null>(null);
   const [editTarget,     setEditTarget]     = useState<UserPaymentMethod | undefined>();
   const [methods,        setMethods]        = useState<any[]>([]);
@@ -95,7 +98,12 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
 
   // Total Amount: SELL -> typed value IS the asset amount, store directly.
   //               BUY  -> typed value is fiat, convert to asset before storing.
+  const maximumInput = maximumAssetAmount === undefined
+    ? undefined
+    : Math.floor((isSell ? maximumAssetAmount : maximumAssetAmount * price) * 100 + 1e-8) / 100;
+
   const handleTotalAmountInputChange = (val: string) => {
+    if (maximumInput !== undefined && Number(val) > maximumInput) val = maximumInput.toFixed(2);
     setTotalAmountInput(val);
     if (isSell) {
       onFormChange({ totalAmount: val });
@@ -169,6 +177,15 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
     }
   };
 
+  const paymentModal = modalMode !== null && (
+    <PaymentModal
+      mode={modalMode}
+      initialData={editTarget}
+      onClose={closeModal}
+      onSubmit={handleModalSubmit}
+    />
+  );
+
   return (
     <>
       <div className="step-two-container border rounded-3 p-3 border-dark-light">
@@ -202,12 +219,22 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
                 className="input fw-5 text-light placeholder-texr-color"
                 placeholder={`Please Enter Total ${formData.type === 'buy' ? 'Buy' : 'Sell'} Amount`}
                 value={totalAmountInput}
+                aria-label={isSell ? 'Total Sell Amount' : 'Total Buy Amount'}
+                min={0}
+                max={maximumInput}
+                disabled={compact && !isSell && price <= 0}
                 onChange={e => handleTotalAmountInputChange(e.target.value)}
                 style={{ paddingLeft: 32 }}
+                step="any"
               />
               <div className="inputRight"><span className="ccyText text-white">{totalInputSuffixLabel}</span></div>
             </div>
           </div>
+          {maximumInput !== undefined && (
+            <button type="button" className="merchant-ad-max" disabled={!isSell && price <= 0} onClick={() => handleTotalAmountInputChange(maximumInput.toFixed(2))}>
+              Max {maximumInput.toLocaleString()} {totalInputSuffixLabel}
+            </button>
+          )}
           {errors.totalAmount
             ? <div className="invalid-feedback d-block">{errors.totalAmount}</div>
             : <div className="help-text">≈ {totalHelpEquivalent} {totalHelpSuffixLabel}</div>
@@ -218,7 +245,7 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
         <div className="form-group-custom">
           <label>Order Limit <span className="text-danger fs-4">*</span></label>
           <div className="order-limit-row">
-            Min
+            <span>Min</span>
             <div>
               <div className="d-flex align-items-center gap-2">
                 <div style={{ position: 'relative' }}>
@@ -239,6 +266,8 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
                     type="number"
                     className={`form-control-custom ps-5 bg-dark ${errors.orderLimitMin ? 'is-invalid' : ''}`}
                     value={orderLimitMinInput}
+                    aria-label="Minimum order amount"
+                    disabled={compact && price <= 0}
                     onChange={e => handleOrderLimitMinInputChange(e.target.value)}
                     style={{ paddingLeft: 26 }}
                   />
@@ -253,7 +282,7 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
 
             <span className="order-limit-dash pb-4">-</span>
 
-            Max
+            <span>Max</span>
             <div>
               <div className="d-flex align-items-center gap-2">
                 <div style={{ position: 'relative' }}>
@@ -274,6 +303,8 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
                     type="number"
                     className={`form-control-custom ps-5 bg-dark ${errors.orderLimitMax ? 'is-invalid' : ''}`}
                     value={orderLimitMaxInput}
+                    aria-label="Maximum order amount"
+                    disabled={compact && price <= 0}
                     onChange={e => handleOrderLimitMaxInputChange(e.target.value)}
                     style={{ paddingLeft: 26 }}
                   />
@@ -289,19 +320,23 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
         </div>
 
         {/* Add Payment Method */}
-        <div className="form-group-custom">
+        {!compact && <div className="form-group-custom">
           <label>Payment Method</label>
           <p className="payment-hint">Select up to 5 methods</p>
           <button className="add-button" type="button" onClick={() => setModalMode('add')}>
             <span className="add-button-icon"><i className="fa-solid fa-plus" /></span>
             Add
           </button>
-        </div>
+        </div>}
 
         {/* Select Payment Method */}
         <div className="mb-4">
-          <label>Select Payment Method <span className="text-danger fs-4">*</span></label>
+          <div className={compact ? 'merchant-ad-payment-label' : undefined}>
+            <label>{compact ? 'Payment Method' : 'Select Payment Method'} <span className="text-danger fs-4">*</span></label>
+            {compact && <button type="button" onClick={() => setModalMode('add')}>+ Add method</button>}
+          </div>
           <select
+            aria-label="Payment method"
             className={`select-custom form-control-custom w-100 w-md-25 d-block ${errors.paymentMethodId ? 'is-invalid' : ''}`}
             value={formData.paymentMethodId}
             onChange={e => onFormChange({ paymentMethodId: Number(e.target.value) })}
@@ -323,6 +358,7 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
         <div className="form-group-custom">
           <label>Order Time Limit <span className="text-danger fs-4">*</span></label>
           <select
+            aria-label="Order time"
             className={`select-custom form-control-custom w-100 w-md-25 ${errors.paymentTimeLimit ? 'is-invalid' : ''}`}
             value={formData.paymentTimeLimit}
             onChange={e => onFormChange({ paymentTimeLimit: e.target.value })}
@@ -339,14 +375,10 @@ export default function StepTwo({ formData, onFormChange, errors = {} }: StepTwo
 
       </div>
 
-      {modalMode !== null && (
-        <PaymentModal
-          mode={modalMode}
-          initialData={editTarget}
-          onClose={closeModal}
-          onSubmit={handleModalSubmit}
-        />
-      )}
+      {paymentModal && (compact ? createPortal(
+        <div onSubmit={event => event.stopPropagation()}>{paymentModal}</div>,
+        document.body,
+      ) : paymentModal)}
     </>
   );
 }

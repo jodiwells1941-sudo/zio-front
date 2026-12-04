@@ -6,11 +6,13 @@ export default function P2PTabButton({
   label,
   activeTab,
   onChange,
+  uniformAccent = false,
 }: {
   tab: P2PTabKey;
   label: string;
   activeTab: P2PTabKey;
   onChange: (tab: P2PTabKey) => void;
+  uniformAccent?: boolean;
 }) {
   const isActive = activeTab === tab;
 
@@ -19,7 +21,7 @@ export default function P2PTabButton({
       type="button"
       className={`wallet-tab-btn ${
         isActive
-          ? label === 'Sell'
+          ? label === 'Sell' && !uniformAccent
             ? 'bg-danger text-white active'
             : 'active'
           : ''

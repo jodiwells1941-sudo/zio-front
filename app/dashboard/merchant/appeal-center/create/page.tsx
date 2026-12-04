@@ -36,7 +36,7 @@ const APPEAL_TYPES: AppealTypeOption[] = [
     label: "Payment Not Received",
     description: "I have paid but payment not received by the merchant.",
     icon: "fa-regular fa-clock",
-    iconBg: "#f59e0b",
+    iconBg: "#9cecfe",
   },
   {
     key: "usdt_not_released",
@@ -64,7 +64,7 @@ const APPEAL_TYPES: AppealTypeOption[] = [
     label: "Fraud / Scam",
     description: "I suspect fraud or scam activity in this order.",
     icon: "fa-solid fa-triangle-exclamation",
-    iconBg: "#f59e0b",
+    iconBg: "#9cecfe",
   },
   {
     key: "other",
@@ -709,7 +709,7 @@ export default function CreateAppealPage() {
 
               <div className="appeal-content-card p-3" style={{ textAlign: "center" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10, justifyContent: "center" }}>
-                  <i className="fa-solid fa-lightbulb" style={{ color: "#f59e0b" }} />
+                  <i className="fa-solid fa-lightbulb" style={{ color: "#9cecfe" }} />
                   <h5 style={{ margin: 0, fontSize: 14, color: "#fff" }}>Tips</h5>
                 </div>
                 <p style={{ fontSize: 12.5, color: "rgba(255,255,255,0.5)", lineHeight: 1.5 }}>

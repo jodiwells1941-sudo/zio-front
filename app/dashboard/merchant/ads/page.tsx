@@ -17,10 +17,12 @@ export default function Page() {
     const id = searchId.get("id");
 
     if (!id) {
+      setAds({});
       setLoading(false);
       return;
     }
 
+    setLoading(true);
     const getEditAd = async () => {
       try {
         const res = await getAd(parseInt(id));
@@ -47,7 +49,7 @@ export default function Page() {
         });
       } catch (err) {        
         toast.error("Ads data not found. Please try again.");
-        route.push("/dashboard/ads");
+        route.push("/dashboard/merchant/ads/");
       } finally {
         setLoading(false);
       }
@@ -59,6 +61,6 @@ export default function Page() {
   if (loading) return <p>Loading...</p>;
 
   return (
-      <AdsPage editId={id ? Number(id) : undefined} defaultValues={ads} />
+      <AdsPage key={id ?? "list"} editId={id ? Number(id) : undefined} defaultValues={ads} />
   );
 }

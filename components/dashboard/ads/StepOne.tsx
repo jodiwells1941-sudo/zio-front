@@ -5,6 +5,7 @@ import { StepErrors } from "@/app/dashboard/ads/AdsPage";
 import { GetCurrencyLimitApi } from "@/app/api/p2p";
 
 interface StepOneProps {
+  compact?: boolean;
   formData: {
     type: 'buy' | 'sell';
     asset: string;
@@ -40,7 +41,7 @@ type CurrencyLimit = {
   is_active: boolean;
 };
 
-export default function StepOne({ formData, onFormChange, errors = {} }: StepOneProps) {
+export default function StepOne({ formData, onFormChange, errors = {}, compact = false }: StepOneProps) {
   const [limit, setLimit] = useState<CurrencyLimit | null>(null);
   const [limitLoading, setLimitLoading] = useState(false);
   const [priceRangeError, setPriceRangeError] = useState<string | null>(null);
@@ -131,26 +132,28 @@ export default function StepOne({ formData, onFormChange, errors = {} }: StepOne
       <div className="step-one-container border rounded-3 p-3 border-dark-light">
 
         {/* Buy / Sell toggle */}
-        <label className="w-100">
-          I want to <span className="text-danger fs-4">*</span>
-        </label>
-        <div className="tabs-container d-inline-block">
-          {(['buy', 'sell'] as const).map(t => (
-            <button
-              key={t}
-              className={`tab-button ${formData.type === t ? 'active' : ''}`}
-              onClick={() => handleTypeChange(t)}
-              type="button"
-            >
-              {t.charAt(0).toUpperCase() + t.slice(1)}
-            </button>
-          ))}
+        <div className={compact ? 'merchant-ad-side' : undefined} style={compact ? undefined : { display: 'contents' }}>
+          {compact ? <span>I want to</span> : (
+            <label className="w-100">I want to <span className="text-danger fs-4">*</span></label>
+          )}
+          <div className="tabs-container d-inline-block" role="group" aria-label="Ad side">
+            {(['buy', 'sell'] as const).map(t => (
+              <button
+                key={t}
+                className={`tab-button ${formData.type === t ? 'active' : ''}`}
+                aria-pressed={formData.type === t}
+                onClick={() => handleTypeChange(t)}
+                type="button"
+              >
+                {t.charAt(0).toUpperCase() + t.slice(1)}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Asset & Fiat */}
         <div className="form-row-custom">
-          {/* Asset */}
-          <div className="form-group-custom">
+          {!compact && <div className="form-group-custom">
             <label>Asset <span className="text-danger fs-4">*</span></label>
             <div className="token-selector">
               <div className="token-icon"><i className="fa-solid fa-chevron-down" /></div>
@@ -164,17 +167,18 @@ export default function StepOne({ formData, onFormChange, errors = {} }: StepOne
               </select>
             </div>
             {errors.asset && <div className="invalid-feedback d-block">{errors.asset}</div>}
-          </div>
+          </div>}
 
           {/* With Fiat */}
           <div className="form-group-custom">
             <label>
-              Select Your Currency  <span className="text-danger fs-4">*</span>
-              <span className="label-icon"><i className="fa-solid fa-circle-info" /></span>
+              {compact ? "Currency" : "Select Your Currency"} <span className="text-danger fs-4">*</span>
+              {!compact && <span className="label-icon"><i className="fa-solid fa-circle-info" /></span>}
             </label>
             <div className="token-selector">
-              <div className="token-icon"><i className="fa-solid fa-chevron-down" /></div>
+              {!compact && <div className="token-icon"><i className="fa-solid fa-chevron-down" /></div>}
               <select
+                aria-label="Currency"
                 className={`select-custom form-control-custom ${errors.withFlat ? 'is-invalid' : ''}`}
                 value={formData.withFlat}
                 onChange={e => onFormChange({ withFlat: e.target.value, fixedPrice: 0 })}
@@ -203,6 +207,7 @@ export default function StepOne({ formData, onFormChange, errors = {} }: StepOne
               </button>
               <input
                 type="number"
+                aria-label={formData.type === 'buy' ? 'Buy Price' : 'Sell Price'}
                 className="number-input-display"
                 value={formData.fixedPrice}
                 onChange={e => onFormChange({ fixedPrice: parseFloat(e.target.value) || 0 })}
@@ -217,15 +222,15 @@ export default function StepOne({ formData, onFormChange, errors = {} }: StepOne
                 <i className="fa-solid fa-plus" />
               </button>
             </div>
-            {priceRangeError && (
-              <div className="invalid-feedback d-block">{priceRangeError}</div>
+            {(errors.fixedPrice || priceRangeError) && (
+              <div className="invalid-feedback d-block">{errors.fixedPrice || priceRangeError}</div>
             )}
             {limitError && <div className="invalid-feedback d-block">The live price range is unavailable for this currency and side.</div>}
           </div>
         )}
 
         {/* Price display */}
-        <div className="price-display-row">
+        {!compact && <div className="price-display-row">
           <div className="price-display-item">
             <div className="price-label">Your Price</div>
             <div className="price-value"> {formData?.withFlat || 'USD'} {formData.fixedPrice.toFixed(2)}</div>
@@ -244,14 +249,15 @@ export default function StepOne({ formData, onFormChange, errors = {} }: StepOne
             </div>
             {limit && limit.maximum_price !== null && <small>API {formatLimit(limit.base_rate)} + {formatLimit(limit.max_amount)}</small>}
           </div>
-        </div>
+        </div>}
+        {compact && limit && <small className="merchant-ad-price-range">Price range {formatLimit(limit.minimum_price)}–{formatLimit(limit.maximum_price)} {formData.withFlat}</small>}
 
       </div>
 
-      <a href="#" className="help-guide-link">
+      {!compact && <a href="#" className="help-guide-link">
         <span className="help-icon"><i className="fa-regular fa-circle-question" /></span>
         Help &amp; Guide
-      </a>
+      </a>}
     </>
   );
 }

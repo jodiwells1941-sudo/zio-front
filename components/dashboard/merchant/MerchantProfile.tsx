@@ -419,7 +419,7 @@ export default function MerchantProfile({
                         }
                       />
                       {application.status === 'approved'
-                        ? 'Verified Merchant'
+                        ? 'Verified'
                         : statusLabel(application.status)}
                   </span>
                 </div>
@@ -443,6 +443,16 @@ export default function MerchantProfile({
                       <span>Member Since</span>
                       <strong>{memberSince}</strong>
                     </div>
+
+                    {activeTier && activeTier.id === application.active_tier_id && (
+                      <div className={`merchant-profile-tier${activeTier.color ? ` merchant-active-tier--${activeTier.color}` : ''}`}>
+                        <i className={activeTier.icon || 'fa-solid fa-medal'} aria-hidden="true" />
+                        <div className="merchant-meta-item">
+                          <strong>{activeTier.name}</strong>
+                          {activeTier.level_label && <span>{activeTier.level_label}</span>}
+                        </div>
+                      </div>
+                    )}
 
                   </div>
                 </div>

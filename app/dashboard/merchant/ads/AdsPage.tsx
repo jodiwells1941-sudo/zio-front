@@ -1,14 +1,15 @@
 'use client';
 
-import { use, useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import StepOne from '@/components/dashboard/ads/StepOne';
 import StepTwo from '@/components/dashboard/ads/StepTwo';
-import StepThree from '@/components/dashboard/ads/StepThree';
+import styles from './MerchantAds.module.css';
 import { toast } from 'react-toastify';
 import { createAd, updateMerchantAd, P2pAdPayload } from '@/app/api/p2padsapi';
 import { GetCurrencyLimitApi } from '@/app/api/p2p';
 import { getMerchantAccountData } from '@/app/api/merchant';
+import { walletSettingsDataApi } from '@/app/api/auth';
 import apiClient from '@/utils/apiClient';
 import MyAds from '../../p2p-profile/MyAds';
 
@@ -77,12 +78,6 @@ function validateStep2(d: FormData): StepErrors {
   return e;
 }
 
-function validateStep3(d: FormData): StepErrors {
-  const e: StepErrors = {};
-  if (!d.displayRegion) e.displayRegion = 'Display region is required.';
-  return e;
-}
-
 // ─── Map camelCase form → snake_case API payload ──────────────────────────────
 
 function toPayload(d: FormData): P2pAdPayload {
@@ -112,7 +107,7 @@ function toPayload(d: FormData): P2pAdPayload {
 
 const DEFAULT_FORM: FormData = {
   type: 'buy',
-  asset: '',
+  asset: 'USD',
   withFlat: '',
   priceType: 'fixed',
   fixedPrice: 0,
@@ -124,7 +119,7 @@ const DEFAULT_FORM: FormData = {
   terms: [],
   remarks: '',
   autoReply: '',
-  displayRegion: '',
+  displayRegion: 'all',
   conditions: { registered: false, registerDays: 0, holdingsBTC: false, holdingsAmount: 0 },
   status: true,
   ad_create_type: 'merchant',
@@ -136,12 +131,34 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   const isEditMode = Boolean(editId);
   const router = useRouter();
 
-  const [currentStep, setCurrentStep] = useState(1);
   const [errors,      setErrors]      = useState<StepErrors>({});
   const [submitting,  setSubmitting]  = useState(false);
   const [formData,    setFormData]    = useState<FormData>({ ...DEFAULT_FORM, ...defaultValues });
-  const [createdAd, setCreatedAd] = useState(false);
-  const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; bonus_percent: number } | null>(null);
+  const lastValidPrice = useRef(formData.fixedPrice);
+  const [createdAd, setCreatedAd] = useState(isEditMode);
+  const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; bonus_percent: number; order_limit_per_ad: number } | null>(null);
+
+  const [walletBalance, setWalletBalance] = useState<number | null>(null);
+  const existingTotal = isEditMode && defaultValues?.type === formData.type ? Number(defaultValues.totalAmount ?? 0) : 0;
+  const tierMaximum = activeTier && activeTier.order_limit_per_ad > 0
+    ? Math.max(activeTier.order_limit_per_ad, existingTotal) : undefined;
+  const existingReserve = isEditMode && defaultValues?.type === 'sell' ? Number(defaultValues.totalAmount ?? 0) : 0;
+  const walletMaximum = formData.type === 'sell' && walletBalance !== null
+    ? walletBalance + existingReserve : undefined;
+  const maximum = walletMaximum === undefined ? tierMaximum : Math.min(walletMaximum, tierMaximum ?? Infinity);
+
+  useEffect(() => {
+    if (!createdAd || formData.type !== 'sell') return;
+    let cancelled = false;
+    setWalletBalance(null);
+    walletSettingsDataApi()
+      .then(response => {
+        const balance = Number(response?.data?.wallet?.amount);
+        if (!cancelled && Number.isFinite(balance)) setWalletBalance(Math.max(0, balance));
+      })
+      .catch(() => { /* The server checks the live wallet on submit. */ });
+    return () => { cancelled = true; };
+  }, [createdAd, formData.type]);
 
   useEffect(() => {
     let cancelled = false;
@@ -153,6 +170,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         if (tier) setActiveTier({
           name: String(tier.name ?? 'Active tier'),
           platform_charge_percent: Number(tier.platform_charge_percent ?? 0),
+          order_limit_per_ad: Number(tier.order_limit_per_ad ?? 0),
           bonus_percent: Number(tier.bonus_percent ?? 0),
         });
       }).catch(() => { if (!cancelled) setActiveTier(null); });
@@ -160,13 +178,19 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   }, []);
 
   const handleFormChange = (data: Partial<FormData>) => {
+    const previousPrice = lastValidPrice.current;
+    if (data.type !== undefined || data.withFlat !== undefined) {
+      lastValidPrice.current = 0;
+    } else if (data.fixedPrice !== undefined && data.fixedPrice > 0) {
+      lastValidPrice.current = data.fixedPrice;
+    }
     setFormData(prev => {
       if ((data.type && data.type !== prev.type) || (data.withFlat !== undefined && data.withFlat !== prev.withFlat)) {
         return { ...prev, ...data, totalAmount: '', orderLimitMin: 0, orderLimitMax: 0 };
       }
-      if (data.fixedPrice !== undefined && data.fixedPrice > 0 && prev.fixedPrice > 0 &&
-        data.fixedPrice !== prev.fixedPrice) {
-        const factor = prev.fixedPrice / data.fixedPrice;
+      if (data.fixedPrice !== undefined && data.fixedPrice > 0 && previousPrice > 0 &&
+        data.fixedPrice !== previousPrice) {
+        const factor = previousPrice / data.fixedPrice;
         return {
           ...prev,
           ...data,
@@ -185,11 +209,24 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
     });
   };
 
-  const handleNext = async () => {
-    const stepErrors = currentStep === 1 ? validateStep1(formData)
-                     : currentStep === 2 ? validateStep2(formData)
-                     : {};
-    if (currentStep === 1 && Object.keys(stepErrors).length === 0) {
+  const resetForm = () => {
+    lastValidPrice.current = 0;
+    setFormData({ ...DEFAULT_FORM });
+    setErrors({});
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (submitting) return;
+    const stepErrors = { ...validateStep1(formData), ...validateStep2(formData) };
+    if (maximum !== undefined && Number(formData.totalAmount) > maximum + 1e-8) {
+      stepErrors.totalAmount = `Maximum total amount is ${maximum.toLocaleString()} USD.`;
+    }
+    if (Object.keys(stepErrors).length) { setErrors(stepErrors); return; }
+    setErrors({});
+    setSubmitting(true);
+
+    if (formData.priceType === 'fixed') {
       try {
         const response = await GetCurrencyLimitApi({ currency: formData.withFlat, order_type: formData.type });
         const range = response?.data;
@@ -203,29 +240,11 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         stepErrors.fixedPrice = 'Could not load the live price range. Please try again.';
       }
     }
-    if (Object.keys(stepErrors).length) { setErrors(stepErrors); return; }
-    setErrors({});
-    setCurrentStep(s => s + 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handlePrevious = () => {
-    setErrors({});
-    setCurrentStep(s => s - 1);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const resetForm = () => {
-    setFormData({ ...DEFAULT_FORM });
-    setErrors({});
-    setCurrentStep(1);
-  };
-
-  const handleSubmit = async () => {
-    const stepErrors = validateStep3(formData);
-    if (Object.keys(stepErrors).length) { setErrors(stepErrors); return; }
-    setErrors({});
-    setSubmitting(true);
+    if (Object.keys(stepErrors).length) {
+      setErrors(stepErrors);
+      setSubmitting(false);
+      return;
+    }
 
     try {
       const payload = toPayload(formData);
@@ -257,7 +276,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         const flat: StepErrors = {};
         Object.entries(laravelErrors).forEach(([k, msgs]) => {
           // Convert snake_case key back to camelCase for matching
-          const camel = k.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+          const camel = k === 'with_fiat' ? 'withFlat' : k.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
           flat[camel] = msgs[0];
         });
         setErrors(flat);
@@ -279,116 +298,54 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
     }
   }, [defaultValues]);
 
-  useEffect(() => {
+  const openAds = () => {
     if (isEditMode) {
-      setCreatedAd(true);
+      router.push('/dashboard/merchant/ads/');
+      return;
     }
-  }, [isEditMode]);
-
-  const stepValidators = [validateStep1, validateStep2, validateStep3];
-  const stepHasError = (step: number) =>
-    Object.keys(stepValidators[step - 1](formData)).length > 0;
-
-  const setAd = async () => {
-    // const res = await fetchUserInfoAPI();
-
-    // if (!res?.data) return;
-
-    // if (res.data.wallet.security_amount_for_ads < 20) {
-    //   toast.error("Your current security deposit is less than $20. Consider adding more to ensure your ads remain active.");
-    //   return;
-    // }
-
-    resetForm();
-    setCreatedAd(true);
-  }
+    setCreatedAd(false);
+  };
 
   return (
-    <div className="p2pPage mt-5">
-      {/* <P2PTopNav /> */}
-
-      <div className="p-4 d-flex gap-3 justify-content-between">
-        <button className='btn btn-black bg-black text-white' onClick={()=>{ resetForm(); setCreatedAd(false); }}> All Ads</button>
-        <div className="d-flex gap-2">
-          {/* <button className='btn btn-warning' onClick={()=>setisOpenDepositModel(true)}>Add Security Money</button> */}
-          <button className='btn btn-warning' onClick={()=>setAd()}>Create Ads</button>
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <div>
+          <h1><i className="fa-solid fa-bullhorn" aria-hidden="true" /> Merchant Ads</h1>
+          <p>Manage your buy and sell ads.</p>
         </div>
-      </div>
-
-     {!createdAd && (
-        <div className="wallet-main-wrapprr">
-          <MyAds />
+        <div className={styles.actions}>
+          <button type="button" className={styles.secondary} onClick={openAds} aria-pressed={!createdAd} disabled={submitting}>All Ads</button>
+          {!createdAd && <button type="button" className={styles.primary} disabled={submitting} onClick={() => { resetForm(); setCreatedAd(true); }}>
+            <i className="fa-solid fa-plus" aria-hidden="true" /> Create Ad
+          </button>}
         </div>
-     )}
+      </header>
 
-      {createdAd && (
-        <div className="container-lg p-3">
-          <div className="form-wrapper">
-            <h6 className="pb-4 fw-7">{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h6>
-            {activeTier && <div className="rounded border border-warning-subtle bg-dark text-light px-3 py-2 mb-3 small">
-              <strong className="text-warning">{activeTier.name} tier</strong>
-              <span className="ms-3">Platform charge: {activeTier.platform_charge_percent.toFixed(2)}%</span>
-              <span className="ms-3">Bonus: {activeTier.bonus_percent.toFixed(2)}%</span>
-              <div className="text-white-50 mt-1">These rates apply to each completed merchant order. Your ad price remains the price you set below.</div>
-            </div>}
-
-            {/* Step Indicators */}
-            <div className="steps-header border-bottom-0 pb-0">
-              <div className="steps-container">
-                {[
-                  { n: 1, label: 'Set Type & Price' },
-                  { n: 2, label: 'Set Amount & Payment' },
-                  { n: 3, label: 'Remarks & Response' },
-                ].map(({ n, label }, idx) => (
-                  <>
-                    {idx > 0 && <div key={`line-${n}`} className="step-line" />}
-                    <div key={n} className={`step-indicator ${currentStep >= n ? 'active' : ''}`}>
-                      <div className="step-number">{n}</div>
-                      <div className="step-label">{label}</div>
-                    </div>
-                  </>
-                ))}
-              </div>
-            </div>
-
-            {/* Step Content */}
-            <div className="steps-content">
-              {currentStep === 1 && (
-                <StepOne formData={formData} onFormChange={handleFormChange} errors={errors} />
-              )}
-              {currentStep === 2 && (
-                <StepTwo formData={formData} onFormChange={handleFormChange} errors={errors} />
-              )}
-              {currentStep === 3 && (
-                <StepThree formData={formData} onFormChange={handleFormChange} errors={errors} />
-              )}
-            </div>
-
-            {/* Navigation */}
-            <div className="steps-footer">
-              <button
-                className="btn btn-outline-secondary"
-                onClick={handlePrevious}
-                disabled={currentStep === 1 || submitting}
-                type="button"
-              >
-                Previous
-              </button>
-              <button
-                className="btn btn-warning"
-                onClick={currentStep === 3 ? handleSubmit : handleNext}
-                disabled={submitting}
-                type="button"
-              >
-                {currentStep === 3
-                  ? submitting ? 'Saving...' : isEditMode ? 'Update' : 'Post'
-                  : 'Next'}
-              </button>
-            </div>
-          </div>
-        </div>
+      {!createdAd ? <div className={styles.list}><MyAds /></div> : (
+        <form className={`${styles.form} ${formData.type === 'sell' ? styles.sell : ''}`} onSubmit={handleSubmit} noValidate>
+          <h2>{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h2>
+          {activeTier && <p className={styles.tier}>
+            <strong>{activeTier.name} tier</strong> · Platform charge {activeTier.platform_charge_percent.toFixed(2)}% · Bonus {activeTier.bonus_percent.toFixed(2)}%
+          </p>}
+          <fieldset disabled={submitting}>
+            <StepOne compact formData={formData} onFormChange={handleFormChange} errors={errors} />
+            <StepTwo compact maximumAssetAmount={maximum} key={`${formData.type}-${formData.withFlat}`} formData={formData} onFormChange={handleFormChange} errors={errors} />
+            <label className={styles.remarks}>Remarks (optional)
+              <textarea maxLength={1000} rows={2} value={formData.remarks} onChange={e => handleFormChange({ remarks: e.target.value })} />
+              {errors.remarks && <span className="text-danger">{errors.remarks}</span>}
+            </label>
+            {isEditMode && <label className={styles.status}>
+              <input type="checkbox" checked={formData.status} onChange={e => handleFormChange({ status: e.target.checked })} /> Active ad
+            </label>}
+          </fieldset>
+          <footer className={styles.actions}>
+            <button type="button" className={styles.secondary} onClick={openAds} disabled={submitting}>Cancel</button>
+            <button type="submit" className={styles.primary} disabled={submitting}>
+              {submitting ? 'Saving…' : isEditMode ? 'Update Ad' : 'Post Ad'}
+            </button>
+          </footer>
+        </form>
       )}
-
     </div>
   );
 }

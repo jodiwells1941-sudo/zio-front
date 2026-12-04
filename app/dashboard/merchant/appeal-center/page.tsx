@@ -15,7 +15,7 @@ import { AppealLineChart, AppealDonutChart, ReasonSlice } from "./AppealCharts";
 
 // Palette cycled onto whatever reasons the backend actually returns —
 // real appeal types don't come with a color, so we assign one here.
-const REASON_COLORS = ["#a855f7", "#3b82f6", "#f59e0b", "#fb923c", "#ef4444", "#22c55e", "#06b6d4"];
+const REASON_COLORS = ["#a855f7", "#3b82f6", "#9cecfe", "#fb923c", "#ef4444", "#22c55e", "#06b6d4"];
 
 // Fallback shown only if /appeal-stats fails to load (e.g. before the
 // migration has run in an environment) so the dashboard doesn't blank out.
@@ -334,11 +334,11 @@ export default function AppealCenterPage() {
             />
             <StatCard
               icon="fa-solid fa-clock"
-              iconBg="#f59e0b"
+              iconBg="#9cecfe"
               label="Pending"
               value={statsLoading ? "…" : stats.pending}
               footnote={statsLoading ? undefined : `${pct(stats.pending)}% of total`}
-              footnoteColor="#f59e0b"
+              footnoteColor="#9cecfe"
             />
             <StatCard
               icon="fa-solid fa-eye"

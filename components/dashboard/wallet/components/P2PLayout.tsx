@@ -6,6 +6,8 @@ import type { P2PTabKey } from '../types';
 import P2PBuyModal from './P2PBuyModal';
 import P2PHeaderButton from './P2PHeaderButton';
 import P2PTabButton from './P2PTabButton';
+import RiskNoticeDialog from '../../p2p/RiskNoticeDialog';
+import styles from './WalletP2PCurrency.module.css';
 import AddSellModel from '../../p2p/AddSellModel';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -46,6 +48,8 @@ const CURRENCIES = [
   { code: "CNY", name: "Chinese Yuan" },
   { code: "CHF", name: "Swiss Franc" },
 ];
+const CURRENCY_KEY = 'filterFiat';
+const CURRENCY_NOTICE_KEY = 'wallet_p2p_currency_confirmed';
 
 // Predefined amount ranges — label shown in UI, min/max sent to API
 const AMOUNT_RANGES = [
@@ -156,9 +160,11 @@ function Pagination({
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 export default function P2PLayout({
+  isActive,
   activeP2PTab,
   setActiveP2PTab,
 }: {
+  isActive: boolean;
   activeP2PTab: P2PTabKey;
   setActiveP2PTab: (v: P2PTabKey) => void;
 }) {
@@ -175,6 +181,10 @@ export default function P2PLayout({
 
   // ── Filters ──────────────────────────────────────────────────────────────────
   const [filterFiat,   setFilterFiat]   = useState('');
+  const [currencyChoice, setCurrencyChoice] = useState('');
+  const currencyDialog = useRef<HTMLDialogElement>(null);
+  const riskDialog = useRef<HTMLDialogElement>(null);
+  const onboardingCompleted = useRef(false);
   // filterAmount stores the range label string, e.g. "50-100"
   const [filterAmount, setFilterAmount] = useState('');
   const [filterMethod, setFilterMethod] = useState('');
@@ -208,14 +218,9 @@ export default function P2PLayout({
 
   // ── Clear all filters ─────────────────────────────────────────────────────────
   const clearFilters = () => {
-    latestAdsRequest.current += 1;
-    setFilterFiat('');
     setFilterAmount('');
     setDebouncedAmount('');
     setFilterMethod('');
-    setAds([]);
-    setMeta(null);
-    setPage(1);
   };
 
   const formatMoney = (value: number | string) => {
@@ -283,7 +288,7 @@ export default function P2PLayout({
   // Reset to page 1 when any filter or tab changes
   useEffect(() => {
     setPage(1);
-    if (allFiltersSet) {
+    if (isActive && allFiltersSet) {
       fetchAllAds(1);
     } else {
       latestAdsRequest.current += 1;
@@ -291,10 +296,10 @@ export default function P2PLayout({
       setMeta(null);
       setLoading(false);
     }
-  }, [activeP2PTab, filterFiat, filterMethod, debouncedAmount]);
+  }, [isActive, activeP2PTab, filterFiat, filterMethod, debouncedAmount]);
 
   useEffect(() => {
-    if (allFiltersSet && page > 1) fetchAllAds(page);
+    if (isActive && allFiltersSet && page > 1) fetchAllAds(page);
   }, [page]);
 
   const handlePageChange = (newPage: number) => {
@@ -307,15 +312,38 @@ export default function P2PLayout({
 
   const handleChange = (value: string) => {
     setFilterFiat(value);
-    localStorage.setItem('filterFiat', value);
+    setFilterMethod('');
+    setFilterAmount('');
+    setDebouncedAmount('');
+    try { localStorage.setItem(CURRENCY_KEY, value); } catch { /* The filter still works in this session. */ }
   };
 
   useEffect(() => {
-    const savedCurrency = localStorage.getItem('filterFiat');
-    if (savedCurrency) {
-      setFilterFiat(savedCurrency);
+    if (!isActive) {
+      currencyDialog.current?.close();
+      riskDialog.current?.close();
+      return;
     }
-  }, []);
+    let savedCurrency = '';
+    try {
+      savedCurrency = localStorage.getItem(CURRENCY_KEY) ?? '';
+      onboardingCompleted.current ||= localStorage.getItem(CURRENCY_NOTICE_KEY) === '1';
+    } catch { /* The picker can still be used in this session. */ }
+    if (CURRENCIES.some(currency => currency.code === savedCurrency)) {
+      setFilterFiat(savedCurrency);
+      setCurrencyChoice(savedCurrency);
+    }
+    if (!onboardingCompleted.current) currencyDialog.current?.showModal();
+  }, [isActive]);
+
+  const continueWithCurrency = () => {
+    if (!CURRENCIES.some(currency => currency.code === currencyChoice)) return;
+    handleChange(currencyChoice);
+    currencyDialog.current?.close();
+    riskDialog.current?.showModal();
+    onboardingCompleted.current = true;
+    try { localStorage.setItem(CURRENCY_NOTICE_KEY, '1'); } catch { /* Keep the session choice. */ }
+  };
 
   // ── Shared card renderer ──────────────────────────────────────────────────────
   const renderCard = (c: P2PCard, idx: number, isSell: boolean) => (
@@ -359,7 +387,7 @@ export default function P2PLayout({
             <p><strong>Available:</strong> {c.available}</p>
           </div>
           {isSell ? (
-            <button type="button" className="buy-btn bg-danger text-white" onClick={() => { setSelectedAd(c.ad); setIsModalOpen(true); }}>
+            <button type="button" className="buy-btn" onClick={() => { setSelectedAd(c.ad); setIsModalOpen(true); }}>
               Sell
             </button>
           ) : (
@@ -381,21 +409,6 @@ export default function P2PLayout({
       {/* ── Filters ── */}
       <div className="wallet-filter-section">
         <div className="filter-items-wrapper">
-
-          <div className="form-group-custom mt-3 mt-md-0">
-            <select
-              className="select-custom form-control-custom border-0"
-              value={filterFiat}
-              onChange={e => handleChange(e.target.value)}
-            >
-              <option value="">Select Currency</option>
-              {CURRENCIES.map(c => (
-                <option key={c.code} value={c.code}>
-                  {c.code} — {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
 
           {/* Amount Range */}
           <div className="wallet-filter-item-group">
@@ -447,7 +460,7 @@ export default function P2PLayout({
           </div>
 
           {/* Clear button — only shows when any filter is active */}
-          {(filterFiat || filterAmount || filterMethod) && (
+          {(filterAmount || filterMethod) && (
             <div className="wallet-filter-item-group d-flex align-items-end pb-1">
               <button
                 type="button"
@@ -491,19 +504,48 @@ export default function P2PLayout({
 
   // ── Render ────────────────────────────────────────────────────────────────────
   return (
-    <>
+    <div className={styles.p2p}>
+      <dialog ref={currencyDialog} className={styles.dialog} aria-labelledby="wallet-p2p-currency-title">
+        <form onSubmit={event => { event.preventDefault(); continueWithCurrency(); }}>
+          <button type="button" className={styles.close} aria-label="Close currency selection" onClick={() => currencyDialog.current?.close()}>
+            <i className="fa-solid fa-xmark" aria-hidden="true" />
+          </button>
+          <i className={`fa-solid fa-globe ${styles.icon}`} aria-hidden="true" />
+          <h2 id="wallet-p2p-currency-title">Choose your currency</h2>
+          <label htmlFor="wallet-p2p-currency-choice">Currency</label>
+          <select id="wallet-p2p-currency-choice" value={currencyChoice} onChange={event => setCurrencyChoice(event.target.value)} required>
+            <option value="">Select Currency</option>
+            {CURRENCIES.map(currency => <option key={currency.code} value={currency.code}>{currency.code} — {currency.name}</option>)}
+          </select>
+          <button className={styles.continue} type="submit" disabled={!currencyChoice}>Continue</button>
+        </form>
+      </dialog>
+      <RiskNoticeDialog noticeDialog={riskDialog} />
       <div className="wallet-paymet-box-items mt-30">
         <div className="wallet-tab-items">
 
           {/* Header */}
-          <div className="d-flex gap-5 justify-content-between align-items-center mb-4">
-            <div>
+          <div className={styles.toolbar}>
+            <div className={styles.controls}>
               <div className="wallet-tab-buttons mb-0">
-                <P2PTabButton tab="wallet-add"     label="Buy"  activeTab={activeP2PTab} onChange={setActiveP2PTab} />
-                <P2PTabButton tab="wallet-balance" label="Sell" activeTab={activeP2PTab} onChange={setActiveP2PTab} />
+                <P2PTabButton tab="wallet-add"     label="Buy"  activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
+                <P2PTabButton tab="wallet-balance" label="Sell" activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
+              </div>
+              <div className={styles.currencySelect}>
+                <select aria-label="Select Currency" value={filterFiat} onChange={event => {
+                  if (!onboardingCompleted.current) {
+                    setCurrencyChoice(event.target.value);
+                    currencyDialog.current?.showModal();
+                  } else {
+                    handleChange(event.target.value);
+                  }
+                }}>
+                  <option value="" disabled>Select Currency</option>
+                  {CURRENCIES.map(currency => <option key={currency.code} value={currency.code}>{currency.code} — {currency.name}</option>)}
+                </select>
+                <i className="fa-solid fa-chevron-down" aria-hidden="true" />
               </div>
             </div>
-
             <P2PHeaderButton />
           </div>
 
@@ -525,6 +567,6 @@ export default function P2PLayout({
       {buyModalOpen && selectedAd && (
         <P2PBuyModal onClose={() => setBuyModalOpen(false)} ad={selectedAd} />
       )}
-    </>
+    </div>
   );
 }

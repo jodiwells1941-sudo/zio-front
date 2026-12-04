@@ -7,7 +7,7 @@ import React, { useMemo, useState } from "react";
 export const CHART_COLORS = {
   total: "#a855f7",
   resolved: "#22c55e",
-  pending: "#f59e0b",
+  pending: "#9cecfe",
   cancelled: "#ef4444",
 };
 
