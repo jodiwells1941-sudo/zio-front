@@ -26,7 +26,8 @@ export default function Page() {
     const getEditAd = async () => {
       try {
         const res = await getAd(parseInt(id));
-        const ad = res?.data || {};
+        const ad = res?.data;
+        if (ad?.ad_create_type !== "merchant") throw new Error("Merchant ad unavailable");
 
         setAds({
           type: ad.type ?? "buy",

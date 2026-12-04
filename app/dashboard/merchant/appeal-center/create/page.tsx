@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -336,14 +337,14 @@ export default function CreateAppealPage() {
                           color: "#3b82f6",
                         }}
                       >
-                        {order.asset}
+                        {formatUsdLabel(order.asset)}
                       </span>
                     </div>
 
                     <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span style={{ color: "rgba(255,255,255,0.5)" }}>Amount</span>
-                        <strong style={{ color: "#fff" }}>{order.amount} {order.asset}</strong>
+                        <strong style={{ color: "#fff" }}>{order.amount} {formatUsdLabel(order.asset)}</strong>
                       </div>
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span style={{ color: "rgba(255,255,255,0.5)" }}>Price</span>

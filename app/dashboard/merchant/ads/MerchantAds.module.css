@@ -168,6 +168,19 @@
 .remarks { display: grid; gap: 5px; color: #eef3f7; font-size: 13px; }
 .remarks textarea { resize: vertical; color: inherit; background: #191c22; border: 1px solid #48545f; border-radius: 8px; padding: 8px; }
 .status { display: flex; align-items: center; gap: 7px; margin-top: 10px; }
+.list :global(.merchant-ad-amount-edit) {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  min-height: 32px;
+  align-self: center;
+  border: 1px solid rgba(156, 236, 254, .35);
+  border-radius: 7px;
+  background: rgba(156, 236, 254, .09);
+  color: #9cecfe;
+  font-size: 12px;
+}
+.list :global(.merchant-ad-amount-edit:hover) { background: rgba(156, 236, 254, .19); }
 .form footer { justify-content: flex-end; margin-top: 14px; }
 @media (max-width: 900px) {
   .form :global(.step-one-container), .form :global(.step-two-container) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

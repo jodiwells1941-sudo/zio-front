@@ -1,5 +1,6 @@
 'use client';
 
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 import { createUserPaymentMethod, getUserPaymentMethods, updateUserPaymentMethod } from '@/app/api/common';
 import { StepErrors } from '@/app/dashboard/ads/AdsPage';
 import { ModalMode, PaymentFormData, UserPaymentMethod } from '@/types/P2PProfileTypes';
@@ -74,16 +75,17 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
   // ─── Currency icon lookup (shown as a prefix right before the amount) ─────
   const fiatIcon = CURRENCIES.find(c => c.code === (formData?.withFlat || 'BDT'))?.icon ?? '';
   const assetIcon = '$';
+  const assetLabel = compact ? formatUsdLabel(formData.asset || 'USD') : formData.asset || 'USDT';
 
   // Total Amount: swaps prefix/suffix for sell (asset-wise).
   const totalInputPrefix = isSell ? assetIcon : fiatIcon;
-  const totalInputSuffixLabel = isSell ? (formData?.asset || 'USDT') : (formData?.withFlat || 'BDT');
-  const totalHelpSuffixLabel = isSell ? (formData?.withFlat || 'BDT') : (formData?.asset || 'USDT');
+  const totalInputSuffixLabel = isSell ? assetLabel : (formData?.withFlat || 'BDT');
+  const totalHelpSuffixLabel = isSell ? (formData?.withFlat || 'BDT') : assetLabel;
 
   // Order Limit Min/Max: always fiat-wise (currency), regardless of buy/sell.
   const limitInputPrefix = fiatIcon;
   const limitInputSuffixLabel = formData?.withFlat || 'BDT';
-  const limitHelpSuffixLabel = formData?.asset || 'USDT';
+  const limitHelpSuffixLabel = assetLabel;
 
   // ─── One-time sync from formData (e.g. when editing an existing ad) ───────
   useEffect(() => {

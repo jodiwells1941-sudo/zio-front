@@ -26731,7 +26731,7 @@ span {
 
 .merchant-reviews-v2 .highlight-icon.purple {
   color: var(--mrv-purple);
-  background: rgba(139,50,255,0.1);
+  background: var(--mrv-purple-soft);
 }
 
 .merchant-reviews-v2 .highlight-icon.yellow {
@@ -27230,8 +27230,7 @@ span {
 .merchant-review-bottom-layout {
   --review-border: rgba(122, 142, 162, 0.22);
   --review-border-hover: rgba(156, 236, 254, 0.45);
-  --review-purple: #9cecfe;
-  --review-purple-light: #dffcff;
+  --review-accent: var(--review-primary, #9cecfe);
   --review-text: #f4f1ff;
   --review-muted: #9ca3b8;
 }
@@ -27251,13 +27250,13 @@ span {
   background:
     radial-gradient(
       circle at 15% 0%,
-      rgba(119, 45, 255, 0.055),
+      rgba(156, 236, 254, 0.055),
       transparent 32%
     ),
     linear-gradient(
       145deg,
-      rgba(7, 17, 38, 0.98),
-      rgba(4, 13, 29, 0.98)
+      #242830,
+      #1b1f26
     );
 
   border: 1px solid var(--review-border);
@@ -27324,12 +27323,12 @@ span {
 
   padding: 7px 10px;
 
-  border: 1px solid rgba(139,61,255,0.28);
+  border: 1px solid rgba(156, 236, 254, 0.28);
   border-radius: 6px;
 
-  background: rgba(104, 37, 196, 0.07);
+  background: rgba(156, 236, 254, 0.07);
 
-  color: #c78cff;
+  color: var(--review-accent);
 
   font-size: 12px;
   font-weight: 500;
@@ -27340,9 +27339,9 @@ span {
 }
 
 .merchant-review-header-link:hover {
-  background: rgba(124, 42, 255, 0.16);
-  border-color: rgba(139,61,255,0.55);
-  color: #dfc5ff;
+  background: rgba(156, 236, 254, 0.16);
+  border-color: rgba(156, 236, 254, 0.55);
+  color: #dffcff;
 }
 
 .merchant-review-header-link i {
@@ -27390,7 +27389,7 @@ span {
 }
 
 .merchant-review-item:hover {
-  background: rgba(115, 55, 190, 0.025);
+  background: rgba(156, 236, 254, 0.025);
 }
 
 
@@ -27420,19 +27419,19 @@ span {
 
   border-radius: 50%;
 
-  border: 1px solid rgba(145, 72, 255, 0.35);
+  border: 1px solid rgba(156, 236, 254, 0.35);
 
   background:
     linear-gradient(
       145deg,
-      rgba(118, 45, 230, 0.2),
-      rgba(41, 20, 83, 0.5)
+      rgba(156, 236, 254, 0.2),
+      rgba(156, 236, 254, 0.08)
     );
 
-  color: #a955ff;
+  color: var(--review-accent);
 
   box-shadow:
-    0 0 0 3px rgba(130, 50, 255, 0.035);
+    0 0 0 3px rgba(156, 236, 254, 0.035);
 }
 
 .merchant-review-avatar img {
@@ -27598,9 +27597,9 @@ span {
 }
 
 .merchant-review-side-sell {
-  color: #d088ff;
-  background: rgba(145, 53, 255, 0.09);
-  border: 1px solid rgba(145, 53, 255, 0.18);
+  color: var(--review-accent);
+  background: rgba(156, 236, 254, 0.09);
+  border: 1px solid rgba(156, 236, 254, 0.18);
 }
 
 .merchant-review-amount-buy,
@@ -27615,7 +27614,7 @@ span {
 }
 
 .merchant-review-amount-sell {
-  color: #c871ff;
+  color: var(--review-accent);
 }
 
 
@@ -27641,12 +27640,12 @@ span {
 
   padding: 0 16px;
 
-  border: 1px solid rgba(137, 55, 255, 0.4);
+  border: 1px solid rgba(156, 236, 254, 0.4);
   border-radius: 6px;
 
-  background: rgba(104, 30, 205, 0.045);
+  background: rgba(156, 236, 254, 0.045);
 
-  color: #c76fff;
+  color: var(--review-accent);
 
   font-size: 12px;
   font-weight: 500;
@@ -27657,13 +27656,13 @@ span {
 .merchant-review-view-all:hover {
   background: linear-gradient(
     135deg,
-    rgba(112, 32, 224, 0.2),
-    rgba(137, 55, 255, 0.12)
+    rgba(156, 236, 254, 0.2),
+    rgba(156, 236, 254, 0.12)
   );
 
-  border-color: rgba(155, 78, 255, 0.7);
+  border-color: rgba(156, 236, 254, 0.7);
 
-  color: #e1c4ff;
+  color: #dffcff;
 }
 
 .merchant-review-view-all i {
@@ -27686,19 +27685,19 @@ span {
 
   padding: 22px 20px;
 
-  border: 1px solid rgba(116, 72, 190, 0.22);
+  border: 1px solid rgba(156, 236, 254, 0.22);
   border-radius: 10px;
 
   background:
     radial-gradient(
       circle at 50% 0%,
-      rgba(130, 50, 255, 0.10),
+      rgba(156, 236, 254, 0.10),
       transparent 48%
     ),
     linear-gradient(
       145deg,
-      rgba(8, 18, 39, 0.98),
-      rgba(4, 12, 28, 0.98)
+      #242830,
+      #1b1f26
     );
 
   box-shadow:
@@ -27722,7 +27721,7 @@ span {
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(164, 76, 255, 0.8),
+    rgba(156, 236, 254, 0.8),
     transparent
   );
 }
@@ -27744,19 +27743,19 @@ span {
 
   border-radius: 12px;
 
-  border: 1px solid rgba(139, 61, 255, 0.3);
+  border: 1px solid rgba(156, 236, 254, 0.3);
 
   background:
     radial-gradient(
       circle,
-      rgba(131, 42, 255, 0.24),
-      rgba(80, 24, 155, 0.08)
+      rgba(156, 236, 254, 0.24),
+      rgba(156, 236, 254, 0.08)
     );
 
-  color: #b660ff;
+  color: var(--review-accent);
 
   box-shadow:
-    0 8px 25px rgba(100, 35, 220, 0.12);
+    0 8px 25px rgba(156, 236, 254, 0.12);
 }
 
 .merchant-review-rate-icon i {
@@ -27817,7 +27816,7 @@ span {
 
   background: transparent;
 
-  color: #a84fff;
+  color: var(--review-accent);
 
   cursor: pointer;
 
@@ -27830,9 +27829,9 @@ span {
 .merchant-review-experience-stars button:hover {
   transform: translateY(-2px);
 
-  background: rgba(139, 61, 255, 0.1);
+  background: rgba(156, 236, 254, 0.1);
 
-  color: #d18aff;
+  color: var(--review-accent);
 }
 
 .merchant-review-experience-stars i {
@@ -27873,18 +27872,17 @@ span {
   background:
     linear-gradient(
       135deg,
-      #6d19dc,
-      #8c27ed 50%,
-      #6516d0
+      var(--review-accent),
+      #7ccfe7
     );
 
-  color: #fff;
+  color: #14212a;
 
   font-size: 12px;
   font-weight: 600;
 
   box-shadow:
-    0 7px 20px rgba(107, 27, 220, 0.22);
+    0 7px 20px rgba(156, 236, 254, 0.22);
 
   transition:
     transform .2s ease,
@@ -27898,7 +27896,7 @@ span {
   filter: brightness(1.08);
 
   box-shadow:
-    0 10px 25px rgba(107, 27, 220, 0.32);
+    0 10px 25px rgba(156, 236, 254, 0.32);
 }
 
 .merchant-review-write-btn i:first-child {
@@ -30928,4 +30926,15 @@ span {
   border-color: rgba(102, 231, 163, .28);
   background: rgba(102, 231, 163, .08);
   color: #66e7a3;
+}
+
+.merchant-route-shell .appeal-page .appeal-content-title i,
+.merchant-route-shell .appeal-page .appeal-empty-icon {
+  color: var(--merchant-accent, #9cecfe);
+}
+
+.merchant-route-shell .appeal-page .appeal-empty-icon {
+  border-color: rgba(156, 236, 254, .24);
+  background: rgba(156, 236, 254, .08);
+  box-shadow: 0 0 24px rgba(156, 236, 254, .10);
 }

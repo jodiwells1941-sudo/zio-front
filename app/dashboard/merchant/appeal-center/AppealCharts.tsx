@@ -5,9 +5,9 @@ import React, { useMemo, useState } from "react";
 // ─── Shared palette ───────────────────────────────────────────────────────────
 
 export const CHART_COLORS = {
-  total: "#a855f7",
+  total: "#9cecfe",
   resolved: "#22c55e",
-  pending: "#9cecfe",
+  pending: "#7aa9ff",
   cancelled: "#ef4444",
 };
 
@@ -75,7 +75,7 @@ export function AppealLineChart({ data, height = 260 }: AppealLineChartProps) {
                 stroke="rgba(255,255,255,0.06)"
                 strokeWidth={1}
               />
-              <text x={4} y={y + 4} fontSize={10} fill="rgba(255,255,255,0.35)">
+              <text x={4} y={y + 4} fontSize={10} fill="#a6b5c5">
                 {val}
               </text>
             </g>
@@ -140,7 +140,7 @@ export function AppealLineChart({ data, height = 260 }: AppealLineChartProps) {
               x={xFor(i)}
               y={height - 6}
               fontSize={10}
-              fill="rgba(255,255,255,0.35)"
+              fill="#a6b5c5"
               textAnchor="middle"
             >
               {d.label}
