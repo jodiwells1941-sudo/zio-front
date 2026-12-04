@@ -534,9 +534,9 @@ export default function AppealCenterPage() {
                         key={a.id}
                         role="button"
                         tabIndex={0}
-                        onClick={() => router.push(`/dashboard/merchant/ads/p2p/?trade_id=${a.p2p_order_id}`)}
+                        onClick={() => router.push(a.details_url ?? `/dashboard/merchant/ads/${a.viewer_side === "seller" ? "sell" : "p2p"}/?trade_id=${a.p2p_order_id}`)}
                         onKeyDown={(e) => {
-                          if (e.key === "Enter") router.push(`/dashboard/merchant/ads/p2p/?trade_id=${a.p2p_order_id}`);
+                          if (e.key === "Enter") router.push(a.details_url ?? `/dashboard/merchant/ads/${a.viewer_side === "seller" ? "sell" : "p2p"}/?trade_id=${a.p2p_order_id}`);
                         }}
                         style={{ cursor: "pointer" }}
                       >

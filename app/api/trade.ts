@@ -33,7 +33,8 @@ export interface TradeData {
   p2p_ad_id?: number | string | null;
   user_sell_method_id?: number | string | null;
   local_ad_id?: number | string | null;
-  p2p_ad?: { id?: number | string | null; ad_id?: number | string | null } | null;
+  p2p_ad?: { id?: number | string | null; ad_id?: number | string | null; ad_create_type?: "merchant" | "local" } | null;
+  messages?: TradeMessageRow[];
   client?: {
     id: number;
     name: string;
@@ -106,8 +107,8 @@ export const generateTrade = async (data: GenerateTradePayload) => {
 
 // ─── Fetch a single trade by id ───────────────────────────────────────────────
 
-export const getTrade = async (id: number) => {
-  const response = await apiClient.get(`/user/trade/show/${id}`);
+export const getTrade = async (id: number, view?: { panel: "merchant" | "wallet"; viewer: "buyer" | "seller" }) => {
+  const response = await apiClient.get(`/user/trade/show/${id}`, { params: view });
   return response?.data;
 };
 

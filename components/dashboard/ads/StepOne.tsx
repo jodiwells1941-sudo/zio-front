@@ -146,6 +146,7 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
                 onClick={() => handleTypeChange(t)}
                 type="button"
               >
+                {compact && <i className={`fa-solid ${t === 'buy' ? 'fa-cart-shopping' : 'fa-arrow-up-from-bracket'}`} aria-hidden="true" />}
                 {t.charAt(0).toUpperCase() + t.slice(1)}
               </button>
             ))}

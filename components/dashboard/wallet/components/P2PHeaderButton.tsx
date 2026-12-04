@@ -21,7 +21,7 @@ const HeaderButton: React.FC<P2PHeaderButtonProps> = ({
   const pathname = usePathname();
 
   return (
-    <Link href={href}>
+    <Link href={href} aria-current={pathname.replace(/\/$/, "") === href.split("?")[0].replace(/\/$/, "") ? "page" : undefined}>
       <div
         className={`${
           href == pathname ? "bg-warning text-dark" : ''
@@ -42,7 +42,7 @@ const HeaderButton: React.FC<P2PHeaderButtonProps> = ({
   );
 };
 
-const P2PHeaderButton = () => {
+const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
   return (
     <div className="wallet-order-wrap">
       <HeaderButton
@@ -82,6 +82,7 @@ const P2PHeaderButton = () => {
         }
       />
 
+      {!hideChat && (
       <HeaderButton
         href="/dashboard/chat/"
         title="Chat"
@@ -98,6 +99,7 @@ const P2PHeaderButton = () => {
         </svg>
         }
       />
+      )}
 
       <HeaderButton
         href="/dashboard/p2p-profile/"

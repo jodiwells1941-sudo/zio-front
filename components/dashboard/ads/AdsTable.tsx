@@ -13,6 +13,7 @@ interface Trade {
   id: number;
   type: string;
   /** `p2p_orders.side` — which flow this order is (distinct from list `type`). */
+  details_url?: string;
   order_side?: 'buy' | 'sell';
   /** Allowed actions for the current user (e.g. `[2, 3]` when ad owner may approve/reject). */
   status_list?: number[];
@@ -246,6 +247,7 @@ export default function AdsTable() {
    * Crypto seller / fiat receiver for release step uses BuyerPaymentCard (`/wallet/sell`).
    */
   const getTradeDetailsPath = (trade: Trade) => {
+    if (trade.details_url) return trade.details_url;
     const side = trade.order_side;
     if (side === 'buy' || side === 'sell') {
       const useP2p =

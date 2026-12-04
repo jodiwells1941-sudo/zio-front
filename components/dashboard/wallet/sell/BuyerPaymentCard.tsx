@@ -367,7 +367,7 @@ export default function BuyerPaymentCard() {
           </div>
         )}
         {trade.status === 2 && (
-          <div className="toast-body p-2 rounded-2 text-white toast-bg-success d-flex align-items-center">
+          <div className="toast-body p-2 rounded-2 text-white toast-bg-success p2pOrderAccepted d-flex align-items-center">
             <i className="fas fa-check me-2" />
             Your Sell Request Is Accepted
           </div>
@@ -517,7 +517,7 @@ export default function BuyerPaymentCard() {
 
               <div className="p2pCard p-0">
                 {/* You Receive */}
-                <div className="p2pCardRow px-3 bg-dark rounded-top-3">
+                <div className="p2pCardRow px-3 bg-dark p2pRoleAmount rounded-top-3">
                   <div className="p2pCardLabel">You Receive</div>
                   <div className="p2pCardValue text-danger">
                     {withFiat} {fiatAmountStr}
@@ -578,7 +578,7 @@ export default function BuyerPaymentCard() {
                   fromName={fromName}
                   toName={toName}
                   payWith={methodName}
-                  orderType={trade.type === "buy" ? "Buy" : "Sell"}
+                  orderType="Sell"
                   type={trade.type}
                   asset={getTradeAssetLabel(trade.p2p_ad)}
                   fiatCurrency={withFiat}

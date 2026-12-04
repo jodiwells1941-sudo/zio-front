@@ -15,7 +15,7 @@ import { useEffect, useState, useCallback, useMemo } from "react";
 
 const quickActions = [
   { title: "Create New Ad", text: "Start new advertisement", icon: "fa-solid fa-rectangle-ad", href: "/dashboard/merchant/ads/" },
-  { title: "My Advertisements", text: "Manage all your ads", icon: "fa-solid fa-gift", href: "/dashboard/merchant/ads/p2p/" },
+  { title: "My Advertisements", text: "Manage all your ads", icon: "fa-solid fa-gift", href: "/dashboard/merchant/ads/" },
   { title: "Security Deposit", text: "View deposit status", icon: "fa-solid fa-shield-halved", href: "/dashboard/merchant/profile/" },
   { title: "Earnings & Commission", text: "View earnings", icon: "fa-solid fa-chart-line", href: "/dashboard/merchant/commission-earnings/" },
   { title: "Payout", text: "Open your wallet", icon: "fa-solid fa-wallet", href: "/dashboard/wallet/" },
@@ -379,7 +379,7 @@ export default function MerchantDashboard() {
               </span>
             </div>
 
-            <button className="manage-ads" type="button" onClick={() => router.push("/dashboard/merchant/ads/p2p/")}>Manage Ads</button>
+            <button className="manage-ads" type="button" onClick={() => router.push("/dashboard/merchant/ads/")}>Manage Ads</button>
           </div>
         </div>
       </div>

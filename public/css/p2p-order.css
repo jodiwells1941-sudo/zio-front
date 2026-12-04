@@ -2111,3 +2111,40 @@
   .completionCelebration,.completionCard{ animation:none; }
   .completionButton,.completionSummaryChevron{ transition:none; }
 }
+
+/* Merchant and wallet order pages use the viewer's trade role for accents. */
+.p2pRoleOrder {
+  --role-accent: #9cecfe;
+  --role-ink: #10232b;
+  --yellow: var(--role-accent);
+  --btn: var(--role-accent);
+}
+.p2pRoleOrder--sell {
+  --role-accent: #fb7185;
+  --role-ink: #2c0c17;
+}
+.p2pRoleOrder .p2pStepNo.bg-warning {
+  background-color: var(--role-accent) !important;
+  border-color: var(--role-accent);
+  color: var(--role-ink);
+}
+.p2pRoleOrder .p2pPrimaryBtn:not(.bg-danger) {
+  border-color: var(--role-accent);
+  color: var(--role-ink);
+}
+.p2pRoleOrder .p2pPrimaryBtn:not(.bg-danger):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--role-accent) 85%, white);
+}
+.p2pRoleOrder .p2pOrderAccepted,
+.p2pRoleOrder .p2pRoleAmount.bg-dark {
+  background: linear-gradient(110deg, color-mix(in srgb, var(--role-accent) 16%, #22262e), #22262e) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--role-accent) 35%, transparent);
+}
+.p2pRoleOrder .p2pOrderAccepted,
+.p2pRoleOrder .p2pRoleAmount :is(.p2pCardLabel, .p2pCardValue) {
+  color: var(--role-accent) !important;
+}
+
+.p2pRoleOrder :is(.p2pNoticeIcon, .p2pNoticeMore, .order-chat-closed i) {
+  color: var(--role-accent);
+}

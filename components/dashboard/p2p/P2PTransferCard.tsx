@@ -130,7 +130,7 @@ function StatusBanner({ status, canApprove = false }: { status: number; canAppro
       </div>
     ),
     2: (
-      <div className="toast-body p-2 rounded-2 text-white toast-bg-success d-flex align-items-center">
+      <div className="toast-body p-2 rounded-2 text-white toast-bg-success p2pOrderAccepted d-flex align-items-center">
         <i className="fas fa-check me-2" />
         Buy Request Accepted — please transfer payment now
       </div>
@@ -537,7 +537,7 @@ export function PaymentInfoCard({
 
   return (
     <div className="p2pCard p-0">
-      <div className="p2pCardRow px-3 bg-dark rounded-top-3">
+      <div className="p2pCardRow px-3 bg-dark p2pRoleAmount rounded-top-3">
         <div className="p2pCardLabel">{view.youPayLabel}</div>
         <div className="p2pCardValue green">
           {view.youPayLine}
@@ -1105,7 +1105,7 @@ export default function P2PTransferCard({
                   fromName={fromName}
                   toName={toName}
                   payWith={methodName}
-                  orderType={trade.type === "buy" ? "Buy" : "Sell"}
+                  orderType="Buy"
                   type={trade.type}
                   asset={asset}
                   fiatCurrency={fiat}

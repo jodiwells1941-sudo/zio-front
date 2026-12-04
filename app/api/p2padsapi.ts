@@ -18,6 +18,10 @@ export type P2pAdsData = {
   advertised_fiat_amount?: number;
   market_buy_rate?: number;
   market_sell_rate?: number;
+  completed_orders?: number;
+  completion_rate?: number | null;
+  review_count?: number;
+  positive_review_rate?: number | null;
   ad_create_type: "local" | "merchant";
 
   total_amount: number;
@@ -48,6 +52,9 @@ export type P2pAdsData = {
     name: string;
     avatar: string;
   };
+  merchant_verified?: boolean;
+  merchant_avatar_url?: string;
+  merchant_tier?: { name: string; level_label?: string | null; color: string; icon: string } | null;
   merchant: {
     id: number;
     full_name: string;
@@ -84,9 +91,9 @@ export function getEffectiveOrderMaximum(ad: P2pAdsData): number {
   return Math.min(Number(ad.effective_order_limit_max ?? ad.order_limit_max), Number(ad.total_amount));
 }
 
-export function formatMerchantAdLimits(ad: P2pAdsData): string {
+export function formatMerchantAdLimits(ad: P2pAdsData, minimumFractionDigits = 2): string {
   const format = (amount: number) => (amount * ad.fixed_price).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
+    minimumFractionDigits,
     maximumFractionDigits: 2,
   });
 
@@ -126,6 +133,8 @@ export interface LocalAdsParams {
   rate_max?: number | string;
 }
 
+export type MerchantAdSort = 'latest' | 'price_asc' | 'price_desc' | 'available' | 'fastest';
+
 export type LocalTradeLimits = {
   buy: { min: number; max: number };
   sell: { min: number; max: number };
@@ -145,6 +154,9 @@ export const getAllAds = async (params?: {
   page?: number;
   payment_method?: string;
   amount_range?: string;
+  amount?: number;
+  region?: string;
+  sort?: MerchantAdSort;
 }) => {
   const response = await apiClient.get('/user/p2p/all-ads', { params });
   return response?.data;

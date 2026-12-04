@@ -414,7 +414,7 @@ export default function CreateAppealPage() {
 
                     <button
                       type="button"
-                      onClick={() => router.push(`/dashboard/merchant/ads/p2p/?trade_id=${order.id}`)}
+                      onClick={() => router.push(order.details_url ?? `/dashboard/merchant/ads/${order.viewer_side === "seller" ? "sell" : "p2p"}/?trade_id=${order.id}`)}
                       style={{ background: "transparent", border: "none", color: "#a855f7", fontSize: 12.5, marginTop: 12, padding: 0 }}
                     >
                       View Order Details <i className="fa-solid fa-arrow-right ms-1" />

@@ -1,34 +1,42 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import P2PTopNav from "@/components/dashboard/p2p/P2PTopNav";
 import P2PChatPanel from "@/components/dashboard/p2p/P2PChatPanel";
 import BuyerPaymentCard from "@/components/dashboard/wallet/sell/BuyerPaymentCard";
 import { useSearchParams } from "next/navigation";
 import { getTrade, type TradeData } from "@/app/api/trade";
-import { toast } from "react-toastify";
+import OrderPanelNotice from "@/components/dashboard/p2p/OrderPanelNotice";
 
 export default function SellPage() {
   const searchParams = useSearchParams();
   const tradeId = searchParams.get("trade_id");
+  const panelRequest = useRef(0);
+  const [access, setAccess] = useState<{ id: string; allowed: boolean } | null>(null);
   const [tradeStatus, setTradeStatus] = useState<number>(0);
   const [loading, setLoading] = useState(false);
 
-  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
+  const [pendingMessageTradeId, setPendingMessageTradeId] = useState<string | null>(null);
+  const showChatPanel = tradeStatus !== 8 && tradeStatus !== 3
+    && (tradeStatus !== 1 || (tradeId !== null && pendingMessageTradeId === tradeId));
 
   const fetchTrade = useCallback(async () => {
-    if (!tradeId) return;
+    const request = ++panelRequest.current;
+    if (!tradeId || !Number.isSafeInteger(Number(tradeId)) || Number(tradeId) <= 0) return;
 
     try {
       setLoading(true);
-      const res = await getTrade(Number(tradeId));
+      const res = await getTrade(Number(tradeId), { panel: "merchant", viewer: "seller" });
+      if (request !== panelRequest.current) return;
+      setAccess({ id: tradeId, allowed: true });
       const t: TradeData = res?.data;
       const nextStatus = t?.status ?? 0;
       setTradeStatus(nextStatus);
-    } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? "Failed to load trade.");
+      setPendingMessageTradeId(t?.p2p_ad?.ad_create_type === "merchant" && t.messages?.length ? tradeId : null);
+    } catch {
+      if (request === panelRequest.current) setAccess({ id: tradeId, allowed: false });
     } finally {
-      setLoading(false);
+      if (request === panelRequest.current) setLoading(false);
     }
   }, [tradeId]);
 
@@ -36,8 +44,13 @@ export default function SellPage() {
     void fetchTrade();
   }, [fetchTrade]);
 
+  if (!tradeId || access?.id !== tradeId || !access.allowed) {
+    const validId = Boolean(tradeId && Number.isSafeInteger(Number(tradeId)) && Number(tradeId) > 0);
+    return <OrderPanelNotice backHref="/dashboard/merchant/orders/" blocked={Boolean(validId && access?.id === tradeId && !access?.allowed)} hasOrder={validId} />;
+  }
+
   return (
-    <div className="p2pPage mt-5">
+    <div className="p2pPage p2pRoleOrder p2pRoleOrder--sell mt-5">
       {/* <P2PTopNav /> */}
 
       <div className="container p2pContainer">
@@ -48,7 +61,7 @@ export default function SellPage() {
 
           {showChatPanel && (
             <div className="col-lg-5 col-12">
-              <P2PChatPanel />
+              <P2PChatPanel readOnlyWhilePending />
             </div>
           )}
         </div>

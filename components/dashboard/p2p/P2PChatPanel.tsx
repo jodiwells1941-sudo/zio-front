@@ -7,9 +7,10 @@ import RiskNoticeDialog, { RISK_WARNING } from "./RiskNoticeDialog";
 
 type P2PChatPanelProps = {
   isLocalTrade?: boolean;
+  readOnlyWhilePending?: boolean;
 };
 
-export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps) {
+export default function P2PChatPanel({ isLocalTrade = false, readOnlyWhilePending = false }: P2PChatPanelProps) {
   const searchParams = useSearchParams();
   const tradeIdParam = searchParams.get("trade_id");
 
@@ -169,10 +170,10 @@ export default function P2PChatPanel({ isLocalTrade = false }: P2PChatPanelProps
           </div>
         )}
 
-        {chatClosed ? (
+        {chatClosed || (readOnlyWhilePending && (!trade || trade.status === 1)) ? (
           <div className="order-chat-closed" role="status">
             <i className="fa-solid fa-lock" aria-hidden="true" />
-            Chat is closed for this order.
+            {chatClosed ? "Chat is closed for this order." : "You can reply after the order is accepted."}
           </div>
         ) : (
           <>

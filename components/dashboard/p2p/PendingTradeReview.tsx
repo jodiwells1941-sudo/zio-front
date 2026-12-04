@@ -61,7 +61,7 @@ export default function PendingTradeReview({
   }
 
   return (
-    <section className={styles.review} aria-label="Pending trade request">
+    <section className={isSeller ? `${styles.review} ${styles.sell}` : styles.review} aria-label="Pending trade request">
       <div className={styles.hero}>
         <span className={styles.heroIcon}><i className={`fa-solid ${actions ? "fa-clipboard-check" : "fa-hourglass-half"}`} aria-hidden="true" /></span>
         <div className={styles.heroText}>

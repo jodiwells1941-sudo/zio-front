@@ -148,7 +148,7 @@ function statusBadgeClass(status: MerchantApplicationStatus): string {
 
 const quickActions = [
   { icon: 'fa-solid fa-paper-plane', title: 'Create Advertisement', href: '/dashboard/merchant/ads/' },
-  { icon: 'fa-solid fa-rectangle-ad', title: 'My Advertisements', href: '/dashboard/merchant/ads/p2p/' },
+  { icon: 'fa-solid fa-rectangle-ad', title: 'My Advertisements', href: '/dashboard/merchant/ads/' },
   { icon: 'fa-solid fa-bag-shopping', title: 'My Orders', href: '/dashboard/merchant/orders/' },
   { icon: 'fa-solid fa-sliders', title: 'Earnings & Commission', href: '/dashboard/merchant/commission-earnings/' },
   { icon: 'fa-solid fa-shield-halved', title: 'Security Deposit', href: '/dashboard/merchant/settings/' },
