@@ -152,6 +152,7 @@ export const getAllAds = async (params?: {
   asset?: string;
   with_fiat?: string;
   page?: number;
+  per_page?: 10 | 20 | 50;
   payment_method?: string;
   amount_range?: string;
   amount?: number;

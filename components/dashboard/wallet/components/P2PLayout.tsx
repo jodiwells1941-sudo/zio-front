@@ -5,7 +5,7 @@ import apiClient from "@/utils/apiClient";
 import { formatMerchantAdLimits, getAllAds, type P2pAdsData } from '@/app/api/p2padsapi';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { P2PTabKey } from '../types';
-import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import PaymentMethodLabel, { getAdPaymentMethods, paymentMethodMatches } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PBuyModal from './P2PBuyModal';
 import P2PHeaderButton from './P2PHeaderButton';
 import RiskNoticeDialog from '../../p2p/RiskNoticeDialog';
@@ -146,6 +146,7 @@ export default function P2PLayout({
   const [loading, setLoading] = useState(false);
   const [meta,    setMeta]    = useState<PaginationMeta | null>(null);
   const [page,    setPage]    = useState(1);
+  const [perPage, setPerPage] = useState<10 | 20 | 50>(10);
   const [debouncedAmount, setDebouncedAmount] = useState('');
   const [loadError, setLoadError] = useState(false);
   const latestAdsRequest = useRef(0);
@@ -187,6 +188,7 @@ export default function P2PLayout({
       const res = await getAllAds({
         type,
         page: targetPage,
+        per_page: perPage,
         with_fiat: filterFiat,
         payment_method: filterMethod || undefined,
         amount: Number(debouncedAmount) > 0 ? Number(debouncedAmount) : undefined,
@@ -225,7 +227,7 @@ export default function P2PLayout({
     } finally {
       if (requestId === latestAdsRequest.current) setLoading(false);
     }
-  }, [activeP2PTab, allFiltersSet, debouncedAmount, filterFiat, filterMethod]);
+  }, [activeP2PTab, allFiltersSet, debouncedAmount, filterFiat, filterMethod, perPage]);
 
   // Reset to page 1 when any filter or tab changes
   useEffect(() => {
@@ -326,8 +328,13 @@ export default function P2PLayout({
       }
     };
     void refresh();
-    const timer = window.setInterval(refresh, 30000);
-    return () => { cancelled = true; window.clearInterval(timer); };
+    const timer = window.setInterval(refresh, 20000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
   }, [isActive]);
 
   const isSellTab = activeP2PTab === 'wallet-balance';
@@ -359,7 +366,7 @@ export default function P2PLayout({
         </form>
       </dialog>
       <RiskNoticeDialog noticeDialog={riskDialog} />
-      <section className={styles.marketplace} aria-label="P2P marketplace">
+      <section className={styles.marketplace} data-side={isSellTab ? "sell" : "buy"} aria-label="P2P marketplace">
         <header className={styles.marketHeader}>
           <div className={styles.marketBrand}>
             <span className={styles.brandIcon}><i className="fa-solid fa-right-left" aria-hidden="true" /></span>
@@ -377,7 +384,7 @@ export default function P2PLayout({
             </div>
           </div>
           <div className={styles.bannerArtwork} aria-hidden="true">
-            <img src="/images/p2p/marketplace-shield-cyan.png" alt="" width={1536} height={1024} />
+            <img src="/images/p2p/marketplace-shield-transparent.png" alt="" width={1536} height={1024} />
           </div>
         </div>
         <div className={styles.marketStats}>
@@ -444,11 +451,11 @@ export default function P2PLayout({
             <thead>
               <tr><th scope="col">Merchant</th><th scope="col">Price{filterFiat ? ` (${filterFiat})` : ''}</th>
                 <th scope="col">Available / Limits</th><th scope="col">Payment Methods</th>
-                <th scope="col">Completion</th><th scope="col">Payment Time</th><th scope="col">Action</th></tr>
+                <th scope="col">Completion</th><th scope="col">Payment Time</th><th scope="col">Status</th><th scope="col">Action</th></tr>
             </thead>
             <tbody>
               {!filterFiat || loading || loadError || !ads.length ? (
-                <tr><td className={styles.empty} colSpan={7} role="status">
+                <tr><td className={styles.empty} colSpan={8} role="status">
                   {!filterFiat ? 'Select a currency to browse ads.' : loading ? 'Loading ads…'
                     : loadError ? 'Could not load ads. Try refreshing.' : 'No ads match these filters.'}
                 </td></tr>
@@ -477,7 +484,7 @@ export default function P2PLayout({
                               }
                             }} />
                           )}
-                          {ad.is_online && <span className={styles.onlineDot} role="img" aria-label="Online" title="Online" />}
+                          <span className={`${styles.onlineDot} ${!ad.is_online ? styles.offlineDot : ""}`} role="img" aria-label={ad.is_online ? "Online" : "Offline"} title={ad.is_online ? "Online" : "Offline"} />
                         </span>
                         <div>
                           <div className={styles.merchantName}>
@@ -508,7 +515,7 @@ export default function P2PLayout({
                     </td>
                     <td data-label="Payment Methods">
                       <div className={styles.methods}>
-                        {getAdPaymentMethods(ad).map(method => <PaymentMethodLabel key={method.id} method={method} />)}
+                        {getAdPaymentMethods(ad).filter(method => paymentMethodMatches(method, filterMethod)).map(method => <PaymentMethodLabel key={method.id} method={method} />)}
                       </div>
                     </td>
                     <td data-label="Completion">
@@ -525,6 +532,7 @@ export default function P2PLayout({
                       <strong className={styles.marketStat}>{paymentMinutes > 0 ? `${paymentMinutes} Min` : '—'}</strong>
                       {paymentSpeed && <small className={styles.marketStatDetail}><i className="fa-solid fa-bolt" aria-hidden="true" /> {paymentSpeed}</small>}
                     </td>
+                    <td data-label="Status"><span className={`${styles.statusBadge} ${ad.is_online ? styles.statusOnline : styles.statusOffline}`}>{ad.is_online ? "Online" : "Offline"}</span></td>
                     <td data-label="Action">
                       <button className={styles.tradeAction} type="button" onClick={() => openAd(ad)}>{side} {asset}</button>
                     </td>
@@ -534,14 +542,19 @@ export default function P2PLayout({
             </tbody>
           </table>
         </div>
-        {!loading && meta && <Pagination meta={meta} onPageChange={handlePageChange} />}
+        {meta && <div className={styles.paginationBar}>
+          {!loading && <Pagination meta={meta} onPageChange={handlePageChange} />}
+          <label>Show <select aria-label="Ads per page" value={perPage} onChange={event => setPerPage(Number(event.target.value) as 10 | 20 | 50)}>
+            <option value={10}>10</option><option value={20}>20</option><option value={50}>50</option>
+          </select> ads per page</label>
+        </div>}
       </section>
 
       {isModalOpen && selectedAd && (
-        <AddSellModel onClose={() => setIsModalOpen(false)} ad={selectedAd} />
+        <AddSellModel onClose={() => setIsModalOpen(false)} ad={selectedAd} selectedPaymentMethod={filterMethod} />
       )}
       {buyModalOpen && selectedAd && (
-        <P2PBuyModal onClose={() => setBuyModalOpen(false)} ad={selectedAd} />
+        <P2PBuyModal onClose={() => setBuyModalOpen(false)} ad={selectedAd} selectedPaymentMethod={filterMethod} />
       )}
     </div>
   );

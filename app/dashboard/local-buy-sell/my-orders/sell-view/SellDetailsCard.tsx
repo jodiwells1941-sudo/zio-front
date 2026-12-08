@@ -40,6 +40,7 @@ interface TradeData {
   is_client_seller: boolean;
   pending_time_limit?: string | null;
   payment_expires_at: string | null; // ← new field
+  release_expires_at?: string | null;
   charge_amount?: number; // Fee for a seller joining a buy ad.
   charge_percent?: number;
   ad_fee_amount?: number | string | null; // Sell ad owner's fee, paid when the ad was created.
@@ -258,7 +259,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
     setShowTimeExtension(true);
   }, [trade?.status, trade?.payment_expires_at, paymentTimer.secondsLeft]);
   const releaseAppealTimer = useExpiryTimer(
-    trade?.payment_expires_at ?? null,
+    trade?.release_expires_at ?? trade?.payment_expires_at ?? null,
     releasePhaseActive
   );
   const pendingApprovalTimer = useExpiryTimer(
@@ -269,7 +270,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
   const mm = trade?.status === 5 ? releaseAppealTimer.mm : paymentTimer.mm;
   const ss = trade?.status === 5 ? releaseAppealTimer.ss : paymentTimer.ss;
   const appealCountdownBlocking =
-    !!trade?.payment_expires_at && releasePhaseActive && !releaseAppealTimer.expired;
+    !!(trade?.release_expires_at ?? trade?.payment_expires_at) && releasePhaseActive && !releaseAppealTimer.expired;
   const pendingApprovalMm = pendingApprovalTimer.mm;
   const pendingApprovalSs = pendingApprovalTimer.ss;
 

@@ -6,13 +6,15 @@ import { getTrade } from "@/app/api/trade";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "./AcceptedLocalOrderPrompt.module.css";
 
 type AcceptedOrder = {
   id: number;
   order_id?: string;
+  ad_create_type?: "local" | "merchant" | null;
   type: "buy" | "sell";
   status: number;
   created_by: number;
@@ -25,6 +27,7 @@ type AcceptedOrder = {
   ad_fee_amount?: number | string | null;
   charge_percent?: number | string | null;
   p2p_ad?: {
+    ad_create_type?: "local" | "merchant" | null;
     asset?: string;
     with_fiat?: string;
     payment_method?: { method_name?: string; sell_method?: { name?: string } } | null;
@@ -36,12 +39,19 @@ const formatAmount = (value: number | undefined, currency: string) =>
 
 export default function AcceptedLocalOrderPrompt() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isMerchantPanel = pathname === "/dashboard/merchant" || pathname?.startsWith("/dashboard/merchant/");
   const [userId, setUserId] = useState<number | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
   const [orders, setOrders] = useState<AcceptedOrder[]>([]);
   const activeUserId = useRef<number | null>(null);
   const seenIds = useRef<Set<number>>(new Set());
   const viewedIds = useRef<Set<number>>(new Set());
   const loadingIds = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   useEffect(() => {
     const syncUser = () => {
@@ -75,6 +85,10 @@ export default function AcceptedLocalOrderPrompt() {
   }, []);
 
   useEffect(() => {
+    if (isMerchantPanel) {
+      setOrders([]);
+      return;
+    }
     if (userId === null) return;
     let active = true;
 
@@ -85,8 +99,16 @@ export default function AcceptedLocalOrderPrompt() {
       try {
         const response = await getTrade(id);
         const order = response?.data as AcceptedOrder | undefined;
+        const adType = order?.ad_create_type ?? order?.p2p_ad?.ad_create_type;
         if (!active || !order || Number(order.id) !== id || Number(order.created_by) !== userId ||
-            order.status !== 2 || !["buy", "sell"].includes(order.type)) return;
+            order.status !== 2 || !["buy", "sell"].includes(order.type) || !["local", "merchant"].includes(String(adType))) return;
+        if (adType === "merchant") {
+          // Take the buyer directly to the approved order. Its live status
+          // update opens the chat alongside the order details.
+          seenIds.current.add(id);
+          router.push(`/dashboard/wallet/${order.type === "buy" ? "p2p" : "sell"}/?trade_id=${id}`);
+          return;
+        }
         seenIds.current.add(id);
         setOrders(current => current.some(item => item.id === id) ? current : [...current, order]);
       } catch {
@@ -101,9 +123,10 @@ export default function AcceptedLocalOrderPrompt() {
         const response = await getNotifications(100);
         for (const item of response.items) {
           if (!active) break;
-          if (item.type === "p2p.approved" && item.data?.scope === "Local Buy & Sell" &&
-              !item.read_at && item.data.trade_id) {
-            await loadAcceptedOrder(item.data.trade_id);
+          const tradeId = item.data?.trade_id;
+          if (item.type === "p2p.approved" && ["Local Buy & Sell", "P2P Trade"].includes(String(item.data?.scope)) &&
+              !item.read_at && tradeId) {
+            await loadAcceptedOrder(tradeId);
           }
         }
       } catch {
@@ -120,18 +143,28 @@ export default function AcceptedLocalOrderPrompt() {
       if (event?.order_id) void loadAcceptedOrder(event.order_id);
     };
     channel?.listen(".p2p-local-order.approved", onApproved);
+    const userChannelName = `user.${userId}`;
+    const userChannel = getTradeEcho()?.private(userChannelName);
+    const onNotification = (payload: { notification?: { type?: string; data?: { scope?: string; trade_id?: number | string } } }) => {
+      const notification = payload?.notification;
+      if (notification?.type !== "p2p.approved" || !["Local Buy & Sell", "P2P Trade"].includes(String(notification.data?.scope))) return;
+      if (notification.data?.trade_id) void loadAcceptedOrder(notification.data.trade_id);
+    };
+    userChannel?.listen(".notification.created", onNotification);
 
     return () => {
       active = false;
       window.clearInterval(poll);
       channel?.stopListening(".p2p-local-order.approved", onApproved);
+      userChannel?.stopListening(".notification.created", onNotification);
     };
-  }, [userId]);
+  }, [userId, isMerchantPanel, pathname, router]);
 
   const order = orders[0];
-  if (!order) return null;
+  if (!order || !portalReady || isMerchantPanel) return null;
 
   const isBuy = order.type === "buy";
+  const isMerchantOrder = (order.ad_create_type ?? order.p2p_ad?.ad_create_type) === "merchant";
   const fiat = order.p2p_ad?.with_fiat || "BDT";
   const paymentMethod = order.p2p_ad?.payment_method?.method_name || order.p2p_ad?.payment_method?.sell_method?.name;
   const asset = (order.p2p_ad?.asset || "USD").toUpperCase().replace("USDT", "USD");
@@ -166,12 +199,16 @@ export default function AcceptedLocalOrderPrompt() {
 
   const viewOrder = () => {
     dismissOrder();
+    if (isMerchantOrder) {
+      router.push(`/dashboard/wallet/${isBuy ? "p2p" : "sell"}/?trade_id=${order.id}`);
+      return;
+    }
     router.push(`/dashboard/local-buy-sell/my-orders/${isBuy ? "buy-view" : "sell-view"}/?trade_id=${order.id}`);
   };
 
-  return (
+  return createPortal((
     <div className={styles.overlay}>
-      <section className={`${styles.modal} ${isBuy ? styles.buy : styles.sell}`}
+      <section className={`${styles.modal} ${isMerchantOrder ? (isBuy ? styles.merchantBuy : styles.merchantSell) : isBuy ? styles.buy : styles.sell}`}
         role="dialog" aria-modal="true" aria-labelledby="accepted-local-order-title">
         <button type="button" className={closeStyles.button} aria-label="Close accepted order notification" onClick={dismissOrder}>
           <i className="fa-solid fa-xmark" aria-hidden="true" />
@@ -213,5 +250,5 @@ export default function AcceptedLocalOrderPrompt() {
         </footer>
       </section>
     </div>
-  );
+  ), document.body);
 }

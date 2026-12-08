@@ -493,6 +493,118 @@
 .sellOrder .summaryTotal > strong { color: #211806; }
 .buyOrder .summaryTotal > strong { color: #2b0710; }
 
+/* Merchant incoming-order prompts use the marketplace Buy/Sell colors. */
+.merchantBuyOrder {
+  --order-accent: #9cecfe;
+  --order-accent-rgb: 156, 236, 254;
+  --order-accent-bright: #cff7ff;
+  --order-accent-dark: #55bfd8;
+  border-color: rgb(156 236 254 / .52);
+  background: radial-gradient(120% 60% at 50% 0, rgb(156 236 254 / .11), transparent 60%), linear-gradient(#11242b, #111820);
+  box-shadow: 0 30px 80px #000000bf, inset 0 0 0 1px rgb(156 236 254 / .08), 0 0 28px rgb(156 236 254 / .08);
+}
+.merchantSellOrder {
+  --order-accent: #fb7185;
+  --order-accent-rgb: 251, 113, 133;
+  --order-accent-bright: #fda4af;
+  --order-accent-dark: #e11d48;
+  border-color: rgb(251 113 133 / .5);
+  background: radial-gradient(120% 60% at 50% 0, rgb(251 113 133 / .11), transparent 60%), linear-gradient(#25151b, #151218);
+  box-shadow: 0 30px 80px #000000bf, inset 0 0 0 1px rgb(251 113 133 / .08), 0 0 28px rgb(251 113 133 / .08);
+}
+.merchantOrder .totalBanner { --order-accent: var(--merchant-order-accent, #9cecfe); --order-accent-rgb: var(--merchant-order-rgb, 156, 236, 254); }
+.merchantBuyOrder .totalBanner { --merchant-order-accent: #9cecfe; --merchant-order-rgb: 156, 236, 254; }
+.merchantSellOrder .totalBanner { --merchant-order-accent: #fb7185; --merchant-order-rgb: 251, 113, 133; }
+.merchantBuyOrder .orderSummary,
+.merchantSellOrder .orderSummary { border-color: rgb(var(--order-accent-rgb) / .48); background: linear-gradient(110deg, rgb(var(--order-accent-rgb) / .11), #141a21 70%); }
+.merchantBuyOrder .summaryHeading strong i,
+.merchantBuyOrder .summaryRow > span > i,
+.merchantBuyOrder .summaryHeading > i,
+.merchantSellOrder .summaryHeading strong i,
+.merchantSellOrder .summaryRow > span > i,
+.merchantSellOrder .summaryHeading > i { color: var(--order-accent-bright); }
+.merchantBuyOrder .paymentSection,
+.merchantSellOrder .paymentSection { border-color: rgb(var(--order-accent-rgb) / .4); background: linear-gradient(110deg, rgb(var(--order-accent-rgb) / .1), #191c22 70%); }
+.merchantBuyOrder .paymentIcon,
+.merchantSellOrder .paymentIcon { background: rgb(var(--order-accent-rgb) / .16); color: var(--order-accent-bright); }
+.merchantBuyOrder .timeLimit,
+.merchantSellOrder .timeLimit { border-inline-start-color: rgb(var(--order-accent-rgb) / .45); }
+.merchantBuyOrder .timeLimit i,
+.merchantBuyOrder .timeLimit strong,
+.merchantSellOrder .timeLimit i,
+.merchantSellOrder .timeLimit strong { color: var(--order-accent-bright); }
+.merchantBuyOrder .summaryTotal > strong,
+.merchantSellOrder .summaryTotal > strong { color: #142027; }
+.merchantBuyOrder .accept { color: #102026; }
+.merchantSellOrder .accept { color: #2b0710; }
+.merchantOrder .iconPulse { background: var(--order-accent); box-shadow: 0 0 0 4px rgba(var(--order-accent-rgb), .12), 0 0 12px rgba(var(--order-accent-rgb), .55); }
+.merchantOrder .orderRibbon i,
+.merchantOrder .summaryRow > .bonusValue,
+.merchantOrder .summaryRow > .receivedValue,
+.merchantOrder .payTotalBanner .amountValueGroup > small > b { color: var(--order-accent); }
+
+/* Match the compact merchant approval modal reference and keep every section
+   on the merchant ad's Buy cyan / Sell red color scheme. */
+.merchantOrder {
+  width: min(100%, 500px);
+  padding: 22px;
+  border-radius: 18px;
+}
+.merchantBuyOrder .payTotalBanner.amountBanner {
+  border-color: rgb(156 236 254 / .78);
+  background: radial-gradient(110% 170% at 0 50%, rgb(156 236 254 / .24), transparent 68%), linear-gradient(105deg, #183c46, #14252c);
+}
+.merchantBuyOrder .payTotalBanner .totalIcon {
+  border-color: rgb(156 236 254 / .55);
+  background: rgb(156 236 254 / .18);
+  color: #cff7ff;
+}
+.merchantBuyOrder .summaryPay,
+.merchantBuyOrder .summaryReceive {
+  --summary-row-rgb: 156 236 254;
+  --summary-row-text: #b9f3ff;
+}
+.merchantBuyOrder .paymentSection {
+  border-color: rgb(156 236 254 / .42);
+  background: linear-gradient(110deg, rgb(156 236 254 / .08), #111a20 70%);
+}
+.merchantBuyOrder .cancel {
+  --cancel-border: rgb(156 236 254 / .4);
+  background: rgb(156 236 254 / .1);
+  color: #b9f3ff;
+}
+.merchantBuyOrder .cancel:hover:not(:disabled) {
+  --cancel-border: rgb(156 236 254 / .65);
+  background: rgb(156 236 254 / .18);
+}
+.merchantSellOrder .receivedTotalBanner.amountBanner {
+  border-color: rgb(251 113 133 / .78);
+  background: radial-gradient(110% 170% at 0 50%, rgb(251 113 133 / .24), transparent 68%), linear-gradient(105deg, #54232e, #29171d);
+}
+.merchantSellOrder .receivedTotalBanner .totalIcon {
+  border-color: rgb(251 113 133 / .55);
+  background: rgb(251 113 133 / .18);
+  color: #ffd1d8;
+}
+.merchantSellOrder .summaryPay,
+.merchantSellOrder .summaryReceive {
+  --summary-row-rgb: 251 113 133;
+  --summary-row-text: #ffb3bf;
+}
+.merchantSellOrder .paymentSection {
+  border-color: rgb(251 113 133 / .42);
+  background: linear-gradient(110deg, rgb(251 113 133 / .09), #1a151a 70%);
+}
+.merchantSellOrder .cancel {
+  --cancel-border: rgb(251 113 133 / .45);
+  background: rgb(251 113 133 / .11);
+  color: #ffb3bf;
+}
+.merchantSellOrder .cancel:hover:not(:disabled) {
+  --cancel-border: rgb(251 113 133 / .7);
+  background: rgb(251 113 133 / .2);
+}
+
 .orderIdValue {
   display: inline-flex;
   align-items: center;
@@ -851,3 +963,24 @@
     font-size: 12px;
   }
 }
+
+/* Keep the top amount banner in the merchant ad's color; the inner summary
+   You Pay row retains the red sell-side treatment. */
+.merchantOrder .payTotalBanner.amountBanner {
+  border-color: rgb(156 236 254 / .78);
+  background: radial-gradient(110% 170% at 0 50%, rgb(156 236 254 / .24), transparent 68%), linear-gradient(105deg, #183c46, #14252c);
+}
+.merchantOrder .payTotalBanner .totalIcon {
+  border-color: rgb(156 236 254 / .55);
+  background: rgb(156 236 254 / .18);
+  color: #cff7ff;
+}
+.merchantOrder .summaryPay {
+  --summary-row-rgb: 251 113 133;
+  --summary-row-text: #ffb3bf;
+}
+.merchantOrder .summaryReceive {
+  --summary-row-rgb: 156 236 254;
+  --summary-row-text: #9cecfe;
+}
+.merchantOrder .summaryTotal > strong.summaryTotalValue { color: #111820; }

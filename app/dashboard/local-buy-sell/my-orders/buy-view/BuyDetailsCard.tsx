@@ -58,6 +58,7 @@ export interface TradeData {
   pending_time_limit: string;
   status_list: number[];
   payment_expires_at?: string | null;
+  release_expires_at?: string | null;
   charge_amount?: number;
   bonus_amount?: number;
   charge_percent?: number;
@@ -703,7 +704,7 @@ export default function BuyDetailsCard({
   const [extendingTime, setExtendingTime] = useState(false);
   const autoExtensionPromptedFor = useRef<string | null>(null);
   const fetchSequence = useRef(0);
-  const releaseDeadline = trade?.status === 5 ? trade.payment_expires_at ?? null : null;
+  const releaseDeadline = trade?.status === 5 ? trade.release_expires_at ?? trade.payment_expires_at ?? null : null;
   const releaseTimer = useExpiryTimer(releaseDeadline, releaseDeadline !== null);
 
   const applyTrade = useCallback((nextTrade: TradeData) => {

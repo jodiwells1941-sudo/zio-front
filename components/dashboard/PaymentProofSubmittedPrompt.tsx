@@ -5,8 +5,9 @@ import { getTrade } from "@/app/api/trade";
 import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import styles from "@/app/dashboard/local-buy-sell/my-orders/sell-view/PaymentReceivedModel.module.css";
 import promptStyles from "./PaymentProofSubmittedPrompt.module.css";
 
@@ -59,12 +60,19 @@ const isLocalProofNotice = (item: UserNotification) =>
 
 export default function PaymentProofSubmittedPrompt() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isMerchantPanel = pathname === "/dashboard/merchant" || pathname?.startsWith("/dashboard/merchant/");
   const [userId, setUserId] = useState<number | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
   const [orders, setOrders] = useState<ProofOrder[]>([]);
   const activeUserId = useRef<number | null>(null);
   const seenIds = useRef<Set<number>>(new Set());
   const dismissedIds = useRef<Set<number>>(new Set());
   const loadingIds = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   useEffect(() => {
     const syncUser = () => {
@@ -98,6 +106,10 @@ export default function PaymentProofSubmittedPrompt() {
   }, []);
 
   useEffect(() => {
+    if (isMerchantPanel) {
+      setOrders([]);
+      return;
+    }
     if (userId === null) return;
     let active = true;
 
@@ -175,10 +187,10 @@ export default function PaymentProofSubmittedPrompt() {
       window.clearInterval(poll);
       channel?.stopListening(".notification.created", onNotification);
     };
-  }, [userId]);
+  }, [userId, isMerchantPanel]);
 
   const order = orders[0];
-  if (!order) return null;
+  if (!order || !portalReady || isMerchantPanel) return null;
 
   const dismiss = () => {
     dismissedIds.current.add(order.notificationId);
@@ -213,7 +225,7 @@ export default function PaymentProofSubmittedPrompt() {
   ];
   const total = summaryRows.find(row => row.total);
 
-  return (
+  return createPortal((
     <div className={`${styles.overlay} ${promptStyles.overlay}`}>
       <section className={`${styles.dialog} ${promptStyles.dialog} ${styles[order.viewerSide]} ${order.viewerSide === "sell" ? promptStyles.deepRed : ""}`} role="dialog" aria-modal="true" aria-labelledby="local-proof-prompt-title">
         <div className={`${styles.scrollBody} ${promptStyles.body}`}>
@@ -271,5 +283,5 @@ export default function PaymentProofSubmittedPrompt() {
         </footer>
       </section>
     </div>
-  );
+  ), document.body);
 }

@@ -21,6 +21,18 @@
   --extension-glow: rgba(251, 191, 36, .1);
 }
 
+.p2pBuy {
+  --extension-accent: #9cecfe;
+  --extension-border: rgba(156, 236, 254, .38);
+  --extension-glow: rgba(156, 236, 254, .12);
+}
+
+.p2pSell {
+  --extension-accent: #fb7185;
+  --extension-border: rgba(251, 113, 133, .38);
+  --extension-glow: rgba(251, 113, 133, .12);
+}
+
 .trigger {
   display: flex;
   width: 100%;

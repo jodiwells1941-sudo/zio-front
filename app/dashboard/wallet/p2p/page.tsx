@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import OrderPanelNotice from "@/components/dashboard/p2p/OrderPanelNotice";
-import { getTrade, type TradeMessageRow } from "@/app/api/trade";
+import { getTrade } from "@/app/api/trade";
 import P2PTransferCard, {
   PaymentStatus,
   type TradeData,
@@ -63,9 +63,7 @@ export default function P2POrderPage() {
   const serverOffsetRef = useRef(0);
   const now = useCallback(() => Date.now() + serverOffsetRef.current, []);
 
-  const [pendingMessageTradeId, setPendingMessageTradeId] = useState<string | null>(null);
-  const showChatPanel = tradeStatus !== 8 && tradeStatus !== 3
-    && (tradeStatus !== 1 || (tradeId !== null && pendingMessageTradeId === tradeId));
+  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
 
   const handleAutoExpire = useCallback(() => {
     if (!tradeId || expireCalledRef.current) return;
@@ -94,11 +92,10 @@ export default function P2POrderPage() {
         }
       }
 
-      const t: TradeData & { messages?: TradeMessageRow[] } = res?.data;
+      const t: TradeData = res?.data;
       const nextStatus = t?.status ?? 0;
 
       setTradeStatus(nextStatus);
-      setPendingMessageTradeId(t?.p2p_ad?.ad_create_type === "merchant" && t.messages?.length ? tradeId : null);
       setUiStatus(resolveUIStatus(nextStatus));
       setPendingExpire({
         status: nextStatus,
@@ -195,13 +192,16 @@ export default function P2POrderPage() {
   }
 
   return (
-    <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy mt-5">
+    <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy p2pTradeDetailsPage mt-3">
       <P2PTopNav />
 
-      <div className="container p2pContainer">
+      <div className="container-fluid p2pContainer">
         <div className="row g-4">
           <div className={showChatPanel ? "col-lg-7" : "col-12 w-100"}>
             <P2PTransferCard
+              panel="user"
+              hideRejectAction
+              summaryDefaultOpen={false}
               pendingStatus={pendingExpire.status}
               pendingTimeLeft={pendingTimeLeft}
               pendingExpireTime={pendingExpire.expireTime}
@@ -211,7 +211,7 @@ export default function P2POrderPage() {
           </div>
 
           {showChatPanel && (
-            <div className="col-lg-5 d-none d-md-block">
+            <div className="col-lg-5 col-12">
               <P2PChatPanel readOnlyWhilePending />
             </div>
           )}

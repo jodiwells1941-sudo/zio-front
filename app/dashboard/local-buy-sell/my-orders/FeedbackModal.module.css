@@ -22,6 +22,42 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, .62);
 }
 
+.modalSell {
+  --feedback-accent: #fb7185;
+  border-color: rgba(251, 113, 133, .42);
+  background: radial-gradient(110% 55% at 0 0, rgba(251, 113, 133, .12), transparent 65%), #12151d;
+}
+
+.modalSell .header { border-bottom-color: rgba(251, 113, 133, .16); }
+.modalSell .headerIcon { border-color: #fb718566; background: linear-gradient(145deg, #fb718538, #fb718512); }
+.modalSell .closeButton:hover { border-color: rgba(251, 113, 133, .55); background: rgba(251, 113, 133, .1); color: #fb7185; }
+.modalSell .ratingButton:hover { border-color: rgba(251, 113, 133, .55); }
+.modalSell .ratingPositive,
+.modalSell .ratingPositive:hover { border-color: var(--feedback-accent); background: rgba(251, 113, 133, .12); color: #fecdd3; }
+.modalSell .tagButton { border-color: rgba(251, 113, 133, .32); background: rgba(251, 113, 133, .035); }
+.modalSell .tagButton:hover,
+.modalSell .tagSelected { border-color: #fb7185; background: rgba(251, 113, 133, .14); color: #fb7185; }
+.modalSell .commentField:focus { border-color: rgba(251, 113, 133, .65); box-shadow: 0 0 0 3px rgba(251, 113, 133, .08); }
+.modalSell .submitButton { border-color: #fb7185; background: linear-gradient(110deg, #fda4af, #e11d48); color: #22080e; }
+
+.modalP2PBuy {
+  --feedback-accent: #9cecfe;
+  border-color: rgba(156, 236, 254, .42);
+  background: radial-gradient(110% 55% at 0 0, rgba(156, 236, 254, .12), transparent 65%), #12151d;
+}
+
+.modalP2PBuy .header { border-bottom-color: rgba(156, 236, 254, .16); }
+.modalP2PBuy .headerIcon { border-color: #9cecfe66; background: linear-gradient(145deg, #9cecfe38, #9cecfe12); }
+.modalP2PBuy .closeButton:hover { border-color: rgba(156, 236, 254, .55); background: rgba(156, 236, 254, .1); color: #9cecfe; }
+.modalP2PBuy .ratingButton:hover { border-color: rgba(156, 236, 254, .55); }
+.modalP2PBuy .ratingPositive,
+.modalP2PBuy .ratingPositive:hover { border-color: var(--feedback-accent); background: rgba(156, 236, 254, .12); color: #cff7ff; }
+.modalP2PBuy .tagButton { border-color: rgba(156, 236, 254, .32); background: rgba(156, 236, 254, .035); }
+.modalP2PBuy .tagButton:hover,
+.modalP2PBuy .tagSelected { border-color: #9cecfe; background: rgba(156, 236, 254, .14); color: #9cecfe; }
+.modalP2PBuy .commentField:focus { border-color: rgba(156, 236, 254, .65); box-shadow: 0 0 0 3px rgba(156, 236, 254, .08); }
+.modalP2PBuy .submitButton { border-color: #9cecfe; background: linear-gradient(110deg, #cff7ff, #55bfd8); color: #092028; }
+
 .header {
   display: flex;
   align-items: center;
@@ -219,6 +255,11 @@
 .reopenButton:hover {
   background: rgba(251, 191, 36, .18);
 }
+
+.reopenButtonP2PBuy { border-color: rgba(156, 236, 254, .5); background: rgba(156, 236, 254, .1); color: #9cecfe; }
+.reopenButtonP2PBuy:hover { background: rgba(156, 236, 254, .18); }
+.reopenButtonSell { border-color: rgba(251, 113, 133, .5); background: rgba(251, 113, 133, .1); color: #fb7185; }
+.reopenButtonSell:hover { background: rgba(251, 113, 133, .18); }
 
 @media (max-width: 480px) {
   .overlay {

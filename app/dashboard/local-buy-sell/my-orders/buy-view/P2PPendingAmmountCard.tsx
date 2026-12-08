@@ -16,6 +16,7 @@ type Trade = {
   status: number;
   created_at: string;
   payment_expires_at?: string | null;
+  release_expires_at?: string | null;
   p2p_ad?: { asset?: string; with_fiat?: string; payment_method?: { sell_method?: { name?: string } } };
 };
 
@@ -62,10 +63,10 @@ export default function P2PPendingAmmountCard({
 }: Props) {
   const router = useRouter();
   const releaseTimer = useExpiryTimer(
-    trade.payment_expires_at ?? null,
+    trade.release_expires_at ?? trade.payment_expires_at ?? null,
     trade.status === 5 && (canDispute || canRelease || canClaim),
   );
-  const appealBlocked = canDispute && !!trade.payment_expires_at && !releaseTimer.expired;
+  const appealBlocked = canDispute && !!(trade.release_expires_at ?? trade.payment_expires_at) && !releaseTimer.expired;
   const view = getViewerOrderAmountDisplay(trade);
   const paymentMethod = trade.p2p_ad?.payment_method?.sell_method?.name ?? "N/A";
   const createdAt = trade.created_at ? new Date(trade.created_at).toLocaleString() : "—";

@@ -1120,6 +1120,24 @@
 }
 
 /* Payment proof modal */
+.p2pTradeProofModal--buy{
+  --proof-accent:#9cecfe;
+  --proof-accent-rgb:156 236 254;
+  border-color:#4a91a0!important;
+  background:radial-gradient(120% 58% at 50% 0,rgba(156,236,254,.07),transparent 65%),linear-gradient(#13232a,#0c171d 62%,#0a1115)!important;
+}
+.p2pTradeProofModal--sell{
+  --proof-accent:#fb7185;
+  --proof-accent-rgb:251 113 133;
+  border-color:#ad3d52!important;
+  background:radial-gradient(120% 58% at 50% 0,rgba(251,113,133,.09),transparent 65%),linear-gradient(#271218,#170d12 62%,#10090d)!important;
+}
+.p2pTradeProofModal--buy [class*="submitButton"]{background:linear-gradient(135deg,#ffffff22 0 14%,transparent 14% 85%,#00000013 85%),linear-gradient(135deg,#9cecfe,#55bfd8)!important;color:#092028!important}
+.p2pTradeProofModal--sell [class*="submitButton"]{background:linear-gradient(135deg,#ffffff22 0 14%,transparent 14% 85%,#00000013 85%),linear-gradient(135deg,#fb7185,#df415c)!important;color:#260b11!important}
+.p2pTradeProofModal--buy [class*="headerArt"]>i{ text-shadow:3px 5px 0 #296d7b,0 0 18px rgba(156,236,254,.32) }
+.p2pTradeProofModal--sell [class*="headerArt"]>i{ text-shadow:3px 5px 0 #7d283a,0 0 18px rgba(251,113,133,.32) }
+.p2pTradeProofModal--buy [class*="headerArt"]>span{ background:linear-gradient(135deg,#9cecfe,#55bfd8);color:#092028 }
+.p2pTradeProofModal--sell [class*="headerArt"]>span{ background:linear-gradient(135deg,#fb7185,#df415c);color:#260b11 }
 .p2pProofModalOverlay{
   background:rgba(3,7,14,.78);
   backdrop-filter:blur(8px);
@@ -2088,6 +2106,55 @@
   color:#fff5f7;
   box-shadow:0 7px 23px #b5224445;
 }
+.completionCelebration--p2p-buy{
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(156,236,254,.13),transparent 38%),
+    radial-gradient(ellipse at 82% 82%,rgba(56,189,214,.1),transparent 40%),
+    rgba(4,7,12,.86);
+}
+.completionCelebration--p2p-sell{
+  background:
+    radial-gradient(ellipse at 18% 18%,rgba(251,113,133,.14),transparent 38%),
+    radial-gradient(ellipse at 82% 82%,rgba(190,24,60,.12),transparent 40%),
+    rgba(4,7,12,.86);
+}
+.completionCard--p2p.completionCard--buy::before{
+  border-color:#68d9ef;
+  background:
+    radial-gradient(ellipse at 120% 5%,transparent 57%,#34b8d0 58%,#16839c66 60%,transparent 71%) bottom right / 150px 80px no-repeat,
+    radial-gradient(ellipse at center bottom,rgba(156,236,254,.65),transparent 70%) bottom right 24px / 142px 3px no-repeat,
+    radial-gradient(320px 180px at 50% 0%,rgba(45,190,218,.12),transparent 75%),
+    linear-gradient(155deg,#17242a,#0c1318 75%);
+  box-shadow:inset 0 0 15px rgba(73,206,230,.28),0 0 20px rgba(45,190,218,.22),0 28px 80px #0009;
+}
+.completionCard--p2p.completionCard--buy .completionBadge{filter:drop-shadow(0 0 12px rgba(86,215,239,.55))}
+.completionCard--p2p.completionCard--buy .completionBadge::before{background:conic-gradient(from -30deg,#e3fbff,#9cecfe,#258da3,#c7f6ff,#44c4dc,#e3fbff)}
+.completionCard--p2p.completionCard--buy .completionBadge::after{background:linear-gradient(155deg,#236e7f,#9cecfe 62%,#38b6d0)}
+.completionCard--p2p.completionCard--buy .completionBadge>i{border-color:#d6faff;background:radial-gradient(circle at 30% 15%,#9cecfe,#287f91 68%,#35a9c0);box-shadow:inset 0 0 8px #c4f6ff80,0 2px 4px #123943aa;color:#f1fdff;text-shadow:0 2px 2px #236e7f}
+.completionCard--p2p.completionCard--buy .completionSparkles{color:#9cecfe;text-shadow:0 0 10px #55bfd8}
+.completionCard--p2p.completionCard--buy .completionClose,
+.completionCard--p2p.completionCard--buy .completionEyebrow{border-color:#9cecfe88;background:linear-gradient(#183c45,#10272e);color:#c9f6ff}
+.completionCard--p2p.completionCard--buy h2 span,
+.completionCard--p2p.completionCard--buy .completionReceivedAmount{color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionReceivedBlock{border-color:#68d9ef;background:radial-gradient(ellipse at 85% 110%,rgba(21,138,160,.32),transparent 50%),linear-gradient(110deg,#1d4149,#111b20 60%);box-shadow:inset 0 0 15px rgba(85,191,216,.25),0 0 10px rgba(85,191,216,.2)}
+.completionCard--p2p.completionCard--buy .completionReceivedIcon{border-color:#68d9ef;background:linear-gradient(145deg,#235a67,#15343c);box-shadow:inset 0 0 8px rgba(85,191,216,.35);color:#c9f6ff}
+.completionCard--p2p.completionCard--buy .completionWallet{color:#75e3f6;text-shadow:0 2px 4px #0c2730,0 0 10px rgba(85,191,216,.45)}
+.completionCard--p2p.completionCard--buy .completionPaidBadge{border-color:rgba(156,236,254,.45);color:#d9faff}
+.completionCard--p2p.completionCard--buy .completionCopy{color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionSummary--buy{--completion-summary-accent:#9cecfe;--completion-summary-rgb:156 236 254;--completion-summary-header-start:#21434b;--completion-summary-header-end:#122b32}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow dt i{color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--positive dd,
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--received dd{color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-received :is(dt,dt i,dd),
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-paid :is(dt,dt i,dd){color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-received,
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-paid{--completion-row-rgb:156 236 254}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--total{border-color:rgba(156,236,254,.48);background:linear-gradient(100deg,rgba(156,236,254,.17),rgba(156,236,254,.05))}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--total dt,
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--total dt i{color:#9cecfe}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--total dd{background:linear-gradient(110deg,#c8f6ff,#55bfd8);color:#092028}
+.completionCard--p2p.completionCard--buy .completionButton{border-color:rgba(156,236,254,.76);background:linear-gradient(135deg,#e3fbff59 0 18%,transparent 18% 86%,#0c718533 86%),linear-gradient(110deg,#c8f6ff,#55bfd8);color:#092028;box-shadow:0 9px 26px rgba(85,191,216,.2),0 5px 20px rgba(34,173,198,.12)}
+.completionCard--p2p.completionCard--buy .completionButton:hover{box-shadow:0 12px 30px rgba(85,191,216,.28),0 7px 22px rgba(34,173,198,.18)}
 @keyframes completionFadeIn{ from{opacity:0} to{opacity:1} }
 @keyframes completionCardIn{ from{opacity:0;transform:translateY(14px) scale(.94)} to{opacity:1;transform:translateY(0) scale(1)} }
 @media (max-width:480px){
@@ -2148,3 +2215,461 @@
 .p2pRoleOrder :is(.p2pNoticeIcon, .p2pNoticeMore, .order-chat-closed i) {
   color: var(--role-accent);
 }
+
+/* Merchant and wallet trade details share the Local Buy & Sell card rhythm. */
+.p2pTradeDetailsPage {
+  --detail-accent: #9cecfe;
+  --detail-rgb: 156 236 254;
+  --detail-ink: #10232b;
+  background: #1b1e25;
+}
+.p2pTradeDetailsPage.p2pRoleOrder--sell {
+  --detail-accent: #fb7185;
+  --detail-rgb: 251 113 133;
+  --detail-ink: #2c0c17;
+}
+.p2pTradeDetailsPage .p2pContainer {
+  padding: 14px 16px 32px;
+  max-width: 1480px;
+}
+.p2pTradeDetailsPage .p2pContainer > .row { --bs-gutter-x: 16px; --bs-gutter-y: 16px; }
+.p2pTradeDetailsPage .p2pContainer > .row > div:first-child {
+  min-width: 0;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  border: 1px solid rgb(var(--detail-rgb) / .27);
+  border-radius: 13px;
+  background: linear-gradient(125deg, rgb(var(--detail-rgb) / .075), transparent 58%), #20232a;
+}
+.p2pTradeDetailsPage .p2pMerchantSteps > * {
+  --progress-accent: var(--detail-accent);
+  --progress-border: rgb(var(--detail-rgb) / .32);
+  --progress-glow: rgb(var(--detail-rgb) / .18);
+}
+.p2pTradeDetailsPage .p2pMerchantSteps nav { margin: 12px 0 15px; }
+.p2pTradeDetailsPage .p2pCompletionIconFrame { border-color:var(--detail-accent) !important; background:rgb(var(--detail-rgb) / .09); }
+.p2pTradeDetailsPage .p2pCompletionIcon { background:var(--detail-accent); color:#102026; }
+.p2pTradeDetailsPage.p2pRoleOrder--sell .p2pCompletionIcon { color:#2b0a10; }
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummary {
+  --completion-summary-accent:#9cecfe;
+  --completion-summary-rgb:156 236 254;
+  --completion-summary-header-start:#25434a;
+  --completion-summary-header-end:#192b31;
+}
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow dt i,
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow--positive dd,
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow--received dd,
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow--total dt { color:#9cecfe; }
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow--total {
+  border-color:rgba(156,236,254,.48);
+  background:linear-gradient(100deg,rgba(156,236,254,.17),rgba(156,236,254,.05));
+}
+.p2pTradeDetailsPage:not(.p2pRoleOrder--sell) .completionSummaryRow--total dd { background:#9cecfe; color:#102026; }
+.p2pTradeDetailsPage .p2pOrderHeader {
+  padding: 0 0 11px;
+  border-bottom: 1px solid rgb(var(--detail-rgb) / .14);
+}
+.p2pTradeDetailsPage .p2pOrderHeader .toast-body {
+  min-height: 38px;
+  margin-bottom: 9px;
+  border: 1px solid rgb(var(--detail-rgb) / .4);
+  border-radius: 8px !important;
+  background: rgb(var(--detail-rgb) / .15) !important;
+  color: var(--detail-accent) !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+.p2pTradeDetailsPage .p2pTitle {
+  margin: 0;
+  color: #f5f7f9;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.3;
+}
+.p2pTradeDetailsPage .p2pTimer { color: var(--detail-accent); font-variant-numeric: tabular-nums; }
+.p2pTradeDetailsPage .p2pSubRow { margin-top: 8px; }
+.p2pTradeDetailsPage .p2pOrderNo { flex-wrap: wrap; gap: 5px; font-size: 11px; }
+.p2pTradeDetailsPage .p2pOrderValue { color: #f0f5f7; font-size: 12px; }
+.p2pTradeDetailsPage .p2pOrderHeader--detail {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--detail-rgb) / .3);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgb(var(--detail-rgb) / .09), transparent 65%), #1c2027;
+}
+.p2pTradeDetailsPage .p2pOrderHeader--detail .p2pTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 36px;
+  font-size: clamp(18px, 2.2vw, 23px);
+  font-weight: 750;
+  letter-spacing: .01em;
+}
+.p2pTradeDetailsPage .p2pOrderHeader--detail .p2pCountdownTitle .p2pTimer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  padding: 5px 10px;
+  border: 1px solid rgb(var(--detail-rgb) / .42);
+  border-radius: 8px;
+  background: rgb(var(--detail-rgb) / .12);
+  color: var(--detail-accent);
+  font-size: .9em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+  box-shadow: inset 0 1px rgb(255 255 255 / .04);
+}
+.p2pTradeDetailsPage .p2pStepWrap { margin-top: 14px; }
+.p2pTradeDetailsPage .p2pStepRow { gap: 0; }
+.p2pTradeDetailsPage .p2pStepNo { display: none !important; }
+.p2pTradeDetailsPage .p2pStep2 { margin-top: 12px; }
+.p2pTradeDetailsPage .p2pStepContent,
+.p2pTradeDetailsPage .p2pStep2 { min-width: 0; }
+.p2pTradeDetailsPage .p2pStepTitle { color: #f0f4f6; font-size: 13px; }
+.p2pTradeDetailsPage .p2pMethod { color: var(--detail-accent); }
+.p2pTradeDetailsPage .p2pCard {
+  border-color: rgb(var(--detail-rgb) / .3);
+  background: #1a1e25;
+}
+.p2pTradeDetailsPage .p2pCardRow {
+  min-height: 39px;
+  border-bottom: 1px solid rgba(255,255,255,.075);
+}
+.p2pTradeDetailsPage .p2pCardRow:last-child { border-bottom: 0; }
+.p2pTradeDetailsPage .p2pCardRow.p2pRoleAmount {
+  min-height: 58px;
+  border: 1px solid rgb(var(--detail-rgb) / .65);
+  border-radius: 9px !important;
+  background: linear-gradient(100deg, rgb(var(--detail-rgb) / .24), rgb(var(--detail-rgb) / .065)) !important;
+}
+.p2pTradeDetailsPage .p2pRoleAmount .p2pCardLabel {
+  color: var(--detail-accent) !important;
+  font-size: 15px;
+  font-weight: 750;
+}
+.p2pTradeDetailsPage .p2pRoleAmount .p2pCardValue {
+  color: #f7f8f9 !important;
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.p2pTradeDetailsPage .p2pCardLabel { color: #b8c4ca; }
+.p2pTradeDetailsPage .p2pCardValue { color: #f2f6f8; }
+.p2pTradeDetailsPage .p2pCardValue.green { color: var(--detail-accent); }
+.p2pTradeDetailsPage .p2pPrimaryBtn:not(.bg-danger) {
+  border: 1px solid var(--detail-accent);
+  border-radius: 8px;
+  background: var(--detail-accent);
+  color: var(--detail-ink);
+  font-weight: 800;
+}
+.p2pTradeDetailsPage .p2pGhostBtn,
+.p2pTradeDetailsPage .p2pLinkBtn {
+  border: 1px solid rgb(var(--detail-rgb) / .42);
+  border-radius: 8px;
+  background: rgb(var(--detail-rgb) / .08);
+  color: var(--detail-accent);
+}
+.p2pTradeDetailsPage .p2pActions { gap: 9px; }
+.p2pTradeDetailsPage.p2pRoleOrder--sell .p2pStepWrap > .p2pStepRow:first-of-type .p2pStepContent > .p2pCard,
+.p2pTradeDetailsPage.p2pRoleOrder--sell .p2pStepWrap > .p2pStepRow:first-of-type .p2pStepTitle { display: none; }
+.p2pTradeDetailsPage .p2pStepWrap > .p2pStepRow:first-of-type:has(.p2pStepContent:empty) { display: none; }
+@media (max-width: 767px) {
+  .p2pTradeDetailsPage .p2pContainer { padding: 10px 8px 22px; }
+  .p2pTradeDetailsPage .p2pContainer > .row > div:first-child { padding-top: 10px; padding-bottom: 10px; }
+  .p2pTradeDetailsPage .p2pRoleAmount .p2pCardValue { font-size: 16px; }
+}
+
+/* Match the marketplace navigation accent on the other P2P pages. */
+.p2pTopNavInner .wallet-order-wrap a[aria-current="page"] .order-box,
+.p2pTopNavInner .wallet-order-wrap a:hover .order-box,
+.p2pTopNavInner .wallet-order-wrap a:focus-visible .order-box {
+  color: #9cecfe !important;
+  border-color: #9cecfe !important;
+  background: #9cecfe12 !important;
+  box-shadow: 0 5px 12px -8px #9cecfe;
+}
+.p2pTopNavInner .wallet-order-wrap a[aria-current="page"] .title,
+.p2pTopNavInner .wallet-order-wrap a:hover .title,
+.p2pTopNavInner .wallet-order-wrap a:focus-visible .title { color: #9cecfe !important; }
+.p2pTopNavInner .wallet-order-wrap a[aria-current="page"] svg path,
+.p2pTopNavInner .wallet-order-wrap a:hover svg path,
+.p2pTopNavInner .wallet-order-wrap a:focus-visible svg path { fill: #9cecfe; }
+
+.rt-modal .p2pOrderLimits, .rt-modal .p2pOrderLimits span { font-size: 9px !important; line-height: 1.2; }
+
+/* Buy checkout: compact two-column marketplace dialog. */
+.rt-modal.p2pBuyCheckout { width:min(860px,calc(100vw - 28px)); max-width:860px; border:1px solid #42cbd188; border-radius:16px; background:#10191f!important; box-shadow:0 20px 65px #000a,0 0 25px #26d8df1c; }
+.p2pBuyCheckout .rt-modal-head { min-height:68px; padding:11px 20px; background:linear-gradient(110deg,#11252a,#122027 65%,#0d3037); border-color:#42cbd133; }
+.p2pBuyTitle { display:flex; align-items:center; gap:12px; }
+.p2pBuyTitleIcon { display:grid; place-items:center; width:45px; height:45px; border:1px solid #56dce45c; border-radius:11px; background:#33d6df20; color:#9cecfe; font-size:22px; }
+.p2pBuyTitle .rt-modal-title { font-size:21px; color:#f3f8fb; }
+.p2pBuyTitle small { display:block; margin-top:3px; color:#9eafbc; font-size:11px; }
+.p2pBuyCheckout .rt-modal-x { border:1px solid #9cecfe35; border-radius:8px; color:#c6d8df; }
+.p2pBuyCheckout .rt-modal-body { padding:0; }
+.p2pBuyCheckout .bodyWrap { gap:16px; padding:16px 20px 20px; }
+.p2pBuyCheckout .left { width:44%; padding:0; border:0; background:transparent; }
+.p2pBuyCheckout .leftHeader { padding:11px 13px; margin-bottom:12px; border:1px solid #9cecfe30; border-radius:11px; background:linear-gradient(120deg,#192a30,#15232b); }
+.p2pBuyCheckout .leftHeader .avatar { border-color:#9cecfe70; }
+.p2pBuyCheckout .leftHeader .userMeta { color:#9fb0bf; }
+.p2pBuyCheckout .stats { gap:0; margin-top:0; }
+.p2pBuyCheckout .stats > div { min-height:38px; border-bottom:1px solid #ffffff12; }
+.p2pBuyCheckout .stats > div > span:first-child { color:#aabac7!important; font-size:13px!important; }
+.p2pBuyCheckout .stats > div > span:first-child i { width:19px; margin-right:6px; color:#9cecfe; }
+.p2pBuyCheckout .stats .val { color:#e9f3f6; font-size:13px; }
+.p2pBuyCheckout .stats .val .text-warning { color:#9cecfe!important; }
+.p2pBuyCheckout .termsBox { min-height:130px; padding:12px; border-color:#9cecfe39; background:linear-gradient(135deg,#15252c,#10262b); }
+.p2pBuyCheckout .termsTitle { color:#e8f3f5; font-weight:700; }
+.p2pBuyCheckout .termsTitle i { color:#9cecfe; margin-right:6px; }
+.p2pBuyCheckout .right { width:56%; gap:10px; padding:0; }
+.p2pBuyCheckout .priceLine { min-height:38px; padding:6px 10px; border:1px solid #9cecfe24; border-radius:9px; background:#1a282f; }
+.p2pBuyCheckout .priceLine .priceLabel i { margin-right:5px; color:#9cecfe; }
+.p2pBuyCheckout .priceValue { color:#35d6aa; font-size:16px; }
+.p2pBuyCheckout .card { padding:0; border:0; background:transparent; }
+.p2pBuyCheckout .apr { margin:0 0 5px; color:#b8c8d3; font-size:12px; }
+.p2pBuyCheckout .inputWrap { min-height:43px; border-color:#9cecfe35; border-radius:9px; background:#0e171d; }
+.p2pBuyCheckout .inputWrap:focus-within { border-color:#9cecfe; box-shadow:0 0 0 2px #9cecfe1a; }
+.p2pBuyCheckout .input { font-size:16px; }
+.p2pBuyCheckout .netBreakdown { margin-top:8px!important; padding:10px!important; border:1px solid #9cecfe2c; border-radius:9px; background:#19282e; }
+.p2pBuyCheckout .netTotalRow { margin:8px -10px -10px!important; padding:9px 10px!important; border-top:1px solid #9cecfe30; border-radius:0 0 8px 8px; background:#16bbaf1d; }
+.p2pBuyCheckout .netTotalValue { color:#35d6aa; }
+.p2pBuyCheckout .footerBtns { gap:10px; }
+.p2pBuyCheckout .btn--primary { background:#69e6ed; color:#062026; border:0; border-radius:9px; }
+.p2pBuyCheckout .btn--secondary { border:1px solid #62dce575; border-radius:9px; color:#d3f3f6; }
+@media(max-width:767px) { .p2pBuyCheckout .bodyWrap { padding:12px; } .p2pBuyCheckout .left,.p2pBuyCheckout .right { width:100%; } }
+
+/* Keep the checkout focused and balanced at desktop widths. */
+.rt-modal.p2pBuyCheckout { width:min(750px,calc(100vw - 28px)); max-width:750px; }
+.p2pBuyCheckout .rt-modal-head { min-height:62px; padding:10px 17px; }
+.p2pBuyCheckout .bodyWrap { gap:14px; padding:14px 17px 17px; }
+.p2pBuyCheckout .left { width:44%; }
+.p2pBuyCheckout .right { width:56%; }
+.p2pBuyCheckout .leftHeader { margin-bottom:8px; }
+.p2pBuyCheckout .stats > div { min-height:33px; }
+.p2pBuyCheckout .termsBox { min-height:100px; margin-top:12px; }
+.p2pBuyCheckout .right > .d-none.d-md-block.mt-5 { margin-top:12px!important; }
+.p2pBuyCheckout .footerBtns .btn--secondary { min-width:112px; }
+.p2pBuyCheckout .footerBtns .btn--primary { min-height:40px; font-weight:700; }
+@media(max-width:767px) {
+  .p2pBuyCheckout .left,.p2pBuyCheckout .right { width:100%; }
+  .p2pBuyCheckout .bodyWrap { padding:12px; }
+}
+
+.rt-modal.p2pBuyCheckout { width:min(680px,calc(100vw - 24px)); max-width:680px; }
+.p2pBuyCheckout .rt-modal-x { display:grid; place-items:center; width:29px; height:29px; flex:none; padding:0; border:1px solid #9cecfe55; border-radius:8px; background:#17292f; color:#d6f6f8; font-size:17px; line-height:1; }
+.p2pBuyCheckout .rt-modal-x:hover { background:#9cecfe20; border-color:#9cecfe; color:#9cecfe; }
+.p2pBuyCheckout .priceLine .refreshBtn { display:grid; place-items:center; width:27px; height:27px; margin-left:auto; padding:0!important; border-color:#9cecfe45; color:#9cecfe; }
+
+@media(min-width:768px) {
+  .p2pBuyCheckout .bodyWrap { gap:0; }
+  .p2pBuyCheckout .left { width:44%; padding-right:14px; border-right:1px solid #9cecfe30; }
+  .p2pBuyCheckout .right { width:56%; padding-left:14px; }
+}
+@media(min-width:768px) {
+  .p2pBuyCheckout .left { border-radius:0; }
+}
+.p2pSelectedMethodDetails { margin-top:8px; padding:10px 12px; border:1px solid #f8717140; border-radius:9px; background:#f871710d; color:#e7ebf0; font-size:12px; }
+.p2pSelectedMethodDetails > strong { display:block; margin-bottom:5px; color:#fb7185; }
+.p2pSelectedMethodDetails > div { display:flex; justify-content:space-between; gap:12px; padding:3px 0; }
+.p2pSelectedMethodDetails > div span { color:#aeb9c5; }
+.p2pSelectedMethodDetails > div b { overflow-wrap:anywhere; text-align:right; font-weight:600; }
+.p2pSelectedMethodHeader { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px; }
+.p2pSelectedMethodHeader strong { color:#fb7185; }
+.p2pSelectedMethodHeader button { padding:3px 7px; border:1px solid #f8717160; border-radius:6px; background:#f8717114; color:#fda4af; font-size:11px; }
+.p2pSelectedMethodHeader button:hover { background:#f871712c; }
+.p2pEditMethodPortal .rt-modal-overlay { z-index:11000!important; }
+.p2pEditMethodPortal .rt-modal-backdrop { z-index:0; }
+.p2pEditMethodPortal .rt-modal--lg { position:relative; z-index:1; }
+
+/* Merchant Sell checkout */
+.rt-modal.p2pSellCheckout { width:min(750px,calc(100vw - 24px)); max-width:750px; border:1px solid #f8717180; border-radius:15px; background:#13141a!important; box-shadow:0 20px 70px #000b,0 0 24px #ef444421; }
+.p2pSellCheckout .rt-modal-head { min-height:70px; padding:12px 20px; border-color:#f871713a; background:radial-gradient(ellipse at 76% 110%,#a6182f55,transparent 48%),linear-gradient(110deg,#35191f,#23141b 70%,#1c1117); }
+.p2pSellTitle { display:flex; align-items:center; gap:12px; }
+.p2pSellTitleIcon { display:grid; place-items:center; width:45px; height:45px; flex:none; border:1px solid #fb71857a; border-radius:10px; background:#ab263b3d; box-shadow:inset 0 0 12px #ef444433; color:#ffc1c8; font-size:21px; }
+.p2pSellTitle .rt-modal-title { color:#fff4f5; font-size:21px; }
+.p2pSellTitle small { display:block; margin-top:3px; color:#c4adb2; font-size:11px; }
+.p2pSellCheckout .rt-modal-x { display:grid; place-items:center; width:29px; height:29px; padding:0; border:1px solid #f8717166; border-radius:8px; background:#2a1a21; color:#ffe4e6; line-height:1; }
+.p2pSellCheckout .rt-modal-body { padding:0; }
+.p2pSellCheckout .bodyWrap { gap:14px; padding:16px 20px 20px; }
+.p2pSellCheckout .left { width:43%; padding:12px; border:1px solid #f8717133; border-radius:11px; background:linear-gradient(160deg,#2b2027,#1c1b22); }
+.p2pSellCheckout .leftHeader { padding:8px 0 11px; margin-bottom:5px; border-bottom:1px solid #f871712b; }
+.p2pSellCheckout .leftHeader .avatar { border-color:#fb7185a0; }
+.p2pSellCheckout .leftHeader .userMeta { color:#f9a8b4; }
+.p2pSellCheckout .stats { gap:0; margin:0; }
+.p2pSellCheckout .stats > div { min-height:35px; border-bottom:1px solid #ffffff13; }
+.p2pSellCheckout .stats > div > span:first-child { color:#bec0c9!important; font-size:13px!important; }
+.p2pSellCheckout .stats > div > span:first-child i { width:19px; margin-right:6px; color:#fda4af; }
+.p2pSellCheckout .stats .val { color:#f4f5f8; font-size:13px; }
+.p2pSellCheckout .termsBox { min-height:115px; margin-top:14px; padding:11px; border-color:#f8717138; background:#18171e; }
+.p2pSellCheckout .termsTitle { color:#f4e6e8; font-weight:700; }
+.p2pSellCheckout .termsTitle i { color:#fb7185; margin-right:6px; }
+.p2pSellCheckout .right { width:57%; gap:10px; padding:0; }
+.p2pSellCheckout .priceLine { min-height:38px; padding:6px 10px; border:1px solid #f871712f; border-radius:9px; background:#251c23; }
+.p2pSellCheckout .priceLabel i { margin-right:6px; color:#fb7185; }
+.p2pSellCheckout .priceValue { color:#fb7185!important; font-size:16px; }
+.p2pSellCheckout .refreshBtn { margin-left:auto; color:#fda4af; border-color:#f8717155; }
+.p2pSellCheckout .card { padding:9px 10px; border:1px solid #f8717130; background:#242127; }
+.p2pSellCheckout .apr { color:#fb7185; }
+.p2pSellCheckout .inputWrap { border-color:#f871713b; background:#15151c; }
+.p2pSellCheckout .inputWrap:focus-within { border-color:#fb7185; box-shadow:0 0 0 2px #fb71851a; }
+.p2pSellCheckout .inputRight .ccyText { color:#f1d5d9; }
+.p2pSellCheckout .allBtn { color:#fb7185; }
+.p2pSellCheckout .netBreakdown { margin-top:9px!important; padding-top:9px!important; }
+.p2pSellCheckout .netTotalRow { margin:7px -10px -9px!important; padding:9px 10px!important; border-radius:0 0 10px 10px; border-top:1px solid #f8717150; background:linear-gradient(90deg,#68263478,#351c25); }
+.p2pSellCheckout .netTotalValue { color:#fb7185; }
+.p2pSellCheckout .footerBtns { gap:10px; margin-top:7px; }
+.p2pSellCheckout .footerBtns button { min-height:40px; border-radius:9px!important; font-weight:700; }
+.p2pSellCheckout .footerBtns button.bg-danger { border:1px solid #fb7185; background:linear-gradient(105deg,#fb7185,#cb263c)!important; color:#21070d; }
+.p2pSellCheckout .footerBtns button.border-danger { border-color:#fb7185!important; background:#33161e; color:#ffe0e5!important; }
+@media(max-width:767px) { .p2pSellCheckout .bodyWrap { padding:12px; } .p2pSellCheckout .left,.p2pSellCheckout .right { width:100%; } }
+
+/* Sell checkout refinements */
+.rt-modal.p2pSellCheckout { width:min(700px,calc(100vw - 24px)); max-width:700px; }
+.p2pSellCheckout .rt-modal-head { min-height:64px; padding:10px 17px; }
+.p2pSellCheckout .bodyWrap { align-items:flex-start; gap:13px; padding:14px 17px 17px; }
+.p2pSellCheckout .left { width:42%; padding:11px; }
+.p2pSellCheckout .right { width:58%; gap:8px; }
+.p2pSellCheckout .stats > div { min-height:32px; }
+.p2pSellCheckout .termsBox { min-height:86px; margin-top:12px; }
+.p2pSellCheckout .card { padding:8px 10px; }
+.p2pSellCheckout .card .inputWrap { min-height:42px; padding:7px 10px; }
+.p2pSellCheckout .card .input { font-size:16px; }
+.p2pSellCheckout .netBreakdown .text-sm { font-size:12px!important; }
+.p2pSellCheckout .netBreakdown .my-2 { margin-top:4px!important; margin-bottom:4px!important; }
+.p2pSellCheckout .p2pSelectedMethodDetails { margin-top:7px; padding:8px 10px; }
+.p2pSellCheckout .footerBtns { margin-top:5px; }
+@media(max-width:767px) { .p2pSellCheckout .left,.p2pSellCheckout .right { width:100%; } }
+
+/* Softer Sell checkout surfaces while preserving the red actions and labels. */
+.rt-modal.p2pSellCheckout { background:#202127!important; border-color:#f871715c; }
+.p2pSellCheckout .rt-modal-head { background:linear-gradient(110deg,#32272c,#28252b 72%,#252328); }
+.p2pSellCheckout .left { background:linear-gradient(160deg,#2c2930,#24252c); }
+.p2pSellCheckout .priceLine { background:#2c282e; }
+.p2pSellCheckout .card { background:#2b2930; }
+.p2pSellCheckout .inputWrap { background:#1d1e24; }
+.p2pSellCheckout .termsBox { background:#232329; }
+.p2pSellCheckout .netTotalRow { background:linear-gradient(90deg,#7d3b4838,#50313a3d); }
+.p2pSellCheckout .p2pSelectedMethodDetails { background:#f871710b; }
+.rt-modal.p2pSellCheckout { background:#231f25!important; border-color:#f8717170; }
+.p2pSellCheckout .rt-modal-head { background:linear-gradient(110deg,#3b232b,#2d2027 72%,#282026); }
+.p2pSellCheckout .left { background:linear-gradient(160deg,#33262e,#28232a); }
+.p2pSellCheckout .priceLine { background:#32242c; }
+.p2pSellCheckout .card { background:#31262e; }
+.p2pSellCheckout .termsBox { background:#29232a; }
+.p2pSellCheckout .netTotalRow { background:linear-gradient(90deg,#8a34454a,#582c393e); }
+.rt-modal.p2pSellCheckout { background:#222027!important; border-color:#f8717166; }
+.p2pSellCheckout .rt-modal-head { background:linear-gradient(110deg,#36252c,#2a2229 72%,#262228); }
+.p2pSellCheckout .left { background:linear-gradient(160deg,#30282f,#26252c); }
+.p2pSellCheckout .priceLine { background:#2e262d; }
+.p2pSellCheckout .card { background:#2e282f; }
+.p2pSellCheckout .termsBox { background:#26242b; }
+.p2pSellCheckout .netTotalRow { background:linear-gradient(90deg,#843b4840,#54313a3a); }
+.p2pSellCheckout .footerBtns button.border-danger { background:#4b3039; border-color:#f871718c!important; color:#ffe2e6!important; }
+.p2pSellCheckout .footerBtns button.border-danger:hover { background:#65404b; }
+
+/* P2P completion modal follows the trade side throughout its summary rows. */
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--positive dd,
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--received dd,
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-received :is(dt, dt i, dd),
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-paid :is(dt, dt i, dd) {
+  color: #fb7185;
+}
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-received,
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-paid {
+  --completion-row-rgb: 251 113 133;
+}
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--total {
+  border-color: rgba(251, 113, 133, .48);
+  background: linear-gradient(100deg, rgba(251, 113, 133, .17), rgba(251, 113, 133, .05));
+}
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--total dt,
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--total dt i {
+  color: #fb7185;
+}
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--total dd {
+  background: linear-gradient(110deg, #fecdd3, #fb7185);
+  color: #3b0b15;
+}
+
+/* P2P Sell received-fiat highlight uses the shared cyan receive color. */
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-received {
+  --completion-row-rgb: 156 236 254;
+}
+.completionCard--p2p.completionCard--sell .completionSummary--sell .completionSummaryRow--fiat-received :is(dt, dt i, dd) {
+  color: #9cecfe;
+}
+
+/* P2P Buy: payment and charge rows are red; receive rows remain cyan. */
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-paid,
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--negative {
+  --completion-row-rgb: 251 113 133;
+  border-color: rgba(251, 113, 133, .32);
+  background: linear-gradient(100deg, rgba(251, 113, 133, .15), rgba(251, 113, 133, .045));
+}
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--fiat-paid :is(dt, dt i, dd),
+.completionCard--p2p.completionCard--buy .completionSummary--buy .completionSummaryRow--negative :is(dt, dt i, dd) {
+  color: #fb7185;
+}
+
+/* High-contrast labels on P2P confirmation dialog actions. */
+.swal2-popup.p2p-action-confirm {
+  border: 1px solid rgb(156 236 254 / .24) !important;
+  border-radius: 12px !important;
+  background: #1d2229 !important;
+  color: #eef4f8 !important;
+  box-shadow: 0 18px 55px rgb(0 0 0 / .48) !important;
+}
+.swal2-popup.p2p-action-confirm .swal2-title { color: #f5f8fa !important; }
+.swal2-popup.p2p-action-confirm .swal2-html-container,
+.swal2-popup.p2p-action-confirm .swal2-content { color: #d5dfe8 !important; }
+.swal2-popup.p2p-action-confirm .p2p-action-confirm-close {
+  color: #dce8ef !important;
+  font-size: 28px !important;
+}
+.swal2-popup.p2p-action-confirm .swal2-styled.p2p-action-confirm-yes {
+  color: #111820 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+  text-shadow: none !important;
+  box-shadow: 0 2px 8px rgb(0 0 0 / .2) !important;
+}
+.swal2-popup.p2p-action-confirm .swal2-styled.p2p-action-confirm-no {
+  color: #f8fafc !important;
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  text-shadow: none !important;
+  border: 1px solid rgb(255 255 255 / .16) !important;
+}
+.swal2-popup.p2p-action-confirm .swal2-styled:hover { filter: brightness(1.08); }
+.swal2-popup.p2p-action-confirm .p2p-action-confirm-close { color: #eaf2f7 !important; }
+.p2p-payment-received-confirm .p2p-summary-row-received > span > i,
+.p2p-payment-received-confirm .p2p-summary-row-received strong {
+  background: rgb(156 236 254 / .15) !important;
+  color: #9cecfe !important;
+}
+.p2pCompletedFeedback {
+  --feedback-tone: #9cecfe;
+  --feedback-tone-rgb: 156 236 254;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid rgb(var(--feedback-tone-rgb) / .28);
+  border-radius: 12px;
+  background: linear-gradient(125deg, rgb(var(--feedback-tone-rgb) / .07), transparent 70%), #1b2027;
+}
+.p2pTradeDetailsPage.p2pRoleOrder--sell .p2pCompletedFeedback {
+  --feedback-tone: #fb7185;
+  --feedback-tone-rgb: 251 113 133;
+}
+.p2pCompletedFeedbackHeading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.p2pCompletedFeedbackHeading h3 { margin:0; color:#f5f8fa; font-size:16px; font-weight:750; }
+.p2pCompletedFeedbackHeading p { margin:4px 0 0; color:#aeb9c6; font-size:12px; }
+.p2pCompletedFeedbackBadge { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid rgb(var(--feedback-tone-rgb) / .35); border-radius:999px; color:var(--feedback-tone); font-size:11px; font-weight:700; }
+.p2pCompletedFeedbackBadge.isNegative { --feedback-tone:#fb7185; --feedback-tone-rgb:251 113 133; }
+.p2pCompletedFeedbackReview { margin-top:12px; padding:11px; border:1px solid rgb(var(--feedback-tone-rgb) / .18); border-radius:9px; background:rgb(0 0 0 / .12); }
+.p2pCompletedFeedbackReview p { margin:0; color:#e4ebf0; font-size:13px; line-height:1.5; overflow-wrap:anywhere; }
+.p2pCompletedFeedbackTags { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:9px; }
+.p2pCompletedFeedbackTags span { padding:4px 8px; border:1px solid rgb(var(--feedback-tone-rgb) / .3); border-radius:999px; background:rgb(var(--feedback-tone-rgb) / .08); color:var(--feedback-tone); font-size:11px; }
+.p2pCompletedFeedback > .p2pFeedbackModal_reopenButton,
+.p2pCompletedFeedback > button { margin:12px 0 0; }

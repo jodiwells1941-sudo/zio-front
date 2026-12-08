@@ -44,9 +44,7 @@ export default function P2POrderPage() {
 
   const now = useCallback(() => Date.now() + serverOffsetRef.current, []);
 
-  const [pendingMessageTradeId, setPendingMessageTradeId] = useState<string | null>(null);
-  const showChatPanel = tradeStatus !== 8 && tradeStatus !== 3
-    && (tradeStatus !== 1 || (tradeId !== null && pendingMessageTradeId === tradeId));
+  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
 
   const handleAutoExpire = useCallback(() => {
     if (!tradeId || expireCalledRef.current) return;
@@ -75,7 +73,6 @@ export default function P2POrderPage() {
       const t = res?.data as MerchantTradeResponse | undefined;
       const nextStatus = t?.status ?? 0;
       setTradeStatus(nextStatus);
-      setPendingMessageTradeId(t?.p2p_ad?.ad_create_type === "merchant" && t.messages?.length ? tradeId : null);
       setUiStatus(resolveUIStatus(nextStatus));
       setPendingExpire({
         status: nextStatus,
@@ -140,8 +137,8 @@ export default function P2POrderPage() {
 
   if (loading) {
     return (
-      <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy mt-5">
-        <div className="container p2pContainer">
+      <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy p2pTradeDetailsPage mt-3">
+        <div className="container-fluid p2pContainer">
           <div className="placeholder-glow">
             <span className="placeholder col-8 mb-3 d-block rounded" />
             <span className="placeholder col-5 mb-3 d-block rounded" />
@@ -153,11 +150,14 @@ export default function P2POrderPage() {
   }
 
   return (
-    <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy mt-5">
-      <div className="container p2pContainer">
+    <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy p2pTradeDetailsPage mt-3">
+      <div className="container-fluid p2pContainer">
         <div className="row g-4">
           <div className={showChatPanel ? "col-lg-7" : "col-12 w-100"}>
             <P2PTransferCard
+              panel="merchant"
+              hideRejectAction
+              summaryDefaultOpen={false}
               pendingStatus={pendingExpire.status}
               pendingTimeLeft={pendingTimeLeft}
               pendingExpireTime={pendingExpire.expireTime}

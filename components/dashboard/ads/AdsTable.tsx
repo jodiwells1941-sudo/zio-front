@@ -19,6 +19,10 @@ interface Trade {
   status_list?: number[];
   asset: string;
   date: string;
+  pending_time_limit?: string | null;
+  payment_expires_at?: string | null;
+  bonus_amount?: number | string | null;
+  charge_amount?: number | string | null;
   orderNumber: string;
   price: string;
   cryptoAmount: string;
@@ -31,6 +35,12 @@ interface Trade {
 
 type ActiveTab = 'all' | 'completed' | 'cancelled' | 'buy' | 'sell';
 
+const maskOrderId = (value: string) => {
+  const id = value.trim();
+  const prefix = id.match(/^[A-Za-z]+/)?.[0] ?? id.slice(0, 3);
+  return id.length > prefix.length + 3 ? `${prefix}**${id.slice(-3)}` : id;
+};
+
 // ─── Status badge helper ──────────────────────────────────────────────────────
 
 const getStatusUI = (trade: Trade): { text: string; className: string } => {
@@ -41,14 +51,14 @@ const getStatusUI = (trade: Trade): { text: string; className: string } => {
       className: "trade-status-pending",
     };
     case 2:  return { text: "Approved",           className: "trade-status-approved"  };
-    case 3:  return { text: "Cancelled",          className: "trade-status-cancelled" };
-    case 4:  return { text: "Rej. Balance",       className: "trade-status-cancelled" };
-    case 5:  return { text: "Paid",               className: "trade-status-progress"  };
-    case 6:  return { text: "Approved",  className: "trade-status-progress"  };
+    case 3:  return { text: "Rejected",           className: "trade-status-cancelled" };
+    case 4:  return { text: "Refunded",           className: "trade-status-cancelled" };
+    case 5:  return { text: "Payment sent",       className: "trade-status-progress"  };
+    case 6:  return { text: "Payment received",   className: "trade-status-progress"  };
     case 7:  return { text: "Rejected",  className: "trade-status-cancelled" };
-    case 8:  return { text: "Timeout",   className: "trade-status-cancelled" };
+    case 8:  return { text: "Cancelled", className: "trade-status-cancelled" };
     case 9:  return { text: "Completed",          className: "trade-status-completed" };
-    case 10: return { text: "Claimed",            className: "trade-status-claimed" };
+    case 10: return { text: "Appealed",           className: "trade-status-claimed" };
     default: return { text: "Unknown",            className: ""                       };
   }
 };
@@ -60,27 +70,37 @@ export default function AdsTable() {
   const [loading,   setLoading]   = useState(true);
   const [syncing,   setSyncing]   = useState(false);
   const [activeTab, setActiveTab] = useState<ActiveTab>('all');
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const [error, setError] = useState('');
 
   // Filters
   const [search,   setSearch]   = useState("");
   const [fromDate, setFromDate] = useState("");
   const [toDate,   setToDate]   = useState("");
+  const [appliedFilters, setAppliedFilters] = useState({ search: '', fromDate: '', toDate: '' });
 
   // Pagination
   const [page,     setPage]     = useState(1);
   const [lastPage, setLastPage] = useState(1);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // ─── Fetch ──────────────────────────────────────────────────────────────────
 
   const fetchTrades = useCallback(async (silent = false) => {
     try {
       silent ? setSyncing(true) : setLoading(true);
+      setError('');
 
       const params = {
         page,
-        ...(search   ? { search }    : {}),
-        ...(fromDate ? { from_date: fromDate } : {}),
-        ...(toDate   ? { to_date: toDate }     : {}),
+        ...(activeTab !== 'all' ? { tab: activeTab } : {}),
+        ...(appliedFilters.search ? { search: appliedFilters.search } : {}),
+        ...(appliedFilters.fromDate ? { from_date: appliedFilters.fromDate } : {}),
+        ...(appliedFilters.toDate ? { to_date: appliedFilters.toDate } : {}),
       };
 
       const res = await (getTrades as (args?: Record<string, string | number>) => Promise<unknown>)(params);
@@ -90,11 +110,12 @@ export default function AdsTable() {
       setLastPage(paginated?.last_page ?? 1);
     } catch (e) {
       console.error(e);
+      setError('Could not load orders. Please try again.');
     } finally {
       setLoading(false);
       setSyncing(false);
     }
-  }, [page, search, fromDate, toDate]);
+  }, [page, activeTab, appliedFilters]);
 
   useEffect(() => {
     void fetchTrades();
@@ -124,16 +145,16 @@ export default function AdsTable() {
   // ─── Filter / Reset ──────────────────────────────────────────────────────────
 
   const handleFilter = () => {
+    setAppliedFilters({ search: search.trim(), fromDate, toDate });
     setPage(1);
-    fetchTrades();
   };
 
   const resetFilter = () => {
     setSearch("");
     setFromDate("");
     setToDate("");
+    setAppliedFilters({ search: '', fromDate: '', toDate: '' });
     setPage(1);
-    fetchTrades();
   };
 
   // ─── Sync button ─────────────────────────────────────────────────────────────
@@ -174,17 +195,23 @@ export default function AdsTable() {
 
   // ─── Client-side tab filter ───────────────────────────────────────────────────
 
-  const filteredTrades = trades.filter(t => {
-    if (activeTab === 'completed') return t.status === 9 || t.status === 10;
-    if (activeTab === 'cancelled') return t.status === 3 || t.status === 4 || t.status === 7 || t.status === 8;
-    if (activeTab === 'buy') {
-      return t.order_side === 'buy' || (!t.order_side && t.type === 'Buy');
-    }
-    if (activeTab === 'sell') {
-      return t.order_side === 'sell' || (!t.order_side && t.type === 'Sell');
-    }
-    return true;
-  });
+  const filteredTrades = trades;
+
+  const getTimeLeft = (trade: Trade) => {
+    if (![1, 2, 5].includes(trade.status)) return null;
+    const deadline = trade.status === 1 ? trade.pending_time_limit : trade.payment_expires_at;
+    if (!deadline) return null;
+    const seconds = Math.max(0, Math.ceil((Date.parse(deadline) - nowMs) / 1000));
+    if (!Number.isFinite(seconds)) return null;
+    return seconds === 0 ? 'Time ended' : `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  };
+
+  const getNextStep = (trade: Trade) => {
+    if (trade.status === 1) return 'Review request';
+    if (trade.status === 2) return trade.type === 'Buy' ? 'Payment' : 'Waiting for payment';
+    if (trade.status === 5) return trade.type === 'Sell' ? 'Confirm payment' : 'Payment proof';
+    return null;
+  };
 
   // ─── Action buttons per status ────────────────────────────────────────────────
 
@@ -281,7 +308,7 @@ export default function AdsTable() {
               key={tab}
               className={`filter-tab-btn ${activeTab === tab ? 'active' : ''}`}
               type="button"
-              onClick={() => setActiveTab(tab)}
+              onClick={() => { setActiveTab(tab); setPage(1); }}
             >
               {tab.charAt(0).toUpperCase() + tab.slice(1)}
             </button>
@@ -351,35 +378,40 @@ export default function AdsTable() {
       </div>
 
       {/* ── Desktop Table ── */}
+      {error && <div className="user-orders-error" role="alert">{error} <button type="button" onClick={() => void fetchTrades()}>Retry</button></div>}
       {loading ? (
-        <p className="text-center py-5">Loading...</p>
+        <p className="user-orders-empty">Loading orders…</p>
       ) : filteredTrades.length === 0 ? (
-        <p className="text-center py-5 text-warning">No trades found.</p>
+        <p className="user-orders-empty">{error ? 'Orders are temporarily unavailable.' : 'No orders found for this view.'}</p>
       ) : (
         <>
-          <div className="d-none d-md-block">
+          <div className="d-none d-lg-block user-orders-table-wrap">
             <table className="trades-table">
               <thead>
                 <tr>
                   <th>Type / Date</th>
-                  <th>Order Number</th>
+                  <th>Order ID</th>
                   <th>Price</th>
-                  <th>Fiat / Crypto Amount</th>
+                  <th>Amount</th>
+                  <th>Bonus / Fee</th>
                   <th>Counterparty</th>
                   <th>Status</th>
+                  <th>Next step</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTrades.map(trade => {
                   const statusUI = getStatusUI(trade);
+                  const timeLeft = getTimeLeft(trade);
+                  const adjustment = Number(trade.type === 'Buy' ? trade.bonus_amount : trade.charge_amount);
                   return (
                     <tr key={trade.id}>
 
                       {/* Type / Date */}
                       <td className="trade-type-date">
-                        <span className={trade.type === 'Buy' ? 'trade-type-buy' : 'trade-type-sell'}>
-                          {trade.type} {trade.asset}
+                        <span className={`user-orders-side user-orders-side--${trade.type.toLowerCase()}`}>
+                          {trade.type} USD
                         </span>
                         <div className="trade-date">{trade.date}</div>
                       </td>
@@ -388,8 +420,8 @@ export default function AdsTable() {
                       <td>
                         <div className="trade-order-cell">
 
-                          <Link href={getTradeDetailsPath(trade)} className="trade-link ms-2">
-                            {trade.orderNumber}
+                          <Link href={getTradeDetailsPath(trade)} className="trade-link">
+                            {maskOrderId(trade.orderNumber)}
                           </Link>
 
                           <button
@@ -408,9 +440,11 @@ export default function AdsTable() {
 
                       {/* Fiat / Crypto */}
                       <td>
-                        <div>{trade.cryptoAmount}</div>
+                        <strong className="user-orders-amount">{trade.cryptoAmount}</strong>
                         <div className="trade-crypto-sub">{trade.cryptoValue}</div>
                       </td>
+
+                      <td><span className={trade.type === 'Buy' ? 'user-orders-bonus' : 'user-orders-fee'}>{trade.type === 'Buy' ? '+' : '−'}{Number.isFinite(adjustment) ? Math.abs(adjustment).toFixed(2) : '0.00'} USD</span></td>
 
                       {/* Counterparty */}
                       <td>
@@ -427,8 +461,9 @@ export default function AdsTable() {
                       {/* Status */}
                       <td className="trade-status-cell">
                         <span className={statusUI.className}>{statusUI.text}</span>
-                        <div className="trade-receipt">Receipt</div>
                       </td>
+
+                      <td><div className={`user-orders-next-step${timeLeft === 'Time ended' ? ' is-expired' : ''}`}>{getNextStep(trade) ?? '—'}{timeLeft && <strong>{timeLeft}</strong>}</div></td>
 
                       {/* Action — driven by status_list so approve/reject match detail API */}
                       <td>
@@ -448,9 +483,11 @@ export default function AdsTable() {
           </div>
 
           {/* ── Mobile Cards ── */}
-          <div className="d-md-none">
+          <div className="d-lg-none">
             {filteredTrades.map(trade => {
               const statusUI = getStatusUI(trade);
+              const timeLeft = getTimeLeft(trade);
+              const adjustment = Number(trade.type === 'Buy' ? trade.bonus_amount : trade.charge_amount);
               return (
                 <div className="card mb-4" key={trade.id}>
 
@@ -478,10 +515,20 @@ export default function AdsTable() {
                   </div>
 
                   <div className="d-flex justify-content-between mt-3">
+                    <span className="text-white-50">{trade.type === 'Buy' ? 'Bonus' : 'Fee'}</span>
+                    <span className={trade.type === 'Buy' ? 'user-orders-bonus' : 'user-orders-fee'}>{trade.type === 'Buy' ? '+' : '−'}{Number.isFinite(adjustment) ? Math.abs(adjustment).toFixed(2) : '0.00'} USD</span>
+                  </div>
+
+                  {getNextStep(trade) && <div className="d-flex justify-content-between mt-3">
+                    <span className="text-white-50">Next step</span>
+                    <span className={timeLeft === 'Time ended' ? 'user-orders-time-expired' : ''}>{getNextStep(trade)}{timeLeft ? ` · ${timeLeft}` : ''}</span>
+                  </div>}
+
+                  <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">Order</span>
                     <div className="trade-order-cell">
                       <Link href={getTradeDetailsPath(trade)} className="text-xs">
-                        {trade.orderNumber}
+                        {maskOrderId(trade.orderNumber)}
                       </Link>
                       <button
                         className="trade-copy-icon"

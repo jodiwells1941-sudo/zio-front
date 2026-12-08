@@ -12,6 +12,7 @@ type Props = {
   paidAmount?: string;
   summaryRows?: LocalOrderSummaryRow[];
   themeSide?: "buy" | "sell";
+  p2pTheme?: boolean;
 };
 
 export default function CompletionCelebration({
@@ -21,6 +22,7 @@ export default function CompletionCelebration({
   paidAmount,
   summaryRows = [],
   themeSide = "buy",
+  p2pTheme = false,
 }: Props) {
   if (!isOpen) return null;
 
@@ -37,8 +39,8 @@ export default function CompletionCelebration({
   };
 
   return (
-    <div className="completionCelebration" role="dialog" aria-modal="true" aria-labelledby="completion-celebration-title">
-      <section className={`completionCard completionCard--${themeSide}`}>
+    <div className={`completionCelebration ${p2pTheme ? `completionCelebration--p2p completionCelebration--p2p-${themeSide}` : ""}`} role="dialog" aria-modal="true" aria-labelledby="completion-celebration-title">
+      <section className={`completionCard completionCard--${themeSide} ${p2pTheme ? "completionCard--p2p" : ""}`}>
         <div className="completionHeader">
           <button type="button" className="completionClose" onClick={onClose} aria-label="Close completion dialog">
             <i className="fa-solid fa-xmark" aria-hidden="true" />

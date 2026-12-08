@@ -16,9 +16,7 @@ export default function SellPage() {
   const [tradeStatus, setTradeStatus] = useState<number>(0);
   const [loading, setLoading] = useState(false);
 
-  const [pendingMessageTradeId, setPendingMessageTradeId] = useState<string | null>(null);
-  const showChatPanel = tradeStatus !== 8 && tradeStatus !== 3
-    && (tradeStatus !== 1 || (tradeId !== null && pendingMessageTradeId === tradeId));
+  const showChatPanel = tradeStatus !== 1 && tradeStatus !== 8 && tradeStatus !== 3;
 
   const fetchTrade = useCallback(async () => {
     const request = ++panelRequest.current;
@@ -32,7 +30,6 @@ export default function SellPage() {
       const t: TradeData = res?.data;
       const nextStatus = t?.status ?? 0;
       setTradeStatus(nextStatus);
-      setPendingMessageTradeId(t?.p2p_ad?.ad_create_type === "merchant" && t.messages?.length ? tradeId : null);
     } catch {
       if (request === panelRequest.current) setAccess({ id: tradeId, allowed: false });
     } finally {
@@ -50,13 +47,13 @@ export default function SellPage() {
   }
 
   return (
-    <div className="p2pPage p2pRoleOrder p2pRoleOrder--sell mt-5">
+    <div className="p2pPage p2pRoleOrder p2pRoleOrder--sell p2pTradeDetailsPage mt-3">
       {/* <P2PTopNav /> */}
 
-      <div className="container p2pContainer">
+      <div className="container-fluid p2pContainer">
         <div className="row g-4">
           <div className={showChatPanel ? "col-lg-7 col-12" : "col-12 w-100"}>
-            <BuyerPaymentCard />
+            <BuyerPaymentCard panel="merchant" onStatusChange={setTradeStatus} />
           </div>
 
           {showChatPanel && (

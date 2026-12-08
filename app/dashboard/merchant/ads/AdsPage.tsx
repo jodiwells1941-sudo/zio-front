@@ -345,7 +345,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
             {activeTier && <dl className={styles.tier}>
               <div><dt>Tier</dt><dd>{activeTier.name}</dd></div>
               <div><dt>Platform charge</dt><dd>{activeTier.platform_charge_percent.toFixed(2)}%</dd></div>
-              <div><dt>Bonus</dt><dd>{activeTier.bonus_percent.toFixed(2)}%</dd></div>
+              {formData.type === 'buy' && <div><dt>Bonus</dt><dd>{activeTier.bonus_percent.toFixed(2)}%</dd></div>}
             </dl>}
           </div>
           <fieldset disabled={submitting}>

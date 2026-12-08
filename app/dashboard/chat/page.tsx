@@ -304,7 +304,7 @@ export default function ChatPage() {
                   <i className="fa-regular fa-face-smile" />
                 </span>
               </div>
-              <p className="chat-empty-title">P2P trade chat</p>
+              <p className="chat-empty-title">P2P order chat</p>
               <p className="chat-empty-sub">Choose a trade on the left to message your counterparty in real time.</p>
             </div>
           )}

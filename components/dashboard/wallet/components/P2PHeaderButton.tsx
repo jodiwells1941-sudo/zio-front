@@ -24,7 +24,7 @@ const HeaderButton: React.FC<P2PHeaderButtonProps> = ({
     <Link href={href} aria-current={pathname.replace(/\/$/, "") === href.split("?")[0].replace(/\/$/, "") ? "page" : undefined}>
       <div
         className={`${
-          href == pathname ? "bg-warning text-dark" : ''
+          pathname.replace(/\/$/, "") === href.split("?")[0].replace(/\/$/, "") ? "p2p-menu-active" : ''
         } order-box border-bottom border-warning w-100 cursor-pointer hover:shadow-md transition-all duration-200 mt-2`}
       >
         <div className={`icon`}>{icon}</div>
@@ -56,7 +56,7 @@ const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
       />
 
       <HeaderButton
-        href="/dashboard/orders/"
+        href="/dashboard/orders/?tab=tab4"
         title="Orders"
         isShowCount={true}
         icon={
@@ -73,7 +73,7 @@ const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
       />
 
       <HeaderButton
-        href="/dashboard/ads/"
+        href="/dashboard/ads/?tab=tab5"
         title="Ads"
         icon={
           <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -84,7 +84,7 @@ const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
 
       {!hideChat && (
       <HeaderButton
-        href="/dashboard/chat/"
+        href="/dashboard/chat/?tab=tab6"
         title="Chat"
         isShowCount={true}
         icon={

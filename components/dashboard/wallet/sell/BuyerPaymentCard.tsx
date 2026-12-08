@@ -1,7 +1,7 @@
 "use client";
 
 import { getTradeAssetLabel } from "@/components/dashboard/p2p/p2pOrderDisplay";
-import { getBonusFeesSettings, getMerchantAccount } from "@/app/api/merchant";
+import { getMerchantAccount } from "@/app/api/merchant";
 import { getTrade, updateTradeStatus } from "@/app/api/trade";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import { getTradeEcho } from "@/utils/tradeEcho";
@@ -9,10 +9,13 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import Swal from "sweetalert2";
 import PaymentCompleted from "./PaymentCompleted";
 import { PaymentReceivedModel } from "./PaymentReceivedModel";
-import OrderDetailsCard from "./OrderDetailsCard";
+import TradeOverview from "../../p2p/TradeOverview";
+import CancelledTradeDetails from "../../p2p/CancelledTradeDetails";
 import PendingTradeReview from "../../p2p/PendingTradeReview";
+import TradeProgressSteps from "@/app/dashboard/local-buy-sell/my-orders/TradeProgressSteps";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -22,23 +25,33 @@ interface TradeData {
   type: string;
   status: number;
   is_client: boolean;
+  is_ad_owner?: boolean;
   status_list: number[];
   payable_amount: number;
   receivable_amount: number;
   user_price: number;
   created_at: string;
   bonus_amount: number | null;
+  bonus_percent?: number;
+  merchant_tier?: { id: string; name: string; bonus_percent: number; charge_percent: number; bonus_usd: number; charge_usd: number } | null;
   notes: string | null;
   is_client_seller: boolean;
   pending_time_limit?: string | null;
   payment_expires_at: string | null; // ← new field
+  release_expires_at?: string | null;
   charge_amount?: number; // ← fee shown in Order details (release quantity / fee breakdown)
+  charge_percent?: number;
+  user_platform_charge_amount?: number | null;
+  user_platform_charge_percent?: number | null;
+  user_sell_charge_amount?: number | null;
+  user_sell_charge_percent?: number | null;
   client: { id: number; name: string; avatar?: string };
   customer: { id: number; name: string; avatar?: string };
   customer_id: number;
   client_id: number;
   p2p_ad?: {
     ad_create_type?: "local" | "merchant";
+    type?: "buy" | "sell";
     asset: string;
     with_fiat: string;
     order_limit_min: number;
@@ -94,7 +107,7 @@ function CopyBtn({ text }: { text: string }) {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function BuyerPaymentCard() {
+export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { onStatusChange?: (status: number) => void; panel?: "user" | "merchant" }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const tradeId      = searchParams.get("trade_id");
@@ -106,8 +119,6 @@ export default function BuyerPaymentCard() {
   const [paymentReceived, setPaymentReceived] = useState(false);
   const [confirmPayment,  setConfirmPayment]  = useState(false);
   const [isMerchant,      setIsMerchant]      = useState(false);
-  const [bonusPercent,    setBonusPercent]    = useState(0);
-  const [sellFeePercent,  setSellFeePercent]  = useState(0);
 
   useEffect(() => {
     const checkMerchant = async () => {
@@ -122,35 +133,6 @@ export default function BuyerPaymentCard() {
     void checkMerchant();
   }, []);
 
-  useEffect(() => {
-    let mounted = true;
-
-    const loadSettings = async () => {
-      try {
-        const res = await getBonusFeesSettings();
-        const settings = res?.data ?? {};
-        const nextBonus = Number(settings?.user_buy_bonus ?? 0);
-        const nextFee = Number(settings?.user_sell_charge ?? 0);
-
-        if (!mounted) return;
-        setBonusPercent(trade?.type === "buy" ? nextBonus : 0);
-        setSellFeePercent(trade?.type === "sell" ? nextFee : 0);
-      } catch (error) {
-        console.error("Failed to load bonus & fees settings:", error);
-        if (mounted) {
-          setBonusPercent(0);
-          setSellFeePercent(0);
-        }
-      }
-    };
-
-    void loadSettings();
-
-    return () => {
-      mounted = false;
-    };
-  }, [trade?.type]);
-
   // ─── Fetch trade ────────────────────────────────────────────────────────────
 
   const fetchTrade = useCallback(async () => {
@@ -161,12 +143,13 @@ export default function BuyerPaymentCard() {
 
       const t: TradeData = res?.data;
       setTrade(t);
+      onStatusChange?.(t.status);
     } catch (e: any) {
       toast.error(e?.response?.data?.message ?? "Failed to load trade.");
     } finally {
       setLoading(false);
     }
-  }, [tradeIdNum]);
+  }, [tradeIdNum, onStatusChange]);
 
   useEffect(() => {
     if (!Number.isFinite(tradeIdNum) || tradeIdNum < 1) return;
@@ -216,7 +199,7 @@ export default function BuyerPaymentCard() {
     !!trade && trade.status === 2 && !confirmPayment
   );
   const releaseAppealTimer = useExpiryTimer(
-    trade?.payment_expires_at ?? null,
+    trade?.release_expires_at ?? trade?.payment_expires_at ?? null,
     releasePhaseActive
   );
   const pendingApprovalTimer = useExpiryTimer(
@@ -227,7 +210,7 @@ export default function BuyerPaymentCard() {
   const mm = trade?.status === 5 ? releaseAppealTimer.mm : paymentTimer.mm;
   const ss = trade?.status === 5 ? releaseAppealTimer.ss : paymentTimer.ss;
   const appealCountdownBlocking =
-    !!trade?.payment_expires_at && releasePhaseActive && !releaseAppealTimer.expired;
+    !!(trade?.release_expires_at ?? trade?.payment_expires_at) && releasePhaseActive && !releaseAppealTimer.expired;
   const pendingApprovalMm = pendingApprovalTimer.mm;
   const pendingApprovalSs = pendingApprovalTimer.ss;
 
@@ -241,6 +224,7 @@ export default function BuyerPaymentCard() {
       // Use fresh trade from response so payment_expires_at is up to date
       const updated: TradeData = res?.data ?? { ...trade, status: newStatus };
       setTrade(updated);
+      onStatusChange?.(updated.status);
       toast.success("Status updated.");
       return true;
     } catch (e: any) {
@@ -271,8 +255,28 @@ export default function BuyerPaymentCard() {
     await doUpdate(2);
   };
 
-  const handleRejectTrade = async () => {
-    await doUpdate(3);
+  const handleCancelTrade = async () => {
+    const result = await Swal.fire({
+      title: "Cancel Order?",
+      text: "This order cannot be resumed after cancellation.",
+      icon: "warning",
+      showCloseButton: true,
+      showCancelButton: true,
+      confirmButtonText: "Yes, Cancel Order",
+      cancelButtonText: "No, Go Back!",
+      iconColor: "#fb7185",
+      background: "#1d2229",
+      color: "#eef4f8",
+      confirmButtonColor: "#fb7185",
+      cancelButtonColor: "#353a42",
+      customClass: {
+        popup: "p2p-action-confirm",
+        confirmButton: "p2p-action-confirm-yes",
+        cancelButton: "p2p-action-confirm-no",
+        closeButton: "p2p-action-confirm-close",
+      },
+    });
+    if (result.isConfirmed) await doUpdate(8);
   };
 
   // ─── Guards ──────────────────────────────────────────────────────────────────
@@ -325,9 +329,11 @@ export default function BuyerPaymentCard() {
     trade.status === 1 && !!trade.pending_time_limit && pendingApprovalTimer.expired;
   const showExpiredPendingState = approvalWindowExpired || trade.status === 3 || trade.status === 4 || trade.status === 8;
   const backToP2PHref = isMerchant ? "/dashboard/merchant/orders/" : "/dashboard/orders";
+  const bonusPercent = Number(trade.bonus_percent ?? 0);
+  const sellFeePercent = Number(trade.charge_percent ?? 0);
   const adjustedTotalAmount = trade.type === "buy"
-    ? Number(trade.receivable_amount || 0) * (1 + (bonusPercent / 100))
-    : Number(trade.payable_amount || 0) * (1 - (sellFeePercent / 100));
+    ? Math.max(0, Number(trade.receivable_amount || 0) + Number(trade.bonus_amount || 0) - Number(trade.charge_amount || 0))
+    : Number(trade.receivable_amount || 0) + Number(trade.charge_amount || 0);
   const totalAmountCurrency = trade.type === "buy"
     ? getTradeAssetLabel(trade.p2p_ad)
     : withFiat || "BDT";
@@ -337,11 +343,41 @@ export default function BuyerPaymentCard() {
   const toName    = trade.is_client_seller ? buyerName : sellerName;
   const fee       = Number(trade.charge_amount ?? 0);
   const bonus     = Number(trade.bonus_amount ?? 0);
+  // On a merchant sell ad the stored charge belongs to the fiat-paying buyer.
+  // The merchant releases the saved USD principal, without that buyer charge.
+  const isAdOwner = trade.is_ad_owner === true;
+  const isMerchantAdOwner = isAdOwner && trade.p2p_ad?.ad_create_type === 'merchant';
+  const isMerchantSellOwner = isMerchantAdOwner && trade.p2p_ad?.type === 'sell';
+  const sellerFee = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : isMerchantAdOwner ? 0 : fee;
+  const sellerChargePercent = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_percent ?? 0) : isMerchantAdOwner ? 0 : Number(trade.charge_percent ?? 0);
+  const merchantChargeProps = isMerchantAdOwner ? {
+    platformChargeAmount: null,
+    platformChargePercent: null,
+    sellChargeAmount: null,
+    sellChargePercent: null,
+  } : {
+    platformChargeAmount: trade.user_platform_charge_amount,
+    platformChargePercent: trade.user_platform_charge_percent,
+    sellChargeAmount: trade.user_sell_charge_amount,
+    sellChargePercent: trade.user_sell_charge_percent,
+  };
+  const merchantTierProps = isMerchantAdOwner ? { merchantTier: trade.merchant_tier ?? null } : {};
+  const merchantTierCharge = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : 0;
 
   const paymentModalDetails = [
-    { label: `Fiat amount (${withFiat || "BDT"})`, value: `${withFiat || "BDT"} ${fiatAmountStr}` },
-    { label: "Price", value: `${withFiat || "BDT"} ${price}` },
-    { label: `You receive (${getTradeAssetLabel(trade.p2p_ad)})`, value: `${cryptoAmountStr} ${getTradeAssetLabel(trade.p2p_ad)}` },
+    { icon: 'fa-hashtag', label: 'Order ID', value: orderId },
+    { icon: 'fa-coins', label: 'Currency', value: withFiat || 'BDT' },
+    { icon: 'fa-arrow-trend-up', label: 'Market Price (1 USD)', value: `${price} ${withFiat || 'BDT'}` },
+    { icon: 'fa-arrow-down', label: 'You Receive', value: `+ ${fiatAmountStr} ${withFiat || 'BDT'}` },
+    { icon: 'fa-layer-group', label: 'Sell Amount', value: `- ${Number(trade.receivable_amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, tone: 'negative' as const },
+    ...(isMerchantSellOwner ? [] : trade.user_platform_charge_amount != null ? [
+      { icon: 'fa-percent', label: `Selling Fee (${Number(trade.user_sell_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(trade.user_sell_charge_amount ?? 0).toFixed(2)} USD`, tone: 'negative' as const },
+      { icon: 'fa-percent', label: `Platform Charge (${Number(trade.user_platform_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(trade.user_platform_charge_amount).toFixed(2)} USD`, tone: 'negative' as const },
+    ] : [
+      { icon: 'fa-percent', label: `Platform Charge (${Number(trade.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${sellerFee.toFixed(2)} USD`, tone: 'negative' as const },
+    ]),
+    ...(isMerchantSellOwner && merchantTierCharge > 0 ? [{ icon: 'fa-percent', label: `Platform Charge (${Number(trade.merchant_tier?.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${merchantTierCharge.toFixed(2)} USD`, tone: 'negative' as const }] : []),
+    { icon: 'fa-coins', label: 'Sell Total (USD)', value: `- ${(Number(trade.receivable_amount) + sellerFee).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, total: true },
   ];
 
   // if (trade.type === "buy" && bonusPercent > 0) {
@@ -355,14 +391,14 @@ export default function BuyerPaymentCard() {
 
   return (
      <>
-      {trade.status !== 1 && <div className="p2pOrderHeader">
+      {trade.status !== 1 && ![3, 4, 8].includes(trade.status) && <div className="p2pOrderHeader p2pOrderHeader--detail">
 
         {/* Status toasts */}
         {trade.status === 1 && (
           <div className="toast-body p-2 rounded-2 text-white toast-bg-warning">
             <div className="spinner-border spinner-border-sm me-2" role="status" />
             {isPendingReview
-              ? "Pending — approve or reject this trade request"
+              ? "Pending — review this trade request"
               : "Pending trade request"}
           </div>
         )}
@@ -394,8 +430,8 @@ export default function BuyerPaymentCard() {
         {confirmPayment ? (
           <div className="d-flex justify-content-between align-items-center">
             <h2 className="p2pTitle text-white">Payment Completed</h2>
-            <span className="w-15 h-15 mt-3 border border-success rounded-pill d-flex justify-content-center align-items-center">
-              <span className="p-3 bg-success m-2 rounded-pill d-flex justify-content-center align-items-center">
+            <span className="p2pCompletionIconFrame w-15 h-15 mt-3 border rounded-pill d-flex justify-content-center align-items-center">
+              <span className="p2pCompletionIcon p-3 m-2 rounded-pill d-flex justify-content-center align-items-center">
                 <i className="fa-solid fa-check" />
               </span>
             </span>
@@ -407,7 +443,7 @@ export default function BuyerPaymentCard() {
           </div>
         ) : (
           <div className="d-flex justify-content-between align-items-center">
-            <h2 className="p2pTitle">
+            <h2 className="p2pTitle p2pCountdownTitle">
               {isPendingReview ? (
                 <>Review trade request</>
               ) : trade.status === 10 ? (
@@ -426,18 +462,13 @@ export default function BuyerPaymentCard() {
           </div>
         )}
 
-        {/* Order number */}
-        <div className="p2pSubRow">
-          <div className="p2pOrderNo">
-            <span className="p2pMuted">Order ID</span>
-            <span className="p2pOrderValue">{orderId}</span>
-            <CopyBtn text={orderId} />
-          </div>
-        </div>
       </div>}
+
+      {![3, 4, 7, 8].includes(trade.status) && <div className="p2pMerchantSteps"><TradeProgressSteps tone="sell" currentStep={confirmPayment ? 3 : 2} p2pTheme /></div>}
 
       {/* ── STEPS (shown while not yet completed; not when appealed status 10) ── */}
       {!confirmPayment && trade.status !== 10 && showExpiredPendingState ? (
+        [3, 4, 8].includes(trade.status) ? <CancelledTradeDetails side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={withFiat || "BDT"} paymentMethod={methodName} fee={sellerFee} chargePercent={sellerChargePercent} {...merchantChargeProps} {...merchantTierProps} bonus={bonus} reason={trade.current_status?.note ?? trade.notes} status={trade.status} backHref={backToP2PHref} paymentFields={byerWalletNumber && byerWalletNumber !== "--" ? { [`${byerPaymentMethod || methodName} Number`]: byerWalletNumber } : undefined} /> :
         <div className="p2pStepWrap">
           <div className="p2pCard p-3 text-center">
             <i className="fa-solid fa-circle-xmark text-danger fs-1 mb-3 d-block" />
@@ -467,9 +498,15 @@ export default function BuyerPaymentCard() {
             fiat={withFiat || "BDT"}
             asset={getTradeAssetLabel(trade.p2p_ad)}
             paymentMethod={methodName}
-            fee={fee}
+            fee={sellerFee}
+            chargePercent={sellerChargePercent}
+            {...merchantChargeProps}
+            {...merchantTierProps}
             bonus={bonus}
             secondsLeft={pendingApprovalMm * 60 + pendingApprovalSs}
+            summaryDefaultOpen={false}
+            onCancel={() => void handleCancelTrade()}
+            cancelling={submitting}
             actions={isPendingReview ? <>
                     {canApprove && (
                       <button
@@ -490,108 +527,11 @@ export default function BuyerPaymentCard() {
                         )}
                       </button>
                     )}
-                    {canReject && (
-                      <button
-                        data-decision="reject"
-                        type="button"
-                        onClick={() => void handleRejectTrade()}
-                        disabled={submitting}
-                      >
-                        Reject Trade
-                      </button>
-                    )}
             </> : undefined}
           />
         ) : (
         <div className="p2pStepWrap">
-
-          {/* Step 1 */}
-          <div className="p2pStepRow">
-            <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">1</div>
-            <div className="p2pStepContent">
-              <div className="p2pStepTitle">
-                <span className="p2pMethod fw-7 text-lg">
-                  Confirm payment from buyer: {buyerName}
-                </span>
-              </div>
-
-              <div className="p2pCard p-0">
-                {/* You Receive */}
-                <div className="p2pCardRow px-3 bg-dark p2pRoleAmount rounded-top-3">
-                  <div className="p2pCardLabel">You Receive</div>
-                  <div className="p2pCardValue text-danger">
-                    {withFiat} {fiatAmountStr}
-                    <CopyBtn text={String(trade.payable_amount)} />
-                  </div>
-                </div>
-
-                {/* Method */}
-                <div className="p2pCardRow px-3">
-                  <div className="p2pCardLabel">
-                    <div className="d-flex gap-1 align-items-center">
-                      <span className="methodIcon">i</span>
-                      <span>{methodName}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Reference */}
-                <div className="p2pCardRow px-3">
-                  <div className="p2pCardLabel">
-                    Reference message <i className="fa-regular fa-circle-question p2pInfo" />
-                  </div>
-                  <div className="p2pCardValue">
-                    {orderId}
-                    <CopyBtn text={orderId} />
-                  </div>
-                </div>
-
-                {trade.status != 1 && (
-                  <div className="p2pCardRow px-3">
-                    <div className="p2pCardLabel">{byerPaymentMethod} Number</div>
-                    <div className="p2pCardValue">
-                      {byerWalletNumber}
-                      <CopyBtn text={byerWalletNumber} />
-                    </div>
-                  </div>
-                )}
-
-                {/* Buyer name input */}
-                <div className="px-2 pb-3">
-                  <div className="inputWrap">
-                    <input
-                      className="input ccyText"
-                      defaultValue="Buyer's name"
-                      aria-label="buyer name"
-                      readOnly
-                    />
-                    <div className="inputRight">
-                      <span className="ccyText text-white">{buyerName}</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Order details — matches "USDT Order details" card design */}
-              <div className="mt-3">
-                <OrderDetailsCard
-                  fromName={fromName}
-                  toName={toName}
-                  payWith={methodName}
-                  orderType="Sell"
-                  type={trade.type}
-                  asset={getTradeAssetLabel(trade.p2p_ad)}
-                  fiatCurrency={withFiat}
-                  fiatAmount={Number(trade.payable_amount)}
-                  price={Number(trade.user_price)}
-                  totalQuantity={Number(trade.receivable_amount)}
-                  fee={fee}
-                  bonus={bonus}
-                  orderNo={orderId}
-                />
-              </div>
-            </div>
-          </div>
+          <TradeOverview side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={withFiat || "BDT"} paymentMethod={methodName} fee={sellerFee} chargePercent={sellerChargePercent} {...merchantChargeProps} {...merchantTierProps} bonus={bonus} secondsLeft={mm * 60 + ss} defaultOpen={false} paymentFields={byerWalletNumber ? { [`${byerPaymentMethod} Number`]: byerWalletNumber } : undefined} />
 
           {/* Step 2 — action buttons from backend status_list */}
           <div className="p2pStepRow mt-3">
@@ -604,6 +544,7 @@ export default function BuyerPaymentCard() {
                       Once you have confirmed the payment has been credited to your account, click the button below to release the crypto.
                     </div>
                     <div className="p2pActions">
+                      {trade.status === 2 && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>}
                       
                       {isBuyerDispatched && canRelease && (
                         <button
@@ -616,7 +557,7 @@ export default function BuyerPaymentCard() {
                         </button>
                       )}
 
-                      {canDispute && (
+                      {canDispute && !canClaim && (
                         <button
                           className="p2pGhostBtn"
                           type="button"
@@ -663,7 +604,7 @@ export default function BuyerPaymentCard() {
       )}
 
       {/* ── COMPLETED ── */}
-      {confirmPayment && <PaymentCompleted trade={trade} />}
+      {confirmPayment && <><TradeOverview side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={withFiat || "BDT"} paymentMethod={methodName} fee={sellerFee} chargePercent={sellerChargePercent} {...merchantChargeProps} {...merchantTierProps} bonus={bonus} defaultOpen={false} /><PaymentCompleted trade={trade} from={panel} /></>}
 
       {/* ── PAYMENT RECEIVED MODAL ── */}
       {paymentReceived && canRelease && (
@@ -675,6 +616,7 @@ export default function BuyerPaymentCard() {
           amount={trade.payable_amount}
           currency={withFiat}
           details={paymentModalDetails}
+          p2pVariant
         />
       )}
     </>
