@@ -1,6 +1,6 @@
 "use client";
 
-import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import PaymentMethodLabel, { getAdPaymentMethods, paymentMethodMatches } from "@/components/dashboard/ads/PaymentMethodLabel";
 import paymentStyles from "@/components/dashboard/ads/CheckoutPaymentMethods.module.css";
 import { getBonusFeesSettings } from "@/app/api/merchant";
 import { formatMerchantAdLimits, getEffectiveOrderMaximum, P2pAdsData } from "@/app/api/p2padsapi";
@@ -14,6 +14,7 @@ import { toast } from "react-toastify";
 type Props = {
   onClose: () => void;
   ad: P2pAdsData;             // full ad passed from P2PLayout
+  selectedPaymentMethod?: string;
 };
 
 type FieldErrors = {
@@ -23,11 +24,11 @@ type FieldErrors = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function P2PBuyModal({ onClose, ad }: Props) {
+export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Props) {
   const router = useRouter();
   const marketPrice = Number(ad.market_price ?? ad.fixed_price);
 
-  const methods = getAdPaymentMethods(ad);
+  const methods = getAdPaymentMethods(ad).filter(method => paymentMethodMatches(method, selectedPaymentMethod));
   const orderMaximum = getEffectiveOrderMaximum(ad);
   const maxFiat = Number((orderMaximum * marketPrice).toFixed(2));
   const [paymentMethodId, setPaymentMethodId] = useState(methods.length === 1 ? methods[0].id : 0);
@@ -56,7 +57,7 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
 
         if (ad?.type === 'sell') {
           setBonus(Number(settings?.user_buy_bonus ?? 0));
-          setPlatformCharge(Number(settings?.user_platform_charge ?? 0));
+          setPlatformCharge(Number(settings?.user_platform_buy_charge ?? settings?.user_platform_charge ?? 0));
         } else {
           setBonus(0);
           setPlatformCharge(0);
@@ -163,9 +164,9 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
     <div className="rt-modal-overlay overflow-auto my-5 mb-md-0" role="dialog" aria-modal="true">
       <button className="rt-modal-backdrop" type="button" onClick={onClose} aria-label="Close" />
 
-      <div className="rt-modal bg-dark overflow-auto mt-200 mt-md-0">
+      <div className="rt-modal p2pBuyCheckout bg-dark overflow-auto mt-200 mt-md-0">
         <div className="rt-modal-head">
-          <h6 className="rt-modal-title">Buy {ad.asset}</h6>
+          <div className="p2pBuyTitle"><span className="p2pBuyTitleIcon"><i className="fa-solid fa-cart-shopping" aria-hidden="true" /></span><div><h6 className="rt-modal-title">Buy {ad.asset}</h6><small>Purchase USD from a verified merchant</small></div></div>
           <button type="button" className="rt-modal-x" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
@@ -187,47 +188,40 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                     <span className="badgeDot" title="verified" />
                   </div>
                   <div className="userMeta">
-                    <span className="text-xs text-secondary">
-                      <i className="fa-solid fa-thumbs-up iconWhite" />
-                    </span>
-                    <span className="perc">—</span>
+                    <span className="text-xs text-secondary">Verified Merchant</span>
                   </div>
                 </div>
               </div>
 
-              <div className="stats">
+              <div className="stats p2pBuyStats">
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Payment Time Limit</span>
+                  <span className="text-white-50 text-lg"><i className="fa-regular fa-clock" aria-hidden="true" /> Payment Time Limit</span>
                   <span className="val">{ad.payment_time_limit} min</span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Available</span>
-                  <span className="val">{ad.total_amount} <b className="text-warning">{ad.asset}</b></span>
+                  <span className="text-white-50 text-lg"><i className="fa-solid fa-coins" aria-hidden="true" /> Available</span>
+                  <span className="val">{Number(ad.total_amount).toFixed(2)} <b className="text-warning">{ad.asset}</b></span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Price</span>
+                  <span className="text-white-50 text-lg"><i className="fa-solid fa-tag" aria-hidden="true" /> Price</span>
                   <span className="val">{marketPrice.toFixed(2)} <b className="text-warning">{ad.with_fiat}</b></span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Order Limit</span>
-                  <span className="val">{formatMerchantAdLimits(ad)}</span>
-                </div>
-                <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Price Type</span>
+                  <span className="text-white-50 text-lg"><i className="fa-solid fa-layer-group" aria-hidden="true" /> Price Type</span>
                   <span className="val">{ad.price_type === 'fixed' ? 'Fixed' : 'Floating'}</span>
                 </div>
                 {bonus > 0 && (
                   <div className="d-flex align-items-center justify-content-between">
-                    <span className="text-white-50 text-lg">Buy Bonus</span>
+                    <span className="text-white-50 text-lg"><i className="fa-solid fa-gift" aria-hidden="true" /> Buy Bonus</span>
                     <span className="val text-success">+{bonus}%</span>
                   </div>
                 )}
-                {platformCharge > 0 && <div className="d-flex align-items-center justify-content-between"><span className="text-white-50 text-lg">Platform Charge</span><span className="val text-danger">{platformCharge}%</span></div>}
+                {platformCharge > 0 && <div className="d-flex align-items-center justify-content-between"><span className="text-white-50 text-lg"><i className="fa-solid fa-percent" aria-hidden="true" /> Platform Charge</span><span className="val text-danger">{platformCharge}%</span></div>}
               </div>
 
               {ad.remarks && (
                 <div className="termsBox">
-                  <div className="termsTitle">Advertiser&apos;s Terms (Please read carefully)</div>
+                  <div className="termsTitle"><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Advertiser&apos;s Terms</div>
                   <div className="termsText">{ad.remarks}</div>
                 </div>
               )}
@@ -255,7 +249,7 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
             {/* ── RIGHT PANEL ── */}
             <div className="right order-1 order-md-2">
               <div className="priceLine">
-                <span className="priceLabel">Price</span>
+                <span className="priceLabel"><i className="fa-solid fa-arrow-trend-up" aria-hidden="true" /> Price:</span>
                 <span className="priceValue">{marketPrice.toFixed(2)} {ad.with_fiat}</span>
                 <button className="refreshBtn text-center px-1" type="button" aria-label="refresh">↻</button>
               </div>
@@ -281,6 +275,10 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                     <button className="allBtn" type="button" onClick={handleAll}>All</button>
                     <span className="ccyText">{ad.with_fiat}</span>
                   </div>
+                </div>
+                <div className="p2pOrderLimits d-flex align-items-center justify-content-between gap-2 pt-1">
+                  <span className="text-white-50" style={{ fontSize: 9, lineHeight: 1.2 }}>Limits</span>
+                  <span className="text-info" style={{ fontSize: 9, lineHeight: 1.2 }}>{formatMerchantAdLimits(ad)}</span>
                 </div>
                 {fieldErrors.payAmount && (
                   <div className="invalid-feedback d-block text-danger text-sm mt-1">{fieldErrors.payAmount}</div>
@@ -325,19 +323,19 @@ export default function P2PBuyModal({ onClose, ad }: Props) {
                   <div className="netBreakdown mt-3 pt-3">
                     <div className="d-flex align-items-center justify-content-between text-sm">
                       <span className="text-white-50">Base Amount</span>
-                      <span className="text-light">{baseReceive.toFixed(8).replace(/0+$/, '').replace(/\.$/, '')} {ad.asset}</span>
+                      <span className="text-light">{baseReceive.toFixed(2)} {ad.asset}</span>
                     </div>
                     <div className="d-flex align-items-center justify-content-between text-sm mt-1">
                       <span className="text-white-50">Bonus (+{bonus}%)</span>
-                      <span className="text-success">+ {bonusAmount.toFixed(8).replace(/0+$/, '').replace(/\.$/, '')} {ad.asset}</span>
+                      <span className="text-success">+ {bonusAmount.toFixed(2)} {ad.asset}</span>
                     </div>
                     <div className="d-flex align-items-center justify-content-between text-sm mt-1">
                       <span className="text-white-50">Platform Charge ({platformCharge}%)</span>
-                      <span className="text-danger">- {platformChargeAmount.toFixed(8).replace(/0+$/, '').replace(/\.$/, '')} {ad.asset}</span>
+                      <span className="text-danger">- {platformChargeAmount.toFixed(2)} {ad.asset}</span>
                     </div>
                     <div className="d-flex align-items-center justify-content-between mt-2 pt-2 netTotalRow">
                       <span className="fw-6 text-light">You&apos;ll Receive</span>
-                      <span className="fw-6 netTotalValue">{totalReceive.toFixed(8).replace(/0+$/, '').replace(/\.$/, '')} {ad.asset}</span>
+                      <span className="fw-6 netTotalValue">{totalReceive.toFixed(2)} {ad.asset}</span>
                     </div>
                   </div>
                 )}

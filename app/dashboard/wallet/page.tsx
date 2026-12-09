@@ -33,14 +33,13 @@ export default function WalletPage(): JSX.Element {
   return (
     <div className="px-xl-0 px-2">
       <div className="wallet-main-wrapprr w-100 pt-2">
-        <h4 className="wallet-title d-none d-md-block">
+        {activeTab !== 'tab3' && <h4 className="wallet-title d-none d-md-block">
           {activeTab === 'tab1' && 'Balance'}
           {activeTab === 'tab2' && 'Deposit'}
-          {activeTab === 'tab3' && 'P2P'}
           {activeTab === 'tab4' && 'Transfer'}
           {activeTab === 'tab5' && 'Withdraw'}
           {activeTab === 'tab6' && 'Transactions History'}
-        </h4>
+        </h4>}
         <div className="d-flex justify-content-between align-items-center d-md-none">
           <h4 className="wallet-title">wallet</h4>
           <div className="form-group-custom ">

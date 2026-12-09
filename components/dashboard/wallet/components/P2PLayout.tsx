@@ -1,31 +1,20 @@
 "use client";
 
-import { formatMerchantAdLimits, getAllAds, P2pAdsData } from '@/app/api/p2padsapi';
+import apiClient from "@/utils/apiClient";
+
+import { formatMerchantAdLimits, getAllAds, type P2pAdsData } from '@/app/api/p2padsapi';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { P2PTabKey } from '../types';
-import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import PaymentMethodLabel, { getAdPaymentMethods, paymentMethodMatches } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PBuyModal from './P2PBuyModal';
 import P2PHeaderButton from './P2PHeaderButton';
-import P2PTabButton from './P2PTabButton';
 import RiskNoticeDialog from '../../p2p/RiskNoticeDialog';
 import styles from './WalletP2PCurrency.module.css';
 import AddSellModel from '../../p2p/AddSellModel';
 import { getTradeEcho } from '@/utils/tradeEcho';
+import { formatUsdLabel } from '@/utils/formatUsdLabel';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-
-type P2PCard = {
-  id: number;
-  name: string;
-  platform: string;
-  rate: number;
-  limit: string;
-  available: string;
-  timeText: string;
-  type: "buy" | "sell";
-  userImage: string;
-  ad: P2pAdsData;
-};
 
 interface PaginationMeta {
   current_page: number;
@@ -52,16 +41,17 @@ const CURRENCIES = [
 const CURRENCY_KEY = 'filterFiat';
 const CURRENCY_NOTICE_KEY = 'wallet_p2p_currency_confirmed';
 
-// Predefined amount ranges — label shown in UI, min/max sent to API
-const AMOUNT_RANGES = [
-  { label: "0 – 20",    min: 0,    max: 20   },
-  { label: "20 – 50",   min: 20,   max: 50   },
-  { label: "50 – 100",  min: 50,   max: 100  },
-  { label: "100 – 150", min: 100,  max: 150  },
-  { label: "150 – 200", min: 150,  max: 200  },
-  { label: "200 – 500", min: 200,  max: 500  },
-  { label: "500 +",     min: 500,  max: 99999 },
-];
+function marketplaceAvatarUrl(url?: string | null): string | undefined {
+  if (!url) return undefined;
+  const apiRoot = process.env.NEXT_PUBLIC_API_URL?.replace(/\/api\/?$/, "");
+  const storedPath = url.match(/^(?:https?:\/\/[^/]+)?(\/storage\/(?:merchant-avatars|avatars)\/.+)$/i)?.[1];
+  if (storedPath && apiRoot && /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(apiRoot)) {
+    return new URL(storedPath, apiRoot).href;
+  }
+  return url;
+}
+
+const formatAmount = new Intl.NumberFormat(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 // Payment methods grouped by currency — mirrors your DB seed
 const PAYMENT_METHODS = [
@@ -81,27 +71,6 @@ const PAYMENT_METHODS = [
   // All currencies
   { name: "Bank Transfer",    currency: "ALL" },
 ];
-
-// ─── Avatar SVG ───────────────────────────────────────────────────────────────
-
-function AvatarSvg({ showDot = false }: { showDot?: boolean }) {
-  return (
-    <div className={`avatar ${showDot ? 'position-relative' : ''}`}>
-      <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <g clipPath="url(#clip0_153_17792)">
-          <path d="M10.5357 23.5199L6.06001 25.9613C5.79737 26.1045 5.56133 26.2805 5.34171 26.4724C7.95114 28.6726 11.3196 29.9999 15 29.9999C18.6532 29.9999 22.0002 28.6924 24.6023 26.5222C24.3623 26.3196 24.1019 26.1373 23.8132 25.9935L19.0206 23.5975C18.4013 23.2879 18.0102 22.655 18.0102 21.9628V20.0824C18.1449 19.929 18.2989 19.732 18.4636 19.4994C19.1168 18.5767 19.611 17.5618 19.9534 16.4971C20.5681 16.3075 21.021 15.7398 21.021 15.065V13.0579C21.021 12.6164 20.8245 12.2218 20.5194 11.9456V9.04409C20.5194 9.04409 21.1155 4.52881 15.0006 4.52881C8.88567 4.52881 9.48171 9.04409 9.48171 9.04409V11.9456C9.17604 12.2218 8.9802 12.6164 8.9802 13.0579V15.065C8.9802 15.5937 9.25812 16.059 9.67416 16.3279C10.1757 18.5111 11.4889 20.0824 11.4889 20.0824V21.9164C11.4883 22.5843 11.1226 23.1996 10.5357 23.5199Z" fill="#2A2D33" />
-          <path d="M15.2564 0.00223368C6.97355 -0.139276 0.143745 6.46072 0.00223515 14.7436C-0.0781422 19.44 2.01507 23.6609 5.3479 26.4679C5.56582 26.2777 5.79959 26.1034 6.0594 25.9619L10.5351 23.5205C11.122 23.2002 11.4877 22.5849 11.4877 21.9158V20.0819C11.4877 20.0819 10.1739 18.5105 9.67299 16.3273C9.25752 16.0585 8.97903 15.5937 8.97903 15.0645V13.0573C8.97903 12.6158 9.17544 12.2213 9.48054 11.9451V9.04355C9.48054 9.04355 8.8845 4.52827 14.9994 4.52827C21.1143 4.52827 20.5183 9.04355 20.5183 9.04355V11.9451C20.8239 12.2213 21.0198 12.6158 21.0198 13.0573V15.0645C21.0198 15.7392 20.567 16.3069 19.9522 16.4966C19.6098 17.5613 19.1156 18.5762 18.4624 19.4988C18.2977 19.7315 18.1437 19.9285 18.009 20.0819V21.9622C18.009 22.6545 18.4002 23.2879 19.0194 23.597L23.812 25.993C24.0996 26.1368 24.3594 26.3185 24.5988 26.5205C27.8309 23.8251 29.919 19.7949 29.9966 15.2564C30.1392 6.97355 23.5398 0.143743 15.2564 0.00223368Z" fill="white" />
-        </g>
-        <defs>
-          <clipPath id="clip0_153_17792">
-            <rect width="30" height="30" fill="white" />
-          </clipPath>
-        </defs>
-      </svg>
-      {showDot && <span className="chat-online-dot"></span>}
-    </div>
-  );
-}
 
 // ─── Pagination Component ─────────────────────────────────────────────────────
 
@@ -177,7 +146,9 @@ export default function P2PLayout({
   const [loading, setLoading] = useState(false);
   const [meta,    setMeta]    = useState<PaginationMeta | null>(null);
   const [page,    setPage]    = useState(1);
+  const [perPage, setPerPage] = useState<10 | 20 | 50>(10);
   const [debouncedAmount, setDebouncedAmount] = useState('');
+  const [loadError, setLoadError] = useState(false);
   const latestAdsRequest = useRef(0);
 
   // ── Filters ──────────────────────────────────────────────────────────────────
@@ -198,17 +169,6 @@ export default function P2PLayout({
     m => m.currency === 'ALL' || !filterFiat || m.currency === filterFiat
   );
 
-  // Reset method if it becomes unavailable after currency change
-  useEffect(() => {
-    if (filterMethod && filterFiat) {
-      const stillAvailable = availableMethods.some(m => m.name === filterMethod);
-      if (!stillAvailable) {
-        setFilterMethod('');
-        setFilterAmount('');
-      }
-    }
-  }, [filterFiat]);
-
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedAmount(filterAmount);
@@ -217,47 +177,33 @@ export default function P2PLayout({
     return () => clearTimeout(timer);
   }, [filterAmount]);
 
-  // ── Clear all filters ─────────────────────────────────────────────────────────
-  const clearFilters = () => {
-    setFilterAmount('');
-    setDebouncedAmount('');
-    setFilterMethod('');
-  };
-
-  // ── Map API → UI card ─────────────────────────────────────────────────────────
-  const mapAdToCard = (ad: P2pAdsData): P2PCard => ({
-    id:         ad.id,
-    name:       ad.merchant?.full_name                        || 'Unknown',
-    platform:   `${ad.asset}/${ad.with_fiat}`,
-    rate:       Number(ad.market_price ?? ad.fixed_price),
-    limit: formatMerchantAdLimits(ad),
-    available:  `${ad.total_amount} ${ad.asset}`,
-    timeText:   `${ad.payment_time_limit} min`,
-    type:       ad.type,
-    // userImage:  ad.user?.avatar                      || '',
-    userImage: ad.merchant?.avatar || "",
-    ad,
-  });
-
   // ── Fetch ─────────────────────────────────────────────────────────────────────
-  const fetchAllAds = useCallback(async (targetPage = 1, background = false) => {
+  const fetchAllAds = useCallback(async (targetPage = 1, background = false): Promise<void> => {
     if (!allFiltersSet) return;
     const requestId = ++latestAdsRequest.current;
     try {
-      if (!background) setLoading(true);
+      if (!background) { setLoading(true); setLoadError(false); }
       // A BUY list is populated by merchants' SELL ads, and vice versa.
       const type = activeP2PTab === 'wallet-balance' ? 'buy' : 'sell';
       const res = await getAllAds({
         type,
         page: targetPage,
+        per_page: perPage,
         with_fiat: filterFiat,
         payment_method: filterMethod || undefined,
-        amount_range: debouncedAmount || undefined,
+        amount: Number(debouncedAmount) > 0 ? Number(debouncedAmount) : undefined,
       });
       if (requestId !== latestAdsRequest.current) return;
 
       const responseData = res?.data;
+      if (targetPage > 1 && responseData?.last_page < targetPage) {
+        const lastPage = Math.max(1, responseData.last_page);
+        setPage(lastPage);
+        await fetchAllAds(lastPage, background);
+        return;
+      }
       setAds(responseData?.data ?? responseData ?? []);
+      setLoadError(false);
 
       if (responseData?.current_page != null) {
         setMeta({
@@ -272,11 +218,16 @@ export default function P2PLayout({
         setMeta(null);
       }
     } catch (err) {
-      if (requestId === latestAdsRequest.current) console.error(err);
+      if (requestId === latestAdsRequest.current && !background) {
+        console.error(err);
+        setAds([]);
+        setMeta(null);
+        setLoadError(true);
+      }
     } finally {
       if (requestId === latestAdsRequest.current) setLoading(false);
     }
-  }, [activeP2PTab, allFiltersSet, debouncedAmount, filterFiat, filterMethod]);
+  }, [activeP2PTab, allFiltersSet, debouncedAmount, filterFiat, filterMethod, perPage]);
 
   // Reset to page 1 when any filter or tab changes
   useEffect(() => {
@@ -302,9 +253,11 @@ export default function P2PLayout({
     const channel = echo?.private(channelName);
     channel?.listen('.p2p-local-marketplace.updated', onMarketplaceUpdate);
     window.addEventListener('focus', refresh);
+    const presenceRefresh = window.setInterval(refresh, 20000);
 
     return () => {
       window.removeEventListener('focus', refresh);
+      window.clearInterval(presenceRefresh);
       channel?.stopListening('.p2p-local-marketplace.updated', onMarketplaceUpdate);
       echo?.leave(channelName);
     };
@@ -317,7 +270,6 @@ export default function P2PLayout({
   };
 
   // ── Client-side card list ─────────────────────────────────────────────────────
-  const p2pCards = ads.map(mapAdToCard);
   const selectedAd = ads.find(ad => ad.id === selectedAdId);
 
   useEffect(() => {
@@ -363,164 +315,37 @@ export default function P2PLayout({
     try { localStorage.setItem(CURRENCY_NOTICE_KEY, '1'); } catch { /* Keep the session choice. */ }
   };
 
-  // ── Shared card renderer ──────────────────────────────────────────────────────
-  const renderCard = (c: P2PCard, idx: number, isSell: boolean) => (
-    <div key={`${c.id}-${idx}`} className="col-lg-6">
-      <div className="payment-card p-3 p-md-4">
-        <div className="card-header">
-          <div className="user-info">
-            {c.userImage ? (
-              <div className="avatar rounded-circle overflow-hidden">
-                <img src={c.userImage} width={30} height={30} alt="avatar" />
-              </div>
-            ) : (
-              <AvatarSvg showDot={isSell} />
-            )}
-            <div className="details">
-              <span className="name">{c.name}</span>
-              <span className="platform">{c.platform}</span>
-            </div>
-          </div>
-          <div className="payment-method">
-            <div className="d-flex flex-wrap gap-2">
-              {getAdPaymentMethods(c.ad).map(method => <PaymentMethodLabel key={method.id} method={method} />)}
-            </div>
-            <span className="time">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-              </svg>
-              {c.timeText}
-            </span>
-          </div>
-        </div>
-        <div className="card-body">
-          <div className="price-display">
-            <span className="tk-symbol">{c.ad.with_fiat}</span>
-            <span className="amount">{c.rate}</span>
-            <span className="unit">/{c.ad.asset}</span>
-          </div>
-        </div>
-        <div className="card-footer">
-          <div className="limits">
-            <small><strong>Limit:</strong> {c.limit}</small>
-            <p><strong>Available:</strong> {c.available}</p>
-          </div>
-          {isSell ? (
-            <button type="button" className="buy-btn" onClick={() => { setSelectedAdId(c.ad.id); setIsModalOpen(true); }}>
-              Sell
-            </button>
-          ) : (
-            <button type="button" className="buy-btn" onClick={() => { setSelectedAdId(c.ad.id); setBuyModalOpen(true); }}>
-              Buy
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  const [marketStats, setMarketStats] = useState<{ active_offers: number; verified_merchants: number; total_trades: number; success_rate: number | null } | null>(null);
+  useEffect(() => {
+    if (!isActive) return;
+    let cancelled = false;
+    const refresh = async () => {
+      try {
+        const response = await apiClient.get('/user/p2p/marketplace-stats');
+        if (!cancelled) setMarketStats(response.data.data);
+      } catch {
+        if (!cancelled) setMarketStats(null);
+      }
+    };
+    void refresh();
+    const timer = window.setInterval(refresh, 20000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      cancelled = true;
+      window.clearInterval(timer);
+      window.removeEventListener('focus', refresh);
+    };
+  }, [isActive]);
 
   const isSellTab = activeP2PTab === 'wallet-balance';
+  const side = isSellTab ? "Sell" : "Buy";
+  const activeFilterCount = Number(Number(filterAmount) > 0) + Number(Boolean(filterMethod));
 
-  // ── Shared content block ──────────────────────────────────────────────────────
-  const AdsContent = ({ isSell }: { isSell: boolean }) => (
-    <div className="wallet-wrap-area">
-
-      {/* ── Filters ── */}
-      <div className="wallet-filter-section">
-        <div className="filter-items-wrapper">
-
-          {/* Amount Range */}
-          <div className="wallet-filter-item-group">
-            <div className="filter-header-label">
-              <span>Amount Range</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-            <div className="wallet-dropdown-content-box px-2">
-              <input
-                type="text"
-                className=" form-control-custom"
-                value={filterAmount}
-                onChange={e => setFilterAmount(e.target.value)}
-                placeholder="Type amount range"
-                disabled={!filterFiat}
-              />
-            </div>
-          </div>
-
-          {/* Payment Method */}
-          <div className="wallet-filter-item-group">
-            <div className="filter-header-label">
-              <span>Payment Method</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-            <div className="wallet-dropdown-content-box px-2">
-              <select
-                className="select-custom form-control-custom"
-                value={filterMethod}
-                onChange={e => {
-                  const nextValue = e.target.value;
-                  setFilterMethod(nextValue);
-                }}
-                disabled={!filterFiat}
-              >
-                <option value="">
-                  {filterFiat ? 'Select method' : 'Select currency first'}
-                </option>
-                {/* Deduplicate methods with same name */}
-                {[...new Map(availableMethods.map(m => [m.name, m])).values()].map(m => (
-                  <option key={m.name} value={m.name}>{m.name}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Clear button — only shows when any filter is active */}
-          {(filterAmount || filterMethod) && (
-            <div className="wallet-filter-item-group d-flex align-items-end pb-1">
-              <button
-                type="button"
-                className="btn btn-sm btn-outline-secondary bg-light-dark text-warning"
-                onClick={clearFilters}
-              >
-                Clear filters
-              </button>
-            </div>
-          )}
-
-        </div>
-      </div>
-
-      {/* ── Prompt / Cards ── */}
-      {!allFiltersSet ? (
-        <div className="py-5 text-center text-muted">
-          <p className="mb-1">
-            <strong>Select all three filters</strong> to browse ads
-          </p>
-          <small>Currency → Amount range → Payment method</small>
-        </div>
-      ) : loading ? (
-        <p>Loading...</p>
-      ) : p2pCards.length === 0 ? (
-        <p className="py-5 text-center">No {isSell ? 'sell' : 'buy'} ads found for the selected filters</p>
-      ) : (
-        <div className="row g-4">
-          {p2pCards.map((c, idx) => renderCard(c, idx, isSell))}
-        </div>
-      )}
-
-      {/* Pagination */}
-      {!loading && allFiltersSet && meta && (
-        <Pagination meta={meta} onPageChange={handlePageChange} />
-      )}
-
-      <div className="wallet-order-wrap" />
-    </div>
-  );
+  const openAd = (ad: P2pAdsData) => {
+    setSelectedAdId(ad.id);
+    if (isSellTab) setIsModalOpen(true);
+    else setBuyModalOpen(true);
+  };
 
   // ── Render ────────────────────────────────────────────────────────────────────
   return (
@@ -541,51 +366,195 @@ export default function P2PLayout({
         </form>
       </dialog>
       <RiskNoticeDialog noticeDialog={riskDialog} />
-      <div className="wallet-paymet-box-items mt-30">
-        <div className="wallet-tab-items">
-
-          {/* Header */}
-          <div className={styles.toolbar}>
-            <div className={styles.controls}>
-              <div className="wallet-tab-buttons mb-0">
-                <P2PTabButton tab="wallet-add"     label="Buy"  activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
-                <P2PTabButton tab="wallet-balance" label="Sell" activeTab={activeP2PTab} onChange={setActiveP2PTab} uniformAccent />
-              </div>
-              <div className={styles.currencySelect}>
-                <select aria-label="Select Currency" value={filterFiat} onChange={event => {
-                  if (!onboardingCompleted.current) {
-                    setCurrencyChoice(event.target.value);
-                    currencyDialog.current?.showModal();
-                  } else {
-                    handleChange(event.target.value);
-                  }
-                }}>
-                  <option value="" disabled>Select Currency</option>
-                  {CURRENCIES.map(currency => <option key={currency.code} value={currency.code}>{currency.code} — {currency.name}</option>)}
-                </select>
-                <i className="fa-solid fa-chevron-down" aria-hidden="true" />
-              </div>
-            </div>
-            <P2PHeaderButton />
+      <section className={styles.marketplace} data-side={isSellTab ? "sell" : "buy"} aria-label="P2P marketplace">
+        <header className={styles.marketHeader}>
+          <div className={styles.marketBrand}>
+            <span className={styles.brandIcon}><i className="fa-solid fa-right-left" aria-hidden="true" /></span>
+            <div><h1>P2P <em>Marketplace</em></h1><p>Buy or sell USD safely with verified users. Fast, secure and low fee.</p></div>
           </div>
-
-          <div className="wallet-tab-contents">
-            <div className={`wallet-tab-content ${isSellTab ? 'active' : ''}`} id="wallet-balance">
-              <AdsContent isSell={true} />
+          <P2PHeaderButton />
+        </header>
+        <div className={styles.marketBanner}>
+          <div className={styles.bannerCopy}>
+            <h2>Trade <span>USD</span> with<br /><strong>Verified Users</strong></h2>
+            <div className={styles.bannerBenefits}>
+              <span><i className="fa-solid fa-shield-halved" aria-hidden="true" /> Secure Trade</span>
+              <span><i className="fa-solid fa-bolt" aria-hidden="true" /> Fast Payment</span>
+              <span><i className="fa-solid fa-percent" aria-hidden="true" /> Low Fee</span>
             </div>
-            <div className={`wallet-tab-content ${!isSellTab ? 'active' : ''}`} id="wallet-add">
-              <AdsContent isSell={false} />
-            </div>
+          </div>
+          <div className={styles.bannerArtwork} aria-hidden="true">
+            <img src="/images/p2p/marketplace-shield-transparent.png" alt="" width={1536} height={1024} />
+          </div>
+        </div>
+        <div className={styles.marketStats}>
+          {[
+            { label: 'Active Offers', icon: 'fa-users', tone: 'purple', value: marketStats?.active_offers?.toLocaleString() },
+            { label: 'Verified Merchants', icon: 'fa-shield-halved', tone: 'green', value: marketStats?.verified_merchants?.toLocaleString() },
+            { label: 'Total Trades', icon: 'fa-right-left', tone: 'blue', value: marketStats?.total_trades?.toLocaleString() },
+            { label: 'Success Rate', icon: 'fa-award', tone: 'gold', value: marketStats?.success_rate == null ? undefined : `${marketStats.success_rate}%` },
+          ].map(stat => <div className={styles.statCard} data-tone={stat.tone} key={stat.label}>
+            <span className={styles.statIcon}><i className={`fa-solid ${stat.icon}`} aria-hidden="true" /></span>
+            <div><span>{stat.label}</span><strong>{stat.value ?? '—'}</strong></div>
+          </div>)}
+        </div>
+        <div className={styles.toolbar}>
+          <div className={styles.sideTabs} role="group" aria-label="Trade side">
+            <button type="button" aria-pressed={!isSellTab} onClick={() => setActiveP2PTab('wallet-add')}><i className="fa-solid fa-cart-shopping" aria-hidden="true" /><span>Buy</span></button>
+            <button type="button" aria-pressed={isSellTab} onClick={() => setActiveP2PTab('wallet-balance')}><i className="fa-solid fa-arrow-up-from-bracket" aria-hidden="true" /><span>Sell</span></button>
           </div>
 
         </div>
-      </div>
+
+        <form className={styles.filters} aria-label="Filter marketplace ads" onSubmit={event => {
+          event.preventDefault();
+          setPage(1);
+          if (filterAmount === debouncedAmount) void fetchAllAds(1);
+          else setDebouncedAmount(filterAmount);
+        }}>
+          <div className={styles.amountFilter}>
+            <input type="number" min="0" step="0.01" inputMode="decimal" aria-label="Order amount" placeholder="Enter amount"
+              value={filterAmount} onChange={event => setFilterAmount(event.target.value)} disabled={!filterFiat} />
+            <select aria-label="Currency" value={filterFiat} onChange={event => {
+              if (!onboardingCompleted.current) {
+                setCurrencyChoice(event.target.value);
+                currencyDialog.current?.showModal();
+              } else handleChange(event.target.value);
+            }}>
+              <option value="" disabled>Currency</option>
+              {CURRENCIES.map(currency => <option key={currency.code} value={currency.code}>{currency.code}</option>)}
+            </select>
+          </div>
+          <select className={styles.paymentFilter} aria-label="Payment method" value={filterMethod} disabled={!filterFiat} onChange={event => setFilterMethod(event.target.value)}>
+            <option value="">All Payment Methods</option>
+            {[...new Set(availableMethods.map(method => method.name))].map(name => <option key={name}>{name}</option>)}
+          </select>
+          <div className={styles.filterActions}>
+            <button className={styles.filterButton} type="submit" disabled={!filterFiat}>
+              <i className="fa-solid fa-filter" aria-hidden="true" /> Filter
+              {activeFilterCount > 0 && <span>{activeFilterCount}</span>}
+            </button>
+            <button className={styles.filterButton} type="button" aria-label="Refresh ads" title="Refresh ads"
+              disabled={!filterFiat || loading} onClick={() => void fetchAllAds(page)}>
+              <i className="fa-solid fa-arrows-rotate" aria-hidden="true" />
+            </button>
+            <button className={styles.filterButton} type="button" disabled={!filterAmount && !filterMethod} onClick={() => {
+              setFilterAmount('');
+              setDebouncedAmount('');
+              setFilterMethod('');
+            }}>Clear filters</button>
+          </div>
+        </form>
+
+        <div className={styles.tableWrap}>
+          <table className={styles.table} aria-label={`${side} USD ads`} aria-busy={loading}>
+            <thead>
+              <tr><th scope="col">Merchant</th><th scope="col">Price{filterFiat ? ` (${filterFiat})` : ''}</th>
+                <th scope="col">Available / Limits</th><th scope="col">Payment Methods</th>
+                <th scope="col">Completion</th><th scope="col">Payment Time</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+            </thead>
+            <tbody>
+              {!filterFiat || loading || loadError || !ads.length ? (
+                <tr><td className={styles.empty} colSpan={8} role="status">
+                  {!filterFiat ? 'Select a currency to browse ads.' : loading ? 'Loading ads…'
+                    : loadError ? 'Could not load ads. Try refreshing.' : 'No ads match these filters.'}
+                </td></tr>
+              ) : ads.map(ad => {
+                const name = ad.merchant?.full_name || ad.user?.name || 'Merchant';
+                const accountAvatar = marketplaceAvatarUrl(ad.user?.avatar);
+                const avatar = marketplaceAvatarUrl(ad.merchant_avatar_url || ad.merchant?.avatar) || accountAvatar;
+                const asset = formatUsdLabel(ad.asset);
+                const paymentMinutes = Number(ad.payment_time_limit);
+                const paymentSpeed = paymentMinutes > 0 && paymentMinutes <= 20
+                  ? (paymentMinutes <= 15 ? "Fastest" : "Fast")
+                  : null;
+                return (
+                  <tr key={ad.id}>
+                    <th scope="row">
+                      <div className={styles.merchant} data-tier-color={ad.merchant_tier?.color.toLowerCase()}>
+                        <span className={styles.avatar}>
+                          {name.slice(0, 1).toUpperCase()}
+                          {avatar && (
+                            <img key={JSON.stringify([avatar, accountAvatar])} src={avatar} alt="" onError={event => {
+                              const image = event.currentTarget;
+                              if (accountAvatar && image.getAttribute('src') !== accountAvatar) {
+                                image.src = accountAvatar;
+                              } else {
+                                image.hidden = true;
+                              }
+                            }} />
+                          )}
+                          <span className={`${styles.onlineDot} ${!ad.is_online ? styles.offlineDot : ""}`} role="img" aria-label={ad.is_online ? "Online" : "Offline"} title={ad.is_online ? "Online" : "Offline"} />
+                        </span>
+                        <div>
+                          <div className={styles.merchantName}>
+                            <strong>{name}</strong>
+                            {ad.merchant_verified && <span className={styles.verified} role="img" aria-label="Verified merchant" title="Verified merchant"><i className="fa-solid fa-check" aria-hidden="true" /></span>}
+                          </div>
+                          {ad.merchant_tier && (
+                            <span className={styles.tierBadge}>
+                              <i className={ad.merchant_tier.icon} aria-hidden="true" />
+                              <span>{ad.merchant_tier.name}</span>
+                              {ad.merchant_tier.level_label && <span className={styles.tierLevel}>{ad.merchant_tier.level_label}</span>}
+                            </span>
+                          )}
+                          <small className={styles.merchantStats}>
+                            <span>{(ad.completed_orders ?? 0).toLocaleString()} Orders</span>
+                            {ad.completion_rate != null && <><span className={styles.statsDivider} aria-hidden="true">|</span><span>{ad.completion_rate}%</span></>}
+                          </small>
+                        </div>
+                      </div>
+                    </th>
+                    <td data-label="Price">
+                      <strong className={styles.price}>{formatAmount.format(Number(ad.market_price ?? ad.fixed_price))}</strong> <span className={styles.priceCurrency}>{ad.with_fiat}</span>
+                      {asset === "USD" && <small>= $1.00</small>}
+                    </td>
+                    <td data-label="Available / Limits">
+                      <strong>{formatAmount.format(Number(ad.total_amount))} {asset}</strong>
+                      <small>Limits: {formatMerchantAdLimits(ad, 0)}</small>
+                    </td>
+                    <td data-label="Payment Methods">
+                      <div className={styles.methods}>
+                        {getAdPaymentMethods(ad).filter(method => paymentMethodMatches(method, filterMethod)).map(method => <PaymentMethodLabel key={method.id} method={method} />)}
+                      </div>
+                    </td>
+                    <td data-label="Completion">
+                      <strong className={styles.marketStat}>
+                        {ad.completion_rate == null ? '—' : <><i className={`fa-regular fa-thumbs-up ${styles.completionIcon}`} aria-hidden="true" />{ad.completion_rate}%</>}
+                      </strong>
+                      {ad.positive_review_rate != null && (
+                        <small className={styles.marketStatDetail} aria-label={`${ad.positive_review_rate}% positive from ${ad.review_count ?? 0} reviews`}>
+                          ({(ad.review_count ?? 0).toLocaleString()}) <i className="fa-solid fa-star" aria-hidden="true" /> {ad.positive_review_rate}%
+                        </small>
+                      )}
+                    </td>
+                    <td data-label="Payment Time">
+                      <strong className={styles.marketStat}>{paymentMinutes > 0 ? `${paymentMinutes} Min` : '—'}</strong>
+                      {paymentSpeed && <small className={styles.marketStatDetail}><i className="fa-solid fa-bolt" aria-hidden="true" /> {paymentSpeed}</small>}
+                    </td>
+                    <td data-label="Status"><span className={`${styles.statusBadge} ${ad.is_online ? styles.statusOnline : styles.statusOffline}`}>{ad.is_online ? "Online" : "Offline"}</span></td>
+                    <td data-label="Action">
+                      <button className={styles.tradeAction} type="button" onClick={() => openAd(ad)}>{side} {asset}</button>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        {meta && <div className={styles.paginationBar}>
+          {!loading && <Pagination meta={meta} onPageChange={handlePageChange} />}
+          <label>Show <select aria-label="Ads per page" value={perPage} onChange={event => setPerPage(Number(event.target.value) as 10 | 20 | 50)}>
+            <option value={10}>10</option><option value={20}>20</option><option value={50}>50</option>
+          </select> ads per page</label>
+        </div>}
+      </section>
 
       {isModalOpen && selectedAd && (
-        <AddSellModel onClose={() => setIsModalOpen(false)} ad={selectedAd} />
+        <AddSellModel onClose={() => setIsModalOpen(false)} ad={selectedAd} selectedPaymentMethod={filterMethod} />
       )}
       {buyModalOpen && selectedAd && (
-        <P2PBuyModal onClose={() => setBuyModalOpen(false)} ad={selectedAd} />
+        <P2PBuyModal onClose={() => setBuyModalOpen(false)} ad={selectedAd} selectedPaymentMethod={filterMethod} />
       )}
     </div>
   );

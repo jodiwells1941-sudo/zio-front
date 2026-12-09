@@ -12,6 +12,8 @@ interface FeedbackBoxProps {
   clientId: number;
   from?: string;
   initialOpen?: boolean;
+  redirectTo?: string;
+  tone?: "buy" | "sell";
 }
 
 interface FormErrors {
@@ -27,7 +29,7 @@ const TAGS = [
   { label: "Safe and trustworthy", icon: "fa-shield-halved" },
 ];
 
-export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialOpen = true }: FeedbackBoxProps) {
+export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialOpen = true, redirectTo, tone }: FeedbackBoxProps) {
   const [type, setType] = useState<"positive" | "negative" | "">("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [comment, setComment] = useState("");
@@ -105,7 +107,9 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
       setComment("");
       setErrors({});
 
-      if (from == 'local') {
+      if (redirectTo) {
+        route.replace(redirectTo);
+      } else if (from == 'local') {
         route.replace("/dashboard/local-buy-sell/");
       } else {
         route.replace("/dashboard/orders");
@@ -145,7 +149,7 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
     return (
       <button
         type="button"
-        className={styles.reopenButton}
+        className={`${styles.reopenButton} ${tone === "sell" ? styles.reopenButtonSell : tone === "buy" ? styles.reopenButtonP2PBuy : ""}`}
         onClick={() => setIsOpen(true)}
       >
         <i className="fa-regular fa-comment-dots" aria-hidden="true" />
@@ -161,7 +165,7 @@ export default function FeedbackBox({ tradeId, buyerId, clientId, from, initialO
         if (event.target === event.currentTarget) setIsOpen(false);
       }}
     >
-      <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="buy-feedback-title">
+      <section className={`${styles.modal} ${tone === "sell" ? styles.modalSell : tone === "buy" ? styles.modalP2PBuy : ""}`} role="dialog" aria-modal="true" aria-labelledby="buy-feedback-title">
         <header className={styles.header}>
           <span className={styles.headerIcon} aria-hidden="true">
             <i className="fa-regular fa-comment-dots" />

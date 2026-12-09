@@ -43,6 +43,8 @@ export interface FormData {
 }
 
 export type StepErrors = Record<string, string>;
+const MINIMUM_MERCHANT_AD_AMOUNT = 10;
+const MINIMUM_MERCHANT_ORDER_AMOUNT = 10;
 
 interface AdsPageProps {
   /** Pass an existing ad id + data to enter edit mode */
@@ -67,10 +69,12 @@ function validateStep2(d: FormData): StepErrors {
     e.totalAmount = 'Total amount must be greater than 0.';
   if (!d.orderLimitMin || d.orderLimitMin <= 0)
     e.orderLimitMin = 'Minimum order limit is required.';
+  else if (Number(d.orderLimitMin.toFixed(8)) < MINIMUM_MERCHANT_ORDER_AMOUNT)
+    e.orderLimitMin = `Minimum order limit must be at least ${MINIMUM_MERCHANT_ORDER_AMOUNT} USD.`;
   if (!d.orderLimitMax || d.orderLimitMax <= 0)
     e.orderLimitMax = 'Maximum order limit is required.';
-  if (d.orderLimitMin > 0 && d.orderLimitMax > 0 && d.orderLimitMin >= d.orderLimitMax)
-    e.orderLimitMax = 'Maximum must be greater than minimum.';
+  if (d.orderLimitMin > 0 && d.orderLimitMax > 0 && d.orderLimitMin > d.orderLimitMax)
+    e.orderLimitMax = 'Maximum must be at least the minimum.';
   if (!d.paymentMethodIds.length)
     e.paymentMethodIds = 'Please select a payment method.';
   if (Math.round(d.orderLimitMax * 1e8) > Math.round(Number(d.totalAmount) * 1e8))
@@ -225,6 +229,9 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
     event.preventDefault();
     if (submitting) return;
     const stepErrors = { ...validateStep1(formData), ...validateStep2(formData) };
+    if (!isEditMode && Number(Number(formData.totalAmount).toFixed(8)) < MINIMUM_MERCHANT_AD_AMOUNT) {
+      stepErrors.totalAmount = `Minimum ad amount is ${MINIMUM_MERCHANT_AD_AMOUNT} USD.`;
+    }
     if (maximum !== undefined && Number(formData.totalAmount) > maximum + 1e-8) {
       stepErrors.totalAmount = `Maximum total amount is ${maximum.toLocaleString()} USD.`;
     }
@@ -254,6 +261,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
 
     try {
       const payload = toPayload(formData);
+      if (!isEditMode) payload.total_amount = Number(formData.totalAmount).toFixed(8);
       if (isEditMode && editId) {
         await updateMerchantAd(editId, payload);
         toast.success('Ad updated successfully!');
@@ -329,17 +337,37 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
 
       {!createdAd ? <div className={styles.list}><MyAds showAllTab /></div> : (
         <form className={`${styles.form} ${formData.type === 'sell' ? styles.sell : ''}`} onSubmit={handleSubmit} noValidate>
-          <h2>{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h2>
-          {activeTier && <p className={styles.tier}>
-            <strong>{activeTier.name} tier</strong> · Platform charge {activeTier.platform_charge_percent.toFixed(2)}% · Bonus {activeTier.bonus_percent.toFixed(2)}%
-          </p>}
+          <div className={styles.formHeading}>
+            <div className={styles.formTitle}>
+              <span aria-hidden="true"><i className="fa-solid fa-bullhorn" /></span>
+              <h2>{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h2>
+            </div>
+            {activeTier && <dl className={styles.tier}>
+              <div><dt>Tier</dt><dd>{activeTier.name}</dd></div>
+              <div><dt>Platform charge</dt><dd>{activeTier.platform_charge_percent.toFixed(2)}%</dd></div>
+              {formData.type === 'buy' && <div><dt>Bonus</dt><dd>{activeTier.bonus_percent.toFixed(2)}%</dd></div>}
+            </dl>}
+          </div>
           <fieldset disabled={submitting}>
-            <StepOne compact formData={formData} onFormChange={handleFormChange} errors={errors} />
-            <StepTwo compact maximumAssetAmount={maximum} key={`${formData.type}-${formData.withFlat}`} formData={formData} onFormChange={handleFormChange} errors={errors} />
-            <label className={styles.remarks}>Remarks (optional)
-              <textarea maxLength={1000} rows={2} value={formData.remarks} onChange={e => handleFormChange({ remarks: e.target.value })} />
-              {errors.remarks && <span className="text-danger">{errors.remarks}</span>}
-            </label>
+            <section className={styles.formSection} aria-labelledby="merchant-ad-pricing">
+              <h3 id="merchant-ad-pricing">Pricing</h3>
+              <StepOne compact formData={formData} onFormChange={handleFormChange} errors={errors} />
+            </section>
+            <section className={styles.formSection} aria-labelledby="merchant-ad-amount-payment">
+              <h3 id="merchant-ad-amount-payment">Amount &amp; payment</h3>
+              <StepTwo compact minimumAssetAmount={isEditMode ? undefined : MINIMUM_MERCHANT_AD_AMOUNT} minimumOrderAssetAmount={MINIMUM_MERCHANT_ORDER_AMOUNT} maximumAssetAmount={maximum} key={`${formData.type}-${formData.withFlat}`} formData={formData} onFormChange={handleFormChange} errors={errors} />
+            </section>
+            <div className={styles.notes}>
+              <label className={styles.remarks}>Remarks (optional)
+                <textarea maxLength={1000} rows={2} value={formData.remarks} onChange={e => handleFormChange({ remarks: e.target.value })} />
+                {errors.remarks && <span className="text-danger">{errors.remarks}</span>}
+              </label>
+              <label className={styles.remarks}>Auto Reply (optional)
+                <textarea maxLength={1000} rows={2} placeholder="Sent in order chat when a new order is placed"
+                  value={formData.autoReply} onChange={e => handleFormChange({ autoReply: e.target.value })} />
+                {errors.autoReply && <span className="text-danger">{errors.autoReply}</span>}
+              </label>
+            </div>
             {isEditMode && <label className={styles.status}>
               <input type="checkbox" checked={formData.status} onChange={e => handleFormChange({ status: e.target.checked })} /> Active ad
             </label>}

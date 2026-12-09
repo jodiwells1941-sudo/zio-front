@@ -9124,7 +9124,6 @@ background: linear-gradient(180deg, rgba(83,140,153,0.32) 0%, rgba(83,140,153,0.
 .wallet-main-wrapprr .wallet-paymet-box-items .payment-card {
   background-color: #2A2D34;
   border-radius: 12px;
-  /* padding: 18px; */
   color: #ffffff;
   display: flex;
   flex-direction: column;
@@ -19099,24 +19098,15 @@ span {
 
 .deposit-arrow {
   margin-top: 23px;
-
   color: #8994a5;
-
   font-size: 15px;
 }
 
 .payment-card {
   padding: 14px;
-
-  border: 1px solid rgba(88, 56, 159, .25);
+  border: 1px solid #39434d;
   border-radius: 7px;
-
-  background:
-    linear-gradient(
-      145deg,
-      rgba(12, 10, 43, .95),
-      rgba(5, 17, 32, .98)
-    );
+  background:#1d1e24;
 }
 
 .pay-box {
@@ -30457,12 +30447,38 @@ span {
 }
 
 /* Merchant orders */
-.merchant-route-shell .merchant-orders-page { color: #9cecfe; }
-.merchant-route-shell .merchant-orders-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 17px; border-bottom: 1px solid rgba(156, 236, 254,.18); }
+.user-orders-page { max-width: none; }
+.user-orders-page .trades-section { padding: 14px; border: 1px solid rgba(156,236,254,.2); border-radius: 12px; background: #292d35; }
+.user-orders-page .user-orders-table-wrap { overflow-x: auto; border: 1px solid rgba(156,236,254,.16); border-radius: 9px; }
+.user-orders-page .trades-table { min-width: 970px; }
+.user-orders-page .trades-table th { padding: 10px 8px; background: #171b21; color: #9cecfe; font-size: 11px; white-space: nowrap; }
+.user-orders-page .trades-table td { padding: 9px 8px; vertical-align: middle; border-color: rgba(156,236,254,.12); font-size: 12px; }
+.user-orders-page .trades-table tbody tr:nth-child(even) { background: rgba(17,20,26,.24); }
+.user-orders-page .trade-type-date { min-width: 120px; }
+.user-orders-page .user-orders-side { display: inline-flex; align-items: center; width: 80px; min-height: 25px; padding: 3px 7px; border-radius: 6px; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.user-orders-page .user-orders-side--buy { color: #9cecfe; background: rgba(156,236,254,.15); }
+.user-orders-page .user-orders-side--sell { color: #ff8290; background: rgba(255,100,115,.14); }
+.user-orders-page .trade-order-cell { white-space: nowrap; }
+.user-orders-page .user-orders-amount { display: block; color: #f2f5f6; font-size: 12px; }
+.user-orders-page .user-orders-bonus { color: #67e2a4; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.user-orders-page .user-orders-fee { color: #ff7585; font-size: 11px; font-weight: 750; white-space: nowrap; }
+.user-orders-page .user-orders-next-step { display: grid; gap: 2px; color: #cbd5dc; font-size: 11px; white-space: nowrap; }
+.user-orders-page .user-orders-next-step strong { color: #9cecfe; font-size: 12px; }
+.user-orders-page .user-orders-next-step.is-expired strong,
+.user-orders-page .user-orders-time-expired { color: #ff6b7a; }
+.user-orders-page .user-orders-error { display: flex; justify-content: space-between; gap: 8px; padding: 10px 12px; margin: 12px 0; border: 1px solid rgba(255,107,122,.38); border-radius: 8px; color: #ffadb5; background: rgba(255,107,122,.1); font-size: 12px; }
+.user-orders-page .user-orders-error button { border: 0; color: #9cecfe; background: transparent; font-weight: 700; }
+.user-orders-page .user-orders-empty { min-height: 140px; display: grid; place-items: center; margin: 0; color: #bdcbd2; font-size: 13px; }
+@media (max-width: 991px) { .user-orders-page .trades-section { padding: 10px; } }
+.dash-layout-wrapper.merchant-orders-layout { padding: 8px !important; }
+.merchant-route-shell .merchant-orders-page { max-width: none; padding-inline: 0; color: #9cecfe; }
+.merchant-route-shell .merchant-orders-container { padding: 4px 8px 14px; max-width: none; }
+.merchant-route-shell .merchant-orders-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid rgba(156, 236, 254,.18); }
+.merchant-route-shell .merchant-orders-heading > div { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-width: 0; }
 .merchant-route-shell .merchant-orders-heading-icon { display: grid; flex: 0 0 46px; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(156, 236, 254,.45); border-radius: 12px; color: #9cecfe; background: rgba(156, 236, 254,.11); font-size: 19px; }
-.merchant-route-shell .merchant-orders-heading h1 { margin: 0 0 3px; color: #9cecfe; font-size: clamp(21px, 2vw, 27px); font-weight: 750; }
-.merchant-route-shell .merchant-orders-heading p { margin: 0; color: #b8b2a8; font-size: 13px; }
-.merchant-route-shell .merchant-orders-page .trades-section { padding: 18px; border: 1px solid rgba(156, 236, 254,.20); border-radius: 14px; background: #2a2d34; overflow-x: visible; }
+.merchant-route-shell .merchant-orders-heading h1 { margin: 0 !important; padding: 0 !important; line-height: 1.15; color: #9cecfe; font-size: clamp(21px, 2vw, 27px); font-weight: 750; }
+.merchant-route-shell .merchant-orders-heading p { margin: 0 !important; padding: 0 !important; line-height: 1.3; color: #b8b2a8; font-size: 13px; }
+.merchant-route-shell .merchant-orders-page .trades-section { padding: 12px; border: 1px solid rgba(156, 236, 254,.20); border-radius: 14px; background: #2a2d34; overflow-x: visible; }
 .merchant-route-shell .merchant-orders-overview { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; padding: 14px 16px; border: 1px solid rgba(156, 236, 254,.22); border-radius: 10px; background: linear-gradient(110deg,rgba(156, 236, 254,.13),rgba(156, 236, 254,.025) 65%); }
 .merchant-route-shell .merchant-orders-overview > div { display: flex; align-items: center; gap: 12px; }
 .merchant-route-shell .merchant-orders-overview-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 8px; color: #9cecfe; background: rgba(156, 236, 254,.14); }
@@ -30478,13 +30494,20 @@ span {
 .merchant-route-shell .merchant-orders-page .trades-actions .btn-outline-secondary { border-color: rgba(156, 236, 254,.27); color: #9cecfe; background: #1b1f25 !important; }
 .merchant-route-shell .merchant-orders-page .btn-reset { border-color: rgba(156, 236, 254,.25); border-radius: 7px; color: #9cecfe; }
 .merchant-route-shell .merchant-orders-table-wrap { overflow-x: auto; border: 1px solid rgba(156, 236, 254,.13); border-radius: 10px; }
-.merchant-route-shell .merchant-orders-page .trades-table { min-width: 880px; }
-.merchant-route-shell .merchant-orders-page .trades-table th { padding: 12px 10px; color: #9cecfe; background: #171b21; }
-.merchant-route-shell .merchant-orders-page .trades-table td { padding: 13px 10px; border-color: rgba(156, 236, 254,.10); }
+.merchant-route-shell .merchant-orders-page .trades-table { min-width: 1010px; }
+.merchant-route-shell .merchant-orders-page .trades-table th { padding: 10px 8px; color: #9cecfe; background: #171b21; font-size: 11px; white-space: nowrap; }
+.merchant-route-shell .merchant-orders-page .trades-table td { padding: 9px 8px; border-color: rgba(156, 236, 254,.10); vertical-align: middle; font-size: 12px; }
 .merchant-route-shell .merchant-orders-page .trades-table tbody tr:nth-child(even) { background: rgba(17,20,26,.22); }
 .merchant-route-shell .merchant-orders-page .trades-table tbody tr:hover { background: rgba(156, 236, 254,.055); }
 .merchant-route-shell .merchant-orders-page .trade-link { color: #9cecfe; }
 .merchant-route-shell .merchant-orders-order-cell { display: grid; gap: 5px; }
+.merchant-route-shell .merchant-orders-order-cell .merchant-orders-side { width: 80px; justify-self: start; }
+.merchant-route-shell .merchant-orders-page .trade-order-cell { white-space: nowrap; }
+.merchant-route-shell .merchant-orders-adjustments { display: grid; gap: 2px; white-space: nowrap; font-size: 11px; font-weight: 700; }
+.merchant-route-shell .merchant-orders-next-step { display: grid; gap: 2px; color: #c9d4d9; white-space: nowrap; font-size: 11px; }
+.merchant-route-shell .merchant-orders-next-step strong { color: #9cecfe; font-size: 12px; }
+.merchant-route-shell .merchant-orders-next-step.is-expired strong,
+.merchant-route-shell .merchant-orders-time-expired { color: #ff6b7a; }
 .merchant-route-shell .merchant-orders-order-cell small,
 .merchant-route-shell .merchant-orders-fiat { display: block; color: #aaa8a6; font-size: 11px; }
 .merchant-route-shell .merchant-orders-amount { display: block; color: #f6f1e7; font-size: 13px; }
@@ -30510,7 +30533,7 @@ span {
 .merchant-route-shell .merchant-order-status--cancelled,
 .merchant-route-shell .merchant-order-status--rejected { color: #ff9299; border-color: rgba(255,107,120,.35); background: rgba(255,107,120,.10); }
 .merchant-route-shell .merchant-order-mobile-card { padding: 16px; border: 1px solid rgba(156, 236, 254,.22); border-radius: 11px; color: #9cecfe; background: #20242b; }
-@media (max-width: 767px) { .merchant-route-shell .merchant-orders-page .trades-section { padding: 12px; } .merchant-route-shell .merchant-orders-heading p { line-height: 1.45; } .merchant-route-shell .merchant-orders-overview { align-items: flex-start; } .merchant-route-shell .merchant-orders-overview small { line-height: 1.4; } }
+@media (max-width: 767px) { .merchant-route-shell .merchant-orders-container { padding: 8px 8px 14px; } .merchant-route-shell .merchant-orders-page .trades-section { padding: 10px; } .merchant-route-shell .merchant-orders-heading p { line-height: 1.45; } .merchant-route-shell .merchant-orders-overview { align-items: flex-start; } .merchant-route-shell .merchant-orders-overview small { line-height: 1.4; } }
 
 .appeal-create-page .local-appeal-label {
   display: block;

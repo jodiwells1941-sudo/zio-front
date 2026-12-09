@@ -94,6 +94,7 @@ export interface AppealRow {
   order_id: string;
   p2p_order_id: string | number;
   viewer_side?: 'buyer' | 'seller';
+  details_url?: string | null;
   type: string;
   side: string;
   amount: string;
@@ -171,6 +172,7 @@ export interface AppealOrderLookup {
   id: number | string;
   side: 'Buy' | 'Sell';
   viewer_side: 'buyer' | 'seller';
+  details_url?: string;
   asset: string;
   amount: string;
   price: string;

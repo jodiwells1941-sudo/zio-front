@@ -6,9 +6,9 @@ import P2PTopNav from '@/components/dashboard/p2p/P2PTopNav';
 export default function OrderPage() {
 
   return (
-    <div className="p2pPage mt-5">
+    <div className="p2pPage user-orders-page mt-3">
       <P2PTopNav />
-      <div className="container-lg p-3">
+      <div className="container-fluid px-2 py-3">
         {/* Trades Table Section */}
         <div className="trades-section">
           <AdsTable />

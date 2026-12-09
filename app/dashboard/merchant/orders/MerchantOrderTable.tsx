@@ -14,11 +14,14 @@ interface Trade {
   id: number;
   type: string;
   /** `p2p_orders.side` — which flow this order is (distinct from list `type`). */
+  details_url?: string;
   order_side?: 'buy' | 'sell';
   /** Allowed actions for the current user (e.g. `[2, 3]` when ad owner may approve/reject). */
   status_list?: number[];
   asset: string;
   date: string;
+  pending_time_limit?: string | null;
+  payment_expires_at?: string | null;
   orderNumber: string;
   price: string;
   merchant_tier?: { bonus_percent: number; charge_percent: number; bonus_usd: number; charge_usd: number } | null;
@@ -31,6 +34,12 @@ interface Trade {
 }
 
 type ActiveTab = 'all' | 'completed' | 'cancelled' | 'buy' | 'sell';
+
+const maskOrderId = (value: string) => {
+  const id = value.trim();
+  const prefix = id.match(/^[A-Za-z]+/)?.[0] ?? id.slice(0, 3);
+  return id.length > prefix.length + 3 ? `${prefix}**${id.slice(-3)}` : id;
+};
 
 // ─── Status badge helper ──────────────────────────────────────────────────────
 
@@ -60,6 +69,12 @@ export default function MerchantOrderTable() {
   const [error,     setError]     = useState("");
   const [total,     setTotal]     = useState(0);
   const [activeTab, setActiveTab] = useState<ActiveTab>('all');
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   // Filters
   const [search,   setSearch]   = useState("");
@@ -181,6 +196,23 @@ export default function MerchantOrderTable() {
 
   const filteredTrades = trades;
 
+  const getTimeLeft = (trade: Trade) => {
+    if (![1, 2, 5, 6].includes(trade.status)) return null;
+    const expiry = trade.status === 1 ? trade.pending_time_limit : trade.payment_expires_at;
+    if (!expiry) return null;
+    const seconds = Math.max(0, Math.floor((Date.parse(expiry) - nowMs) / 1000));
+    if (!Number.isFinite(seconds)) return null;
+    return seconds === 0 ? 'Time ended' : `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  };
+
+  const getNextStep = (trade: Trade) => {
+    if (trade.status === 1) return 'Review request';
+    if (trade.status === 2) return 'Payment';
+    if (trade.status === 5) return 'Payment proof';
+    if (trade.status === 6) return 'Release order';
+    return null;
+  };
+
   // ─── Action buttons per status ────────────────────────────────────────────────
 
   const renderActions = (trade: Trade) => {
@@ -242,6 +274,7 @@ export default function MerchantOrderTable() {
    * Crypto seller / fiat receiver for release step uses BuyerPaymentCard (`/wallet/sell`).
    */
   const getTradeDetailsPath = (trade: Trade) => {
+    if (trade.details_url) return trade.details_url;
     const side = trade.order_side;
     if (side === 'buy') return `/dashboard/merchant/ads/sell?trade_id=${trade.id}`;
     if (side === 'sell') return `/dashboard/merchant/ads/p2p?trade_id=${trade.id}`;
@@ -352,24 +385,27 @@ export default function MerchantOrderTable() {
             <table className="trades-table">
               <thead>
                 <tr>
-                  <th>Order</th>
-                  <th>Side</th>
-                  <th>Amount</th>
+                  <th>Type / Date</th>
+                  <th>Order ID</th>
                   <th>Price</th>
+                  <th>Amount</th>
+                  <th>Bonus / Charge</th>
                   <th>Counterparty</th>
                   <th>Status</th>
+                  <th>Next step</th>
                   <th>Action</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTrades.map(trade => {
                   const statusUI = getStatusUI(trade);
+                  const timeLeft = getTimeLeft(trade);
                   return (
                     <tr key={trade.id}>
 
-                      {/* Type / Date */}
-                      <td><div className="merchant-orders-order-cell"><div className="trade-order-cell"><Link href={getTradeDetailsPath(trade)} className="trade-link">
-                            {trade.orderNumber}
+                      <td><div className="merchant-orders-order-cell"><span className={`merchant-orders-side merchant-orders-side--${trade.order_side ?? "buy"}`}>{trade.order_side === "sell" ? "Buy" : "Sell"} USD</span><small>{trade.date}</small></div></td>
+                      <td><div className="trade-order-cell"><Link href={getTradeDetailsPath(trade)} className="trade-link">
+                            {maskOrderId(trade.orderNumber)}
                           </Link>
                           <button
                             className="trade-copy-icon"
@@ -379,10 +415,10 @@ export default function MerchantOrderTable() {
                           >
                             <i className="fa-regular fa-copy" />
                           </button>
-                        </div><small>{trade.date}</small></div></td>
-                      <td><span className={`merchant-orders-side merchant-orders-side--${trade.order_side ?? "buy"}`}>{trade.order_side === "sell" ? "Buy" : "Sell"} USD</span></td>
-                      <td><strong className="merchant-orders-amount">{formatUsdLabel(trade.cryptoValue)}</strong><small className="merchant-orders-fiat">{trade.cryptoAmount}</small></td>
-                      <td>{trade.price}{trade.merchant_tier && <small className="d-block text-white-50">Tier: <span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)} ({trade.merchant_tier.bonus_percent}%)</span> · <span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)} ({trade.merchant_tier.charge_percent}%)</span></small>}</td>
+                        </div></td>
+                      <td>{trade.price}</td>
+                      <td><strong className="merchant-orders-amount">{trade.cryptoAmount}</strong><small className="merchant-orders-fiat">{formatUsdLabel(trade.cryptoValue)}</small></td>
+                      <td>{trade.merchant_tier ? <div className="merchant-orders-adjustments">{trade.order_side === 'sell' && <span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)} bonus</span>}<span className="text-danger">−${Number(trade.merchant_tier.charge_usd).toFixed(2)} charge</span></div> : '—'}</td>
 
                       {/* Counterparty */}
                       <td>
@@ -400,6 +436,7 @@ export default function MerchantOrderTable() {
                       <td className="trade-status-cell">
                         <span className={statusUI.className}>{statusUI.text}</span>
                       </td>
+                      <td><div className={`merchant-orders-next-step${timeLeft === 'Time ended' ? ' is-expired' : ''}`}>{getNextStep(trade) ?? '—'}{timeLeft && <strong>{timeLeft}</strong>}</div></td>
 
                       {/* Action — driven by status_list so approve/reject match detail API */}
                       <td><div className="merchant-orders-actions"><Link href={getTradeDetailsPath(trade)} className="merchant-order-view">View <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link>{renderActions(trade)}</div></td>
@@ -414,6 +451,7 @@ export default function MerchantOrderTable() {
           <div className="d-lg-none">
             {filteredTrades.map(trade => {
               const statusUI = getStatusUI(trade);
+              const timeLeft = getTimeLeft(trade);
               return (
                 <div className="card merchant-order-mobile-card mb-3" key={trade.id}>
 
@@ -434,18 +472,23 @@ export default function MerchantOrderTable() {
                     <span className="text-white-50">Price</span>
                     <span>{trade.price}</span>
                   </div>
-                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">Tier bonus / charge</span><span><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / <span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
+                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">{trade.order_side === 'sell' ? 'Tier bonus / charge' : 'Tier charge'}</span><span>{trade.order_side === 'sell' && <><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / </>}<span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
 
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">USD amount</span>
                     <span>{formatUsdLabel(trade.cryptoValue)}</span>
                   </div>
 
+                  {getNextStep(trade) && <div className="d-flex justify-content-between mt-3">
+                    <span className="text-white-50">Next step</span>
+                    <span className={timeLeft === 'Time ended' ? 'merchant-orders-time-expired' : ''}>{getNextStep(trade)}{timeLeft ? ` · ${timeLeft}` : ''}</span>
+                  </div>}
+
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">Order</span>
                     <div className="trade-order-cell">
                       <Link href={getTradeDetailsPath(trade)} className="text-xs">
-                        {trade.orderNumber}
+                        {maskOrderId(trade.orderNumber)}
                       </Link>
                       <button
                         className="trade-copy-icon"

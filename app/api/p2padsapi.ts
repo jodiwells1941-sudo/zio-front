@@ -1,4 +1,5 @@
 import apiClient from "@/utils/apiClient";
+import { formatUsdLabel } from "@/utils/formatUsdLabel";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -17,6 +18,10 @@ export type P2pAdsData = {
   advertised_fiat_amount?: number;
   market_buy_rate?: number;
   market_sell_rate?: number;
+  completed_orders?: number;
+  completion_rate?: number | null;
+  review_count?: number;
+  positive_review_rate?: number | null;
   ad_create_type: "local" | "merchant";
 
   total_amount: number;
@@ -47,6 +52,9 @@ export type P2pAdsData = {
     name: string;
     avatar: string;
   };
+  merchant_verified?: boolean;
+  merchant_avatar_url?: string;
+  merchant_tier?: { name: string; level_label?: string | null; color: string; icon: string } | null;
   merchant: {
     id: number;
     full_name: string;
@@ -83,9 +91,9 @@ export function getEffectiveOrderMaximum(ad: P2pAdsData): number {
   return Math.min(Number(ad.effective_order_limit_max ?? ad.order_limit_max), Number(ad.total_amount));
 }
 
-export function formatMerchantAdLimits(ad: P2pAdsData): string {
+export function formatMerchantAdLimits(ad: P2pAdsData, minimumFractionDigits = 2): string {
   const format = (amount: number) => (amount * ad.fixed_price).toLocaleString(undefined, {
-    minimumFractionDigits: 2,
+    minimumFractionDigits,
     maximumFractionDigits: 2,
   });
 
@@ -125,6 +133,8 @@ export interface LocalAdsParams {
   rate_max?: number | string;
 }
 
+export type MerchantAdSort = 'latest' | 'price_asc' | 'price_desc' | 'available' | 'fastest';
+
 export type LocalTradeLimits = {
   buy: { min: number; max: number };
   sell: { min: number; max: number };
@@ -142,8 +152,12 @@ export const getAllAds = async (params?: {
   asset?: string;
   with_fiat?: string;
   page?: number;
+  per_page?: 10 | 20 | 50;
   payment_method?: string;
   amount_range?: string;
+  amount?: number;
+  region?: string;
+  sort?: MerchantAdSort;
 }) => {
   const response = await apiClient.get('/user/p2p/all-ads', { params });
   return response?.data;
@@ -178,14 +192,26 @@ export const updateMerchantAd = async (id: number, data: Partial<P2pAdPayload>) 
   return response?.data;
 };
 
-export const updateMerchantAdAmount = async (id: number, data: { total_amount: string; expected_total_amount: number }) => {
+export function getMerchantAdAmountUnit(ad: P2pAdsData) {
+  return ad.type === "buy"
+    ? { currency: ad.with_fiat, rate: Number(ad.fixed_price) }
+    : { currency: formatUsdLabel(ad.asset || "USD"), rate: 1 };
+}
+
+export const updateMerchantAdAmount = async (id: number, data: {
+  total_amount: string;
+  expected_total_amount: number;
+  expected_type?: P2pAdsData["type"];
+  expected_fixed_price?: number;
+  expected_with_fiat?: string;
+}) => {
   const response = await apiClient.put(`/user/p2p/merchant/ads/${id}/amount`, data);
   return response?.data;
 };
 
 /** Toggle the status of an ad */
-export const toggleAdStatus = async (id: number) => {
-  const response = await apiClient.patch(`/user/p2p/ads/${id}/toggle-status`);
+export const toggleAdStatus = async (id: number, status?: boolean) => {
+  const response = await apiClient.patch(`/user/p2p/ads/${id}/toggle-status`, status === undefined ? undefined : { status });
   return response?.data;
 };
 

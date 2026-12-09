@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import styles from "./OrderDetailsCard.module.css";
 
 interface OrderDetailsCardProps {
   fromName: string;
@@ -43,14 +44,15 @@ export default function OrderDetailsCard({
     Number(n).toLocaleString(undefined, { minimumFractionDigits: d, maximumFractionDigits: d });
 
   return (
-    <div className="p2pCard p-0">
+    <div className={`p2pCard p-0 ${styles.card} ${orderType === "Sell" ? styles.sell : ""}`}>
       <button
         type="button"
-        className="p2pCardRow px-3 bg-dark rounded-top-3 w-100 border-0 d-flex justify-content-between align-items-center"
+        className={`p2pCardRow px-3 rounded-top-3 w-100 d-flex justify-content-between align-items-center ${styles.heading}`}
         onClick={() => setOpen(o => !o)}
+        aria-expanded={open}
       >
-        <span className="d-flex align-items-center gap-2 text-white fw-6">
-          <span className="assetBadge">{asset[0]}</span>
+        <span className="d-flex align-items-center gap-2 fw-6">
+          <span className={styles.icon}><i className="fa-solid fa-clipboard-list" aria-hidden="true" /></span>
           {asset} Order details
         </span>
         <i className={`fa-solid fa-angle-${open ? "up" : "down"}`} />
@@ -68,12 +70,12 @@ export default function OrderDetailsCard({
           </div>
           <div className="p2pCardRow px-3">
             <div className="p2pCardLabel">Pay With</div>
-            <div className="p2pCardValue text-danger">{payWith}</div>
+            <div className={`p2pCardValue ${styles.highlight}`}>{payWith}</div>
           </div>
 
           <div className="p2pCardRow px-3 border-top border-dark-light">
             <div className="p2pCardLabel">Order type</div>
-            <div className="p2pCardValue">{orderType} {asset}</div>
+            <div className={`p2pCardValue ${styles.highlight}`}>{orderType} {asset}</div>
           </div>
           <div className="p2pCardRow px-3">
             <div className="p2pCardLabel">Fiat Amount</div>

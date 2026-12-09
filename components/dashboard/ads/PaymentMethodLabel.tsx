@@ -8,6 +8,11 @@ type PaymentMethod = {
   sell_method?: { name?: string | null; icon_url?: string | null } | null;
 };
 
+export function paymentMethodMatches(method: PaymentMethod, selectedName?: string): boolean {
+  if (!selectedName) return true;
+  return (method.method_name || method.sell_method?.name || '').trim().toLowerCase() === selectedName.trim().toLowerCase();
+}
+
 export function getAdPaymentMethods(ad: P2pAdsData) {
   if (ad.payment_methods?.length) return ad.payment_methods.filter(method => method.is_active !== false);
   return ad.payment_method ? [ad.payment_method] : [];

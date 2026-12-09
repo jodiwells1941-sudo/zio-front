@@ -1,0 +1,23 @@
+.card:global(.p2pCard) {
+  --order-accent: #9cecfe;
+  border-color: color-mix(in srgb, var(--order-accent) 32%, #343e49);
+  background: #22262e;
+}
+.card.sell { --order-accent: #fb7185; }
+.card .heading {
+  border: 0;
+  background: color-mix(in srgb, var(--order-accent) 9%, #20242b);
+  color: var(--order-accent);
+}
+.heading:focus-visible { outline: 2px solid var(--order-accent); outline-offset: 2px; }
+.heading span { color: inherit; }
+.icon {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--order-accent) 14%, transparent);
+  font-size: 12px;
+}
+.card .highlight { color: var(--order-accent); }

@@ -24,6 +24,18 @@
   --progress-glow: rgba(246, 107, 120, .2);
 }
 
+.p2p.buy {
+  --progress-accent: #9cecfe;
+  --progress-border: rgba(156, 236, 254, .3);
+  --progress-glow: rgba(156, 236, 254, .2);
+}
+
+.p2p.sell {
+  --progress-accent: #fb7185;
+  --progress-border: rgba(251, 113, 133, .32);
+  --progress-glow: rgba(251, 113, 133, .2);
+}
+
 .item {
   display: flex;
   flex: 1 1 0;

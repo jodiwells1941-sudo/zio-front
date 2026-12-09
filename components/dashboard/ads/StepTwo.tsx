@@ -26,6 +26,8 @@ const CURRENCIES = [
 
 interface StepTwoProps {
   compact?: boolean;
+  minimumAssetAmount?: number;
+  minimumOrderAssetAmount?: number;
   maximumAssetAmount?: number;
   formData: {
     totalAmount: string;
@@ -43,7 +45,8 @@ interface StepTwoProps {
   errors?: StepErrors;
 }
 
-export default function StepTwo({ formData, onFormChange, errors = {}, compact = false, maximumAssetAmount }: StepTwoProps) {
+export default function StepTwo({ formData, onFormChange, errors = {}, compact = false, minimumAssetAmount, minimumOrderAssetAmount, maximumAssetAmount }: StepTwoProps) {
+  const minimumErrorId = useId();
   const maximumErrorId = useId();
   const paymentOptionsId = useId();
   const paymentPickerButton = useRef<HTMLButtonElement>(null);
@@ -58,6 +61,10 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
   // Order Limit Min/Max always stay fiat (currency)-wise input, for both
   // buy and sell — same behavior as before, on purpose.
   const isSell = formData.type === 'sell';
+  const totalAmountError = errors.totalAmount || (minimumAssetAmount !== undefined && formData.totalAmount
+    && Number(Number(formData.totalAmount).toFixed(8)) < minimumAssetAmount
+      ? `Minimum ad amount is ${minimumAssetAmount} USD.`
+      : undefined);
 
   // ─── Local "typed" state ────────────────────────────────────────────────
   // totalAmountInput: fiat for buy, asset for sell (see isSell above).
@@ -233,9 +240,16 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
         : [...selectedMethodIds, method.id],
     });
   };
+  const minOrderError = minimumOrderAssetAmount !== undefined && price > 0 && orderLimitMinInput !== ''
+    && Number(formData.orderLimitMin.toFixed(8)) < minimumOrderAssetAmount
+    ? `Minimum order limit is ${minimumOrderAssetAmount} USD (${(minimumOrderAssetAmount * price).toFixed(2)} ${limitInputSuffixLabel}).`
+    : errors.orderLimitMin;
   const maxOrderError = compact && price > 0 && (
     Math.round(formData.orderLimitMax * 1e8) > Math.round(Number(formData.totalAmount) * 1e8)
   ) ? 'Maximum order amount cannot exceed the total ad amount.' : errors.orderLimitMax;
+  const maxAllowedFiat = price > 0 && Number(totalAmountInput) > 0
+    ? Math.floor((Number(totalAmountInput) * (isSell ? price : 1)) * 100 + 1e-8) / 100
+    : 0;
 
   return (
     <>
@@ -249,7 +263,7 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
           </label>
           <div className="total-amount-row">
             <div
-              className={`inputWrap w-100 w-md-50 rounded bg-dark ${errors.totalAmount ? 'border border-danger' : ''}`}
+              className={`inputWrap w-100 w-md-50 rounded bg-dark ${totalAmountError ? 'border border-danger' : ''}`}
               style={{ position: 'relative' }}
             >
               <span
@@ -268,7 +282,7 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
               <input
                 type="number"
                 className="input fw-5 text-light placeholder-texr-color"
-                placeholder={`Please Enter Total ${formData.type === 'buy' ? 'Buy' : 'Sell'} Amount`}
+                placeholder={`Enter Amount`}
                 value={totalAmountInput}
                 aria-label={isSell ? 'Total Sell Amount' : 'Total Buy Amount'}
                 min={0}
@@ -286,8 +300,8 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
               Max {maximumInput.toLocaleString()} {totalInputSuffixLabel}
             </button>
           )}
-          {errors.totalAmount
-            ? <div className="invalid-feedback d-block">{errors.totalAmount}</div>
+          {totalAmountError
+            ? <div className="invalid-feedback d-block" role="alert">{totalAmountError}</div>
             : <div className="help-text">≈ {totalHelpEquivalent} {totalHelpSuffixLabel}</div>
           }
         </div>
@@ -315,9 +329,11 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
                   </span>
                   <input
                     type="number"
-                    className={`form-control-custom ps-5 bg-dark ${errors.orderLimitMin ? 'is-invalid' : ''}`}
+                    className={`form-control-custom ps-5 bg-dark ${minOrderError ? 'is-invalid border-danger' : ''}`}
                     value={orderLimitMinInput}
                     aria-label="Minimum order amount"
+                    aria-invalid={Boolean(minOrderError)}
+                    aria-describedby={minOrderError ? minimumErrorId : undefined}
                     disabled={compact && price <= 0}
                     onChange={e => handleOrderLimitMinInputChange(e.target.value)}
                     style={{ paddingLeft: 26 }}
@@ -325,8 +341,8 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
                 </div>
                 {limitInputSuffixLabel}
               </div>
-              {errors.orderLimitMin
-                ? <div className="invalid-feedback d-block">{errors.orderLimitMin}</div>
+              {minOrderError
+                ? <div id={minimumErrorId} className="invalid-feedback d-block" role="alert">{minOrderError}</div>
                 : <div className="help-text">≈ {minHelpEquivalent} {limitHelpSuffixLabel}</div>
               }
             </div>
@@ -334,7 +350,7 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
             <span className="order-limit-dash pb-4">-</span>
 
             <span>Max</span>
-            <div>
+            <div className={compact ? "merchant-ad-order-max-field" : undefined}>
               <div className="d-flex align-items-center gap-2">
                 <div style={{ position: 'relative' }}>
                   <span
@@ -366,8 +382,13 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
               </div>
               {maxOrderError
                 ? <div id={maximumErrorId} className="invalid-feedback d-block" role="alert">{maxOrderError}</div>
-                : <div className="help-text">≈ {maxHelpEquivalent} {limitHelpSuffixLabel}</div>
+                : ((!compact || (price > 0 && Number(orderLimitMaxInput) > 0)) && (
+                  <div className="help-text">≈ {maxHelpEquivalent} {limitHelpSuffixLabel}</div>
+                ))
               }
+              {compact && maxAllowedFiat > 0 && (
+                <div className="merchant-ad-order-max">Max allowed {maxAllowedFiat.toFixed(2)} {limitInputSuffixLabel}</div>
+              )}
             </div>
           </div>
         </div>
@@ -441,7 +462,7 @@ export default function StepTwo({ formData, onFormChange, errors = {}, compact =
                 <div className="merchant-ad-selected-methods" role="group" aria-label="Selected payment methods">
                   {selectedMethods.map(method => (
                     <div key={method.id} className="merchant-ad-selected-method">
-                      <PaymentMethodLabel method={method} iconOnly />
+                      <PaymentMethodLabel method={method} />
                       <button type="button" aria-label={`Edit ${method.method_name}`} title={`Edit ${method.method_name}`}
                         onClick={() => { setEditTarget(method); setModalMode('edit'); }}>
                         <i className="fa-solid fa-pen" aria-hidden="true" />

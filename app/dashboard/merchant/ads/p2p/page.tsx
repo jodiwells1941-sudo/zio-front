@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { toast } from "react-toastify";
+import OrderPanelNotice from "@/components/dashboard/p2p/OrderPanelNotice";
 import { getTrade, type TradeData } from "@/app/api/trade";
 import P2PTransferCard, {
   PaymentStatus,
@@ -29,6 +29,8 @@ function parseUtcToMs(dateStr: string | null | undefined): number | null {
 export default function P2POrderPage() {
   const searchParams = useSearchParams();
   const tradeId = searchParams.get("trade_id");
+  const panelRequest = useRef(0);
+  const [access, setAccess] = useState<{ id: string; allowed: boolean } | null>(null);
   const [uiStatus, setUiStatus] = useState<PaymentStatus>("payment");
   const [tradeStatus, setTradeStatus] = useState<number>(0);
   const [loading, setLoading] = useState(false);
@@ -51,11 +53,14 @@ export default function P2POrderPage() {
   }, [tradeId]);
 
   const fetchTrade = useCallback(async () => {
-    if (!tradeId) return;
+    const request = ++panelRequest.current;
+    if (!tradeId || !Number.isSafeInteger(Number(tradeId)) || Number(tradeId) <= 0) return;
 
     try {
       setLoading(true);
-      const res = await getTrade(Number(tradeId));
+      const res = await getTrade(Number(tradeId), { panel: "merchant", viewer: "buyer" });
+      if (request !== panelRequest.current) return;
+      setAccess({ id: tradeId, allowed: true });
 
       const serverDateHeader = (res as any)?.headers?.date;
       if (serverDateHeader) {
@@ -77,10 +82,10 @@ export default function P2POrderPage() {
       if (t?.status === PENDING_STATUS) {
         expireCalledRef.current = false;
       }
-    } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? "Failed to load trade.");
+    } catch {
+      if (request === panelRequest.current) setAccess({ id: tradeId, allowed: false });
     } finally {
-      setLoading(false);
+      if (request === panelRequest.current) setLoading(false);
     }
   }, [tradeId]);
 
@@ -125,10 +130,15 @@ export default function P2POrderPage() {
     return () => clearInterval(id);
   }, [pendingExpire.status, pendingExpire.expireTime, handleAutoExpire, now]);
 
+  if (!tradeId || access?.id !== tradeId || !access.allowed) {
+    const validId = Boolean(tradeId && Number.isSafeInteger(Number(tradeId)) && Number(tradeId) > 0);
+    return <OrderPanelNotice backHref="/dashboard/merchant/orders/" blocked={Boolean(validId && access?.id === tradeId && !access?.allowed)} hasOrder={validId} />;
+  }
+
   if (loading) {
     return (
-      <div className="p2pPage mt-5">
-        <div className="container p2pContainer">
+      <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy p2pTradeDetailsPage mt-3">
+        <div className="container-fluid p2pContainer">
           <div className="placeholder-glow">
             <span className="placeholder col-8 mb-3 d-block rounded" />
             <span className="placeholder col-5 mb-3 d-block rounded" />
@@ -140,11 +150,14 @@ export default function P2POrderPage() {
   }
 
   return (
-    <div className="p2pPage mt-5">
-      <div className="container p2pContainer">
+    <div className="p2pPage p2pRoleOrder p2pRoleOrder--buy p2pTradeDetailsPage mt-3">
+      <div className="container-fluid p2pContainer">
         <div className="row g-4">
           <div className={showChatPanel ? "col-lg-7" : "col-12 w-100"}>
             <P2PTransferCard
+              panel="merchant"
+              hideRejectAction
+              summaryDefaultOpen={false}
               pendingStatus={pendingExpire.status}
               pendingTimeLeft={pendingTimeLeft}
               pendingExpireTime={pendingExpire.expireTime}
@@ -155,7 +168,7 @@ export default function P2POrderPage() {
 
           {showChatPanel && (
             <div className="col-lg-5 d-none d-md-block">
-              <P2PChatPanel />
+              <P2PChatPanel readOnlyWhilePending />
             </div>
           )}
         </div>

@@ -1,15 +1,16 @@
 "use client";
 
 import { walletSettingsDataApi } from "@/app/api/auth";
-import { getUserPaymentMethods } from "@/app/api/common";
+import { getUserPaymentMethods, updateUserPaymentMethod } from "@/app/api/common";
 import { getBonusFeesSettings } from "@/app/api/merchant";
 import { formatMerchantAdLimits, getEffectiveOrderMaximum, P2pAdsData } from "@/app/api/p2padsapi";
 import { generateTrade } from "@/app/api/trade";
-import Link from "next/link";
-import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
+import PaymentModal from "@/components/dashboard/p2pProfile/Paymentmodal";
+import PaymentMethodLabel, { getAdPaymentMethods, paymentMethodMatches } from "@/components/dashboard/ads/PaymentMethodLabel";
 import paymentStyles from "@/components/dashboard/ads/CheckoutPaymentMethods.module.css";
-import type { UserPaymentMethod } from "@/types/P2PProfileTypes";
+import type { PaymentFormData, UserPaymentMethod } from "@/types/P2PProfileTypes";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 
@@ -18,11 +19,12 @@ import { toast } from "react-toastify";
 type Props = {
   onClose: () => void;
   ad: P2pAdsData;
+  selectedPaymentMethod?: string;
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function AddSellModel({ onClose, ad }: Props) {
+export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Props) {
   const router = useRouter();
   const marketPrice = Number(ad.market_price ?? ad.fixed_price);
 
@@ -37,6 +39,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
   const [submitting,   setSubmitting]   = useState(false);
   const [methods,        setMethods]        = useState<UserPaymentMethod[]>([]);
   const [loadingMethods, setLoadingMethods] = useState(false);
+  const [editingMethod, setEditingMethod] = useState<UserPaymentMethod | null>(null);
   const [charge, setCharge] = useState(0);
   const [platformCharge, setPlatformCharge] = useState(0);
   const [walletBalance, setWalletBalance] = useState(0);
@@ -72,11 +75,11 @@ export default function AddSellModel({ onClose, ad }: Props) {
   // Close on Escape
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape" && !editingMethod) onClose();
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  }, [onClose, editingMethod]);
 
   useEffect(() => {
     const loadBonusFees = async () => {
@@ -86,7 +89,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
 
         if (ad.type === 'buy') {
           setCharge(Number(settings?.user_sell_charge ?? 0));
-          setPlatformCharge(Number(settings?.user_platform_charge ?? 0));
+          setPlatformCharge(Number(settings?.user_platform_sell_charge ?? settings?.user_platform_charge ?? 0));
         } else {
           setCharge(0);
           setPlatformCharge(0);
@@ -108,10 +111,29 @@ export default function AddSellModel({ onClose, ad }: Props) {
     setSellAmount(String(orderMaximum));
     setReceiveAmt((orderMaximum * marketPrice).toFixed(2));
   };
+  const selectedMethod = methods.find(method => method.id === paymentMethodId);
+  const handleEditMethod = async (data: PaymentFormData) => {
+    if (!editingMethod) return;
+    try {
+      await updateUserPaymentMethod(editingMethod.id, data);
+      await loadMethods();
+      setEditingMethod(null);
+      toast.success("Payment method updated successfully.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? error?.message ?? "Could not update payment method.");
+    }
+  };
   const availableMethods = ad.payment_methods?.length ? methods.filter(method =>
     method.is_active && method.currency_name?.toUpperCase() === ad.with_fiat.toUpperCase()
     && adMethods.some(offered => offered.sell_method_id === method.sell_method_id)
-  ) : methods;
+    && paymentMethodMatches(method, selectedPaymentMethod)
+  ) : methods.filter(method => paymentMethodMatches(method, selectedPaymentMethod));
+
+  useEffect(() => {
+    if (!selectedPaymentMethod || loadingMethods || paymentMethodId) return;
+    const match = availableMethods[0];
+    if (match) setPaymentMethodId(match.id);
+  }, [selectedPaymentMethod, loadingMethods, availableMethods, paymentMethodId]);
 
   // ─── Fee & net receivable calculation ───────────────────────────────────────
 
@@ -122,8 +144,6 @@ export default function AddSellModel({ onClose, ad }: Props) {
   const feeDeducted = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * charge / 100) / Number(ad.fixed_price) : 0, [grossReceive, charge, ad.fixed_price]);
   const platformFee = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * platformCharge / 100) / Number(ad.fixed_price) : 0, [grossReceive, platformCharge, ad.fixed_price]);
   const walletDebit = sellValue + feeDeducted + platformFee;
-  const availableValue = Math.max(walletBalance - walletDebit, 0);
-  const totalValue    = walletBalance;
 
   const sellerName   = ad.merchant.full_name          ?? 'Unknown';
   const sellerAvatar = ad.merchant.avatar         ?? '';
@@ -180,9 +200,9 @@ export default function AddSellModel({ onClose, ad }: Props) {
     <div className="rt-modal-overlay overflow-auto mb-5 mb-md-0" role="dialog" aria-modal="true">
       <button className="rt-modal-backdrop" type="button" onClick={onClose} aria-label="Close" />
 
-      <div className="rt-modal bg-dark overflow-auto mt-200 mt-md-0">
+      <div className="rt-modal p2pSellCheckout bg-dark overflow-auto mt-200 mt-md-0">
         <div className="rt-modal-head">
-          <h6 className="rt-modal-title">Sell {ad.asset}</h6>
+          <div className="p2pSellTitle"><span className="p2pSellTitleIcon"><i className="fa-solid fa-right-left" aria-hidden="true" /></span><div><h6 className="rt-modal-title">Sell {ad.asset}</h6><small>Create a sell order to trade USD for {ad.with_fiat}</small></div></div>
           <button type="button" className="rt-modal-x" onClick={onClose} aria-label="Close">✕</button>
         </div>
 
@@ -204,43 +224,36 @@ export default function AddSellModel({ onClose, ad }: Props) {
                     <span className="badgeDot" title="verified" />
                   </div>
                   <div className="userMeta">
-                    <span className="text-xs text-secondary">
-                      <i className="fa-solid fa-thumbs-up iconWhite" />
-                    </span>
-                    <span className="perc">—</span>
+                    <span className="text-xs text-secondary">Verified Merchant</span>
                   </div>
                 </div>
               </div>
 
               <div className="stats">
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Payment Time Limit</span>
+                  <span className="text-white-50 text-lg"><i className="fa-regular fa-clock" aria-hidden="true" /> Payment Time Limit</span>
                   <span className="val">{ad.payment_time_limit} min</span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Available</span>
-                  <span className="val">{ad.total_amount} {ad.asset}</span>
+                  <span className="text-white-50 text-lg"><i className="fa-solid fa-layer-group" aria-hidden="true" /> Available</span>
+                  <span className="val">{Number(ad.total_amount).toFixed(2)} {ad.asset}</span>
                 </div>
                 <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Order Limit</span>
-                  <span className="val">{formatMerchantAdLimits(ad)}</span>
-                </div>
-                <div className="d-flex align-items-center justify-content-between">
-                  <span className="text-white-50 text-lg">Price Type</span>
+                  <span className="text-white-50 text-lg"><i className="fa-solid fa-tag" aria-hidden="true" /> Price Type</span>
                   <span className="val">{ad.price_type === 'fixed' ? 'Fixed' : 'Floating'}</span>
                 </div>
                 {charge > 0 && (
                   <div className="d-flex align-items-center justify-content-between">
-                    <span className="text-white-50 text-lg">Selling Fee</span>
+                    <span className="text-white-50 text-lg"><i className="fa-solid fa-percent" aria-hidden="true" /> Selling Fee</span>
                     <span className="val text-danger">{charge}%</span>
                   </div>
                 )}
-                {platformCharge > 0 && <div className="d-flex align-items-center justify-content-between"><span className="text-white-50 text-lg">Platform Charge</span><span className="val text-danger">{platformCharge}%</span></div>}
+                {platformCharge > 0 && <div className="d-flex align-items-center justify-content-between"><span className="text-white-50 text-lg"><i className="fa-solid fa-layer-group" aria-hidden="true" /> Platform Charge</span><span className="val text-danger">{platformCharge}%</span></div>}
               </div>
 
               {ad.remarks && (
                 <div className="termsBox">
-                  <div className="termsTitle">Advertiser&apos;s Terms (Please read carefully)</div>
+                  <div className="termsTitle"><i className="fa-solid fa-circle-info" aria-hidden="true" /> Advertiser&apos;s Terms</div>
                   <div className="termsText">{ad.remarks}</div>
                 </div>
               )}
@@ -268,7 +281,7 @@ export default function AddSellModel({ onClose, ad }: Props) {
             {/* ── RIGHT PANEL ── */}
             <div className="right order-1 order-md-2">
               <div className="priceLine">
-                <span className="priceLabel">Price</span>
+                <span className="priceLabel"><i className="fa-solid fa-coins" aria-hidden="true" /> Price:</span>
                 <span className="priceValue text-danger">{marketPrice.toFixed(2)} {ad.with_fiat}</span>
                 <button className="refreshBtn text-center px-1" type="button" aria-label="refresh">↻</button>
               </div>
@@ -276,9 +289,9 @@ export default function AddSellModel({ onClose, ad }: Props) {
               {/* You Sell */}
               <div className="card">
                 <div className="d-flex justify-content-between align-items-center">
-                  <div className="apr">You Sell</div>
+                  <div className="apr">Sell Amount</div>
                   <small className="text-sm text-white-50">
-                    Available = <span className="text-warning">{availableValue.toFixed(2)}</span>
+                    Available: <span className="text-warning">{Number(ad.total_amount).toFixed(2)} {ad.asset}</span>
                   </small>
                 </div>
                 <div className="inputWrap">
@@ -286,46 +299,49 @@ export default function AddSellModel({ onClose, ad }: Props) {
                     type="number"
                     className="input text-light placeholder-texr-color"
                     placeholder="0.00"
-                    value={sellAmount}
-                    onChange={e => {
-                      setAmountSource('asset');
-                      setSellAmount(e.target.value);
-                      setReceiveAmt((Number(e.target.value) * marketPrice).toFixed(2));
-                    }}
-                    aria-label="You Sell"
-                  />
-                  <div className="inputRight">
-                    <button className="allBtn" type="button" onClick={handleAll}>All</button>
-                    <span className="currency"><i className="fa-solid fa-coins iconWhite" /></span>
-                    <span className="ccyText">{ad.asset}</span>
-                  </div>
-                </div>
-                {charge > 0 && (
-                  <div className="text-sm fw-6 text-warning pt-2">
-                    Selling Fees Charge {charge}%
-                  </div>
-                )}
-              </div>
-
-              {/* You Receive */}
-              <div className="card">
-                <div className="apr">You Receive</div>
-                <div className="inputWrap">
-                  <input
-                    type="number"
-                    className="input text-light placeholder-texr-color"
                     value={receiveAmt}
                     onChange={e => {
                       setAmountSource('fiat');
                       setReceiveAmt(e.target.value);
                       setSellAmount((Number(e.target.value) / marketPrice).toFixed(2));
                     }}
-                    placeholder="0.00"
-                    aria-label="You Receive"
+                    aria-label="Sell Amount"
                   />
                   <div className="inputRight">
+                    <button className="allBtn" type="button" onClick={handleAll}>All</button>
                     <span className="currency">৳</span>
                     <span className="ccyText">{ad.with_fiat}</span>
+                  </div>
+                </div>
+                <div className="p2pOrderLimits d-flex align-items-center justify-content-between gap-2 pt-1">
+                  {charge > 0 && (
+                    <div className="text-sm fw-5 text-warning pt-1">
+                      Selling Fees Charge {charge}%
+                    </div>
+                  )}
+                  <div>
+                    <span className="text-white-50 me-1" style={{ fontSize: 9, lineHeight: 1.2 }}>Limits: </span>
+                    <span className="text-info" style={{ fontSize: 9, lineHeight: 1.2 }}> {formatMerchantAdLimits(ad)}</span>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* You Receive */}
+              <div className="card">
+                <div className="apr">Sell Total USD</div>
+                <div className="inputWrap">
+                  <input
+                    type="number"
+                    className="input text-light placeholder-texr-color"
+                    value={receiveAmt ? walletDebit.toFixed(2) : ""}
+                    readOnly
+                    placeholder="0.00"
+                    aria-label="Sell Total USD"
+                  />
+                  <div className="inputRight">
+                    <span className="currency"><i className="fa-solid fa-coins iconWhite" /></span>
+                    <span className="ccyText">{ad.asset}</span>
                   </div>
                 </div>
 
@@ -338,12 +354,12 @@ export default function AddSellModel({ onClose, ad }: Props) {
                     </div>
                     <div className="d-flex align-items-center justify-content-between text-sm my-2">
                       <span className="text-white-50">Sell Charge ({charge}%)</span>
-                      <span className="text-danger">+ {feeDeducted.toFixed(6)} {ad.asset}</span>
+                      <span className="text-danger">+ {feeDeducted.toFixed(2)} {ad.asset}</span>
                     </div>
-                    <div className="d-flex align-items-center justify-content-between text-sm my-2"><span className="text-white-50">Platform Charge ({platformCharge}%)</span><span className="text-danger">+ {platformFee.toFixed(6)} {ad.asset}</span></div>
+                    <div className="d-flex align-items-center justify-content-between text-sm my-2"><span className="text-white-50">Platform Charge ({platformCharge}%)</span><span className="text-danger">+ {platformFee.toFixed(2)} {ad.asset}</span></div>
                     <div className="d-flex align-items-center justify-content-between mt-2 pt-2 netTotalRow">
-                      <span className="fw-6 text-light">Total Wallet Debit</span>
-                      <span className="fw-6 netTotalValue">{walletDebit.toFixed(6)} {ad.asset}</span>
+                      <span className="fw-6 text-light">Sell Total USD</span>
+                      <span className="fw-6 netTotalValue">{walletDebit.toFixed(2)} {ad.asset}</span>
                     </div>
                   </div>
                 )}
@@ -352,9 +368,6 @@ export default function AddSellModel({ onClose, ad }: Props) {
               <div className={`${paymentStyles.section} ${paymentStyles.sell}`}>
                 <div className={paymentStyles.heading}>
                   <span>Payment Method</span>
-                  <Link href="/dashboard/p2p-profile/" className={paymentStyles.add}>
-                    <i className="fa-solid fa-plus" aria-hidden="true" /> Add method
-                  </Link>
                 </div>
                 <div className={paymentStyles.options} role="group" aria-label="Choose one payment method">
                   {availableMethods.map(method => (
@@ -370,6 +383,14 @@ export default function AddSellModel({ onClose, ad }: Props) {
                   ))}
                   {!availableMethods.length && <small className={paymentStyles.empty}>{loadingMethods ? 'Loading…' : 'Add a receiving method accepted by this ad.'}</small>}
                 </div>
+                {selectedMethod && (
+                  <div className="p2pSelectedMethodDetails">
+                    <div className="p2pSelectedMethodHeader"><strong>{selectedMethod.method_name || selectedMethod.sell_method?.name}</strong><button type="button" onClick={() => setEditingMethod(selectedMethod)} aria-label={`Edit ${selectedMethod.method_name || selectedMethod.sell_method?.name}`}><i className="fa-solid fa-pen" aria-hidden="true" /> Edit</button></div>
+                    {selectedMethod.fields?.map(field => (selectedMethod.field_values?.[field.key] || (selectedMethod as unknown as Record<string, string>)[field.key]) ? (
+                      <div key={field.key}><span>{field.label}</span><b>{selectedMethod.field_values?.[field.key] || (selectedMethod as unknown as Record<string, string>)[field.key]}</b></div>
+                    ) : null)}
+                  </div>
+                )}
                 {!loadingMethods && !availableMethods.length && adMethods.length > 0 && (
                   <div className={paymentStyles.accepted}>
                     {adMethods.map(method => <PaymentMethodLabel key={method.id} method={method} />)}
@@ -405,6 +426,10 @@ export default function AddSellModel({ onClose, ad }: Props) {
           </div>
         </div>
       </div>
+      {editingMethod && createPortal(
+        <div className="p2pEditMethodPortal"><PaymentModal mode="edit" initialData={editingMethod} onClose={() => setEditingMethod(null)} onSubmit={handleEditMethod} /></div>,
+        document.body
+      )}
     </div>
   );
 }

@@ -45,6 +45,32 @@
     linear-gradient(#1a0a0c 0%, #0d0508 100%);
 }
 
+.merchantBuy {
+  --accent: #9cecfe;
+  --accent-rgb: 156, 236, 254;
+  --button-text: #102026;
+}
+.merchantBuy.modal {
+  border-color: rgba(156, 236, 254, .48);
+  background: radial-gradient(120% 60% at 50% 0, rgba(156, 236, 254, .12), transparent 60%), linear-gradient(#11242b 0%, #111820 100%);
+}
+.merchantSell {
+  --accent: #fb7185;
+  --accent-rgb: 251, 113, 133;
+  --button-text: #2b0710;
+}
+.merchantSell.modal {
+  border-color: rgba(251, 113, 133, .48);
+  background: radial-gradient(120% 60% at 50% 0, rgba(251, 113, 133, .12), transparent 60%), linear-gradient(#25151b 0%, #151218 100%);
+}
+.merchantBuy .amountCard,
+.merchantSell .amountCard {
+  --amount-accent: var(--accent);
+  --amount-rgb: var(--accent-rgb);
+}
+.merchantBuy .viewButton,
+.merchantSell .viewButton { background: linear-gradient(135deg, var(--accent), rgba(var(--accent-rgb), .78)); color: var(--button-text); }
+
 .icon {
   display: grid;
   width: 58px;

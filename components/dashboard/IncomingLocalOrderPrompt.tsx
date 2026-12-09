@@ -1,11 +1,12 @@
 "use client";
 
-import { getLocalTrades, getTrade, updateTradeStatus } from "@/app/api/trade";
+import { getLocalTrades, getMerchantOrders, getTrade, updateTradeStatus } from "@/app/api/trade";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { getUserInfo } from "@/utils/auth";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
 import styles from "./IncomingLocalOrderPrompt.module.css";
 import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
@@ -19,12 +20,12 @@ interface IncomingLocalOrder {
   id: number;
   order_id?: string;
   ad_create_type?: string | null;
+  created_by?: number;
   type: "buy" | "sell";
   status: number;
   pending_time_limit?: string | null;
   status_list?: number[];
   is_ad_owner?: boolean;
-  created_by?: number;
   user_price?: number;
   user_price_label?: string;
   payable_amount?: number;
@@ -38,6 +39,7 @@ interface IncomingLocalOrder {
   customer?: Party | null;
   p2p_ad?: {
     ad_create_type?: string | null;
+    type?: "buy" | "sell";
     asset?: string;
     with_fiat?: string;
     payment_time_limit?: number;
@@ -95,7 +97,7 @@ const showIncomingOrderNotification = (order: IncomingLocalOrder) => {
 
   const show = () => {
     if (Notification.permission !== "granted") return;
-    const notification = new Notification("New local order", {
+    const notification = new Notification(order.ad_create_type === "merchant" || order.p2p_ad?.ad_create_type === "merchant" ? "New merchant order" : "New local order", {
       body: `${order.type === "buy" ? "Buy" : "Sell"} request ${order.order_id || `#${order.id}`} is waiting for your approval.`,
       tag: `local-order-${order.id}`,
       icon: "/favicon.ico",
@@ -115,14 +117,21 @@ const showIncomingOrderNotification = (order: IncomingLocalOrder) => {
 
 export default function IncomingLocalOrderPrompt() {
   const router = useRouter();
+  const pathname = usePathname();
+  const isMerchantPanel = pathname === "/dashboard/merchant" || pathname?.startsWith("/dashboard/merchant/");
   const [orders, setOrders] = useState<IncomingLocalOrder[]>([]);
   const [busy, setBusy] = useState(false);
   const [copiedOrderId, setCopiedOrderId] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
+  const [portalReady, setPortalReady] = useState(false);
   const activeUserId = useRef<number | null>(null);
   const dismissedOrderIds = useRef<Set<number>>(new Set());
   const seenOrderIds = useRef<Set<number>>(new Set());
   const loadingOrderIds = useRef<Set<number>>(new Set());
+
+  useEffect(() => {
+    setPortalReady(true);
+  }, []);
 
   useEffect(() => {
     if (!("Notification" in window) || Notification.permission !== "default") return;
@@ -167,6 +176,7 @@ export default function IncomingLocalOrderPrompt() {
   }, []);
 
   useEffect(() => {
+    setOrders([]);
     if (userId === null) return;
 
     let active = true;
@@ -189,9 +199,10 @@ export default function IncomingLocalOrderPrompt() {
         const response = await getTrade(id);
         const order = response?.data as IncomingLocalOrder | undefined;
         if (!active || !order || Number(order.id) !== id || Number(order.status) !== 1) return;
-        // This root component also hears generic P2P list updates. Only a
-        // pending order on the signed-in user's local ad belongs in this modal.
-        if ((order.ad_create_type ?? order.p2p_ad?.ad_create_type) !== "local"
+        const expectedAdType = isMerchantPanel ? "merchant" : "local";
+        // The root component hears generic P2P list updates for both panels.
+        // Resolve the full authorized trade first, then keep each prompt in its panel.
+        if ((order.ad_create_type ?? order.p2p_ad?.ad_create_type) !== expectedAdType
           || order.is_ad_owner !== true
           || Number(order.created_by) === userId) return;
 
@@ -223,6 +234,24 @@ export default function IncomingLocalOrderPrompt() {
     // websocket connection as long as the authenticated API is available.
     const loadPendingOrders = async () => {
       try {
+        if (isMerchantPanel) {
+          const response = await getMerchantOrders({ page: 1 });
+          const page = response?.data;
+          const rows = Array.isArray(page)
+            ? page
+            : isRecord(page) && Array.isArray(page.data)
+              ? page.data
+              : [];
+          const pendingOwnerOrders = rows.filter(isRecord).filter(row =>
+            Number(row.status) === 1 && row.isCustomer === true
+          );
+          for (const row of pendingOwnerOrders) {
+            if (!active) break;
+            await handleIncomingOrder({ order_id: Number(row.id) });
+          }
+          return;
+        }
+
         const response = await getLocalTrades({ page: 1 });
         const page = response?.data;
         const rows = Array.isArray(page)
@@ -288,7 +317,7 @@ export default function IncomingLocalOrderPrompt() {
       echo.leave(ownerChannelName);
       echo.leave(userChannelName);
     };
-  }, [userId]);
+  }, [userId, isMerchantPanel]);
 
   const openOrderDetails = (order: IncomingLocalOrder) => {
     // Do not reveal another queued prompt while the details page is loading.
@@ -296,6 +325,12 @@ export default function IncomingLocalOrderPrompt() {
     setOrders([]);
     setBusy(false);
 
+    const adType = order.ad_create_type ?? order.p2p_ad?.ad_create_type;
+    if (adType === "merchant") {
+      const view = order.type === "buy" ? "sell" : "p2p";
+      router.push(`/dashboard/merchant/ads/${view}/?trade_id=${order.id}`);
+      return;
+    }
     const view = order.type === "buy" ? "sell-view" : "buy-view";
     router.push(`/dashboard/local-buy-sell/my-orders/${view}?trade_id=${order.id}`);
   };
@@ -345,7 +380,14 @@ export default function IncomingLocalOrderPrompt() {
   const order = orders[0];
   const approvalDeadline = order?.pending_time_limit ?? null;
   const approvalTimer = useExpiryTimer(approvalDeadline, order?.status === 1);
-  if (!order) return null;
+  if (!order || !portalReady) return null;
+  const isMerchantOrder = (order.ad_create_type ?? order.p2p_ad?.ad_create_type) === "merchant";
+  // Merchant ads have the opposite side from the user's order direction:
+  // a user sell order can be generated from a merchant Buy ad, and vice versa.
+  const isMerchantBuyAd = isMerchantOrder
+    ? (order.p2p_ad?.type ?? (order.type === "sell" ? "buy" : "sell")) === "buy"
+    : false;
+  if (isMerchantOrder !== isMerchantPanel) return null;
 
   const timeLimit = order.p2p_ad?.payment_time_limit;
   const countdown = `${String(approvalTimer.mm).padStart(2, "0")}:${String(approvalTimer.ss).padStart(2, "0")}`;
@@ -377,10 +419,10 @@ export default function IncomingLocalOrderPrompt() {
   );
   const action = order.type === "buy" ? "Seller Request Accept" : "Buyer Request Accept";
 
-  return (
+  return createPortal((
     <div className={styles.overlay}>
       <section
-        className={`${styles.modal} ${order.type === "sell" ? styles.sellOrder : styles.buyOrder}`}
+        className={`${styles.modal} ${isMerchantOrder ? styles.merchantOrder : ""} ${order.type === "buy" ? styles.buyOrder : styles.sellOrder} ${isMerchantOrder ? (isMerchantBuyAd ? styles.merchantBuyOrder : styles.merchantSellOrder) : ""}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="incoming-local-order-title"
@@ -449,8 +491,8 @@ export default function IncomingLocalOrderPrompt() {
             </div>
             {summaryRows.map(row => (
               <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""}`} key={row.label}>
-                <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
-                <strong className={row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
+                <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label === "Total You Will Receive" ? "Total Receive USD" : row.label}</span>
+                <strong className={row.total ? styles.summaryTotalValue : row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>
             ))}
           </div>
@@ -497,5 +539,5 @@ export default function IncomingLocalOrderPrompt() {
         </div>
       </section>
     </div>
-  );
+  ), document.body);
 }
