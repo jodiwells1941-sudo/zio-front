@@ -1,6 +1,7 @@
 "use client";
 
 import { formatUsdLabel } from "@/utils/formatUsdLabel";
+import apiClient from "@/utils/apiClient";
 import {
   getMerchantAccountData,
   getMerchantOrders,
@@ -24,6 +25,22 @@ const quickActions = [
 
 const MAX_BAR_HEIGHT = 150; // px — must match the chart's plotting-area height in CSS
 
+type DashboardTier = {
+  id: string;
+  name: string;
+  level_label: string;
+  icon: string;
+  color: string;
+  min_orders_completed: number;
+  max_active_ads: number;
+  platform_charge_percent: number;
+  bonus_percent: number;
+  security_deposit_required: boolean | number;
+  security_deposit_amount: number;
+  priority_support?: string;
+  payout_time_hours?: number;
+};
+
 
 export default function MerchantDashboard() {
   const router = useRouter();
@@ -32,6 +49,9 @@ export default function MerchantDashboard() {
   const [account, setAccount] = useState<MerchantAccountResponse | null>(null);
   const [accountLoading, setAccountLoading] = useState(true);
   const [accountError, setAccountError] = useState<string | null>(null);
+  const [tiers, setTiers] = useState<DashboardTier[]>([]);
+  const [tiersLoading, setTiersLoading] = useState(true);
+  const [tiersError, setTiersError] = useState(false);
 
   // ── Recent orders (paginated) ────────────────────────────────────────
   const [orders, setOrders] = useState<PaginatedOrders | null>(null);
@@ -61,6 +81,20 @@ export default function MerchantDashboard() {
     return () => {
       cancelled = true;
     };
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    apiClient.get("/user/merchant-level-tiers")
+      .then(({ data }) => {
+        if (!cancelled) {
+          setTiers(Array.isArray(data?.data) ? data.data : []);
+          setTiersError(!Array.isArray(data?.data));
+        }
+      })
+      .catch(() => { if (!cancelled) setTiersError(true); })
+      .finally(() => { if (!cancelled) setTiersLoading(false); });
+    return () => { cancelled = true; };
   }, []);
 
   const fetchOrders = useCallback((targetPage: number) => {
@@ -383,6 +417,49 @@ export default function MerchantDashboard() {
           </div>
         </div>
       </div>
+
+      {/* Merchant tiers */}
+      <section className="dashboard-card dashboard-tiers" aria-labelledby="dashboard-tiers-title">
+        <div className="card-heading dashboard-tiers-heading">
+          <div>
+            <h3 id="dashboard-tiers-title">Merchant Tiers</h3>
+            <p>Explore every tier and see your current level.</p>
+          </div>
+          <button type="button" onClick={() => router.push("/dashboard/merchant/level/")}>View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+        </div>
+        {tiersLoading ? <p className="dashboard-tiers-state" role="status">Loading tiers…</p> : tiersError ? <p className="dashboard-tiers-state" role="alert">Could not load merchant tiers.</p> : tiers.length === 0 ? <p className="dashboard-tiers-state">No merchant tiers are available.</p> : (
+          <div className="dashboard-tiers-grid">
+            {tiers.map(tier => {
+              const isActive = account?.merchant_level.active_tier_id === tier.id;
+              return (
+                <button className={`dashboard-tier-card dashboard-tier-${tier.color} ${isActive ? "is-active" : ""}`} type="button" key={tier.id} onClick={() => router.push("/dashboard/merchant/level/")} aria-label={`${tier.name} tier${isActive ? ", your active tier" : ""}. View tier details`}>
+                  <span className="dashboard-tier-topline">
+                    <span className="dashboard-tier-icon"><i className={tier.icon || "fa-solid fa-medal"} aria-hidden="true" /></span>
+                    <span className="dashboard-tier-heading">
+                      <strong className="dashboard-tier-name">{tier.name}</strong>
+                      {isActive ? <span className="dashboard-tier-active">Active Tier</span> : <small>{tier.level_label}</small>}
+                    </span>
+                  </span>
+                  <span className="dashboard-tier-group">
+                    <strong className="dashboard-tier-group-title">Requirements</strong>
+                    <span className="dashboard-tier-requirement"><i className="fa-regular fa-circle-check" aria-hidden="true" />{Number(tier.min_orders_completed ?? 0) > 0 ? `${Number(tier.min_orders_completed).toLocaleString()} completed orders` : "No completed-order minimum"}</span>
+                    <span className="dashboard-tier-requirement"><i className="fa-regular fa-circle-check" aria-hidden="true" />{tier.security_deposit_required ? `Security deposit: $${Number(tier.security_deposit_amount ?? 0).toLocaleString()} USD` : "No security deposit required"}</span>
+                  </span>
+                  <span className="dashboard-tier-group dashboard-tier-benefits">
+                    <strong className="dashboard-tier-group-title">TIER BENEFITS</strong>
+                    <span>Platform Charge <strong>{Number(tier.platform_charge_percent ?? 0)}%</strong></span>
+                    <span>Bonus <strong>{Number(tier.bonus_percent ?? 0)}%</strong></span>
+                    <span>Maximum Active Ads <strong>{Number(tier.max_active_ads ?? 0).toLocaleString()}</strong></span>
+                    {tier.priority_support && <span>Priority Support <strong>{tier.priority_support}</strong></span>}
+                    {tier.payout_time_hours != null && <span>Payout Time <strong>{tier.payout_time_hours} hours</strong></span>}
+                  </span>
+                  <span className="dashboard-tier-footer">{isActive ? <>Selected <i className="fa-solid fa-check" aria-hidden="true" /></> : <>View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></>}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </section>
 
       {/* Quick actions */}
       <div className="dashboard-card quick-actions">

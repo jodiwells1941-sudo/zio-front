@@ -121,6 +121,13 @@ export default function AdsTable() {
     void fetchTrades();
   }, [fetchTrades]);
 
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) void fetchTrades(true); };
+    window.addEventListener('focus', refresh);
+    const poll = window.setInterval(refresh, 20000);
+    return () => { window.removeEventListener('focus', refresh); window.clearInterval(poll); };
+  }, [fetchTrades]);
+
   // Live refresh when a new P2P order is created (Reverb → private user.{id})
   useEffect(() => {
     const me = getUserInfo();
@@ -137,8 +144,7 @@ export default function AdsTable() {
     channel.listen(".p2p-orders-list.updated", onListUpdate);
 
     return () => {
-      channel.stopListening(".p2p-orders-list.updated");
-      echo.leave(`user.${uid}`);
+      channel.stopListening(".p2p-orders-list.updated", onListUpdate);
     };
   }, [fetchTrades]);
 

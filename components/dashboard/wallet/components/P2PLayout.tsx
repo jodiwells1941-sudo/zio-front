@@ -246,7 +246,7 @@ export default function P2PLayout({
     if (!isActive || !allFiltersSet) return;
     const refresh = () => { void fetchAllAds(page, true); };
     const onMarketplaceUpdate = (event: { action?: string }) => {
-      if (event.action === 'merchant-ad.availability') refresh();
+      if (event.action === 'merchant-ad.availability' || event.action?.startsWith('ad.')) refresh();
     };
     const channelName = 'local-marketplace';
     const echo = getTradeEcho();
@@ -259,7 +259,6 @@ export default function P2PLayout({
       window.removeEventListener('focus', refresh);
       window.clearInterval(presenceRefresh);
       channel?.stopListening('.p2p-local-marketplace.updated', onMarketplaceUpdate);
-      echo?.leave(channelName);
     };
   }, [isActive, allFiltersSet, fetchAllAds, page]);
 

@@ -775,8 +775,7 @@ export default function BuyDetailsCard({
     channel.listen(".p2p-order-details.update", onOrderUpdate);
 
     return () => {
-      channel.stopListening(".p2p-order-details.update");
-      echo.leave(channelName);
+      channel.stopListening(".p2p-order-details.update", onOrderUpdate);
     };
   }, [tradeId, fetchTrade]);
 

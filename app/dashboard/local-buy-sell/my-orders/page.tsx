@@ -170,6 +170,13 @@ export default function Page() {
   }, [fetchTrades]);
 
   useEffect(() => {
+    const refresh = () => { if (!document.hidden) void fetchTrades(true); };
+    window.addEventListener('focus', refresh);
+    const poll = window.setInterval(refresh, 20000);
+    return () => { window.removeEventListener('focus', refresh); window.clearInterval(poll); };
+  }, [fetchTrades]);
+
+  useEffect(() => {
     const uid = Number(getUserInfo()?.id);
     if (!Number.isFinite(uid) || uid < 1) return;
 
@@ -250,8 +257,7 @@ export default function Page() {
     channel.listen(".p2p-orders-list.updated", onListUpdate);
 
     return () => {
-      channel.stopListening(".p2p-orders-list.updated");
-      echo.leave(`user.${uid}`);
+      channel.stopListening(".p2p-orders-list.updated", onListUpdate);
     };
   }, [fetchTrades]);
 

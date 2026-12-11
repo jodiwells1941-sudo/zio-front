@@ -1,0 +1,103 @@
+.themeShell {
+  width: min(100% - 24px, 1020px);
+  margin: 28px auto !important;
+  padding: clamp(16px, 3vw, 34px) !important;
+  gap: 22px !important;
+  align-items: stretch !important;
+  border: 2px solid var(--lottery-primary, #a855f7);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--lottery-primary, #a855f7) 22%, transparent), transparent 38%),
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--lottery-primary, #a855f7) 14%, transparent), transparent 35%),
+    linear-gradient(155deg, #100d24, #090b18 60%, #100c25);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--lottery-primary, #a855f7) 22%, transparent), inset 0 0 32px #05040c;
+}
+
+.themeHeader {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 10px 90px 22px;
+  border-bottom: 1px solid color-mix(in srgb, var(--lottery-gold, #fbbf24) 45%, transparent);
+  text-align: center;
+}
+
+.brandLogo { width: 142px; height: 62px; object-fit: contain; }
+.themeHeader h1 { margin: 0; color: #fff; font-size: clamp(22px, 3vw, 36px); font-weight: 800; }
+.roundBadge, .roundCode {
+  position: absolute;
+  top: 8px;
+  padding: 7px 18px;
+  border: 1px solid var(--lottery-primary, #a855f7);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lottery-primary, #a855f7) 25%, #130d29);
+  color: #f4d9ff;
+  font-weight: 800;
+}
+.roundBadge { left: 0; font-size: 18px; }
+.roundCode { right: 0; border-color: var(--lottery-gold, #fbbf24); background: #211a2a; color: var(--lottery-gold, #fbbf24); }
+.pricingRule { display: flex; align-items: center; justify-content: center; gap: 16px; width: min(100%, 620px); color: #e4c1ff; }
+.pricingRule > span { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--lottery-gold, #fbbf24)); }
+.pricingRule > span:last-child { transform: scaleX(-1); }
+.pricingRule strong { padding: 7px 22px; border: 1px solid var(--lottery-primary, #a855f7); border-radius: 999px; background: #211536; font-size: 16px; }
+.pricingRule i { margin-right: 7px; color: var(--lottery-gold, #fbbf24); }
+
+.contentGrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px !important; margin: 0 !important; }
+.contentGrid > * { width: 100% !important; max-width: none !important; flex: none !important; padding-inline: 0 !important; }
+.purchaseColumn { grid-column: 1 / -1; order: 1; }
+.historyColumn { order: 2; }
+.ticketHistoryColumn { order: 3; }
+.historyLink { display: flex; justify-content: center; margin-top: 18px; }
+.historyLink a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: 1px solid var(--lottery-primary, #a855f7); border-radius: 999px; color: #e4c1ff; text-decoration: none; }
+.historyLink a:hover { background: color-mix(in srgb, var(--lottery-primary, #a855f7) 22%, transparent); }
+
+:global(.lottery-theme-shell > .container) { width: 100%; max-width: none; }
+:global(.lottery-theme-shell .lotteries-wrappers-items) { padding: 10px 0 4px; }
+:global(.lottery-theme-shell .lotteries-wrappers) { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+:global(.lottery-theme-shell .prize-row) { display: flex; justify-content: center; gap: 12px; width: 100%; }
+:global(.lottery-theme-shell .prize-card) {
+  min-width: 170px;
+  flex: 0 1 215px;
+  padding: 20px 16px 13px;
+  border: 1px solid color-mix(in srgb, var(--lottery-prize-color, #c084fc) 90%, white 10%);
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 50% 0, color-mix(in srgb, var(--lottery-prize-color, #c084fc) 32%, transparent), transparent 74%), #151126;
+  box-shadow: 0 0 14px color-mix(in srgb, var(--lottery-prize-color, #c084fc) 48%, transparent), inset 0 0 12px color-mix(in srgb, var(--lottery-prize-color, #c084fc) 20%, transparent);
+}
+:global(.lottery-theme-shell .prize-card h3) { font-size: clamp(22px, 3vw, 30px); line-height: 1.1; }
+:global(.lottery-theme-shell .prize-rank) { top: -10px; padding: 2px 15px; border: 1px solid var(--lottery-prize-color, #c084fc); border-radius: 999px; background: #171128; color: #fff; font-size: 13px; }
+:global(.lottery-theme-shell .prize-green) { flex-basis: 330px; min-width: min(330px, 100%); margin: 10px 0 4px; padding: 17px 22px 12px; border-width: 2px; }
+:global(.lottery-theme-shell .prize-green h3) { padding-top: 2px; font-size: clamp(34px, 5vw, 48px); }
+:global(.lottery-theme-shell .lottery-details-wrap) { margin-top: 2px; padding: clamp(14px, 2.4vw, 26px); border: 1px solid color-mix(in srgb, var(--lottery-primary, #a855f7) 70%, transparent); border-radius: 24px; background: linear-gradient(145deg, #281547, #19102e 48%, #21113d); }
+:global(.lottery-theme-shell .countdown-container) { margin-bottom: 18px; padding: 16px; border-bottom: 1px solid color-mix(in srgb, var(--lottery-gold, #fbbf24) 45%, transparent); text-align: center; }
+:global(.lottery-theme-shell .countdown-container h2) { color: var(--lottery-gold, #fbbf24); font-size: 20px; }
+:global(.lottery-theme-shell .timer-boxes .box) { border: 1px solid var(--lottery-primary, #a855f7); border-radius: 14px; background: #241340; color: #fff; box-shadow: 0 0 12px color-mix(in srgb, var(--lottery-primary, #a855f7) 40%, transparent); }
+:global(.lottery-theme-shell .ticket-card) { border: 1px solid color-mix(in srgb, var(--lottery-primary, #a855f7) 72%, transparent); border-radius: 20px; background: #21143a; }
+:global(.lottery-theme-shell .ticket-card .value) { color: var(--lottery-gold, #fbbf24); }
+:global(.lottery-theme-shell .lotterie-btn .btn--primary) { border: 1px solid var(--lottery-gold, #fbbf24); border-radius: 999px; background: linear-gradient(100deg, color-mix(in srgb, var(--lottery-gold, #fbbf24) 76%, white), var(--lottery-gold, #fbbf24)); color: #201406; font-weight: 800; box-shadow: 0 0 16px color-mix(in srgb, var(--lottery-gold, #fbbf24) 36%, transparent); }
+:global(.lottery-theme-shell .lotteries-card-items .price-box .price-1),
+:global(.lottery-theme-shell .lotteries-card-items .price-box .price-2) { border-color: var(--lottery-first, #22c55e); background: color-mix(in srgb, var(--lottery-first, #22c55e) 25%, #171126); box-shadow: 0 0 12px color-mix(in srgb, var(--lottery-first, #22c55e) 34%, transparent); }
+:global(.lottery-theme-shell .lotteries-card-items .price-box2 .price-1),
+:global(.lottery-theme-shell .lotteries-card-items .price-box2 .price-2) { border-color: var(--lottery-second, #fbbf24); background: color-mix(in srgb, var(--lottery-second, #fbbf24) 21%, #171126); }
+:global(.lottery-theme-shell .lotteries-card-items .price-wrap .price-box2:nth-child(2) .price-1),
+:global(.lottery-theme-shell .lotteries-card-items .price-wrap .price-box2:nth-child(2) .price-2) { border-color: var(--lottery-third, #fbbf24); background: color-mix(in srgb, var(--lottery-third, #fbbf24) 21%, #171126); }
+:global(.lottery-theme-shell .lotteries-card-items .price-box3 .price-1),
+:global(.lottery-theme-shell .lotteries-card-items .price-box3 .price-2) { border-color: var(--lottery-other, #c084fc); background: color-mix(in srgb, var(--lottery-other, #c084fc) 22%, #171126); }
+:global(.lottery-theme-shell .lotteries-card-items .price-box4 .price-1),
+:global(.lottery-theme-shell .lotteries-card-items .price-box4 .price-2) { border-color: var(--lottery-accent, #9cecfe); background: color-mix(in srgb, var(--lottery-accent, #9cecfe) 22%, #171126); }
+
+@media (max-width: 767px) {
+  .themeShell { width: calc(100% - 16px); margin: 12px auto !important; padding: 12px !important; gap: 14px !important; border-radius: 20px; }
+  .themeHeader { padding: 52px 4px 14px; gap: 7px; }
+  .brandLogo { width: 112px; height: 48px; }
+  .roundBadge, .roundCode { top: 2px; padding: 5px 10px; font-size: 12px; }
+  .themeHeader h1 { font-size: clamp(19px, 6vw, 26px); }
+  .pricingRule { gap: 8px; }
+  .pricingRule strong { padding: 6px 13px; font-size: 13px; }
+  :global(.lottery-theme-shell .lotteries-wrappers) { display: none; }
+  :global(.lottery-theme-shell .lotteries-responsive-style) { display: block !important; width: 100%; padding: 18px 12px; border: 1px solid color-mix(in srgb, var(--lottery-primary, #a855f7) 60%, transparent); border-radius: 16px; background: #120e22; }
+  :global(.lottery-theme-shell .lottery-details-wrap) { padding: 12px; border-radius: 16px; }
+  .contentGrid { grid-template-columns: minmax(0, 1fr); }
+  .purchaseColumn { grid-column: auto; }
+}

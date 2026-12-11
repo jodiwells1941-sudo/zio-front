@@ -1,0 +1,1133 @@
+.boardCard {
+  --lottery-primary: #a855f7;
+  --board-gold: #ffd64d;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  width: 100%;
+  min-height: 790px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 15px 18px 16px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--lottery-primary) 88%, white 12%);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 50% 13%, color-mix(in srgb, var(--lottery-primary) 19%, transparent), transparent 44%),
+    linear-gradient(155deg, #180d33 0%, #100a23 56%, #170b2d 100%);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--lottery-primary) 18%, transparent), inset 0 0 24px #080516;
+  color: #f8f5ff;
+}
+
+.boardCard::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 48%, transparent 35%, color-mix(in srgb, var(--lottery-primary) 8%, transparent));
+  content: "";
+  pointer-events: none;
+}
+
+.boardTop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  min-height: 76px;
+}
+
+.roundBadge,
+.roundCode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 54px;
+  padding: 4px 10px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 85%, white 15%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lottery-primary) 25%, #140d25);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.roundBadge { justify-self: start; }
+.roundCode {
+  justify-self: end;
+  border-color: #bd922d;
+  background: #221b22;
+  color: #ffd54a;
+}
+.brandLogo {
+  width: 112px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 7px color-mix(in srgb, var(--lottery-primary) 42%, transparent));
+}
+
+.boardHeading { isolation: isolate; margin-top: -2px; text-align: center; }
+.boardHeading::before,
+.boardHeading::after {
+  position: absolute;
+  z-index: -1;
+  top: -14px;
+  width: 62px;
+  height: 62px;
+  opacity: .48;
+  pointer-events: none;
+  content: "";
+}
+.boardHeading::before {
+  left: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #be79f4, #46137f 47%, #100a23 72%);
+  box-shadow: 0 0 22px #7131bc80;
+}
+.boardHeading::after {
+  right: 0;
+  width: 54px;
+  height: 70px;
+  transform: rotate(22deg);
+  border: 2px dashed #b979e6;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #9e67bd, #311447 75%);
+  box-shadow: 0 0 14px #9b55c266;
+}
+.boardHeading a {
+  color: #fff;
+  font-size: clamp(19px, 2vw, 25px);
+  font-weight: 800;
+  line-height: 1.18;
+  text-decoration: none;
+}
+.boardHeading a:hover { color: #f6eaff; }
+.pricingPill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  margin: 10px auto 0;
+  color: #e9c970;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pricingPill::before,
+.pricingPill::after {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, transparent, #a88a40);
+  content: "";
+}
+.pricingPill::after { transform: scaleX(-1); }
+.pricingPill span {
+  padding: 5px 13px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 82%, white 18%);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--lottery-primary) 22%, #170e29);
+  color: #e6baff;
+  white-space: nowrap;
+}
+
+.firstPrize {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(78%, 330px);
+  min-height: 72px;
+  align-self: center;
+  margin: 5px 0 1px;
+  overflow: visible;
+  border: 1.5px solid #22e45b;
+  border-radius: 999px;
+  background: linear-gradient(115deg, #06441f, #075b29 48%, #053d1d);
+  box-shadow: 0 0 19px #0be04485, 0 8px 18px #eab43230, inset 0 0 12px #20e45c42;
+}
+.firstPrize::before,
+.firstPrize::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #dfc362;
+  font-size: 28px;
+  line-height: 1;
+  content: "❧";
+}
+.firstPrize::before { left: 13%; transform: translateY(-50%) rotate(-30deg); }
+.firstPrize::after { right: 13%; transform: translateY(-50%) rotate(150deg); }
+.firstPrizeBadge {
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 50%;
+  padding: 4px 14px;
+  transform: translateX(-50%);
+  border: 1px solid #e7c14a;
+  border-radius: 999px;
+  background: linear-gradient(#fff09a, #f0c02b);
+  box-shadow: 0 2px 8px #0008;
+  color: #281907;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.prizeAmount { color: #fff; font-size: 25px; font-weight: 850; line-height: 1; white-space: nowrap; }
+.firstPrize .prizeAmount { font-size: 31px; }
+
+.prizeRow { display: grid; align-items: stretch; gap: 8px; width: 100%; }
+.topPrizeRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.middlePrizeRow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lastPrizeRow { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.prizeCapsule {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 0;
+  min-height: 57px;
+  padding: 6px 8px;
+  overflow: hidden;
+  border: 1.2px solid var(--prize-border);
+  border-radius: 999px;
+  background: linear-gradient(130deg, color-mix(in srgb, var(--prize-border) 24%, #191326), color-mix(in srgb, var(--prize-border) 11%, #171020));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--prize-border) 26%, transparent), inset 0 0 10px color-mix(in srgb, var(--prize-border) 10%, transparent);
+  text-align: center;
+}
+.silverPrize { --prize-border: #e4c34b; --prize-icon: #d8dce2; }
+.bronzePrize { --prize-border: #eb8c38; --prize-icon: #f0a449; }
+.purplePrize { --prize-border: #ce65ef; --prize-icon: #e7a1ff; }
+.bluePrize { --prize-border: #42d3f5; --prize-icon: #98edff; }
+.prizeIcon { flex: 0 0 auto; color: var(--prize-icon); font-size: 18px; }
+.prizeCopy { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; }
+.prizeTitle { color: #fff; font-size: 11px; font-weight: 750; line-height: 1.15; white-space: nowrap; }
+.prizeCapsule .prizeAmount { font-size: 20px; }
+.middlePrizeRow .prizeCapsule { min-height: 58px; }
+.middlePrizeRow .prizeIcon { font-size: 17px; }
+.lastPrizeRow .prizeCapsule { min-height: 58px; gap: 4px; padding: 5px 4px; }
+.lastPrizeRow .prizeIcon { font-size: 15px; }
+.lastPrizeRow .prizeTitle { font-size: 10px; }
+.lastPrizeRow .prizeCapsule .prizeAmount { font-size: 17px; }
+
+.timeLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 1px;
+  padding: 10px 0 8px;
+  border-top: 1px solid color-mix(in srgb, var(--lottery-primary) 58%, #80642f);
+  border-bottom: 1px solid color-mix(in srgb, var(--lottery-primary) 42%, #80642f);
+}
+.timeLeft > p {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: #ffd84c;
+  font-size: 13px;
+  font-weight: 750;
+}
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+}
+.countdown > span {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 75px;
+  min-height: 64px;
+  padding: 5px 3px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 88%, white 12%);
+  border-radius: 13px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--lottery-primary) 31%, #1a1029), #211238);
+  box-shadow: 0 0 9px color-mix(in srgb, var(--lottery-primary) 20%, transparent);
+}
+.countdown > span > b,
+.countdown > span > small { display: block; width: 100%; text-align: center; white-space: nowrap; }
+.countdown > span > b { color: #fff; font-size: 23px; line-height: 1.05; }
+.countdown > span > small { color: #eee6fa; font-size: 10px; line-height: 1.2; }
+.countdown > i { color: #f4d970; font-size: 17px; font-style: normal; font-weight: 800; }
+
+.purchasePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  width: 100%;
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 84%, white 16%);
+  border-radius: 17px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--lottery-primary) 19%, #1c1030), #160d27 80%);
+  box-shadow: inset 0 0 18px color-mix(in srgb, var(--lottery-primary) 8%, transparent);
+}
+.ticketPrice { display: flex; align-items: center; justify-content: center; gap: 10px; color: #e5c8ff; font-size: 15px; font-weight: 750; }
+.ticketPrice > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.ticketPrice > span:first-child i { color: #d193ff; }
+.ticketPriceValue { color: #ffdb4c; font-size: 17px; font-weight: 850; }
+.ticketCounter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 50px;
+  padding: 6px 9px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 56%, #41305d);
+  border-radius: 11px;
+  background: #171027;
+  color: #eee8f8;
+  font-size: 12px;
+}
+.ticketControls { display: flex; align-items: center; gap: 6px; }
+.ticketControls button {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 82%, white 18%);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--lottery-primary) 76%, #211334);
+  color: #fff;
+  font-size: 19px;
+  line-height: 1;
+}
+.ticketControls input {
+  box-sizing: border-box;
+  width: 54px;
+  height: 30px;
+  padding: 3px 5px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 72%, white 20%);
+  border-radius: 7px;
+  outline: 0;
+  background: #100b1c;
+  color: #fff;
+  text-align: center;
+}
+.payArea { display: flex; justify-content: center; width: 100%; }
+.payArea > span { color: #ffcf52; font-size: 12px; text-align: center; }
+.payButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: min(88%, 350px);
+  min-height: 48px;
+  padding: 8px 15px;
+  border: 1px solid #ffeb86;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #fff18a, #ffd33c 52%, #ffad18);
+  box-shadow: 0 0 15px #ffc62967, inset 0 1px 0 #fff9c0;
+  color: #291804;
+  font-size: 16px;
+  font-weight: 850;
+  cursor: pointer;
+}
+.payButton:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.payButton > span { color: #291804; font-size: 18px; }
+.payButton > i { font-size: 15px; }
+.trustRow { display: flex; align-items: center; justify-content: space-around; width: 100%; padding: 0 4px; color: #f5f0fd; font-size: 10px; }
+.trustRow span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px; white-space: nowrap; }
+.trustRow span + span { border-left: 1px solid color-mix(in srgb, var(--lottery-primary) 62%, #846f42); }
+.trustRow i { color: #ffcf37; font-size: 13px; }
+.historyAction { display: flex; justify-content: center; }
+.historyButton {
+  min-height: 34px;
+  padding: 5px 18px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 85%, white 15%);
+  border-radius: 999px;
+  background: transparent;
+  color: color-mix(in srgb, var(--lottery-primary) 43%, white);
+  font-size: 12px;
+}
+.historyButton i { margin-right: 6px; }
+@media (max-width: 767px) {
+  .boardCard {
+    position: relative;
+    left: 50%;
+    width: min(calc(100vw - 28px), 480px);
+    max-width: 480px;
+    min-height: 0;
+    padding: 14px 12px;
+    gap: 9px;
+    border-radius: 19px;
+    transform: translateX(-50%);
+  }
+  .boardTop { min-height: 57px; }
+  .brandLogo { width: 102px; height: 52px; }
+  .roundBadge, .roundCode { min-width: 48px; padding: 4px 8px; font-size: 10px; }
+  .boardHeading { margin-top: 0; }
+  .boardHeading a { font-size: 20px; }
+  .pricingPill { margin-top: 6px; font-size: 12px; }
+  .boardHeading::before { width: 46px; height: 46px; }
+  .boardHeading::after { width: 37px; height: 50px; }
+  .firstPrize { width: 76%; min-height: 68px; margin-top: 4px; }
+  .firstPrize .prizeAmount { font-size: 28px; }
+  .firstPrizeBadge { top: -10px; font-size: 10px; }
+  .firstPrize::before, .firstPrize::after { font-size: 20px; }
+  .prizeRow { gap: 6px; }
+  .prizeCapsule { gap: 5px; min-height: 54px; padding: 5px 6px; }
+  .prizeIcon { font-size: 15px; }
+  .prizeTitle { font-size: 10px; }
+  .prizeCapsule .prizeAmount { font-size: 17px; }
+  .middlePrizeRow .prizeCapsule { min-height: 54px; }
+  .lastPrizeRow .prizeCapsule { min-height: 52px; gap: 3px; padding: 4px 3px; }
+  .lastPrizeRow .prizeIcon { font-size: 12px; }
+  .lastPrizeRow .prizeTitle { font-size: 9px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 15px; }
+  .timeLeft { gap: 6px; padding: 9px 0 7px; }
+  .timeLeft > p { font-size: 12px; }
+  .countdown { gap: 5px; }
+  .countdown > span { min-height: 60px; padding: 4px 2px; border-radius: 11px; }
+  .countdown > span > b { font-size: 21px; }
+  .countdown > span > small { font-size: 9px; }
+  .countdown > i { font-size: 14px; }
+  .purchasePanel { gap: 9px; padding: 12px 10px; border-radius: 15px; }
+  .ticketPrice { gap: 8px; font-size: 14px; }
+  .ticketPriceValue { font-size: 16px; }
+  .ticketCounter { min-height: 46px; padding: 5px 8px; font-size: 11px; }
+  .ticketControls { gap: 5px; }
+  .ticketControls button { width: 27px; height: 27px; }
+  .ticketControls input { width: 48px; height: 28px; }
+  .payButton { width: 88%; min-height: 45px; font-size: 15px; }
+  .payButton > span { font-size: 17px; }
+  .trustRow { font-size: 9px; }
+  .trustRow span { gap: 4px; padding: 0 4px; }
+  .trustRow i { font-size: 11px; }
+}
+
+/* The board also appears in narrow desktop grid columns. Size its contents
+   from the card itself, rather than only from the browser viewport. */
+.boardCard {
+  container-type: inline-size;
+  padding-inline: clamp(10px, 1vw, 18px);
+}
+
+@container (max-width: 430px) {
+  .boardTop { min-height: 55px; }
+  .brandLogo { width: 98px; height: 50px; }
+  .roundBadge, .roundCode { min-width: 44px; padding: 4px 7px; font-size: 10px; }
+  .boardHeading a { font-size: clamp(17px, 5.5cqi, 21px); }
+  .boardHeading::before { width: 42px; height: 42px; }
+  .boardHeading::after { width: 35px; height: 46px; }
+  .pricingPill { gap: 7px; margin-top: 6px; font-size: 11px; }
+  .pricingPill span { padding: 4px 10px; }
+  .firstPrize { width: 76%; min-height: 62px; margin-top: 4px; }
+  .firstPrize .prizeAmount { font-size: 27px; }
+  .firstPrizeBadge { top: -10px; font-size: 10px; }
+  .prizeRow { gap: 6px; }
+  .prizeCapsule { min-height: 49px; gap: 4px; padding: 4px; }
+  .prizeIcon { font-size: 14px; }
+  .prizeTitle { font-size: 10px; }
+  .prizeCapsule .prizeAmount { font-size: 17px; }
+  .middlePrizeRow .prizeCapsule { min-height: 50px; }
+  .middlePrizeRow .prizeIcon { font-size: 13px; }
+  .lastPrizeRow .prizeCapsule { min-height: 48px; gap: 2px; padding: 3px 2px; }
+  .lastPrizeRow .prizeIcon { font-size: 11px; }
+  .lastPrizeRow .prizeTitle { font-size: 9px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 14px; }
+  .timeLeft { gap: 5px; padding: 8px 0 6px; }
+  .timeLeft > p { font-size: 12px; }
+  .countdown { gap: 4px; }
+  .countdown > span { min-height: 56px; padding: 4px 2px; }
+  .countdown > span > b { font-size: 20px; }
+  .countdown > span > small { font-size: 9px; }
+  .countdown > i { font-size: 13px; }
+  .purchasePanel { gap: 8px; padding: 10px 8px; }
+  .ticketPrice { gap: 6px; font-size: 13px; }
+  .ticketPriceValue { font-size: 15px; }
+  .ticketCounter { min-height: 44px; gap: 4px; padding: 5px 6px; font-size: 11px; }
+  .ticketControls { gap: 4px; }
+  .ticketControls button { width: 25px; height: 26px; font-size: 16px; }
+  .ticketControls input { width: 42px; height: 27px; font-size: 12px; }
+  .payButton { min-height: 43px; font-size: 14px; }
+  .payButton > span { font-size: 15px; }
+  .trustRow { flex-wrap: wrap; gap: 5px 0; font-size: 9px; }
+  .trustRow span { padding: 0 5px; }
+  .trustRow i { font-size: 11px; }
+  .historyButton { font-size: 11px; }
+}
+
+@container (max-width: 340px) {
+  .prizeIcon { display: none; }
+  .lastPrizeRow .prizeTitle { font-size: 8px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 12px; }
+  .trustRow span { padding: 0 3px; }
+}
+
+/* Prize treatment for a card placed in a narrow grid column. */
+@container (max-width: 430px) {
+  .firstPrize {
+    width: 78%;
+    min-height: 67px;
+    margin: 9px 0 5px;
+    background: linear-gradient(180deg, #007531 0%, #00431d 88%);
+    border-color: #50ff1e;
+    box-shadow: 0 0 20px #23fa4ba8, 0 8px 14px #ebba2d55, inset 0 0 13px #28ff7959;
+  }
+  .firstPrize::before, .firstPrize::after { color: #f4ce69; font-size: 25px; }
+  .firstPrize .prizeAmount { font-size: 30px; text-shadow: 0 2px 5px #001b10; }
+  .firstPrizeBadge {
+    top: -13px;
+    padding: 5px 15px;
+    background: linear-gradient(#fff4a7, #ffbb1f);
+    box-shadow: 0 2px 8px #ffcf4580;
+    font-size: 11px;
+  }
+  .topPrizeRow { width: 94%; align-self: center; gap: 9px; }
+  .prizeCapsule {
+    min-height: 54px;
+    gap: 6px;
+    padding: 5px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--prize-border) 29%, #21132d), #1b1229 80%);
+    box-shadow: 0 3px 11px color-mix(in srgb, var(--prize-border) 44%, transparent), inset 0 -5px 11px color-mix(in srgb, var(--prize-border) 17%, transparent);
+  }
+  .silverPrize, .bronzePrize { --prize-border: #f3d34f; }
+  .silverPrize { --prize-icon: #e4e7ee; }
+  .bronzePrize { --prize-icon: #ffac4c; }
+  .prizeIcon { font-size: 18px; }
+  .prizeTitle { font-size: 11px; }
+  .prizeCapsule .prizeAmount { font-size: 19px; line-height: 1.05; }
+  .middlePrizeRow .prizeCapsule { min-height: 55px; }
+  .middlePrizeRow .prizeIcon { font-size: 17px; }
+  .lastPrizeRow .prizeCapsule { min-height: 53px; gap: 3px; }
+  .lastPrizeRow .prizeIcon { font-size: 13px; }
+  .lastPrizeRow .prizeTitle { font-size: 9px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 16px; }
+  .timeLeft {
+    margin-top: 4px;
+    border-top-color: #ae793e;
+    border-bottom-color: #ae793e;
+  }
+}
+
+@container (max-width: 340px) {
+  .prizeIcon { display: inline-block; font-size: 12px; }
+  .middlePrizeRow .prizeIcon, .lastPrizeRow .prizeIcon { font-size: 11px; }
+  .prizeCapsule { gap: 2px; }
+  .prizeTitle { font-size: 9px; }
+  .prizeCapsule .prizeAmount { font-size: 15px; }
+  .lastPrizeRow .prizeTitle { font-size: 8px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 12px; }
+}
+
+/* Round theme is the single color source for the card and its numbered ball. */
+.boardCard {
+  background:
+    radial-gradient(ellipse at 50% 8%, color-mix(in srgb, var(--lottery-primary) 29%, transparent), transparent 44%),
+    radial-gradient(ellipse at 50% 105%, color-mix(in srgb, var(--lottery-primary) 18%, transparent), transparent 54%),
+    linear-gradient(155deg, color-mix(in srgb, var(--lottery-primary) 14%, #100b23), #100a23 56%, color-mix(in srgb, var(--lottery-primary) 10%, #100a23));
+}
+.boardHeading { position: relative; }
+.boardHeading::before { display: none; }
+.themeBall {
+  position: absolute;
+  z-index: -1;
+  top: -18px;
+  left: 3%;
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border: 2px solid color-mix(in srgb, var(--lottery-primary) 75%, white);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 31% 23%, #ffffffdb 0 5%, transparent 14%),
+    radial-gradient(circle at 30% 23%, color-mix(in srgb, var(--lottery-primary) 40%, white) 0%, var(--lottery-primary) 33%, color-mix(in srgb, var(--lottery-primary) 62%, #130522) 74%, #12071f 100%);
+  box-shadow: inset -7px -9px 13px #12031b9c, inset 4px 5px 9px #ffffff63, 0 0 17px color-mix(in srgb, var(--lottery-primary) 60%, transparent);
+}
+.themeBall > i {
+  position: absolute;
+  bottom: calc(100% - 5px);
+  color: #ffd34b;
+  font-size: 27px;
+  filter: drop-shadow(0 2px 2px #5b2900);
+}
+.themeBall > span {
+  display: grid;
+  width: 53%;
+  height: 53%;
+  place-items: center;
+  border: 2px solid #f9c943;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fff, #e1cde6 85%);
+  box-shadow: 0 2px 4px #2c0b38a6;
+  color: #1b1020;
+  font-size: 20px;
+  font-weight: 900;
+}
+@container (max-width: 430px) {
+  .themeBall { top: -12px; left: 2%; width: 48px; height: 48px; }
+  .themeBall > i { font-size: 19px; }
+  .themeBall > span { font-size: 14px; }
+}
+
+/* Ticket artwork uses the same saved round color as the board and ball. */
+.boardHeading::after { display: none; }
+.themeTicket {
+  position: absolute;
+  z-index: -1;
+  top: -26px;
+  right: 2%;
+  display: flex;
+  width: 57px;
+  height: 76px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 5px;
+  transform: rotate(18deg);
+  clip-path: polygon(8% 0, 92% 0, 96% 10%, 91% 20%, 100% 29%, 100% 71%, 91% 80%, 96% 90%, 92% 100%, 8% 100%, 4% 90%, 9% 80%, 0 71%, 0 29%, 9% 20%, 4% 10%);
+  border: 2px solid #ffd34a;
+  border-radius: 9px;
+  background: linear-gradient(130deg, color-mix(in srgb, var(--lottery-primary) 65%, #210829), color-mix(in srgb, var(--lottery-primary) 90%, #10051d) 56%, #170522);
+  box-shadow: inset 0 0 0 2px #f4c844, inset 0 0 12px #ffffff6b, 0 0 12px color-mix(in srgb, var(--lottery-primary) 60%, transparent);
+  color: #fff;
+}
+.themeTicket > i { color: #ffdb50; font-size: 15px; line-height: 1; }
+.themeTicket > b { font-size: 8px; line-height: 1; text-shadow: 0 1px 2px #230a25; }
+.ticketLines { width: 70%; height: 9px; border-top: 2px solid #f8e9ff; border-bottom: 2px solid #f8e9ff; }
+.ticketBarcode { width: 64%; height: 12px; background: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px 3px, #fff 3px 4px, transparent 4px 6px); }
+@container (max-width: 430px) {
+  .themeTicket { top: -16px; right: 2%; width: 40px; height: 54px; gap: 2px; padding: 5px 3px; }
+  .themeTicket > i { font-size: 11px; }
+  .themeTicket > b { font-size: 6px; }
+  .ticketLines { height: 6px; border-width: 1px; }
+  .ticketBarcode { height: 8px; }
+}
+
+/* Monochrome ticket: every visible part follows the round's master color. */
+.themeTicket {
+  transform: rotate(16deg);
+  border-color: color-mix(in srgb, var(--lottery-primary) 74%, white);
+  background:
+    linear-gradient(115deg, #ffffff9c, transparent 31%),
+    linear-gradient(135deg,
+      color-mix(in srgb, var(--lottery-primary) 42%, white),
+      color-mix(in srgb, var(--lottery-primary) 78%, #2a113e) 62%,
+      color-mix(in srgb, var(--lottery-primary) 55%, #170b27));
+  box-shadow:
+    inset 0 0 0 2px color-mix(in srgb, var(--lottery-primary) 55%, white),
+    inset 0 0 13px color-mix(in srgb, var(--lottery-primary) 72%, #120722),
+    0 0 14px color-mix(in srgb, var(--lottery-primary) 70%, transparent);
+  color: color-mix(in srgb, var(--lottery-primary) 28%, #120722);
+}
+.themeTicket > i { color: color-mix(in srgb, var(--lottery-primary) 30%, #130920); }
+.themeTicket > b { color: color-mix(in srgb, var(--lottery-primary) 25%, #130920); text-shadow: none; }
+.ticketLines {
+  border-color: color-mix(in srgb, var(--lottery-primary) 30%, #170b27);
+}
+.ticketBarcode {
+  background: repeating-linear-gradient(90deg,
+    color-mix(in srgb, var(--lottery-primary) 28%, #130920) 0 2px,
+    transparent 2px 3px,
+    color-mix(in srgb, var(--lottery-primary) 28%, #130920) 3px 4px,
+    transparent 4px 6px);
+}
+
+.themeTicket {
+  box-shadow: none;
+}
+
+/* Single-color gold laurel on each side of the first prize. */
+.firstPrize::before,
+.firstPrize::after {
+  width: 31px;
+  height: 45px;
+  background: url('/images/lottery/laurel-gold.svg') center / contain no-repeat;
+  content: "";
+}
+.firstPrize::before { left: 10%; transform: translateY(-50%); }
+.firstPrize::after { right: 10%; transform: translateY(-50%) scaleX(-1); }
+@container (max-width: 430px) {
+  .firstPrize::before,
+  .firstPrize::after { width: 22px; height: 33px; }
+}
+
+/* First-prize capsule proportions and lighting from the supplied reference. */
+.firstPrize {
+  min-height: 82px;
+  margin-top: 21px;
+  border: 2px solid #83f327;
+  background: linear-gradient(180deg, #006c30 0%, #003d1d 100%);
+  box-shadow:
+    0 0 15px #5cff35a8,
+    0 10px 16px -6px #ffe445,
+    0 15px 19px -13px #ffdd3c,
+    inset 0 0 13px #48ff5a50;
+}
+.firstPrizeBadge {
+  top: -20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 46%;
+  min-height: 36px;
+  padding: 5px 10px;
+  border: 1px solid #ffeb77;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #fff8a1 0%, #ffdc51 48%, #ffab14 100%);
+  box-shadow: 0 2px 9px #ffd12798, inset 0 1px 1px #fff;
+  color: #1a1208;
+  font-size: 17px;
+  font-weight: 850;
+}
+.firstPrizeBadge i { font-size: 19px; }
+.firstPrize .prizeAmount { font-size: 39px; line-height: 1; text-shadow: 0 2px 3px #00290e; }
+.firstPrize::before, .firstPrize::after { width: 31px; height: 47px; }
+
+@container (max-width: 430px) {
+  .firstPrize { min-height: 70px; margin-top: 18px; }
+  .firstPrizeBadge { top: -16px; min-height: 29px; padding: 3px 8px; border-radius: 12px; font-size: 12px; }
+  .firstPrizeBadge i { font-size: 13px; }
+  .firstPrize .prizeAmount { font-size: 34px; }
+  .firstPrize::before, .firstPrize::after { width: 23px; height: 36px; }
+}
+
+/* Reference first prize: clean white amount, broad gold leaves, soft green rim. */
+.firstPrize {
+  width: min(82%, 360px);
+  border-color: #78f520;
+  background: linear-gradient(180deg, #00662c 0%, #00461f 54%, #003d1c 100%);
+  box-shadow: 0 0 18px #43f62b91, 0 9px 13px -5px #ffdc38bd;
+}
+.firstPrizeBadge {
+  width: 50%;
+  background: linear-gradient(180deg, #fff69a 0%, #ffe66a 42%, #ffb81d 100%);
+}
+.firstPrize .prizeAmount {
+  color: #fff;
+  font-weight: 850;
+  text-shadow: none;
+}
+.firstPrize::before, .firstPrize::after { width: 39px; height: 52px; }
+@container (max-width: 430px) {
+  .firstPrize { width: 82%; min-height: 76px; }
+  .firstPrize .prizeAmount { font-size: 39px; }
+  .firstPrize::before, .firstPrize::after { width: 30px; height: 43px; }
+}
+
+/* Slightly shorter prize and countdown capsules. */
+.firstPrize { min-height: 74px; }
+.prizeCapsule { min-height: 51px; padding-block: 3px; }
+.middlePrizeRow .prizeCapsule { min-height: 51px; }
+.lastPrizeRow .prizeCapsule { min-height: 49px; padding-block: 2px; }
+.countdown > span { min-height: 58px; padding-block: 3px; }
+@container (max-width: 430px) {
+  .firstPrize { min-height: 68px; }
+  .prizeCapsule, .middlePrizeRow .prizeCapsule { min-height: 49px; padding-block: 2px; }
+  .lastPrizeRow .prizeCapsule { min-height: 46px; padding-block: 2px; }
+  .countdown > span { min-height: 52px; padding-block: 2px; }
+}
+
+/* Compact prize board for the three-card lottery layout. */
+.firstPrize { min-height: 68px; }
+.firstPrizeBadge { min-height: 30px; padding-block: 3px; font-size: 14px; }
+.firstPrizeBadge i { font-size: 15px; }
+.firstPrize .prizeAmount { font-size: 34px; }
+.firstPrize::before, .firstPrize::after { width: 32px; height: 43px; }
+.prizeCapsule, .middlePrizeRow .prizeCapsule { min-height: 46px; padding-block: 2px; gap: 5px; }
+.lastPrizeRow .prizeCapsule { min-height: 43px; padding-block: 2px; }
+.prizeIcon, .middlePrizeRow .prizeIcon { font-size: 15px; }
+.lastPrizeRow .prizeIcon { font-size: 13px; }
+.prizeTitle { font-size: 10px; }
+.lastPrizeRow .prizeTitle { font-size: 9px; }
+.prizeCapsule .prizeAmount { font-size: 17px; }
+.lastPrizeRow .prizeCapsule .prizeAmount { font-size: 15px; }
+.timeLeft { gap: 5px; padding-block: 7px; }
+.timeLeft > p { font-size: 12px; }
+.countdown > span { min-height: 51px; padding-block: 2px; }
+.countdown > span > b { font-size: 20px; }
+.countdown > span > small { font-size: 9px; }
+
+@container (max-width: 430px) {
+  .firstPrize { min-height: 62px; }
+  .firstPrizeBadge { top: -14px; min-height: 26px; padding-block: 2px; font-size: 11px; }
+  .firstPrizeBadge i { font-size: 12px; }
+  .firstPrize .prizeAmount { font-size: 32px; }
+  .firstPrize::before, .firstPrize::after { width: 26px; height: 37px; }
+  .prizeCapsule, .middlePrizeRow .prizeCapsule { min-height: 43px; padding-block: 1px; gap: 3px; }
+  .lastPrizeRow .prizeCapsule { min-height: 40px; padding-block: 1px; gap: 2px; }
+  .prizeIcon, .middlePrizeRow .prizeIcon { font-size: 13px; }
+  .lastPrizeRow .prizeIcon { font-size: 11px; }
+  .prizeTitle { font-size: 9px; }
+  .lastPrizeRow .prizeTitle { font-size: 8px; }
+  .prizeCapsule .prizeAmount { font-size: 16px; }
+  .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 13px; }
+  .countdown > span { min-height: 46px; padding-block: 1px; }
+  .countdown > span > b { font-size: 18px; }
+  .countdown > span > small { font-size: 8px; }
+}
+
+/* Center the round's uploaded logo above its title. */
+.boardTop {
+  min-height: 90px;
+  align-items: start;
+}
+.boardCard::after {
+  position: absolute;
+  z-index: -1;
+  top: 68px;
+  left: -9%;
+  width: 118%;
+  height: 80px;
+  transform: rotate(-3deg);
+  border-top: 1px solid color-mix(in srgb, var(--lottery-primary) 24%, #2f1e55);
+  border-radius: 50% 45% 0 0 / 44% 55% 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lottery-primary) 9%, #24133d), transparent 85%);
+  box-shadow: 0 -9px 22px color-mix(in srgb, var(--lottery-primary) 9%, transparent);
+  content: "";
+  pointer-events: none;
+}
+.boardTop::before {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  right: 0;
+  left: 0;
+  /* border-top: 1px solid color-mix(in srgb, var(--lottery-primary) 45%, #564178); */
+  content: "";
+}
+.roundBadge, .roundCode { position: relative; z-index: 1; margin-top: 3px; }
+.brandLogo {
+  position: relative;
+  z-index: 2;
+  width: 150px;
+  height: 78px;
+  filter: drop-shadow(0 2px 6px #ffc63c55);
+}
+.brandLogo img { object-fit: contain; }
+.boardHeading { margin-top: 3px; }
+.boardHeading a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: calc(100% - 110px);
+  margin-inline: auto;
+  overflow: hidden;
+  font-size: clamp(18px, 4.8cqi, 25px);
+  font-weight: 800;
+  line-height: 1.18;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 6px #080614;
+  white-space: nowrap;
+}
+.pricingPill { position: relative; z-index: 1; margin-top: 4px; }
+.pricingPill::before, .pricingPill::after { background: linear-gradient(90deg, transparent, #f8d271 55%, #edba44); }
+.pricingPill span {
+  border-color: color-mix(in srgb, var(--lottery-primary) 75%, #f2b7ff);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lottery-primary) 32%, #24123a), #1d1030);
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--lottery-primary) 25%, transparent), 0 0 8px color-mix(in srgb, var(--lottery-primary) 26%, transparent);
+  color: #e9c4ff;
+}
+.pricingPill i { color: #ffd35e; }
+.themeBall {
+  top: -40px;
+  left: 0;
+  width: 63px;
+  height: 63px;
+  opacity: .52;
+  border-color: color-mix(in srgb, var(--lottery-primary) 45%, #3c235c);
+  background: radial-gradient(circle at 31% 22%, color-mix(in srgb, var(--lottery-primary) 17%, #9f83ce), color-mix(in srgb, var(--lottery-primary) 20%, #321755) 48%, #100a2a 85%);
+  box-shadow: inset -9px -11px 13px #080416, inset 4px 4px 9px #ffffff20, 0 0 18px color-mix(in srgb, var(--lottery-primary) 38%, transparent);
+}
+.themeBall > span {
+  opacity: .55;
+  border-color: color-mix(in srgb, var(--lottery-primary) 42%, #b19ac9);
+  background: radial-gradient(circle at 30% 25%, #dac9e8, color-mix(in srgb, var(--lottery-primary) 24%, #87739d));
+}
+.themeTicket {
+  top: -28px;
+  right: 1%;
+  opacity: .5;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--lottery-primary) 16%, #78618e), color-mix(in srgb, var(--lottery-primary) 18%, #2c1640) 65%, #130c27);
+  filter: drop-shadow(0 5px 7px #070410);
+}
+
+@container (max-width: 430px) {
+  .boardTop { min-height: 90px; }
+  .brandLogo { width: 142px; height: 74px; }
+  .boardHeading a { font-size: clamp(17px, 4.8cqi, 19px); }
+  .themeBall { top: -40px; left: 0; width: 62px; height: 62px; }
+  .themeTicket { top: -28px; right: 1%; width: 44px; height: 58px; }
+}
+
+/* Keep the main field dark while the rim and accents follow each round. */
+.boardCard {
+  background:
+    radial-gradient(ellipse at 50% 3%, color-mix(in srgb, var(--lottery-primary) 12%, transparent), transparent 45%),
+    linear-gradient(155deg, color-mix(in srgb, var(--lottery-primary) 5%, #130c2b), #100a23 58%, color-mix(in srgb, var(--lottery-primary) 6%, #120b27));
+}
+
+/* Header and prize layout from the supplied board reference. */
+.boardTop { min-height: 112px; }
+.boardTop::before { top: 22px; }
+.roundBadge, .roundCode { margin-top: 7px; }
+.brandLogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 105px;
+  filter: drop-shadow(0 2px 6px #e7a92b99);
+}
+.brandLogo::before, .brandLogo::after {
+  position: absolute;
+  bottom: 14px;
+  width: 25px;
+  height: 53px;
+  background: url('/images/lottery/laurel-gold.svg') center / contain no-repeat;
+  content: '';
+}
+.brandLogo::before { left: -5px; }
+.brandLogo::after { right: -5px; transform: scaleX(-1); }
+.brandLogo > i { color: #ffda61; font-size: 24px; line-height: 1; }
+.brandLogo > strong {
+  color: #fff4d0;
+  font-size: 42px;
+  font-weight: 950;
+  letter-spacing: -.08em;
+  line-height: .93;
+  text-shadow: 0 2px 0 #755018, 0 4px 7px #000, 0 0 8px #fff4c7;
+}
+.brandLogo > span {
+  padding: 0 9px 1px;
+  border: 1px solid #e6ad3b;
+  border-radius: 999px;
+  background: #130d1e;
+  color: #ffe36b;
+  font-size: 16px;
+  font-weight: 850;
+  letter-spacing: .08em;
+  line-height: 1.1;
+  text-shadow: 0 0 4px #ffd443;
+}
+.boardHeading { margin-top: 1px; }
+.boardHeading a {
+  max-width: calc(100% - 70px);
+  font-size: clamp(18px, 5.1cqi, 25px);
+}
+.themeBall { top: -24px; }
+.themeTicket { top: -20px; }
+.pricingPill { margin-top: 11px; }
+.pricingPill span { padding: 5px 14px; font-size: 14px; }
+.firstPrize { width: 70%; min-height: 70px; margin-top: 27px; }
+.firstPrizeBadge { top: -17px; width: auto; min-width: 48%; min-height: 31px; font-size: 15px; }
+.firstPrize .prizeAmount { font-size: 38px; }
+.topPrizeRow { width: 78%; align-self: center; gap: 24px; margin-top: 2px; }
+.topPrizeRow .prizeCapsule { min-height: 65px; border: 2px solid #ffdb54; background: linear-gradient(#59402e, #33232b); box-shadow: 0 0 13px #ffd43c8c, inset 0 0 11px #ffe97836; }
+.topPrizeRow .prizeCopy { align-items: flex-start; }
+.topPrizeRow .prizeTitle { font-size: 14px; }
+.topPrizeRow .prizeAmount { font-size: 25px; }
+.medalIcon {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+  display: grid;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  color: #493522;
+  font-size: 14px;
+  font-weight: 850;
+}
+.medalNumber {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 2px solid #fff1ad;
+  border-radius: 50%;
+  background: linear-gradient(#fff9d7, #b99b62);
+  box-shadow: 0 3px 3px #0008;
+  color: #17110a;
+  font-size: 10px;
+  line-height: 1;
+}
+.bronzePrize .medalNumber { background: linear-gradient(#ffe6ae, #c5752f); }
+.medalIcon::before, .medalIcon::after {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 4px);
+  width: 9px;
+  height: 13px;
+  background: linear-gradient(#ef4733, #b92222);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  content: '';
+}
+.medalIcon::before { left: 4px; transform: rotate(14deg); }
+.medalIcon::after { right: 4px; transform: rotate(-14deg); }
+.bronzePrize .medalIcon::before, .bronzePrize .medalIcon::after { background: linear-gradient(#e5a547, #b76b2e); }
+.middlePrizeRow { width: 86%; align-self: center; }
+.lastPrizeRow { width: 100%; align-self: center; }
+
+@container (max-width: 430px) {
+  .boardTop { min-height: 105px; }
+  .brandLogo { width: 132px; height: 96px; }
+  .brandLogo::before, .brandLogo::after { bottom: 12px; width: 20px; height: 42px; }
+  .brandLogo > i { font-size: 20px; }
+  .brandLogo > strong { font-size: 35px; }
+  .brandLogo > span { font-size: 12px; }
+  .boardHeading a { max-width: calc(100% - 58px); font-size: clamp(17px, 5cqi, 20px); }
+  .themeBall { top: -20px; }
+  .themeTicket { top: -16px; }
+  .pricingPill { margin-top: 8px; }
+  .pricingPill span { padding: 4px 10px; font-size: 12px; }
+  .firstPrize { width: 76%; min-height: 62px; margin-top: 23px; }
+  .firstPrizeBadge { top: -15px; min-height: 27px; font-size: 12px; }
+  .firstPrize .prizeAmount { font-size: 32px; }
+  .topPrizeRow { width: 78%; gap: 9px; }
+  .middlePrizeRow { width: 92%; }
+  .topPrizeRow .prizeCapsule { min-height: 52px; }
+  .topPrizeRow .prizeTitle { font-size: 10px; }
+  .topPrizeRow .prizeAmount { font-size: 18px; }
+  .medalIcon { flex-basis: 23px; width: 23px; height: 23px; font-size: 12px; }
+}
+
+/* Keep the second and third prize capsules compact. */
+.topPrizeRow .prizeCapsule { min-height: 48px; }
+.firstPrize { width: 64%; height: 60px; min-height: 0; flex: 0 0 60px; }
+.firstPrize .prizeAmount { font-size: 34px; transform: translateY(4px); }
+.firstPrize + .topPrizeRow { margin-top: -9px; }
+.topPrizeRow + .middlePrizeRow,
+.middlePrizeRow + .lastPrizeRow { margin-top: -6px; }
+.timeLeft { gap: 3px; padding-block: 4px; border-bottom: 0; }
+.countdown > span { min-height: 44px; }
+.purchasePanel { margin-top: -3px; }
+@container (max-width: 430px) {
+  .timeLeft { padding-block: 3px; }
+  .countdown > span { min-height: 39px; }
+  .topPrizeRow .prizeCapsule { min-height: 42px; }
+  .firstPrize { width: 68%; height: 52px; min-height: 0; flex-basis: 52px; }
+  .firstPrize .prizeAmount { font-size: 29px; }
+  .medalIcon { flex-basis: 17px; width: 17px; height: 17px; font-size: 8px; }
+  .medalNumber { font-size: 8px; }
+  .medalIcon::before, .medalIcon::after { top: calc(100% - 3px); width: 7px; height: 10px; }
+  .medalIcon::before { left: 2px; }
+  .medalIcon::after { right: 2px; }
+  .middlePrizeRow .prizeIcon,
+  .lastPrizeRow .prizeIcon {
+    align-self: flex-start;
+    margin-top: 6px;
+    font-size: 10px;
+  }
+  .middlePrizeRow .prizeCapsule,
+  .lastPrizeRow .prizeCapsule { gap: 6px; }
+  .lastPrizeRow .prizeIcon { margin-top: 5px; font-size: 9px; }
+}
+
+/* Card header: keep the brand centered and give long draw names room to breathe. */
+.boardCard { min-height: 765px; }
+.boardTop { min-height: 96px; }
+.boardTop::before { top: 20px; }
+.brandLogo { width: 150px; height: 96px; }
+.brandLogo::before, .brandLogo::after { bottom: 12px; width: 18px; height: 38px; }
+.brandLogo::before { left: 2px; }
+.brandLogo::after { right: 2px; }
+.brandLogo > i { font-size: 21px; }
+.brandLogo > strong { font-size: 39px; }
+.brandLogo > span { font-size: 13px; }
+.boardHeading { margin-top: -14px; }
+.boardHeading a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 120px);
+  max-width: none;
+  min-height: 36px;
+  overflow: visible;
+  font-size: clamp(16px, 4.5cqi, 20px);
+  line-height: 1.2;
+  text-align: center;
+  text-overflow: clip;
+  white-space: normal;
+}
+.themeBall { top: -6px; left: 0; width: 54px; height: 54px; opacity: .4; }
+.themeTicket { top: -8px; right: 0; width: 42px; height: 56px; opacity: .4; }
+.pricingPill { margin-top: 3px; }
+
+@container (max-width: 430px) {
+  .boardTop { min-height: 91px; }
+  .brandLogo { width: 132px; height: 92px; }
+  .brandLogo::before, .brandLogo::after { bottom: 11px; width: 16px; height: 34px; }
+  .brandLogo > i { font-size: 20px; }
+  .brandLogo > strong { font-size: 36px; }
+  .brandLogo > span { font-size: 12px; }
+  .boardHeading a { width: calc(100% - 96px); min-height: 32px; font-size: clamp(15px, 4.5cqi, 18px); }
+  .themeBall { top: -4px; width: 48px; height: 48px; }
+  .themeTicket { top: -6px; width: 36px; height: 50px; }
+  .pricingPill { margin-top: 2px; }
+}
+
+/* History expands only the selected card, with compact details. */
+.boardColumn { align-self: flex-start; }
+.boardCard { height: auto; }
+.historyPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 11px 12px;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 40%, #4b3862);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--lottery-primary) 8%, #130e23);
+}
+.historyPanel > h6 {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f8f4ff;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+}
+.historyPanel :global(.ticket-purchase-history-box) { padding-bottom: 0 !important; }
+.historyPanel :global(.ticket-purchase-history-box) > div:nth-child(-n+3) {
+  padding-block: 5px !important;
+  padding-inline: 3px !important;
+  font-size: 12px;
+}
+.historyPanel :global(.ticket-header) h3 { margin: 4px 0 0; padding-block: 2px !important; font-size: 13px; }
+.historyPanel :global(.ticket-grid) { gap: 7px; }
+.historyPanel :global(.ticket-purchase-history-box) > p { margin: 0; padding-block: 9px !important; font-size: 12px; }
+.historyPanel :global(.lotterie-btn) {
+  display: flex;
+  justify-content: center;
+  margin: 0 !important;
+  padding: 4px 0 0 !important;
+  border: 0 !important;
+}
+.historyPanel :global(.lotterie-btn) a { display: inline-flex; }
+.historyPanel :global(.lotterie-btn) a span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 4px 12px !important;
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+@media (max-width: 767px) {
+  .boardCard { min-height: 0; }
+}
+

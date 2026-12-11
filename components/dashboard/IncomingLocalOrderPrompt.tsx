@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { toast } from "react-toastify";
 import styles from "./IncomingLocalOrderPrompt.module.css";
-import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
+import { merchantSellAmounts } from "@/utils/merchantSellAmounts";
 
 interface Party {
   id?: number;
@@ -35,6 +36,13 @@ interface IncomingLocalOrder {
   charge_amount?: number | string | null;
   charge_percent?: number | string | null;
   ad_fee_amount?: number | string | null;
+  merchant_rate_gap_usd?: number | string | null;
+  merchant_tier?: {
+    bonus_percent?: number;
+    charge_percent?: number;
+    bonus_usd?: number;
+    charge_usd?: number;
+  } | null;
   client?: Party | null;
   customer?: Party | null;
   p2p_ad?: {
@@ -62,7 +70,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
 const formatAmount = (value: number | undefined, currency: string) =>
-  `${Number(value ?? 0).toLocaleString("en-US", { maximumFractionDigits: 4 })} ${currency}`;
+  `${Number(value ?? 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
 
 const playIncomingOrderSound = async () => {
   try {
@@ -315,7 +323,6 @@ export default function IncomingLocalOrderPrompt() {
       ownerChannel.stopListening(".p2p-local-order.created", handleIncomingOrder);
       userChannel.stopListening(".p2p-orders-list.updated", handleIncomingOrder);
       echo.leave(ownerChannelName);
-      echo.leave(userChannelName);
     };
   }, [userId, isMerchantPanel]);
 
@@ -387,6 +394,7 @@ export default function IncomingLocalOrderPrompt() {
   const isMerchantBuyAd = isMerchantOrder
     ? (order.p2p_ad?.type ?? (order.type === "sell" ? "buy" : "sell")) === "buy"
     : false;
+  const isMerchantSellAd = isMerchantOrder && !isMerchantBuyAd;
   if (isMerchantOrder !== isMerchantPanel) return null;
 
   const timeLimit = order.p2p_ad?.payment_time_limit;
@@ -401,7 +409,13 @@ export default function IncomingLocalOrderPrompt() {
   const bonusAmount = Number(order.bonus_amount ?? 0);
   const feeAmount = Number(order.type === "buy" ? order.ad_fee_amount ?? 0 : order.charge_amount ?? 0);
   const adjustmentAmount = order.type === "buy" ? feeAmount : bonusAmount;
-  const summaryRows = localOrderSummaryRows({
+  const merchantTierBonus = Number(order.merchant_tier?.bonus_usd ?? 0);
+  const merchantTierCharge = Number(order.merchant_tier?.charge_usd ?? 0);
+  const merchantRateGap = Number(order.merchant_rate_gap_usd ?? 0);
+  const merchantBaseUsd = baseAssetAmount - merchantRateGap;
+  const merchantNetUsd = merchantBaseUsd + merchantTierBonus - merchantTierCharge;
+  const merchantSell = merchantSellAmounts(baseAssetAmount, merchantRateGap, merchantTierCharge);
+  const localSummaryRows = localOrderSummaryRows({
     side: order.type === "buy" ? "sell" : "buy",
     fiat,
     asset,
@@ -414,6 +428,22 @@ export default function IncomingLocalOrderPrompt() {
     feePercent: Number(order.charge_percent ?? 0),
     prepaidFee: order.type === "buy",
   });
+  const summaryRows: LocalOrderSummaryRow[] = isMerchantBuyAd ? [
+    { label: "Currency", value: fiat || "—", icon: "fa-coins" },
+    { label: `Merchant Rate (1 ${asset})`, value: `${formatAmount(Number(order.user_price ?? 0), fiat)}`, icon: "fa-arrow-trend-up" },
+    { label: YOU_PAY_LABEL, value: formatAmount(Number(order.payable_amount ?? 0), fiat), icon: "fa-layer-group" },
+    { label: "Amount USD", value: `+ ${formatAmount(merchantBaseUsd, asset)}`, icon: "fa-wallet", tone: "positive" },
+    { label: `Commission (${Number(order.merchant_tier?.bonus_percent ?? 0)}%)`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" },
+    { label: `Platform Charge (${Number(order.merchant_tier?.charge_percent ?? 0)}%)`, value: `- ${formatAmount(merchantTierCharge, asset)}`, icon: "fa-percent", tone: "negative" },
+    { label: "Total Receive USD", value: `+ ${formatAmount(merchantNetUsd, asset)}`, icon: "fa-coins", tone: "positive", total: true },
+  ] : isMerchantSellAd ? [
+    { label: "Currency", value: fiat || "—", icon: "fa-coins" },
+    { label: `Merchant Rate (1 ${asset})`, value: formatAmount(Number(order.user_price ?? 0), fiat), icon: "fa-arrow-trend-up" },
+    { label: YOU_RECEIVE_LABEL, value: `+ ${formatAmount(Number(order.payable_amount ?? 0), fiat)}`, icon: "fa-layer-group", tone: "received" },
+    { label: "Sell Amount", value: `- ${formatAmount(merchantSell.sellAmount, asset)}`, icon: "fa-layer-group", tone: "negative" },
+    { label: `Platform Charge (${Number(order.merchant_tier?.charge_percent ?? 0)}%)`, value: `- ${formatAmount(merchantSell.charge, asset)}`, icon: "fa-percent", tone: "negative" },
+    { label: `Sell Total (${asset})`, value: `- ${formatAmount(merchantSell.total, asset)}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
+  ] : localSummaryRows;
   const creator = [order.client, order.customer].find(
     party => Number(party?.id) === Number(order.created_by)
   );
@@ -459,7 +489,7 @@ export default function IncomingLocalOrderPrompt() {
             <strong className="pb-3">{formatAmount(order.payable_amount, fiat)}</strong>
             <small>
               {order.type === "buy" ? "Sell USD = " : "You Will Receive: "}
-              <b>${formatAmount(baseAssetAmount + adjustmentAmount, "USD")}</b>
+              <b>${formatAmount(isMerchantBuyAd ? merchantBaseUsd : isMerchantSellAd ? merchantSell.total : baseAssetAmount + adjustmentAmount, "USD")}</b>
             </small>
           </div>
         </div>
