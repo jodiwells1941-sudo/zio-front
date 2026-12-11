@@ -13,6 +13,7 @@ import { useRouter } from "next/navigation";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
+import { fiatToAssetAmount, userSellAmounts } from "@/utils/merchantSellAmounts";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -30,7 +31,6 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
 
   const adMethods = getAdPaymentMethods(ad);
   const orderMaximum = getEffectiveOrderMaximum(ad);
-  const maxFiat = Number((orderMaximum * marketPrice).toFixed(2));
   const [amountSource, setAmountSource] = useState<'fiat' | 'asset'>('asset');
   const [sellAmount,   setSellAmount]   = useState('');
   const [receiveAmt,   setReceiveAmt]   = useState('');
@@ -138,12 +138,12 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
   // ─── Fee & net receivable calculation ───────────────────────────────────────
 
   const sellValue = Math.round((amountSource === 'fiat'
-    ? (Number(receiveAmt) === maxFiat ? orderMaximum : Number(receiveAmt) / marketPrice)
+    ? (Number(receiveAmt) > 0 && marketPrice > 0 ? fiatToAssetAmount(Number(receiveAmt), marketPrice) : 0)
     : Number(sellAmount)) * 1e8) / 1e8 || 0;
   const grossReceive = sellValue * marketPrice;
-  const feeDeducted = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * charge / 100) / Number(ad.fixed_price) : 0, [grossReceive, charge, ad.fixed_price]);
-  const platformFee = useMemo(() => Number(ad.fixed_price) > 0 ? (grossReceive * platformCharge / 100) / Number(ad.fixed_price) : 0, [grossReceive, platformCharge, ad.fixed_price]);
-  const walletDebit = sellValue + feeDeducted + platformFee;
+  const feeDeducted = useMemo(() => sellValue * charge / 100, [sellValue, charge]);
+  const platformFee = useMemo(() => sellValue * platformCharge / 100, [sellValue, platformCharge]);
+  const walletDebit = userSellAmounts(sellValue, feeDeducted, platformFee).total;
 
   const sellerName   = ad.merchant.full_name          ?? 'Unknown';
   const sellerAvatar = ad.merchant.avatar         ?? '';
@@ -303,7 +303,7 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
                     onChange={e => {
                       setAmountSource('fiat');
                       setReceiveAmt(e.target.value);
-                      setSellAmount((Number(e.target.value) / marketPrice).toFixed(2));
+                      setSellAmount(marketPrice > 0 && Number(e.target.value) > 0 ? fiatToAssetAmount(Number(e.target.value), marketPrice).toFixed(8) : "");
                     }}
                     aria-label="Sell Amount"
                   />

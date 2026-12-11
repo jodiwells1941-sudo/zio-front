@@ -65,7 +65,7 @@ export interface TradeData {
   bonus_amount?: number;
   bonus_percent?: number;
   merchant_rate_gap_usd?: number | null;
-  merchant_tier?: { id: string; name: string; bonus_percent: number; charge_percent: number; bonus_usd: number; charge_usd: number } | null;
+  merchant_tier?: { id: string; name: string; bonus_percent: number; charge_percent: number; bonus_usd: number; charge_usd: number; bonus_side?: "buy" | "sell" } | null;
   current_status: {
     id: number;
     note: string;
@@ -396,7 +396,7 @@ function PaymentProofModal({
             {orderView && <div className={proofStyles.payAmount}>
               <span className={proofStyles.payAmountLabel}><span className={proofStyles.payAmountIcon}><i className="fa-solid fa-sack-dollar" /></span>You Pay</span>
               <strong>{orderView.youPayLine}</strong>
-              <small className={proofStyles.receiveBadge}>You Will Receive: <b>+ {Number(merchantBuyProof ? merchantBaseAmount : displayedReceiveAmount).toFixed(2)} {totalAmountCurrency}</b></small>
+              <small className={proofStyles.receiveBadge}>You Will Receive: <b>+ {Number(displayedReceiveAmount).toFixed(2)} {totalAmountCurrency}</b></small>
             </div>}
 
             <section className={proofStyles.orderDetails}>
@@ -409,7 +409,7 @@ function PaymentProofModal({
                 {!merchantTier && Number(trade.user_platform_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(trade.user_platform_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_platform_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_sell_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Selling Fee ({Number(trade.user_sell_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_sell_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantBuyProof && <div className={proofStyles.summaryRow}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Amount USD</span><strong>+ {merchantBaseAmount.toFixed(2)} {totalAmountCurrency}</strong></div>}
-                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Commission ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />{merchantTier.bonus_side === "sell" ? "Sell" : "Buy"} Bonus ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantTier && Number(merchantTier.charge_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(merchantTier.charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(merchantTier.charge_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 <div className={`${proofStyles.summaryRow} ${proofStyles.summaryTotal}`}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Total Receive USD</span><strong>{displayedReceiveAmount.toFixed(2)} {totalAmountCurrency}</strong></div>
               </div>}

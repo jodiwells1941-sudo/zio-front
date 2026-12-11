@@ -5,7 +5,7 @@ import { getTrade } from "@/app/api/trade";
 import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
-import { merchantSellAmounts } from "@/utils/merchantSellAmounts";
+import { merchantSellAmounts, userSellAmounts } from "@/utils/merchantSellAmounts";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -31,6 +31,8 @@ type ProofOrder = {
   sellingFeeAmount: number;
   sellingFeePercent: number;
   merchantRateGapUsd: number;
+  merchantBonusAmount: number;
+  merchantBonusPercent: number;
   merchantSellOwner: boolean;
   paymentMethod: string;
   scope: "local" | "merchant";
@@ -66,7 +68,7 @@ type TradeResponse = {
     asset?: string;
     payment_method?: { method_name?: string; sell_method?: { name?: string } } | null;
   } | null;
-  merchant_tier?: { charge_usd?: number; charge_percent?: number } | null;
+  merchant_tier?: { charge_usd?: number; charge_percent?: number; bonus_usd?: number; bonus_percent?: number } | null;
 };
 
 const isProofNotice = (item: UserNotification) =>
@@ -185,6 +187,8 @@ export default function PaymentProofSubmittedPrompt() {
             sellingFeeAmount: Number(trade.is_ad_owner ? 0 : trade.user_sell_charge_amount ?? 0),
             sellingFeePercent: Number(trade.is_ad_owner ? 0 : trade.user_sell_charge_percent ?? 0),
             merchantRateGapUsd: Number(trade.is_ad_owner ? trade.merchant_rate_gap_usd ?? 0 : 0),
+            merchantBonusAmount: Number(trade.is_ad_owner ? trade.merchant_tier?.bonus_usd ?? 0 : 0),
+            merchantBonusPercent: Number(trade.is_ad_owner ? trade.merchant_tier?.bonus_percent ?? 0 : 0),
             merchantSellOwner: scope === "merchant" && trade.is_ad_owner === true && trade.p2p_ad?.type === "sell",
             paymentMethod: trade.p2p_ad?.payment_method?.method_name || trade.p2p_ad?.payment_method?.sell_method?.name || "—",
             scope,
@@ -248,7 +252,10 @@ export default function PaymentProofSubmittedPrompt() {
   const fiatAmount = order.fiatAmount.toLocaleString("en-US", { maximumFractionDigits: 4 });
   const money = (value: number) => value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const merchantSell = order.merchantSellOwner
-    ? merchantSellAmounts(order.assetAmount, order.merchantRateGapUsd, order.platformChargeAmount)
+    ? merchantSellAmounts(order.assetAmount, order.merchantRateGapUsd, order.platformChargeAmount, order.merchantBonusAmount)
+    : null;
+  const userSell = !order.merchantSellOwner
+    ? userSellAmounts(order.assetAmount, order.sellingFeeAmount, order.platformChargeAmount)
     : null;
   const merchantRows: LocalOrderSummaryRow[] = [
     { label: "Currency", value: order.fiat, icon: "fa-coins" },
@@ -257,7 +264,8 @@ export default function PaymentProofSubmittedPrompt() {
     { label: "Sell Amount", value: `- ${money(merchantSell?.sellAmount ?? order.assetAmount)} ${order.asset}`, icon: "fa-layer-group", tone: "negative" },
     ...(order.sellingFeeAmount > 0 ? [{ label: `Selling Fee (${money(order.sellingFeePercent)}%)`, value: `- ${money(order.sellingFeeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" as const }] : []),
     { label: `Platform Charge (${money(order.platformChargePercent)}%)`, value: `- ${money(merchantSell?.charge ?? order.platformChargeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" },
-    { label: `Sell Total (${order.asset})`, value: `- ${money(merchantSell?.total ?? order.assetAmount + order.sellingFeeAmount + order.platformChargeAmount)} ${order.asset}`, icon: "fa-hand-holding-dollar", tone: "negative", total: true },
+    ...(order.merchantSellOwner && order.merchantBonusAmount > 0 ? [{ label: `Sell Bonus (${money(order.merchantBonusPercent)}%)`, value: `+ ${money(order.merchantBonusAmount)} ${order.asset}`, icon: "fa-gift", tone: "positive" as const }] : []),
+    { label: order.merchantSellOwner ? `Net Sell Cost (${order.asset})` : `Sell Total (${order.asset})`, value: `- ${money(merchantSell?.netTotal ?? userSell?.total ?? order.assetAmount + order.sellingFeeAmount + order.platformChargeAmount)} ${order.asset}`, icon: "fa-hand-holding-dollar", tone: "negative", total: true },
   ];
   const summaryRows: LocalOrderSummaryRow[] = [
     { label: "Order ID", value: order.orderId, icon: "fa-hashtag" },
@@ -315,10 +323,10 @@ export default function PaymentProofSubmittedPrompt() {
             </summary>
             <div className={`${styles.summaryContent} ${promptStyles.summaryList}`}>
               {summaryRows.map(row => {
-                const tone = row.label === YOU_RECEIVE_LABEL ? styles.received : row.tone === "negative" ? styles.negative : "";
+                const tone = row.label === YOU_RECEIVE_LABEL || row.tone === "positive" ? styles.received : row.tone === "negative" ? styles.negative : "";
                 return (
                   <div key={row.label} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${tone}`}>
-                    <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{isSell && row.total ? "Sell Total (USD)" : row.label}</span>
+                    <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
                     <div className={styles.summaryValue}><strong>{row.value}</strong></div>
                   </div>
                 );

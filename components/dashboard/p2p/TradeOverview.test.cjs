@@ -1,0 +1,35 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const React = require('react');
+const { renderToStaticMarkup } = require('react-dom/server');
+const ts = require('typescript');
+
+function loadTs(file, imports = {}) {
+  const source = fs.readFileSync(file, 'utf8');
+  const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2020, esModuleInterop: true } }).outputText;
+  const exports = {};
+  new Function('require', 'exports', compiled)(name => imports[name] ?? require(name), exports);
+  return exports;
+}
+
+const amounts = loadTs(path.join(__dirname, '../../../utils/merchantSellAmounts.ts'));
+const styles = new Proxy({}, { get: (_, key) => String(key) });
+const { default: TradeOverview } = loadTs(path.join(__dirname, 'TradeOverview.tsx'), {
+  './TradeOverview.module.css': { __esModule: true, default: styles },
+  '@/utils/merchantSellAmounts': amounts,
+});
+
+test('merchant buy detail header and summary show the same net USD amount', () => {
+  const principal = 3000 / 127;
+  const markup = renderToStaticMarkup(React.createElement(TradeOverview, {
+    side: 'buy', orderId: 'example', fiatAmount: 3000,
+    assetAmount: principal, price: 127, fiat: 'BDT', paymentMethod: 'Bkash',
+    merchantTier: { charge_percent: 6, charge_usd: principal * 0.06, bonus_percent: 1, bonus_usd: principal * 0.01 },
+  }));
+
+  assert.match(markup, /You Will Receive: \+22\.44 USD/);
+  assert.match(markup, /Total Receive USD<\/span><strong>\+ 22\.44 USD/);
+  assert.match(markup, /Amount USD<\/span><strong>\+ 23\.62 USD/);
+});

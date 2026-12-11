@@ -31148,3 +31148,34 @@ span {
   .merchant-route-shell .dashboard-tier-card.is-active { min-height: 0; padding: 15px; }
   .merchant-route-shell .dashboard-tier-footer { margin-top: 15px; }
 }
+
+.merchant-route-shell .dashboard-active-tier { width: 100%; padding: 13px 15px; margin-bottom: 16px; }
+.merchant-route-shell .dashboard-active-tier .card-heading { padding-bottom: 8px; }
+.merchant-route-shell .dashboard-active-tier-content {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid color-mix(in srgb, var(--dashboard-tier-accent, #9cecfe) 50%, transparent);
+  border-radius: 12px;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--dashboard-tier-accent, #9cecfe) 12%, #22252c), #202329);
+}
+.merchant-route-shell .dashboard-active-tier-identity { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-content: start; align-items: center; gap: 4px 10px; min-width: 0; padding: 5px 0; }
+.merchant-route-shell .dashboard-active-tier-identity .dashboard-tier-icon { grid-row: span 2; width: 42px; height: 42px; border: 1px solid var(--dashboard-tier-accent); border-radius: 50%; font-size: 19px; }
+.merchant-route-shell .dashboard-active-tier-identity strong { display: block; color: #f6f1e9; font-size: 16px; line-height: 1.2; }
+.merchant-route-shell .dashboard-active-tier-identity small { display: block; margin-top: 2px; color: #bdb9b3; font-size: 10px; }
+.merchant-route-shell .dashboard-active-tier-identity .dashboard-tier-active { position: static; justify-self: start; white-space: nowrap; }
+.merchant-route-shell .dashboard-active-tier-details { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.merchant-route-shell .dashboard-active-tier-details > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 7px 9px; border: 1px solid rgba(255,255,255,.07); border-radius: 7px; background: rgba(0,0,0,.1); }
+.merchant-route-shell .dashboard-active-tier-details span { color: #bdb9b3; font-size: 10px; }
+.merchant-route-shell .dashboard-active-tier-details strong { color: #f6f1e9; font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 900px) {
+  .merchant-route-shell .dashboard-active-tier-content { grid-template-columns: 1fr; }
+  .merchant-route-shell .dashboard-active-tier-details { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .merchant-route-shell .dashboard-active-tier-content { padding: 10px; gap: 10px; }
+  .merchant-route-shell .dashboard-active-tier-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
