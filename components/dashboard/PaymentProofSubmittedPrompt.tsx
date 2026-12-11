@@ -24,6 +24,7 @@ type ProofOrder = {
   user_price_label?: string;
   assetAmount: number;
   bonusAmount: number;
+  bonusPercent: number | null;
   feeAmount: number;
   feePercent: number;
   platformChargeAmount: number;
@@ -53,6 +54,7 @@ type TradeResponse = {
   user_price?: number | string;
   user_price_label?: string;
   bonus_amount?: number | string | null;
+  bonus_percent?: number | string | null;
   charge_amount?: number | string | null;
   charge_percent?: number | string | null;
   ad_fee_amount?: number | string | null;
@@ -180,6 +182,7 @@ export default function PaymentProofSubmittedPrompt() {
             user_price_label: trade.user_price_label,
             assetAmount: Number(trade.receivable_amount ?? 0),
             bonusAmount: Number(trade.bonus_amount ?? 0),
+            bonusPercent: trade.bonus_percent == null ? null : Number(trade.bonus_percent),
             feeAmount: Number(scope === "merchant" && trade.is_ad_owner ? trade.merchant_tier?.charge_usd ?? 0 : trade.type === "sell" ? trade.charge_amount ?? 0 : trade.ad_fee_amount ?? trade.charge_amount ?? 0),
             feePercent: Number(trade.charge_percent ?? 0),
             platformChargeAmount: Number(trade.is_ad_owner ? trade.merchant_tier?.charge_usd ?? 0 : trade.user_platform_charge_amount ?? 0),
@@ -279,6 +282,7 @@ export default function PaymentProofSubmittedPrompt() {
       price: order.price,
       priceLabel: order.user_price_label,
       bonusAmount: order.bonusAmount,
+      bonusPercent: order.bonusPercent,
       feeAmount: order.feeAmount,
       feePercent: order.feePercent,
     })),
@@ -293,7 +297,7 @@ export default function PaymentProofSubmittedPrompt() {
             <span className={promptStyles.headerIcon} aria-hidden="true"><i className="fa-solid fa-receipt" /></span>
             <button type="button" className={styles.close} onClick={dismiss} aria-label="Close payment proof notification">×</button>
             <div className={promptStyles.headerCopy}>
-              <h2 id="local-proof-prompt-title">{order.scope === "merchant" ? "Payment Proof Sent" : "Received Payment Proof"}</h2>
+              <h2 id="local-proof-prompt-title">{order.scope === "merchant" ? "Payment Proof Receive" : "Received Payment Proof"}</h2>
               <p>{order.scope === "merchant" ? "Review the payment confirmation and order before releasing it." : "Review the order and payment proof before releasing the order."}</p>
             </div>
           </header>

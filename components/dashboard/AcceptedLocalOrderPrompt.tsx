@@ -23,6 +23,7 @@ type AcceptedOrder = {
   user_price?: number | string;
   user_price_label?: string;
   bonus_amount?: number | string | null;
+  bonus_percent?: number | string | null;
   charge_amount?: number | string | null;
   ad_fee_amount?: number | string | null;
   charge_percent?: number | string | null;
@@ -184,6 +185,7 @@ export default function AcceptedLocalOrderPrompt() {
     price: Number(order.user_price ?? 0),
     priceLabel: order.user_price_label,
     bonusAmount,
+    bonusPercent: order.bonus_percent == null ? null : Number(order.bonus_percent),
     feeAmount,
     feePercent: Number(order.charge_percent ?? 0),
     prepaidFee: isBuy,

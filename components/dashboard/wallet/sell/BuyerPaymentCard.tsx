@@ -2,7 +2,7 @@
 
 import { getTradeAssetLabel } from "@/components/dashboard/p2p/p2pOrderDisplay";
 import { getMerchantAccount } from "@/app/api/merchant";
-import { getTrade, updateTradeStatus } from "@/app/api/trade";
+import { acceptTradeCancellation, getTrade, requestTradeCancellation, updateTradeStatus } from "@/app/api/trade";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import Link from "next/link";
@@ -41,6 +41,7 @@ interface TradeData {
   pending_time_limit?: string | null;
   payment_expires_at: string | null; // ← new field
   release_expires_at?: string | null;
+  cancel_requested_at?: string | null;
   charge_amount?: number; // ← fee shown in Order details (release quantity / fee breakdown)
   charge_percent?: number;
   user_platform_charge_amount?: number | null;
@@ -280,6 +281,35 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
     if (result.isConfirmed) await doUpdate(8);
   };
 
+  const handleCancellationRequest = async () => {
+    if (!trade || submitting) return;
+    const result = await Swal.fire({ title: "Request Cancellation?", text: "The user must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
+    if (!result.isConfirmed) return;
+    setSubmitting(true);
+    try {
+      const response = await requestTradeCancellation(trade.id);
+      setTrade(response.data);
+      toast.success("Cancellation request sent to the user.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not request cancellation.");
+    } finally { setSubmitting(false); }
+  };
+
+  const handleAcceptCancellation = async () => {
+    if (!trade || submitting) return;
+    const result = await Swal.fire({ title: "Accept Cancellation Request?", text: "The order will be cancelled and reserved funds will be refunded.", icon: "warning", showCancelButton: true, confirmButtonText: "Accept and Cancel", background: "#1d2229", color: "#eef4f8" });
+    if (!result.isConfirmed) return;
+    setSubmitting(true);
+    try {
+      const response = await acceptTradeCancellation(trade.id);
+      setTrade(response.data);
+      onStatusChange?.(response.data.status);
+      toast.success("Order cancelled.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not accept cancellation.");
+    } finally { setSubmitting(false); }
+  };
+
   // ─── Guards ──────────────────────────────────────────────────────────────────
 
   if (!tradeId) return <p className="text-center py-5 text-muted">No trade ID in URL.</p>;
@@ -516,7 +546,7 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
             bonus={bonus}
             secondsLeft={pendingApprovalMm * 60 + pendingApprovalSs}
             summaryDefaultOpen={false}
-            onCancel={() => void handleCancelTrade()}
+            onCancel={panel === "merchant" ? undefined : () => void handleCancelTrade()}
             cancelling={submitting}
             actions={isPendingReview ? <>
                     {canApprove && (
@@ -555,7 +585,9 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
                       Once you have confirmed the payment has been credited to your account, click the button below to release the crypto.
                     </div>
                     <div className="p2pActions">
-                      {trade.status === 2 && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>}
+                      {trade.status === 2 && (panel === "merchant"
+                        ? <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>
+                        : <><button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>{trade.cancel_requested_at && <button className="p2pPrimaryBtn" type="button" onClick={() => void handleAcceptCancellation()} disabled={submitting}>Accept Cancel Request</button>}</>)}
                       
                       {isBuyerDispatched && canRelease && (
                         <button

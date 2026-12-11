@@ -58,13 +58,14 @@ export default function TradeOrderSummary({
   paymentDetails = [],
   showPaymentDetails = true,
   bonusAmount = 0,
+  bonusPercent,
   feeAmount = 0,
   feePercent = 0,
   remainingSeconds = null,
 }: Props) {
   const isBuy = kind === "buy";
   const secondaryUsdAmount = Math.max(0, cryptoAmount + (isBuy ? bonusAmount : feeAmount));
-  const summaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, feeAmount, feePercent });
+  const summaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, bonusPercent, feeAmount, feePercent });
 
   const [copiedOrderId, setCopiedOrderId] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);

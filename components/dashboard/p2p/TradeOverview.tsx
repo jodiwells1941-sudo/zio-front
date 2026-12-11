@@ -19,6 +19,7 @@ type Props = {
   sellChargeAmount?: number | null;
   sellChargePercent?: number | null;
   bonus?: number;
+  bonusPercent?: number | null;
   merchantTier?: { name?: string; charge_percent: number; charge_usd: number; bonus_percent: number; bonus_usd: number; bonus_side?: "buy" | "sell" } | null;
   merchantRateGapUsd?: number;
   secondsLeft?: number;
@@ -29,7 +30,7 @@ type Props = {
 
 const money = (value: number) => Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, merchantTier, merchantRateGapUsd = 0, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true }: Props) {
+export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, bonusPercent, merchantTier, merchantRateGapUsd = 0, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true }: Props) {
   const [open, setOpen] = useState(defaultOpen);
   const [copied, setCopied] = useState(false);
   useEffect(() => setOpen(defaultOpen), [defaultOpen]);
@@ -69,7 +70,7 @@ export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, 
     ] : [
       { icon: "fa-layer-group", label: "You Pay", value: `${money(fiatAmount)} ${fiat}`, kind: "pay" },
       { icon: "fa-wallet", label: merchantTier ? "Amount USD" : "Received USD", value: `+ ${money(base)} USD`, kind: "positive" },
-      ...(!merchantTier ? [{ icon: "fa-gift", label: "Bonus", value: `+ ${money(bonus)} USD`, kind: "positive" }] : []),
+      ...(!merchantTier ? [{ icon: "fa-gift", label: `Buy Bonus${bonusPercent == null ? "" : ` (${money(bonusPercent)}%)`}`, value: `+ ${money(bonus)} USD`, kind: "positive" }] : []),
       ...(!merchantTier ? [{ icon: "fa-percent", label: `Platform Charge${(platformChargePercent ?? chargePercent) > 0 ? ` (${money(platformChargePercent ?? chargePercent)}%)` : ""}`, value: `- ${money(platformChargeAmount ?? fee)} USD`, kind: "negative" }] : []),
     ]),
   ];

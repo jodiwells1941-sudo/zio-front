@@ -39,6 +39,7 @@ interface TradeData {
   is_client?: boolean;
   is_ad_owner?: boolean;
   bonus_amount?: number | string | null;
+  bonus_percent?: number | string | null;
   charge_amount?: number | string | null;
   charge_percent?: number | string | null;
   ad_fee_amount?: number | string | null;
@@ -105,7 +106,7 @@ export default function PaymentCompleted({ trade, from }: Props) {
   const summaryRows: LocalOrderSummaryRow[] = [
     { label: "Order ID", value: trade.order_id || `#${trade.id}`, icon: "fa-hashtag" },
     { label: "Payment Method", value: methodName, icon: "fa-credit-card" },
-    ...localOrderSummaryRows({ side: isSeller ? "sell" : "buy", fiat: amountDisplay.fiat, asset, fiatAmount: amountDisplay.fiatAmount, assetAmount: amountDisplay.cryptoAmount, price: Number(trade.user_price), priceLabel: trade.user_price_label, bonusAmount: bonus, feeAmount: fee, feePercent: Number(trade.charge_percent ?? 0), prepaidFee: isPrepaidAdFee }),
+    ...localOrderSummaryRows({ side: isSeller ? "sell" : "buy", fiat: amountDisplay.fiat, asset, fiatAmount: amountDisplay.fiatAmount, assetAmount: amountDisplay.cryptoAmount, price: Number(trade.user_price), priceLabel: trade.user_price_label, bonusAmount: bonus, bonusPercent: trade.bonus_percent == null ? null : Number(trade.bonus_percent), feeAmount: fee, feePercent: Number(trade.charge_percent ?? 0), prepaidFee: isPrepaidAdFee }),
   ];
     
   return (

@@ -18,6 +18,7 @@ type LocalOrderSummaryInput = {
   price: number;
   priceLabel?: string;
   bonusAmount?: number;
+  bonusPercent?: number | null;
   feeAmount?: number;
   feePercent?: number;
   prepaidFee?: boolean;
@@ -39,6 +40,7 @@ export function localOrderSummaryRows({
   assetAmount,
   price,
   bonusAmount = 0,
+  bonusPercent,
   feeAmount = 0,
   feePercent = 0,
   prepaidFee = false,
@@ -64,7 +66,7 @@ export function localOrderSummaryRows({
     ...common,
     { label: YOU_PAY_LABEL, value: `${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group" },
     { label: "Received USD", value: `+ ${money(assetAmount)} ${assetName}`, icon: "fa-wallet", tone: "positive" },
-    { label: "Bonus", value: `+ ${money(bonusAmount)} ${assetName}`, icon: "fa-gift", tone: "positive" },
+    { label: `Buy Bonus${bonusPercent == null ? "" : ` (${money(bonusPercent)}%)`}`, value: `+ ${money(bonusAmount)} ${assetName}`, icon: "fa-gift", tone: "positive" },
     { label: "Total You Will Receive", value: `+ ${money(assetAmount + bonusAmount)} ${assetName}`, icon: "fa-coins", tone: "positive", total: true },
   ];
 }
