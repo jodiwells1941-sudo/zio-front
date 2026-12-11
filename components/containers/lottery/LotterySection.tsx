@@ -1,4 +1,5 @@
 "use client";
+import { lotteryThemeColor } from "./lotteryThemeOpacity";
 
 import {
   getAllActiveRoundsWithTickets,
@@ -41,6 +42,7 @@ type Round = {
   total_tickets_sold: number;
   winning_chance: number | null;
   theme_color?: string | null;
+  theme_opacity?: number | null;
   theme_colors?: { primary?: string } | null;
 };
 
@@ -185,7 +187,7 @@ const LotteryCard = ({
   
 
   return (
-    <div className={boardStyles.boardCard} style={{ "--lottery-primary": themeColor } as React.CSSProperties}>
+    <div className={boardStyles.boardCard} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <div className={boardStyles.brandLogo} aria-label="Zio Lottery">

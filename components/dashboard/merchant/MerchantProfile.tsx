@@ -46,6 +46,8 @@ export type MerchantTier = {
   color?: string;
   platform_charge_percent?: number | string;
   bonus_percent?: number | string;
+  buy_bonus_percent?: number | string;
+  sell_bonus_percent?: number | string;
   max_active_ads?: number;
   security_deposit_amount?: number | string;
 };
@@ -733,7 +735,8 @@ export default function MerchantProfile({
               {activeTier && (
                 <div className="merchant-tier-benefits">
                   <div><span>Platform charge</span><strong>{Number(activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
-                  <div><span>Tier bonus</span><strong>{Number(activeTier.bonus_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Buy bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Sell bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Active ad limit</span><strong>{activeTier.max_active_ads ?? 0}</strong></div>
                   <div><span>Security deposit held</span><strong>{formatMoney(application.tier_security_deposit_amount)} USD</strong></div>
                 </div>

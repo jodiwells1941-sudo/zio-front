@@ -13,7 +13,7 @@ import Swal from "sweetalert2";
 import PaymentCompleted from "./PaymentCompleted";
 import { PaymentReceivedModel } from "./PaymentReceivedModel";
 import TradeOverview from "../../p2p/TradeOverview";
-import { merchantSellAmounts } from "@/utils/merchantSellAmounts";
+import { merchantSellAmounts, userSellAmounts } from "@/utils/merchantSellAmounts";
 import CancelledTradeDetails from "../../p2p/CancelledTradeDetails";
 import PendingTradeReview from "../../p2p/PendingTradeReview";
 import TradeProgressSteps from "@/app/dashboard/local-buy-sell/my-orders/TradeProgressSteps";
@@ -349,7 +349,10 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
   const isAdOwner = trade.is_ad_owner === true;
   const isMerchantAdOwner = isAdOwner && trade.p2p_ad?.ad_create_type === 'merchant';
   const isMerchantSellOwner = isMerchantAdOwner && trade.p2p_ad?.type === 'sell';
-  const sellerFee = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : isMerchantAdOwner ? 0 : fee;
+  const userSell = !isMerchantAdOwner && trade.user_sell_charge_amount != null && trade.user_platform_charge_amount != null
+    ? userSellAmounts(Number(trade.receivable_amount), Number(trade.user_sell_charge_amount), Number(trade.user_platform_charge_amount))
+    : null;
+  const sellerFee = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : isMerchantAdOwner ? 0 : userSell ? userSell.sellingFee + userSell.platformCharge : fee;
   const sellerChargePercent = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_percent ?? 0) : isMerchantAdOwner ? 0 : Number(trade.charge_percent ?? 0);
   const merchantChargeProps = isMerchantAdOwner ? {
     platformChargeAmount: null,
@@ -368,7 +371,7 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
   } : {};
   const merchantTierCharge = isMerchantSellOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : 0;
   const merchantSell = isMerchantSellOwner
-    ? merchantSellAmounts(Number(trade.receivable_amount), Number(trade.merchant_rate_gap_usd ?? 0), merchantTierCharge)
+    ? merchantSellAmounts(Number(trade.receivable_amount), Number(trade.merchant_rate_gap_usd ?? 0), merchantTierCharge, Number(trade.merchant_tier?.bonus_usd ?? 0))
     : null;
 
   const paymentModalDetails = [
@@ -378,13 +381,14 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
     { icon: 'fa-arrow-down', label: 'You Receive', value: `+ ${fiatAmountStr} ${withFiat || 'BDT'}` },
     { icon: 'fa-layer-group', label: 'Sell Amount', value: `- ${Number(merchantSell?.sellAmount ?? trade.receivable_amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, tone: 'negative' as const },
     ...(isMerchantSellOwner ? [] : trade.user_platform_charge_amount != null ? [
-      { icon: 'fa-percent', label: `Selling Fee (${Number(trade.user_sell_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(trade.user_sell_charge_amount ?? 0).toFixed(2)} USD`, tone: 'negative' as const },
-      { icon: 'fa-percent', label: `Platform Charge (${Number(trade.user_platform_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(trade.user_platform_charge_amount).toFixed(2)} USD`, tone: 'negative' as const },
+      { icon: 'fa-percent', label: `Selling Fee (${Number(trade.user_sell_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(userSell?.sellingFee ?? trade.user_sell_charge_amount ?? 0).toFixed(2)} USD`, tone: 'negative' as const },
+      { icon: 'fa-percent', label: `Platform Charge (${Number(trade.user_platform_charge_percent ?? 0).toFixed(2)}%)`, value: `- ${Number(userSell?.platformCharge ?? trade.user_platform_charge_amount).toFixed(2)} USD`, tone: 'negative' as const },
     ] : [
       { icon: 'fa-percent', label: `Platform Charge (${Number(trade.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${sellerFee.toFixed(2)} USD`, tone: 'negative' as const },
     ]),
     ...(isMerchantSellOwner && merchantTierCharge > 0 ? [{ icon: 'fa-percent', label: `Platform Charge (${Number(trade.merchant_tier?.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${merchantSell?.charge.toFixed(2)} USD`, tone: 'negative' as const }] : []),
-    { icon: 'fa-coins', label: 'Sell Total (USD)', value: `- ${Number(merchantSell?.total ?? (Number(trade.receivable_amount) + sellerFee)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, total: true },
+    ...(isMerchantSellOwner && Number(trade.merchant_tier?.bonus_usd ?? 0) > 0 ? [{ icon: 'fa-gift', label: `Sell Bonus (${Number(trade.merchant_tier?.bonus_percent ?? 0).toFixed(2)}%)`, value: `+ ${merchantSell?.bonus.toFixed(2)} USD`, tone: 'receive' as const }] : []),
+    { icon: 'fa-coins', label: isMerchantSellOwner ? 'Net Sell Cost (USD)' : 'Sell Total (USD)', value: `- ${Number(merchantSell?.netTotal ?? userSell?.total ?? (Number(trade.receivable_amount) + sellerFee)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, total: true },
   ];
 
   // if (trade.type === "buy" && bonusPercent > 0) {

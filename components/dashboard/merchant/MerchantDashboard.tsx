@@ -34,7 +34,9 @@ type DashboardTier = {
   min_orders_completed: number;
   max_active_ads: number;
   platform_charge_percent: number;
-  bonus_percent: number;
+  buy_bonus_percent?: number;
+  sell_bonus_percent?: number;
+  bonus_percent?: number;
   security_deposit_required: boolean | number;
   security_deposit_amount: number;
   priority_support?: string;
@@ -129,6 +131,7 @@ export default function MerchantDashboard() {
   const stats = account?.stats;
   const summary = account?.order_summary;
   const ads = account?.ads_overview;
+  const activeTier = tiers.find(tier => tier.id === account?.merchant_level.active_tier_id);
 
   const statCards = stats
     ? [
@@ -254,6 +257,41 @@ export default function MerchantDashboard() {
               </div>
             ))}
       </div>
+
+      {/* Active merchant tier */}
+      <section className="dashboard-card dashboard-active-tier mt-3" aria-labelledby="dashboard-active-tier-title">
+        <div className="card-heading dashboard-tiers-heading">
+          <div>
+            <h3 id="dashboard-active-tier-title">Active Merchant Tier</h3>
+          </div>
+          <button type="button" onClick={() => router.push("/dashboard/merchant/level/")}>View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
+        </div>
+        {accountLoading || tiersLoading ? (
+          <p className="dashboard-tiers-state" role="status">Loading active tier…</p>
+        ) : tiersError ? (
+          <p className="dashboard-tiers-state" role="alert">Could not load your active tier.</p>
+        ) : activeTier ? (
+          <div className={`dashboard-active-tier-content dashboard-tier-${activeTier.color}`}>
+            <div className="dashboard-active-tier-identity">
+              <span className="dashboard-tier-icon"><i className={activeTier.icon || "fa-solid fa-medal"} aria-hidden="true" /></span>
+              <div><strong>{activeTier.name}</strong><small>{activeTier.level_label}</small></div>
+              <span className="dashboard-tier-active">Active Tier</span>
+            </div>
+            <div className="dashboard-active-tier-details">
+              <div><span>Completed orders required</span><strong>{Number(activeTier.min_orders_completed ?? 0).toLocaleString()}</strong></div>
+              <div><span>Security deposit</span><strong>{activeTier.security_deposit_required ? `$${Number(activeTier.security_deposit_amount ?? 0).toLocaleString()} USD` : "Not required"}</strong></div>
+              <div><span>Platform charge</span><strong>{Number(activeTier.platform_charge_percent ?? 0)}%</strong></div>
+              <div><span>Buy Bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0)}%</strong></div>
+              <div><span>Sell Bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0)}%</strong></div>
+              <div><span>Maximum active ads</span><strong>{Number(activeTier.max_active_ads ?? 0).toLocaleString()}</strong></div>
+              {activeTier.priority_support && <div><span>Priority support</span><strong>{activeTier.priority_support}</strong></div>}
+              {activeTier.payout_time_hours != null && <div><span>Payout time</span><strong>{activeTier.payout_time_hours} hours</strong></div>}
+            </div>
+          </div>
+        ) : (
+          <p className="dashboard-tiers-state">No active merchant tier yet.</p>
+        )}
+      </section>
 
       {/* Main overview */}
       <div className="row g-3 dashboard-middle">
@@ -418,12 +456,12 @@ export default function MerchantDashboard() {
         </div>
       </div>
 
-      {/* Merchant tiers */}
-      <section className="dashboard-card dashboard-tiers" aria-labelledby="dashboard-tiers-title">
+      {/* Available merchant tiers */}
+      <section className="dashboard-card dashboard-tiers dashboard-all-tiers mt-3" aria-labelledby="dashboard-tiers-title">
         <div className="card-heading dashboard-tiers-heading">
           <div>
-            <h3 id="dashboard-tiers-title">Merchant Tiers</h3>
-            <p>Explore every tier and see your current level.</p>
+            <h3 id="dashboard-tiers-title">Tiers List</h3>
+            <p>Compare the available merchant tiers and their benefits.</p>
           </div>
           <button type="button" onClick={() => router.push("/dashboard/merchant/level/")}>View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></button>
         </div>
@@ -435,25 +473,24 @@ export default function MerchantDashboard() {
                 <button className={`dashboard-tier-card dashboard-tier-${tier.color} ${isActive ? "is-active" : ""}`} type="button" key={tier.id} onClick={() => router.push("/dashboard/merchant/level/")} aria-label={`${tier.name} tier${isActive ? ", your active tier" : ""}. View tier details`}>
                   <span className="dashboard-tier-topline">
                     <span className="dashboard-tier-icon"><i className={tier.icon || "fa-solid fa-medal"} aria-hidden="true" /></span>
-                    <span className="dashboard-tier-heading">
-                      <strong className="dashboard-tier-name">{tier.name}</strong>
-                      {isActive ? <span className="dashboard-tier-active">Active Tier</span> : <small>{tier.level_label}</small>}
-                    </span>
+                    <span className="dashboard-tier-heading"><strong className="dashboard-tier-name">{tier.name}</strong><small>{tier.level_label}</small></span>
                   </span>
+                  {isActive && <span className="dashboard-tier-active">Active Tier</span>}
                   <span className="dashboard-tier-group">
                     <strong className="dashboard-tier-group-title">Requirements</strong>
                     <span className="dashboard-tier-requirement"><i className="fa-regular fa-circle-check" aria-hidden="true" />{Number(tier.min_orders_completed ?? 0) > 0 ? `${Number(tier.min_orders_completed).toLocaleString()} completed orders` : "No completed-order minimum"}</span>
                     <span className="dashboard-tier-requirement"><i className="fa-regular fa-circle-check" aria-hidden="true" />{tier.security_deposit_required ? `Security deposit: $${Number(tier.security_deposit_amount ?? 0).toLocaleString()} USD` : "No security deposit required"}</span>
                   </span>
                   <span className="dashboard-tier-group dashboard-tier-benefits">
-                    <strong className="dashboard-tier-group-title">TIER BENEFITS</strong>
-                    <span>Platform Charge <strong>{Number(tier.platform_charge_percent ?? 0)}%</strong></span>
-                    <span>Bonus <strong>{Number(tier.bonus_percent ?? 0)}%</strong></span>
-                    <span>Maximum Active Ads <strong>{Number(tier.max_active_ads ?? 0).toLocaleString()}</strong></span>
-                    {tier.priority_support && <span>Priority Support <strong>{tier.priority_support}</strong></span>}
-                    {tier.payout_time_hours != null && <span>Payout Time <strong>{tier.payout_time_hours} hours</strong></span>}
+                    <strong className="dashboard-tier-group-title">Benefits</strong>
+                    <span>Platform charge <strong>{Number(tier.platform_charge_percent ?? 0)}%</strong></span>
+                    <span>Buy bonus <strong>{Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0)}%</strong></span>
+                    <span>Sell bonus <strong>{Number(tier.sell_bonus_percent ?? 0)}%</strong></span>
+                    <span>Maximum active ads <strong>{Number(tier.max_active_ads ?? 0).toLocaleString()}</strong></span>
+                    {tier.priority_support && <span>Priority support <strong>{tier.priority_support}</strong></span>}
+                    {tier.payout_time_hours != null && <span>Payout time <strong>{tier.payout_time_hours} hours</strong></span>}
                   </span>
-                  <span className="dashboard-tier-footer">{isActive ? <>Selected <i className="fa-solid fa-check" aria-hidden="true" /></> : <>View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></>}</span>
+                  <span className="dashboard-tier-footer">View tier details <i className="fa-solid fa-arrow-right" aria-hidden="true" /></span>
                 </button>
               );
             })}

@@ -424,7 +424,7 @@ export default function MerchantOrderTable() {
                         </div></td>
                       <td>{trade.price}</td>
                       <td><strong className="merchant-orders-amount">{trade.cryptoAmount}</strong><small className="merchant-orders-fiat">{formatUsdLabel(trade.cryptoValue)}</small></td>
-                      <td>{trade.merchant_tier ? <div className="merchant-orders-adjustments">{trade.order_side === 'sell' && <span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)} bonus</span>}<span className="text-danger">−${Number(trade.merchant_tier.charge_usd).toFixed(2)} charge</span></div> : '—'}</td>
+                      <td>{trade.merchant_tier ? <div className="merchant-orders-adjustments">{Number(trade.merchant_tier.bonus_usd) > 0 && <span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)} {trade.order_side === 'sell' ? 'buy' : 'sell'} bonus</span>}<span className="text-danger">−${Number(trade.merchant_tier.charge_usd).toFixed(2)} charge</span></div> : '—'}</td>
 
                       {/* Counterparty */}
                       <td>
@@ -478,7 +478,7 @@ export default function MerchantOrderTable() {
                     <span className="text-white-50">Price</span>
                     <span>{trade.price}</span>
                   </div>
-                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">{trade.order_side === 'sell' ? 'Tier bonus / charge' : 'Tier charge'}</span><span>{trade.order_side === 'sell' && <><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / </>}<span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
+                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">Tier bonus / charge</span><span>{Number(trade.merchant_tier.bonus_usd) > 0 && <><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / </>}<span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
 
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">USD amount</span>

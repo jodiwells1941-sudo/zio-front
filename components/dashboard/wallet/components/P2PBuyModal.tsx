@@ -8,6 +8,7 @@ import { generateTrade } from "@/app/api/trade";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
+import { fiatToAssetAmount } from "@/utils/merchantSellAmounts";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -30,7 +31,6 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
 
   const methods = getAdPaymentMethods(ad).filter(method => paymentMethodMatches(method, selectedPaymentMethod));
   const orderMaximum = getEffectiveOrderMaximum(ad);
-  const maxFiat = Number((orderMaximum * marketPrice).toFixed(2));
   const [paymentMethodId, setPaymentMethodId] = useState(methods.length === 1 ? methods[0].id : 0);
   const [amountSource, setAmountSource] = useState<'fiat' | 'asset'>('fiat');
   const [payAmount,   setPayAmount]   = useState('');
@@ -93,7 +93,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
   // ─── Bonus & final receivable calculation ───────────────────────────────────
 
   const baseReceive = Math.round((amountSource === 'fiat'
-    ? (parseAmount(payAmount) === maxFiat ? orderMaximum : parseAmount(payAmount) / marketPrice)
+    ? (parseAmount(payAmount) > 0 && marketPrice > 0 ? fiatToAssetAmount(parseAmount(payAmount), marketPrice) : 0)
     : parseAmount(receiveAmt)) * 1e8) / 1e8 || 0;
   const grossAtSavedRate = Number(ad.fixed_price) > 0 ? (baseReceive * marketPrice) / Number(ad.fixed_price) : 0;
   const bonusAmount = useMemo(() => (grossAtSavedRate * bonus) / 100, [grossAtSavedRate, bonus]);
@@ -266,7 +266,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
                     onChange={e => {
                       setAmountSource('fiat');
                       setPayAmount(e.target.value);
-                      setReceiveAmt((Number(e.target.value) / marketPrice).toFixed(2));
+                      setReceiveAmt(marketPrice > 0 && Number(e.target.value) > 0 ? fiatToAssetAmount(Number(e.target.value), marketPrice).toFixed(8) : "");
                       if (fieldErrors.payAmount || fieldErrors.receiveAmt) setFieldErrors({});
                     }}
                     aria-label="you pay"

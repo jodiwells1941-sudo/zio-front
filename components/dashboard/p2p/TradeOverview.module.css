@@ -14,3 +14,4 @@
 .amountValue{justify-content:flex-end;gap:2px}
 .amountValue small{margin-top:0}
 .amountLabel,.amountLabel strong{color:#fff}
+.sell .row.positive > span,.sell .row.positive > span i,.sell .row.positive > strong{color:#9cecfe}

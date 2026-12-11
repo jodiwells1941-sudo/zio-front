@@ -1,4 +1,5 @@
 "use client";
+import { lotteryThemeColor } from "./lotteryThemeOpacity";
 import { getLotteryWinnersById, getRoundById, ticketPurchase } from "@/app/api/lottery";
 import { useAuth } from "@/hooks/useAuth";
 import { useCountUp } from "@/hooks/useCountUp";
@@ -44,6 +45,7 @@ type ApiRound = {
     end_time: string;
     theme_colors?: LotteryThemeColors | null;
     theme_color?: string | null;
+    theme_opacity?: number | null;
   };
   my_tickets?: string[];
   user_ticket: number;
@@ -439,7 +441,7 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
   const storedThemeColor = details?.theme_color;
   const legacyThemeColor = details?.theme_colors?.primary;
   const selectedThemeColor = [storedThemeColor, legacyThemeColor].find(color => typeof color === "string" && /^#[0-9A-Fa-f]{6}$/.test(color)) ?? DEFAULT_THEME.primary;
-  const lotteryTheme = { ...DEFAULT_THEME, primary: selectedThemeColor };
+  const lotteryTheme = { ...DEFAULT_THEME, primary: lotteryThemeColor(selectedThemeColor, details?.theme_opacity) };
   const desktopRows = useMemo(() => buildDesktopRows(prizes, lotteryTheme), [prizes, lotteryTheme.first_prize, lotteryTheme.second_prize, lotteryTheme.third_prize, lotteryTheme.other_prizes, lotteryTheme.accent]);
   const winnerRows = useMemo(() => buildWinnerRows(prizes), [prizes]);
 
