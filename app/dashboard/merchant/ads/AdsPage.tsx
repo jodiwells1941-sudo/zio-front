@@ -147,7 +147,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   const currencyChangedByUser = useRef(false);
   const lastValidPrice = useRef(formData.fixedPrice);
   const [createdAd, setCreatedAd] = useState(isEditMode);
-  const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; buy_bonus_percent: number; sell_bonus_percent: number; order_limit_per_ad: number } | null>(null);
+  const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; sell_platform_charge: number; buy_platform_charge: number; buy_bonus_percent: number; sell_bonus_percent: number; order_limit_per_ad: number } | null>(null);
 
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
   const existingTotal = isEditMode && defaultValues?.type === formData.type ? Number(defaultValues.totalAmount ?? 0) : 0;
@@ -196,6 +196,8 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         if (tier) setActiveTier({
           name: String(tier.name ?? 'Active tier'),
           platform_charge_percent: Number(tier.platform_charge_percent ?? 0),
+          sell_platform_charge: Number(tier.sell_platform_charge ?? tier.platform_charge_percent ?? 0),
+          buy_platform_charge: Number(tier.buy_platform_charge ?? tier.platform_charge_percent ?? 0),
           order_limit_per_ad: Number(tier.order_limit_per_ad ?? 0),
           buy_bonus_percent: Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0),
           sell_bonus_percent: Number(tier.sell_bonus_percent ?? 0),
@@ -366,7 +368,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
             </div>
             {activeTier && <dl className={styles.tier}>
               <div><dt>Tier</dt><dd>{activeTier.name}</dd></div>
-              <div><dt>Platform charge</dt><dd>{activeTier.platform_charge_percent.toFixed(2)}%</dd></div>
+              <div><dt>{formData.type === 'buy' ? 'Buy platform charge' : 'Sell platform charge'}</dt><dd>{(formData.type === 'buy' ? activeTier.buy_platform_charge : activeTier.sell_platform_charge).toFixed(2)}%</dd></div>
               <div><dt>{formData.type === 'buy' ? 'Buy Bonus' : 'Sell Bonus'}</dt><dd>{(formData.type === 'buy' ? activeTier.buy_bonus_percent : activeTier.sell_bonus_percent).toFixed(2)}%</dd></div>
             </dl>}
           </div>

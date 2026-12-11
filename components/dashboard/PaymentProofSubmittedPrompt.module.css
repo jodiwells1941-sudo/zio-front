@@ -158,6 +158,16 @@
   background: linear-gradient(110deg, #34191d, #211315 55%, #181214);
 }
 
+.overlay .positiveAmountRow > span,
+.overlay .positiveAmountRow > span > i,
+.overlay .positiveAmountRow strong {
+  color: #9cecfe;
+}
+.overlay .positiveAmountRow > span > i,
+.overlay .positiveAmountRow strong {
+  background: rgb(156 236 254 / .15);
+}
+
 .deepRed .cancelButton {
   border-color: rgb(var(--accent-rgb) / .48);
   background: linear-gradient(125deg, #442127, #261318);

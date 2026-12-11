@@ -522,7 +522,7 @@ export default function IncomingLocalOrderPrompt() {
               <strong>{paymentMethod || "—"}</strong>
             </div>
             {summaryRows.map(row => (
-              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${isMerchantSellAd && row.label.startsWith("Sell Bonus (") ? styles.sellBonusRow : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""}`} key={row.label}>
+              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${isMerchantSellAd && row.label.startsWith("Sell Bonus (") ? styles.sellBonusRow : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""} ${isMerchantOrder && !row.total && row.value.trimStart().startsWith("+") ? styles.p2pPositiveAmount : ""}`} key={row.label}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label === "Total You Will Receive" ? "Total Receive USD" : row.label}</span>
                 <strong className={row.total ? styles.summaryTotalValue : row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>

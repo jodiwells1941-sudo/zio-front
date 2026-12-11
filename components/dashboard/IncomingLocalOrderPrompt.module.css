@@ -545,6 +545,7 @@
 .merchantSellOrder .sellBonusRow > span,
 .merchantSellOrder .sellBonusRow > span > i,
 .merchantSellOrder .sellBonusRow > strong.bonusValue { color: #9cecfe; }
+.merchantOrder .summaryRows .p2pPositiveAmount :is(span, i, strong) { color: #9cecfe; }
 
 /* Match the compact merchant approval modal reference and keep every section
    on the merchant ad's Buy cyan / Sell red color scheme. */

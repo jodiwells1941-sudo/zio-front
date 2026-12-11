@@ -231,6 +231,12 @@
 .summaryRow > strong{ color:#f8fafc; font-size:12px; text-align:right; overflow-wrap:anywhere; }
 .summaryNegative > strong{ color:#fb7185; }
 .summaryPositive > strong{ color:var(--proof-accent); }
+.p2pPositiveAmount > span,
+.p2pPositiveAmount > span i,
+.p2pPositiveAmount > strong,
+:global(.p2pTradeProofModal) .summaryPositive > span,
+:global(.p2pTradeProofModal) .summaryPositive > span i,
+:global(.p2pTradeProofModal) .summaryPositive > strong { color:#9cecfe; }
 .summaryTotal{
   margin:5px -6px 0;
   padding:6px 8px;
