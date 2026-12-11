@@ -335,6 +335,11 @@
   background: linear-gradient(110deg, #fbbf242e, #fbbf240f);
 }
 .details .summaryReceive :is(span, i, strong) { color: #fbbf24; }
+.details .p2pPositiveAmount :is(span, i, strong) { color: #9cecfe; }
+.details .p2pPositiveAmount.summaryReceive {
+  border-color: rgb(156 236 254 / .35);
+  background: linear-gradient(110deg, rgb(156 236 254 / .17), rgb(156 236 254 / .05));
+}
 .buy .actions {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

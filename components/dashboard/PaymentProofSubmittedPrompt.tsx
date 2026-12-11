@@ -325,7 +325,7 @@ export default function PaymentProofSubmittedPrompt() {
               {summaryRows.map(row => {
                 const tone = row.label === YOU_RECEIVE_LABEL || row.tone === "positive" ? styles.received : row.tone === "negative" ? styles.negative : "";
                 return (
-                  <div key={row.label} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${tone}`}>
+                  <div key={row.label} className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${tone} ${order.scope === "merchant" && !row.total && row.value.trimStart().startsWith("+") ? promptStyles.positiveAmountRow : ""}`}>
                     <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span>
                     <div className={styles.summaryValue}><strong>{row.value}</strong></div>
                   </div>

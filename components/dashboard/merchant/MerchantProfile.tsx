@@ -45,6 +45,8 @@ export type MerchantTier = {
   icon?: string;
   color?: string;
   platform_charge_percent?: number | string;
+  sell_platform_charge?: number | string;
+  buy_platform_charge?: number | string;
   bonus_percent?: number | string;
   buy_bonus_percent?: number | string;
   sell_bonus_percent?: number | string;
@@ -734,7 +736,8 @@ export default function MerchantProfile({
               </div>
               {activeTier && (
                 <div className="merchant-tier-benefits">
-                  <div><span>Platform charge</span><strong>{Number(activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Sell platform charge</span><strong>{Number(activeTier.sell_platform_charge ?? activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Buy platform charge</span><strong>{Number(activeTier.buy_platform_charge ?? activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Buy bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Sell bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Active ad limit</span><strong>{activeTier.max_active_ads ?? 0}</strong></div>

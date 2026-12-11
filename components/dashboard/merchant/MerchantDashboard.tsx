@@ -34,6 +34,8 @@ type DashboardTier = {
   min_orders_completed: number;
   max_active_ads: number;
   platform_charge_percent: number;
+  sell_platform_charge?: number;
+  buy_platform_charge?: number;
   buy_bonus_percent?: number;
   sell_bonus_percent?: number;
   bonus_percent?: number;
@@ -280,7 +282,8 @@ export default function MerchantDashboard() {
             <div className="dashboard-active-tier-details">
               <div><span>Completed orders required</span><strong>{Number(activeTier.min_orders_completed ?? 0).toLocaleString()}</strong></div>
               <div><span>Security deposit</span><strong>{activeTier.security_deposit_required ? `$${Number(activeTier.security_deposit_amount ?? 0).toLocaleString()} USD` : "Not required"}</strong></div>
-              <div><span>Platform charge</span><strong>{Number(activeTier.platform_charge_percent ?? 0)}%</strong></div>
+              <div><span>Sell platform charge</span><strong>{Number(activeTier.sell_platform_charge ?? activeTier.platform_charge_percent ?? 0)}%</strong></div>
+              <div><span>Buy platform charge</span><strong>{Number(activeTier.buy_platform_charge ?? activeTier.platform_charge_percent ?? 0)}%</strong></div>
               <div><span>Buy Bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0)}%</strong></div>
               <div><span>Sell Bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0)}%</strong></div>
               <div><span>Maximum active ads</span><strong>{Number(activeTier.max_active_ads ?? 0).toLocaleString()}</strong></div>
@@ -483,7 +486,8 @@ export default function MerchantDashboard() {
                   </span>
                   <span className="dashboard-tier-group dashboard-tier-benefits">
                     <strong className="dashboard-tier-group-title">Benefits</strong>
-                    <span>Platform charge <strong>{Number(tier.platform_charge_percent ?? 0)}%</strong></span>
+                    <span>Sell platform charge <strong>{Number(tier.sell_platform_charge ?? tier.platform_charge_percent ?? 0)}%</strong></span>
+                    <span>Buy platform charge <strong>{Number(tier.buy_platform_charge ?? tier.platform_charge_percent ?? 0)}%</strong></span>
                     <span>Buy bonus <strong>{Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0)}%</strong></span>
                     <span>Sell bonus <strong>{Number(tier.sell_bonus_percent ?? 0)}%</strong></span>
                     <span>Maximum active ads <strong>{Number(tier.max_active_ads ?? 0).toLocaleString()}</strong></span>

@@ -13,7 +13,8 @@ type Level = {
   requirements: string[];
   current?: boolean;
   minOrdersCompleted?: number;
-  platformCharge?: number;
+  sellPlatformCharge?: number;
+  buyPlatformCharge?: number;
   buyBonusPercent?: number;
   sellBonusPercent?: number;
   securityDepositAmount?: number;
@@ -25,7 +26,8 @@ type Level = {
 };
 
 const tierBenefits = (level: Level) => [
-  { icon: "fa-solid fa-percent", title: "Platform Charge", value: `${level.platformCharge ?? 0}%` },
+  { icon: "fa-solid fa-percent", title: "Sell Platform Charge", value: `${level.sellPlatformCharge ?? 0}%` },
+  { icon: "fa-solid fa-percent", title: "Buy Platform Charge", value: `${level.buyPlatformCharge ?? 0}%` },
   { icon: "fa-solid fa-gift", title: "Buy Bonus", value: `${level.buyBonusPercent ?? 0}%` },
   { icon: "fa-solid fa-gift", title: "Sell Bonus", value: `${level.sellBonusPercent ?? 0}%` },
   { icon: "fa-solid fa-rectangle-ad", title: "Maximum Active Ads", value: Number(level.maxAds ?? 0).toLocaleString() },
@@ -73,7 +75,8 @@ export default function MerchantLevel() {
             requirements,
             current: false,
             minOrdersCompleted: minOrders,
-            platformCharge: Number(tier.platform_charge_percent ?? 0),
+            sellPlatformCharge: Number(tier.sell_platform_charge ?? tier.platform_charge_percent ?? 0),
+            buyPlatformCharge: Number(tier.buy_platform_charge ?? tier.platform_charge_percent ?? 0),
             buyBonusPercent: Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0),
             sellBonusPercent: Number(tier.sell_bonus_percent ?? 0),
             securityDepositAmount: depositAmount,

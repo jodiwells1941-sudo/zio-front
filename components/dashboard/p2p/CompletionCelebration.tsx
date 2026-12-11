@@ -88,7 +88,7 @@ export default function CompletionCelebration({
               <i className="fa-solid fa-chevron-down completionSummaryChevron" aria-hidden="true" />
             </summary>
             <dl className="completionSummaryRows">
-              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === YOU_RECEIVE_LABEL ? "completionSummaryRow--fiat-received" : row.label === YOU_PAY_LABEL ? "completionSummaryRow--fiat-paid" : ""}`} key={`${row.label}-${index}`}>
+              {summaryRows.map((row, index) => <div className={`completionSummaryRow ${row.total ? "completionSummaryRow--total" : ""} ${!row.total && row.value.trimStart().startsWith("+") ? "completionSummaryRow--positive-amount" : ""} ${row.tone ? `completionSummaryRow--${row.tone}` : ""} ${row.label === YOU_RECEIVE_LABEL ? "completionSummaryRow--fiat-received" : row.label === YOU_PAY_LABEL ? "completionSummaryRow--fiat-paid" : ""}`} key={`${row.label}-${index}`}>
                 <dt><i className={`fa-solid ${row.label === YOU_RECEIVE_LABEL ? "fa-arrow-down" : row.icon}`} aria-hidden="true" />{displayCurrency(row.label)}</dt>
                 <dd>
                   {displayCurrency(row.value)}

@@ -2673,3 +2673,8 @@
 .p2pCompletedFeedbackTags span { padding:4px 8px; border:1px solid rgb(var(--feedback-tone-rgb) / .3); border-radius:999px; background:rgb(var(--feedback-tone-rgb) / .08); color:var(--feedback-tone); font-size:11px; }
 .p2pCompletedFeedback > .p2pFeedbackModal_reopenButton,
 .p2pCompletedFeedback > button { margin:12px 0 0; }
+
+/* Positive amounts in P2P Order Summary rows share the receive color. */
+.completionCard--p2p .completionSummary .completionSummaryRow--positive-amount :is(dt, dt i, dd) {
+  color: #9cecfe;
+}
