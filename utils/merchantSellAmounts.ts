@@ -24,6 +24,19 @@ export function fiatToAssetAmount(fiat: number, rate: number): number {
   return amount((units(fiat) * SCALE + rateUnits / 2n) / rateUnits);
 }
 
+/** Buy checkout converts between the order's base USD and the net USD shown to the user. */
+export function merchantBuyNetMultiplier(marketRate: number, savedRate: number, bonusPercent: number, platformChargePercent: number): number {
+  return savedRate > 0 ? 1 + (marketRate / savedRate) * (bonusPercent - platformChargePercent) / 100 : 1;
+}
+
+export function merchantBuyNetFromBase(baseUsd: number, multiplier: number): number {
+  return baseUsd * multiplier;
+}
+
+export function merchantBuyBaseFromNet(netUsd: number, multiplier: number): number {
+  return multiplier > 0 ? netUsd / multiplier : 0;
+}
+
 export function merchantSellAmounts(principalUsd: number, rateGapUsd: number, chargeUsd: number, bonusUsd = 0) {
   const principal = units(principalUsd);
   const rateGap = units(rateGapUsd);

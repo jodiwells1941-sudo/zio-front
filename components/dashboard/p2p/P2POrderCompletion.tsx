@@ -91,13 +91,13 @@ export default function P2POrderCompletion({ trade, feedbackRedirectTo = "/dashb
       rows.push(
         { label: "You Pay", value: `${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group" },
         { label: isMerchantBuyOwner ? "Amount USD" : "Received USD", value: `+ ${money(buyBaseAmount)} USD`, icon: "fa-wallet", tone: "positive" },
-        { label: "Buy Bonus", value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" },
+        { label: `Buy Bonus${(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent) == null ? "" : ` (${money(Number(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent))}%)`}`, value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" },
         ...(actualPlatformCharge > 0 ? [{ label: `Platform Charge${chargePercent > 0 ? ` (${money(chargePercent)}%)` : ""}`, value: `- ${money(actualPlatformCharge)} USD`, icon: "fa-percent", tone: "negative" as const }] : []),
         { label: "Total Receive USD", value: `+ ${money(Math.max(0, buyBaseAmount + bonus - actualPlatformCharge))} USD`, icon: "fa-coins", tone: "positive", total: true },
       );
     }
     return rows;
-  }, [trade?.order_id, trade?.id, methodName, fiat, price, themeSide, fiatAmount, assetAmount, actualSellCharge, actualPlatformCharge, bonus, buyBaseAmount, isAdOwner, isMerchantBuyOwner, merchantSell, userSell, hasSavedUserCharges, trade?.merchant_tier?.charge_percent, trade?.merchant_tier?.bonus_percent, trade?.user_sell_charge_amount, trade?.user_sell_charge_percent, trade?.user_platform_charge_amount, trade?.user_platform_charge_percent, trade?.charge_percent]);
+  }, [trade?.order_id, trade?.id, methodName, fiat, price, themeSide, fiatAmount, assetAmount, actualSellCharge, actualPlatformCharge, bonus, buyBaseAmount, isAdOwner, isMerchantBuyOwner, merchantSell, userSell, hasSavedUserCharges, trade?.merchant_tier?.charge_percent, trade?.merchant_tier?.bonus_percent, trade?.bonus_percent, trade?.user_sell_charge_amount, trade?.user_sell_charge_percent, trade?.user_platform_charge_amount, trade?.user_platform_charge_percent, trade?.charge_percent]);
 
   const reviews = Array.isArray(trade?.trade_review) ? trade.trade_review : trade?.trade_review ? [trade.trade_review] : [];
   const viewerId = user?.id == null ? null : String(user.id);

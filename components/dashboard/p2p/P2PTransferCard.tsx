@@ -1,7 +1,7 @@
 "use client";
 
 import { getMerchantAccount } from "@/app/api/merchant";
-import { extendTradePaymentTime, getTrade, sendTradeMessage, updateTradeStatus } from "@/app/api/trade";
+import { acceptTradeCancellation, extendTradePaymentTime, getTrade, requestTradeCancellation, sendTradeMessage, updateTradeStatus } from "@/app/api/trade";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -56,6 +56,7 @@ export interface TradeData {
   status_list: number[];
   payment_expires_at?: string | null;
   release_expires_at?: string | null;
+  cancel_requested_at?: string | null;
   charge_amount?: number;
   charge_percent?: number;
   user_platform_charge_amount?: number | null;
@@ -405,7 +406,7 @@ function PaymentProofModal({
               </button>
               {orderDetailsExpanded && <div id={orderDetailsId} className={proofStyles.orderDetailsContent}>
                 {proofDetailRows.map((row, index) => <div key={`${row.label}-${index}`} className={`${proofStyles.summaryRow} ${String(row.value).trimStart().startsWith("+") ? proofStyles.p2pPositiveAmount : ""}`}><span><i className="fa-solid fa-coins" aria-hidden="true" />{row.label}</span><strong>{row.value}</strong></div>)}
-                {!merchantTier && Number(trade.bonus_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Buy Bonus</span><strong>+ {Number(trade.bonus_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {!merchantTier && Number(trade.bonus_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Buy Bonus{trade.bonus_percent != null ? ` (${Number(trade.bonus_percent).toFixed(2)}%)` : ""}</span><strong>+ {Number(trade.bonus_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_platform_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(trade.user_platform_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_platform_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_sell_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Selling Fee ({Number(trade.user_sell_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_sell_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantBuyProof && <div className={`${proofStyles.summaryRow} ${proofStyles.p2pPositiveAmount}`}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Amount USD</span><strong>+ {merchantBaseAmount.toFixed(2)} {totalAmountCurrency}</strong></div>}
@@ -875,6 +876,36 @@ export default function P2PTransferCard({
     }
   };
 
+  const handleCancellationRequest = async () => {
+    if (!trade || submitting !== null) return;
+    const result = await Swal.fire({ title: "Request Cancellation?", text: "The user must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
+    if (!result.isConfirmed) return;
+    setSubmitting(11);
+    try {
+      const response = await requestTradeCancellation(trade.id);
+      setTrade(response.data);
+      toast.success("Cancellation request sent to the user.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not request cancellation.");
+    } finally { setSubmitting(null); }
+  };
+
+  const handleAcceptCancellation = async () => {
+    if (!trade || submitting !== null) return;
+    const result = await Swal.fire({ title: "Accept Cancellation Request?", text: "The order will be cancelled and reserved funds will be refunded.", icon: "warning", showCancelButton: true, confirmButtonText: "Accept and Cancel", background: "#1d2229", color: "#eef4f8" });
+    if (!result.isConfirmed) return;
+    setSubmitting(12);
+    try {
+      const response = await acceptTradeCancellation(trade.id);
+      setTrade(response.data);
+      setUiStatus(resolveUIStatus(response.data.status));
+      onStatusChange?.(response.data.status);
+      toast.success("Order cancelled.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not accept cancellation.");
+    } finally { setSubmitting(null); }
+  };
+
   const handleExtendPaymentTime = async () => {
     if (!trade || ![5, 10, 15, 20, 30, 40].includes(extensionMinutes)) return;
     setExtendingTime(true);
@@ -939,7 +970,7 @@ export default function P2PTransferCard({
     trade.is_ad_owner,
     trade.is_client ? "sell" : "buy",
   );
-  const notifyTransferredLabel = isBuyFlow ? "I Have Paid" : "Payment Proof";
+  const notifyTransferredLabel = isBuyFlow && !isMerchant ? "Submit Proof" : isBuyFlow ? "I Have Paid" : "Payment Proof";
 
   // Pending countdown (status === 1) — derived values
   const isPending = trade.status === 1;
@@ -1072,10 +1103,10 @@ export default function P2PTransferCard({
         {...merchantChargeProps}
         {...merchantTierProps}
         fee={overviewFee}
-        bonus={overviewBonus}
+        bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null}
         secondsLeft={pendingTimeLeft}
         summaryDefaultOpen={summaryDefaultOpen}
-        onCancel={() => void handleStatusUpdate(8)}
+        onCancel={panel === "merchant" ? undefined : () => void handleStatusUpdate(8)}
         cancelling={submitting !== null}
         actions={(canApprove || canReject) ? <>
           {canApprove && <button type="button" data-decision="approve" onClick={() => handleStatusUpdate(2)} disabled={submitting !== null}>
@@ -1092,7 +1123,7 @@ export default function P2PTransferCard({
       ══════════════════════════════════════════════════════════════════ */}
       {uiStatus === "payment" && !isPending && (
         <div className="p2pStepWrap">
-          <TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} secondsLeft={secondsLeft} defaultOpen={summaryDefaultOpen} paymentFields={Object.fromEntries((trade.p2p_ad?.payment_method?.sell_method?.fields ?? []).map(field => [field.label, trade.p2p_ad?.payment_method?.field_values?.[field.key] ?? ""]))} />
+          <TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} secondsLeft={secondsLeft} defaultOpen={summaryDefaultOpen} paymentFields={Object.fromEntries((trade.p2p_ad?.payment_method?.sell_method?.fields ?? []).map(field => [field.label, trade.p2p_ad?.payment_method?.field_values?.[field.key] ?? ""]))} />
           <div className="p2pStepRow">
             <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">
               1
@@ -1107,7 +1138,9 @@ export default function P2PTransferCard({
             <div className="p2pStep2">
               <div className="p2pStep2Body">
                 <div className="p2pActions">
-                  {trade.status === 2 && <button className="p2pGhostBtn" type="button" onClick={() => void handleStatusUpdate(8)} disabled={submitting !== null}>Cancel Order</button>}
+                  {trade.status === 2 && (panel === "merchant"
+                    ? <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting !== null || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>
+                    : <><button className="p2pGhostBtn" type="button" onClick={() => void handleStatusUpdate(8)} disabled={submitting !== null}>Cancel Order</button>{trade.cancel_requested_at && <button className="p2pPrimaryBtn" type="button" onClick={() => void handleAcceptCancellation()} disabled={submitting !== null}>Accept Cancel Request</button>}</>)}
                   {[2, 5].includes(trade.status) && activePhaseSeconds > 0 && activePhaseSeconds <= 5 * 60 && (
                     <button className={`${paymentTimeStyles.openExtension} ${paymentTimeStyles[extensionThemeSide === "buy" ? "p2pBuy" : "p2pSell"]}`} type="button" onClick={() => setShowTimeExtension(true)} disabled={extendingTime || submitting !== null}>
                       <i className="fa-regular fa-clock" aria-hidden="true" /> Need more time
@@ -1118,7 +1151,7 @@ export default function P2PTransferCard({
                       className="p2pPrimaryBtn"
                       type="button"
                       onClick={() => {
-                        if (notifyTransferredLabel === "Payment Proof" && !isMerchant) {
+                        if (!isBuyFlow && !isMerchant) {
                           void handleStatusUpdate(5);
                           return;
                         }
@@ -1204,7 +1237,7 @@ export default function P2PTransferCard({
       ══════════════════════════════════════════════════════════════════ */}
       {uiStatus === "pending" && (
         <>
-        <TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} secondsLeft={releaseCountdown.secondsLeft} defaultOpen={summaryDefaultOpen} />
+        <TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} secondsLeft={releaseCountdown.secondsLeft} defaultOpen={summaryDefaultOpen} />
         <P2PPendingAmmountCard
           trade={trade}
           canRelease={canRelease}
@@ -1226,12 +1259,12 @@ export default function P2PTransferCard({
       {/* ══════════════════════════════════════════════════════════════════
           COMPLETED  (status 6 or 9)
       ══════════════════════════════════════════════════════════════════ */}
-      {uiStatus === "completed" && <><TradeOverview side={getCompletionThemeSide(trade.p2p_ad?.type, trade.is_ad_owner, trade.is_client ? "sell" : "buy")} orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} defaultOpen={summaryDefaultOpen} /><OrderCompleted trade={trade} from={panel} /></>}
+      {uiStatus === "completed" && <><TradeOverview side={getCompletionThemeSide(trade.p2p_ad?.type, trade.is_ad_owner, trade.is_client ? "sell" : "buy")} orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} defaultOpen={summaryDefaultOpen} /><OrderCompleted trade={trade} from={panel} /></>}
 
       {/* ══════════════════════════════════════════════════════════════════
           REJECTED / CANCELLED  (status 3, 4, 7, 8, 10)
       ══════════════════════════════════════════════════════════════════ */}
-      {[3, 4, 8].includes(trade.status) && <CancelledTradeDetails side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} reason={trade.current_status?.note ?? trade.notes} status={trade.status} backHref={backToP2PHref} paymentFields={Object.fromEntries((trade.p2p_ad?.payment_method?.sell_method?.fields ?? []).map(field => [field.label, trade.p2p_ad?.payment_method?.field_values?.[field.key] ?? ""]))} />}
+      {[3, 4, 8].includes(trade.status) && <CancelledTradeDetails side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} reason={trade.current_status?.note ?? trade.notes} status={trade.status} backHref={backToP2PHref} paymentFields={Object.fromEntries((trade.p2p_ad?.payment_method?.sell_method?.fields ?? []).map(field => [field.label, trade.p2p_ad?.payment_method?.field_values?.[field.key] ?? ""]))} />}
 
       {uiStatus === "rejected" && ![3, 4, 8].includes(trade.status) && (
         <div className="p2pStepWrap">

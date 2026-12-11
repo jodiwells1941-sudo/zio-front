@@ -280,6 +280,7 @@ function PaymentProofModal({
       assetAmount: orderView.cryptoAmount,
       price: Number(trade.user_price),
       bonusAmount: summaryBonus,
+      bonusPercent: trade.bonus_percent ?? null,
     }),
   ] : [];
 

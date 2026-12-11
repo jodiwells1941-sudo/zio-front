@@ -8,7 +8,7 @@ import { generateTrade } from "@/app/api/trade";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
-import { fiatToAssetAmount } from "@/utils/merchantSellAmounts";
+import { fiatToAssetAmount, merchantBuyBaseFromNet, merchantBuyNetFromBase, merchantBuyNetMultiplier } from "@/utils/merchantSellAmounts";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -32,7 +32,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
   const methods = getAdPaymentMethods(ad).filter(method => paymentMethodMatches(method, selectedPaymentMethod));
   const orderMaximum = getEffectiveOrderMaximum(ad);
   const [paymentMethodId, setPaymentMethodId] = useState(methods.length === 1 ? methods[0].id : 0);
-  const [amountSource, setAmountSource] = useState<'fiat' | 'asset'>('fiat');
+  const [amountSource, setAmountSource] = useState<'fiat' | 'asset' | 'all'>('fiat');
   const [payAmount,   setPayAmount]   = useState('');
   const [receiveAmt,  setReceiveAmt]  = useState('');
   const [submitting,  setSubmitting]  = useState(false);
@@ -81,20 +81,27 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
     return Number.isFinite(n) ? n : Number.NaN;
   };
 
+  const savedRate = Number(ad.fixed_price);
+  const netMultiplier = merchantBuyNetMultiplier(marketPrice, savedRate, bonus, platformCharge);
+  const netFromBase = (base: number) => merchantBuyNetFromBase(base, netMultiplier);
+  const baseFromNet = (net: number) => merchantBuyBaseFromNet(net, netMultiplier);
+
   // Max crypto (asset) the ad allows; sync fiat from price.
   const handleAll = () => {
     const maxCrypto = orderMaximum;
-    setAmountSource('asset');
-    setReceiveAmt(String(maxCrypto));
+    setAmountSource('all');
+    setReceiveAmt(netFromBase(maxCrypto).toFixed(2));
     setPayAmount((maxCrypto * marketPrice).toFixed(2));
     setFieldErrors({});
   };
 
   // ─── Bonus & final receivable calculation ───────────────────────────────────
 
-  const baseReceive = Math.round((amountSource === 'fiat'
+  const baseReceive = Math.round((amountSource === 'all'
+    ? orderMaximum
+    : amountSource === 'fiat'
     ? (parseAmount(payAmount) > 0 && marketPrice > 0 ? fiatToAssetAmount(parseAmount(payAmount), marketPrice) : 0)
-    : parseAmount(receiveAmt)) * 1e8) / 1e8 || 0;
+    : baseFromNet(parseAmount(receiveAmt))) * 1e8) / 1e8 || 0;
   const grossAtSavedRate = Number(ad.fixed_price) > 0 ? (baseReceive * marketPrice) / Number(ad.fixed_price) : 0;
   const bonusAmount = useMemo(() => (grossAtSavedRate * bonus) / 100, [grossAtSavedRate, bonus]);
   const platformChargeAmount = useMemo(() => (grossAtSavedRate * platformCharge) / 100, [grossAtSavedRate, platformCharge]);
@@ -109,7 +116,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
       errors.payAmount = 'You Pay amount is required.';
     }
     if (!receiveAmt.trim() || !(parseAmount(receiveAmt) > 0)) {
-      errors.receiveAmt = 'You Receive amount is required.';
+      errors.receiveAmt = "You'll Receive amount is required.";
     }
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -266,7 +273,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
                     onChange={e => {
                       setAmountSource('fiat');
                       setPayAmount(e.target.value);
-                      setReceiveAmt(marketPrice > 0 && Number(e.target.value) > 0 ? fiatToAssetAmount(Number(e.target.value), marketPrice).toFixed(8) : "");
+                      setReceiveAmt(marketPrice > 0 && Number(e.target.value) > 0 ? netFromBase(fiatToAssetAmount(Number(e.target.value), marketPrice)).toFixed(2) : "");
                       if (fieldErrors.payAmount || fieldErrors.receiveAmt) setFieldErrors({});
                     }}
                     aria-label="you pay"
@@ -285,20 +292,20 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
                 )}
               </div>
 
-              {/* You Receive */}
+              {/* Net USD received after bonus and platform charge */}
               <div className="card">
                 <div className="cardLabel">
-                  <span className="apr">You Receive</span>
+                  <span className="apr">You&apos;ll Receive</span>
                 </div>
                 <div className={`inputWrap ${fieldErrors.receiveAmt ? 'border border-danger' : ''}`}>
                   <input
                     className="input text-light placeholder-texr-color"
-                    value={receiveAmt}
-                    aria-label="you receive"
+                    value={amountSource !== 'asset' ? (baseReceive > 0 ? totalReceive.toFixed(2) : '') : receiveAmt}
+                    aria-label="you'll receive"
                     onChange={e => {
                       setAmountSource('asset');
                       setReceiveAmt(e.target.value);
-                      setPayAmount((Number(e.target.value) * marketPrice).toFixed(2));
+                      setPayAmount((baseFromNet(Number(e.target.value)) * marketPrice).toFixed(2));
                       if (fieldErrors.payAmount || fieldErrors.receiveAmt) setFieldErrors({});
                     }}
                     placeholder="0.00"

@@ -33,3 +33,20 @@ test('merchant buy detail header and summary show the same net USD amount', () =
   assert.match(markup, /Total Receive USD<\/span><strong>\+ 22\.44 USD/);
   assert.match(markup, /Amount USD<\/span><strong>\+ 23\.62 USD/);
 });
+
+test('P2P buy summary shows the saved bonus percentage without changing the amount', () => {
+  const markup = renderToStaticMarkup(React.createElement(TradeOverview, {
+    side: 'buy', orderId: 'example', fiatAmount: 3000,
+    assetAmount: 23.62, price: 127, fiat: 'BDT', paymentMethod: 'Bkash',
+    bonus: 0.24, bonusPercent: 1,
+  }));
+
+  assert.match(markup, /Buy Bonus \(1\.00%\)<\/span><strong>\+ 0\.24 USD/);
+});
+
+test('shared P2P summary omits a percentage when the order has no saved rate', () => {
+  const { localOrderSummaryRows } = loadTs(path.join(__dirname, '../../../app/dashboard/local-buy-sell/localOrderSummary.ts'));
+  const input = { side: 'buy', fiat: 'BDT', asset: 'USD', fiatAmount: 3000, assetAmount: 23.62, price: 127, bonusAmount: 0.24 };
+  assert.equal(localOrderSummaryRows({ ...input, bonusPercent: 1.25 }).find(row => row.label.startsWith('Buy Bonus')).label, 'Buy Bonus (1.25%)');
+  assert.equal(localOrderSummaryRows(input).find(row => row.label.startsWith('Buy Bonus')).label, 'Buy Bonus');
+});

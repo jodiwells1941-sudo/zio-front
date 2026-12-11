@@ -23,6 +23,7 @@ type PendingTradeReviewProps = {
   sellChargeAmount?: number | null;
   sellChargePercent?: number | null;
   bonus?: number;
+  bonusPercent?: number | null;
   merchantTier?: { name?: string; charge_percent: number; charge_usd: number; bonus_percent: number; bonus_usd: number } | null;
   merchantRateGapUsd?: number;
   secondsLeft: number;
@@ -34,7 +35,7 @@ type PendingTradeReviewProps = {
 
 export default function PendingTradeReview({
   orderId, isSeller, counterpartyName, sellerName, buyerName, fiatAmount,
-  assetAmount, price, fiat, asset, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, merchantTier, merchantRateGapUsd = 0,
+  assetAmount, price, fiat, asset, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, bonusPercent, merchantTier, merchantRateGapUsd = 0,
   secondsLeft, actions, onCancel, cancelling = false, summaryDefaultOpen = true,
 }: PendingTradeReviewProps) {
   const safeSeconds = Math.max(0, Math.floor(secondsLeft || 0));
@@ -55,7 +56,7 @@ export default function PendingTradeReview({
       </div>
 
       <div className={styles.body}>
-        <TradeOverview side={isSeller ? "sell" : "buy"} orderId={orderId} fiatAmount={fiatAmount} assetAmount={assetAmount} price={price} fiat={fiat} paymentMethod={paymentMethod} fee={fee} chargePercent={chargePercent} platformChargeAmount={platformChargeAmount} platformChargePercent={platformChargePercent} sellChargeAmount={sellChargeAmount} sellChargePercent={sellChargePercent} bonus={bonus} merchantTier={merchantTier} merchantRateGapUsd={merchantRateGapUsd} secondsLeft={secondsLeft} defaultOpen={summaryDefaultOpen} />
+        <TradeOverview side={isSeller ? "sell" : "buy"} orderId={orderId} fiatAmount={fiatAmount} assetAmount={assetAmount} price={price} fiat={fiat} paymentMethod={paymentMethod} fee={fee} chargePercent={chargePercent} platformChargeAmount={platformChargeAmount} platformChargePercent={platformChargePercent} sellChargeAmount={sellChargeAmount} sellChargePercent={sellChargePercent} bonus={bonus} bonusPercent={bonusPercent} merchantTier={merchantTier} merchantRateGapUsd={merchantRateGapUsd} secondsLeft={secondsLeft} defaultOpen={summaryDefaultOpen} />
 
         {actions && <div className={styles.actionArea}>
           <div><strong>Confirm this request</strong><span>Approval starts the payment step. Cancelling closes the request.</span></div>

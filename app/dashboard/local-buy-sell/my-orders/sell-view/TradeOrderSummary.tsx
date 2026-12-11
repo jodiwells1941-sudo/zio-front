@@ -59,6 +59,7 @@ export default function TradeOrderSummary({
   paymentDetails = [],
   showPaymentDetails = true,
   bonusAmount = 0,
+  bonusPercent,
   feeAmount = 0,
   feePercent = 0,
   prepaidFee,
@@ -66,7 +67,7 @@ export default function TradeOrderSummary({
 }: Props) {
   const isBuy = kind === "buy";
   const secondaryUsdAmount = Math.max(0, cryptoAmount + (isBuy ? bonusAmount : feeAmount));
-  const allSummaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, feeAmount, feePercent, prepaidFee });
+  const allSummaryRows = localOrderSummaryRows({ side: kind, fiat: currency, asset, fiatAmount, assetAmount: cryptoAmount, price, priceLabel, bonusAmount, bonusPercent, feeAmount, feePercent, prepaidFee });
   const summaryRows = isBuy
     ? [
         { label: YOU_PAY_LABEL, value: `${formatAmount(fiatAmount)} ${currency}`, icon: "fa-sack-dollar", tone: "negative" as const, total: true },

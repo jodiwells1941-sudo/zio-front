@@ -425,6 +425,7 @@ export default function IncomingLocalOrderPrompt() {
     price: Number(order.user_price ?? 0),
     priceLabel: order.user_price_label,
     bonusAmount,
+    bonusPercent: order.bonus_percent == null ? null : Number(order.bonus_percent),
     feeAmount,
     feePercent: Number(order.charge_percent ?? 0),
     prepaidFee: order.type === "buy",
@@ -434,16 +435,16 @@ export default function IncomingLocalOrderPrompt() {
     { label: `Merchant Rate (1 ${asset})`, value: `${formatAmount(Number(order.user_price ?? 0), fiat)}`, icon: "fa-arrow-trend-up" },
     { label: YOU_PAY_LABEL, value: formatAmount(Number(order.payable_amount ?? 0), fiat), icon: "fa-layer-group" },
     { label: "Amount USD", value: `+ ${formatAmount(merchantBaseUsd, asset)}`, icon: "fa-wallet", tone: "positive" },
-    { label: `Buy Bonus (${Number(order.merchant_tier?.bonus_percent ?? 0)}%)`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" },
-    { label: `Platform Charge (${Number(order.merchant_tier?.charge_percent ?? 0)}%)`, value: `- ${formatAmount(merchantTierCharge, asset)}`, icon: "fa-percent", tone: "negative" },
+    { label: `Buy Bonus${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" },
+    { label: `Platform Charge${order.merchant_tier?.charge_percent == null ? "" : ` (${Number(order.merchant_tier.charge_percent).toFixed(2)}%)`}`, value: `- ${formatAmount(merchantTierCharge, asset)}`, icon: "fa-percent", tone: "negative" },
     { label: "Total Receive USD", value: `+ ${formatAmount(merchantNetUsd, asset)}`, icon: "fa-coins", tone: "positive", total: true },
   ] : isMerchantSellAd ? [
     { label: "Currency", value: fiat || "—", icon: "fa-coins" },
     { label: `Merchant Rate (1 ${asset})`, value: formatAmount(Number(order.user_price ?? 0), fiat), icon: "fa-arrow-trend-up" },
     { label: YOU_RECEIVE_LABEL, value: `+ ${formatAmount(Number(order.payable_amount ?? 0), fiat)}`, icon: "fa-layer-group", tone: "received" },
     { label: "Sell Amount", value: `- ${formatAmount(merchantSell.sellAmount, asset)}`, icon: "fa-layer-group", tone: "negative" },
-    ...(merchantTierBonus > 0 ? [{ label: `Sell Bonus (${Number(order.merchant_tier?.bonus_percent ?? 0)}%)`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" as const }] : []),
-    { label: `Platform Charge (${Number(order.merchant_tier?.charge_percent ?? 0)}%)`, value: `- ${formatAmount(merchantSell.charge, asset)}`, icon: "fa-percent", tone: "negative" },
+    ...(merchantTierBonus > 0 ? [{ label: `Sell Bonus${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" as const }] : []),
+    { label: `Platform Charge${order.merchant_tier?.charge_percent == null ? "" : ` (${Number(order.merchant_tier.charge_percent).toFixed(2)}%)`}`, value: `- ${formatAmount(merchantSell.charge, asset)}`, icon: "fa-percent", tone: "negative" },
     { label: `Net Sell Cost (${asset})`, value: `- ${formatAmount(merchantSell.netTotal, asset)}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
   ] : localSummaryRows;
   const creator = [order.client, order.customer].find(
