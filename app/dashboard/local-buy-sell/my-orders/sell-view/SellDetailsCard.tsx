@@ -207,8 +207,7 @@ export default function SellDetailsCard({ onStatusChange }: SellDetailsCardProps
     channel.listen(".p2p-order-details.update", onStatusUpdate);
 
     return () => {
-      channel.stopListening(".p2p-order-details.update");
-      echo.leave(channelName);
+      channel.stopListening(".p2p-order-details.update", onStatusUpdate);
     };
   }, [tradeIdNum, fetchTrade]);
 

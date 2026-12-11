@@ -19,11 +19,17 @@ type Level = {
   securityDepositRefundable?: boolean;
   securityDepositRequired?: boolean;
   maxAds?: number;
-  orderLimit?: number;
   prioritySupport?: string;
   payoutHours?: number;
-  disputeHandling?: string;
 };
+
+const tierBenefits = (level: Level) => [
+  { icon: "fa-solid fa-percent", title: "Platform Charge", value: `${level.platformCharge ?? 0}%` },
+  { icon: "fa-solid fa-gift", title: "Bonus", value: `${level.bonusPercent ?? 0}%` },
+  { icon: "fa-solid fa-rectangle-ad", title: "Maximum Active Ads", value: Number(level.maxAds ?? 0).toLocaleString() },
+  ...(level.prioritySupport ? [{ icon: "fa-solid fa-headset", title: "Priority Support", value: level.prioritySupport }] : []),
+  ...(level.payoutHours != null ? [{ icon: "fa-solid fa-clock", title: "Payout Time", value: `${level.payoutHours} hours` }] : []),
+];
 
 export default function MerchantLevel() {
   const [visibleLevels, setVisibleLevels] = useState<Level[]>([]);
@@ -54,8 +60,8 @@ export default function MerchantLevel() {
           const depositAmount = Number(tier.security_deposit_amount ?? 0);
           const depositRequired = tier.security_deposit_required === true || tier.security_deposit_required === 1 || tier.security_deposit_required === "1";
           const depositRefundable = tier.security_deposit_refundable === true || tier.security_deposit_refundable === 1 || tier.security_deposit_refundable === "1";
-          const requirements = [`${minOrders.toLocaleString()} completed orders`];
-          if (depositRequired) requirements.push(depositAmount > 0 ? `Security deposit: $${depositAmount.toLocaleString()} USD` : "Security deposit required");
+          const requirements = [minOrders > 0 ? `${minOrders.toLocaleString()} completed orders` : "No completed-order minimum"];
+          requirements.push(depositRequired ? `Security deposit: $${depositAmount.toLocaleString()} USD` : "No security deposit required");
           return {
             id: String(tier.id ?? name.toLowerCase()),
             name,
@@ -71,6 +77,8 @@ export default function MerchantLevel() {
             securityDepositRefundable: depositRefundable,
             securityDepositRequired: depositRequired,
             maxAds: Number(tier.max_active_ads ?? 0),
+            prioritySupport: tier.priority_support == null ? undefined : String(tier.priority_support),
+            payoutHours: tier.payout_time_hours == null ? undefined : Number(tier.payout_time_hours),
           };
         });
         setVisibleLevels(mapped);
@@ -101,11 +109,7 @@ export default function MerchantLevel() {
   }, []);
 
   const selectedLevel = useMemo(() => visibleLevels.find(level => level.id === selectedLevelId) ?? visibleLevels[0], [visibleLevels, selectedLevelId]);
-  const benefits = useMemo(() => selectedLevel ? [
-    { icon: "fa-solid fa-percent", title: "Platform Charge", value: `${selectedLevel.platformCharge ?? 0}%` },
-    { icon: "fa-solid fa-gift", title: "Bonus", value: `${selectedLevel.bonusPercent ?? 0}%` },
-    { icon: "fa-solid fa-rectangle-ad", title: "Maximum Active Ads", value: String(selectedLevel.maxAds ?? 0) },
-  ] : [], [selectedLevel]);
+  const benefits = useMemo(() => selectedLevel ? tierBenefits(selectedLevel) : [], [selectedLevel]);
   const completedOrders = Number(merchantData?.stats.completed_orders ?? 0);
   const orderTarget = Number(selectedLevel?.minOrdersCompleted ?? 0);
   const currentDeposit = Number(merchantData?.merchant_level.tier_security_deposit_amount ?? 0);
@@ -250,6 +254,16 @@ export default function MerchantLevel() {
                 >
                   <i className="fa-regular fa-circle-check" />
                   <span>{requirement}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="requirements-title">TIER BENEFITS</div>
+            <div className="level-card-benefits">
+              {tierBenefits(level).map(benefit => (
+                <div className="level-card-benefit" key={benefit.title}>
+                  <span>{benefit.title}</span>
+                  <strong>{benefit.value}</strong>
                 </div>
               ))}
             </div>

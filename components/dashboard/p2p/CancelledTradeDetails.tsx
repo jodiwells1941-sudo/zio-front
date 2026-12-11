@@ -19,13 +19,15 @@ type Props = {
   sellChargeAmount?: number | null;
   sellChargePercent?: number | null;
   bonus?: number;
+  merchantTier?: { name?: string; charge_percent: number; charge_usd: number; bonus_percent: number; bonus_usd: number } | null;
+  merchantRateGapUsd?: number;
   status: number;
   reason?: string | null;
   backHref: string;
   paymentFields?: Record<string, string | number | null | undefined>;
 };
 
-export default function CancelledTradeDetails({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee, chargePercent, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus, status, reason, backHref }: Props) {
+export default function CancelledTradeDetails({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee, chargePercent, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus, merchantTier, merchantRateGapUsd, status, reason, backHref }: Props) {
   const title = status === 3 ? "Request Declined" : status === 4 ? "Request Unavailable" : "Order Cancelled";
   const description = status === 3
     ? "The trade request was declined. No further payment is required."
@@ -44,7 +46,7 @@ export default function CancelledTradeDetails({ side, orderId, fiatAmount, asset
     </div>
     {reason?.trim() && <div className={styles.reason}><i className="fa-regular fa-circle-info" aria-hidden="true" /><span><strong>Reason</strong>{reason}</span></div>}
     <div className={styles.details}>
-      <TradeOverview side={side} orderId={orderId} fiatAmount={fiatAmount} assetAmount={assetAmount} price={price} fiat={fiat} paymentMethod={paymentMethod} fee={fee} chargePercent={chargePercent} platformChargeAmount={platformChargeAmount} platformChargePercent={platformChargePercent} sellChargeAmount={sellChargeAmount} sellChargePercent={sellChargePercent} bonus={bonus} methodNameOnly />
+      <TradeOverview side={side} orderId={orderId} fiatAmount={fiatAmount} assetAmount={assetAmount} price={price} fiat={fiat} paymentMethod={paymentMethod} fee={fee} chargePercent={chargePercent} platformChargeAmount={platformChargeAmount} platformChargePercent={platformChargePercent} sellChargeAmount={sellChargeAmount} sellChargePercent={sellChargePercent} bonus={bonus} merchantTier={merchantTier} merchantRateGapUsd={merchantRateGapUsd} methodNameOnly />
     </div>
     <div className={styles.footer}><span><i className="fa-solid fa-lock" aria-hidden="true" /> This trade is closed.</span><Link href={backHref}><i className="fa-solid fa-arrow-left" aria-hidden="true" /> Back to Orders</Link></div>
   </section>;

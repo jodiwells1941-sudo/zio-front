@@ -162,8 +162,7 @@ export default function RecentRequestsCard() {
     channel.listen('.p2p-orders-list.updated', onUpdate);
 
     return () => {
-      channel.stopListening('.p2p-orders-list.updated');
-      echo.leave(`user.${uid}`);
+      channel.stopListening('.p2p-orders-list.updated', onUpdate);
     };
   }, [fetchTrades]);
 

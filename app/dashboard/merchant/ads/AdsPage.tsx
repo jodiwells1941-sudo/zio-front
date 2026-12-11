@@ -10,6 +10,7 @@ import { createAd, updateMerchantAd, P2pAdPayload } from '@/app/api/p2padsapi';
 import { GetCurrencyLimitApi } from '@/app/api/p2p';
 import { getMerchantAccountData } from '@/app/api/merchant';
 import { walletSettingsDataApi } from '@/app/api/auth';
+import { getUserPaymentMethods } from '@/app/api/common';
 import apiClient from '@/utils/apiClient';
 import MyAds from '../../p2p-profile/MyAds';
 
@@ -45,6 +46,7 @@ export interface FormData {
 export type StepErrors = Record<string, string>;
 const MINIMUM_MERCHANT_AD_AMOUNT = 10;
 const MINIMUM_MERCHANT_ORDER_AMOUNT = 10;
+const SUPPORTED_FIAT = new Set(['USD', 'EUR', 'GBP', 'BDT', 'INR', 'PKR', 'AUD', 'CAD', 'JPY', 'CNY', 'CHF']);
 
 interface AdsPageProps {
   /** Pass an existing ad id + data to enter edit mode */
@@ -115,7 +117,7 @@ function toPayload(d: FormData): P2pAdPayload {
 const DEFAULT_FORM: FormData = {
   type: 'buy',
   asset: 'USD',
-  withFlat: '',
+  withFlat: 'BDT',
   priceType: 'fixed',
   fixedPrice: 0,
   totalAmount: '',
@@ -141,6 +143,8 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   const [errors,      setErrors]      = useState<StepErrors>({});
   const [submitting,  setSubmitting]  = useState(false);
   const [formData,    setFormData]    = useState<FormData>({ ...DEFAULT_FORM, ...defaultValues });
+  const [autoCurrency, setAutoCurrency] = useState('BDT');
+  const currencyChangedByUser = useRef(false);
   const lastValidPrice = useRef(formData.fixedPrice);
   const [createdAd, setCreatedAd] = useState(isEditMode);
   const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; bonus_percent: number; order_limit_per_ad: number } | null>(null);
@@ -153,6 +157,21 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   const walletMaximum = formData.type === 'sell' && walletBalance !== null
     ? walletBalance + existingReserve : undefined;
   const maximum = walletMaximum === undefined ? tierMaximum : Math.min(walletMaximum, tierMaximum ?? Infinity);
+
+  useEffect(() => {
+    if (isEditMode) return;
+    let cancelled = false;
+    getUserPaymentMethods().then(response => {
+      if (cancelled) return;
+      const methods = Array.isArray(response?.data) ? response.data : [];
+      const preferred = methods.find((method: { is_active?: boolean; currency_name?: string }) =>
+        method.is_active && SUPPORTED_FIAT.has(String(method.currency_name ?? '').toUpperCase()));
+      const currency = preferred ? String(preferred.currency_name).toUpperCase() : 'BDT';
+      setAutoCurrency(currency);
+      if (!currencyChangedByUser.current) setFormData(previous => ({ ...previous, withFlat: currency }));
+    }).catch(() => { /* BDT remains the editable default. */ });
+    return () => { cancelled = true; };
+  }, [isEditMode]);
 
   useEffect(() => {
     if (!createdAd || formData.type !== 'sell') return;
@@ -185,6 +204,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   }, []);
 
   const handleFormChange = (data: Partial<FormData>) => {
+    if (data.withFlat !== undefined) currencyChangedByUser.current = true;
     const previousPrice = lastValidPrice.current;
     if (data.type !== undefined || data.withFlat !== undefined) {
       lastValidPrice.current = 0;
@@ -221,7 +241,8 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
 
   const resetForm = () => {
     lastValidPrice.current = 0;
-    setFormData({ ...DEFAULT_FORM });
+    currencyChangedByUser.current = false;
+    setFormData({ ...DEFAULT_FORM, withFlat: autoCurrency });
     setErrors({});
   };
 

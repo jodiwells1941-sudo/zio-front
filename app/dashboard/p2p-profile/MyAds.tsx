@@ -10,6 +10,7 @@ import { P2PTabKey } from "@/components/dashboard/wallet/types";
 import PaymentMethodLabel, { getAdPaymentMethods } from "@/components/dashboard/ads/PaymentMethodLabel";
 import P2PTabButton from "@/components/dashboard/wallet/components/P2PTabButton";
 import Link from "next/link";
+import { getTradeEcho } from "@/utils/tradeEcho";
 
 // UI Type
 type P2PCard = {
@@ -66,17 +67,35 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
   const activeSide = activeP2PTab === "all" ? undefined : activeP2PTab === "wallet-balance" ? "buy" : "sell";
   useEffect(() => {
     let cancelled = false;
-    setLoading(true);
-    getMyAds({ type: activeSide })
-      .then(res => { if (!cancelled) setAds(res?.data?.data ?? []); })
+    let requestId = 0;
+    const refresh = (background = false) => {
+      const currentRequest = ++requestId;
+      if (!background) setLoading(true);
+      getMyAds({ type: activeSide })
+      .then(res => { if (!cancelled && currentRequest === requestId) setAds(res?.data?.data ?? []); })
       .catch(err => {
-        if (!cancelled) {
+        if (!cancelled && currentRequest === requestId && !background) {
           console.error(err);
           setAds([]);
         }
       })
-      .finally(() => { if (!cancelled) setLoading(false); });
-    return () => { cancelled = true; };
+      .finally(() => { if (!cancelled && currentRequest === requestId) setLoading(false); });
+    };
+    refresh();
+    const onMarketplaceUpdate = (event: { action?: string }) => {
+      if (event.action?.startsWith("ad.") || event.action === "merchant-ad.availability") refresh(true);
+    };
+    const channel = getTradeEcho()?.private("local-marketplace");
+    channel?.listen(".p2p-local-marketplace.updated", onMarketplaceUpdate);
+    const onFocus = () => refresh(true);
+    window.addEventListener("focus", onFocus);
+    const poll = window.setInterval(onFocus, 20000);
+    return () => {
+      cancelled = true;
+      channel?.stopListening(".p2p-local-marketplace.updated", onMarketplaceUpdate);
+      window.removeEventListener("focus", onFocus);
+      window.clearInterval(poll);
+    };
   }, [activeSide]);
 
   const filteredCards = ads.filter(ad => !activeSide || ad.type === activeSide).map(mapAdToCard);

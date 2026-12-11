@@ -5,6 +5,7 @@ import { getTrade } from "@/app/api/trade";
 import { YOU_PAY_LABEL, YOU_RECEIVE_LABEL, localOrderSummaryRows, type LocalOrderSummaryRow } from "@/app/dashboard/local-buy-sell/localOrderSummary";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
+import { merchantSellAmounts } from "@/utils/merchantSellAmounts";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -25,7 +26,15 @@ type ProofOrder = {
   bonusAmount: number;
   feeAmount: number;
   feePercent: number;
+  platformChargeAmount: number;
+  platformChargePercent: number;
+  sellingFeeAmount: number;
+  sellingFeePercent: number;
+  merchantRateGapUsd: number;
+  merchantSellOwner: boolean;
   paymentMethod: string;
+  scope: "local" | "merchant";
+  detailsUrl: string;
 };
 
 type TradeResponse = {
@@ -45,16 +54,24 @@ type TradeResponse = {
   charge_amount?: number | string | null;
   charge_percent?: number | string | null;
   ad_fee_amount?: number | string | null;
+  user_platform_charge_amount?: number | string | null;
+  user_platform_charge_percent?: number | string | null;
+  user_sell_charge_amount?: number | string | null;
+  user_sell_charge_percent?: number | string | null;
+  merchant_rate_gap_usd?: number | string | null;
   p2p_ad?: {
+    ad_create_type?: "local" | "merchant";
+    type?: "buy" | "sell";
     with_fiat?: string;
     asset?: string;
     payment_method?: { method_name?: string; sell_method?: { name?: string } } | null;
   } | null;
+  merchant_tier?: { charge_usd?: number; charge_percent?: number } | null;
 };
 
-const isLocalProofNotice = (item: UserNotification) =>
+const isProofNotice = (item: UserNotification) =>
   item.type === "p2p.payment_sent" &&
-  item.data?.scope === "Local Buy & Sell" &&
+  ["Local Buy & Sell", "P2P Trade"].includes(item.data?.scope ?? "") &&
   Number.isSafeInteger(Number(item.data?.trade_id)) &&
   Number(item.data?.trade_id) > 0;
 
@@ -62,6 +79,8 @@ export default function PaymentProofSubmittedPrompt() {
   const router = useRouter();
   const pathname = usePathname();
   const isMerchantPanel = pathname === "/dashboard/merchant" || pathname?.startsWith("/dashboard/merchant/");
+  const isLocalPanel = pathname?.startsWith("/dashboard/local-buy-sell/");
+  const isUserP2PPanel = pathname?.startsWith("/dashboard/wallet/") || pathname === "/dashboard/wallet";
   const [userId, setUserId] = useState<number | null>(null);
   const [portalReady, setPortalReady] = useState(false);
   const [orders, setOrders] = useState<ProofOrder[]>([]);
@@ -106,7 +125,7 @@ export default function PaymentProofSubmittedPrompt() {
   }, []);
 
   useEffect(() => {
-    if (isMerchantPanel) {
+    if (!isMerchantPanel && !isLocalPanel && !isUserP2PPanel) {
       setOrders([]);
       return;
     }
@@ -116,7 +135,7 @@ export default function PaymentProofSubmittedPrompt() {
     const loadProof = async (notice: UserNotification) => {
       const noticeId = Number(notice.id);
       const tradeId = Number(notice.data?.trade_id);
-      if (!isLocalProofNotice(notice) || !Number.isSafeInteger(noticeId) || noticeId < 1 ||
+      if (!isProofNotice(notice) || !Number.isSafeInteger(noticeId) || noticeId < 1 ||
           seenIds.current.has(noticeId) || loadingIds.current.has(noticeId)) return;
 
       loadingIds.current.add(noticeId);
@@ -125,12 +144,24 @@ export default function PaymentProofSubmittedPrompt() {
         const trade = response?.data as TradeResponse | undefined;
         if (!active || !trade || Number(trade.id) !== tradeId || trade.status !== 5 ||
             !["buy", "sell"].includes(trade.type)) return;
+        const scope = trade.p2p_ad?.ad_create_type;
+        if (scope !== "local" && scope !== "merchant") return;
+        if ((scope === "local" ? notice.data?.scope !== "Local Buy & Sell" : notice.data?.scope !== "P2P Trade") ||
+            (scope === "local" && !isLocalPanel) ||
+            (scope === "merchant" && !(trade.is_ad_owner ? isMerchantPanel : isUserP2PPanel))) return;
 
         // Older notifications may also exist on the submitter's account.
         const isRecipient = trade.type === "buy"
           ? trade.is_ad_owner === true
           : Number(trade.created_by) === userId;
         if (!isRecipient) return;
+
+        const viewerSide = scope === "merchant" ? "sell" : (trade.is_client ?? Number(trade.client_id) === userId) ? "sell" : "buy";
+        const detailsUrl = scope === "local"
+          ? `/dashboard/local-buy-sell/my-orders/${viewerSide}-view/?trade_id=${tradeId}`
+          : trade.is_ad_owner
+            ? `/dashboard/merchant/ads/sell/?trade_id=${tradeId}`
+            : `/dashboard/wallet/sell?trade_id=${tradeId}`;
 
         seenIds.current.add(noticeId);
         setOrders(current => current.some(item => item.notificationId === noticeId) ? current : [
@@ -139,7 +170,7 @@ export default function PaymentProofSubmittedPrompt() {
             notificationId: noticeId,
             id: tradeId,
             orderId: trade.order_id || `#${tradeId}`,
-            viewerSide: (trade.is_client ?? Number(trade.client_id) === userId) ? "sell" : "buy",
+            viewerSide,
             fiatAmount: Number(trade.payable_amount ?? 0),
             fiat: trade.p2p_ad?.with_fiat || "BDT",
             asset: (trade.p2p_ad?.asset || "USD").toUpperCase().replace("USDT", "USD"),
@@ -147,9 +178,17 @@ export default function PaymentProofSubmittedPrompt() {
             user_price_label: trade.user_price_label,
             assetAmount: Number(trade.receivable_amount ?? 0),
             bonusAmount: Number(trade.bonus_amount ?? 0),
-            feeAmount: Number(trade.type === "sell" ? trade.charge_amount ?? 0 : trade.ad_fee_amount ?? trade.charge_amount ?? 0),
+            feeAmount: Number(scope === "merchant" && trade.is_ad_owner ? trade.merchant_tier?.charge_usd ?? 0 : trade.type === "sell" ? trade.charge_amount ?? 0 : trade.ad_fee_amount ?? trade.charge_amount ?? 0),
             feePercent: Number(trade.charge_percent ?? 0),
+            platformChargeAmount: Number(trade.is_ad_owner ? trade.merchant_tier?.charge_usd ?? 0 : trade.user_platform_charge_amount ?? 0),
+            platformChargePercent: Number(trade.is_ad_owner ? trade.merchant_tier?.charge_percent ?? 0 : trade.user_platform_charge_percent ?? 0),
+            sellingFeeAmount: Number(trade.is_ad_owner ? 0 : trade.user_sell_charge_amount ?? 0),
+            sellingFeePercent: Number(trade.is_ad_owner ? 0 : trade.user_sell_charge_percent ?? 0),
+            merchantRateGapUsd: Number(trade.is_ad_owner ? trade.merchant_rate_gap_usd ?? 0 : 0),
+            merchantSellOwner: scope === "merchant" && trade.is_ad_owner === true && trade.p2p_ad?.type === "sell",
             paymentMethod: trade.p2p_ad?.payment_method?.method_name || trade.p2p_ad?.payment_method?.sell_method?.name || "—",
+            scope,
+            detailsUrl,
           },
         ]);
       } catch {
@@ -164,7 +203,7 @@ export default function PaymentProofSubmittedPrompt() {
         const response = await getNotifications(100);
         for (const notice of response.items) {
           if (!active) break;
-          if (!notice.read_at && isLocalProofNotice(notice)) await loadProof(notice);
+          if (!notice.read_at && isProofNotice(notice)) await loadProof(notice);
         }
       } catch {
         // Realtime delivery remains available while the inbox request fails.
@@ -187,10 +226,10 @@ export default function PaymentProofSubmittedPrompt() {
       window.clearInterval(poll);
       channel?.stopListening(".notification.created", onNotification);
     };
-  }, [userId, isMerchantPanel]);
+  }, [userId, isMerchantPanel, isLocalPanel, isUserP2PPanel]);
 
   const order = orders[0];
-  if (!order || !portalReady || isMerchantPanel) return null;
+  if (!order || !portalReady) return null;
 
   const dismiss = () => {
     dismissedIds.current.add(order.notificationId);
@@ -202,15 +241,28 @@ export default function PaymentProofSubmittedPrompt() {
 
   const viewOrder = () => {
     dismiss();
-    router.push(`/dashboard/local-buy-sell/my-orders/${order.viewerSide}-view/?trade_id=${order.id}`);
+    router.push(order.detailsUrl);
   };
 
   const isSell = order.viewerSide === "sell";
   const fiatAmount = order.fiatAmount.toLocaleString("en-US", { maximumFractionDigits: 4 });
+  const money = (value: number) => value.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const merchantSell = order.merchantSellOwner
+    ? merchantSellAmounts(order.assetAmount, order.merchantRateGapUsd, order.platformChargeAmount)
+    : null;
+  const merchantRows: LocalOrderSummaryRow[] = [
+    { label: "Currency", value: order.fiat, icon: "fa-coins" },
+    { label: `${order.merchantSellOwner ? "Merchant Rate" : "Market Price"} (1 ${order.asset})`, value: `${money(order.price)} ${order.fiat}`, icon: "fa-arrow-trend-up" },
+    { label: YOU_RECEIVE_LABEL, value: `+ ${money(order.fiatAmount)} ${order.fiat}`, icon: "fa-layer-group", tone: "received" },
+    { label: "Sell Amount", value: `- ${money(merchantSell?.sellAmount ?? order.assetAmount)} ${order.asset}`, icon: "fa-layer-group", tone: "negative" },
+    ...(order.sellingFeeAmount > 0 ? [{ label: `Selling Fee (${money(order.sellingFeePercent)}%)`, value: `- ${money(order.sellingFeeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" as const }] : []),
+    { label: `Platform Charge (${money(order.platformChargePercent)}%)`, value: `- ${money(merchantSell?.charge ?? order.platformChargeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" },
+    { label: `Sell Total (${order.asset})`, value: `- ${money(merchantSell?.total ?? order.assetAmount + order.sellingFeeAmount + order.platformChargeAmount)} ${order.asset}`, icon: "fa-hand-holding-dollar", tone: "negative", total: true },
+  ];
   const summaryRows: LocalOrderSummaryRow[] = [
     { label: "Order ID", value: order.orderId, icon: "fa-hashtag" },
     { label: "Payment Method", value: order.paymentMethod, icon: "fa-credit-card" },
-    ...localOrderSummaryRows({
+    ...(order.scope === "merchant" ? merchantRows : localOrderSummaryRows({
       side: order.viewerSide,
       fiat: order.fiat,
       asset: order.asset,
@@ -221,7 +273,7 @@ export default function PaymentProofSubmittedPrompt() {
       bonusAmount: order.bonusAmount,
       feeAmount: order.feeAmount,
       feePercent: order.feePercent,
-    }),
+    })),
   ];
   const total = summaryRows.find(row => row.total);
 
@@ -233,8 +285,8 @@ export default function PaymentProofSubmittedPrompt() {
             <span className={promptStyles.headerIcon} aria-hidden="true"><i className="fa-solid fa-receipt" /></span>
             <button type="button" className={styles.close} onClick={dismiss} aria-label="Close payment proof notification">×</button>
             <div className={promptStyles.headerCopy}>
-              <h2 id="local-proof-prompt-title">Received Payment Proof</h2>
-              <p>Review the order and payment proof before releasing the order.</p>
+              <h2 id="local-proof-prompt-title">{order.scope === "merchant" ? "Payment Proof Sent" : "Received Payment Proof"}</h2>
+              <p>{order.scope === "merchant" ? "Review the payment confirmation and order before releasing it." : "Review the order and payment proof before releasing the order."}</p>
             </div>
           </header>
 
@@ -278,7 +330,7 @@ export default function PaymentProofSubmittedPrompt() {
         <footer className={styles.footer}>
           <button type="button" className={`${styles.cancelButton} ${promptStyles.cancelButton}`} onClick={dismiss}>Cancel</button>
           <button type="button" className={styles.confirmButton} onClick={viewOrder}>
-            <i className="fa-regular fa-paper-plane" aria-hidden="true" /> View Payment Proof
+            <i className="fa-regular fa-paper-plane" aria-hidden="true" /> {order.scope === "merchant" ? "View Order" : "View Payment Proof"}
           </button>
         </footer>
       </section>

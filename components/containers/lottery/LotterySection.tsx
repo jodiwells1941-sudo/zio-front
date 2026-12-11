@@ -8,13 +8,13 @@ import { useAuth } from "@/hooks/useAuth";
 import { useCountUp } from "@/hooks/useCountUp";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import moment from "moment";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
+import boardStyles from "./LotteryBoard.module.css";
 
 type Prize = {
   id: number;
@@ -40,6 +40,8 @@ type Round = {
   auth_ticket_count: number;
   total_tickets_sold: number;
   winning_chance: number | null;
+  theme_color?: string | null;
+  theme_colors?: { primary?: string } | null;
 };
 
 type LotteryCardProps = {
@@ -48,7 +50,6 @@ type LotteryCardProps = {
   serial?: string;
   drawAtText?: string;
   onPurchaseSuccess?: () => Promise<void> | void;
-  borderColor?: string;
 };
 
 // ── prize amount hook per position ──────────────────────────────────────────
@@ -69,13 +70,14 @@ const LotteryCard = ({
   serial = "#1",
   drawAtText = "Pricing List",
   onPurchaseSuccess,
-  borderColor
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
   const [showHistory, setShowHistory] = useState(false);
 
   const ticketPrice = round?.price ?? 0;
   const prizes = round?.prizes ?? [];
+  const savedTheme = round.theme_color ?? round.theme_colors?.primary;
+  const themeColor = savedTheme && /^#[0-9a-f]{6}$/i.test(savedTheme) ? savedTheme : "#a855f7";
   const authTickets = round?.auth_tickets ?? [];
 
   const totalAmount = useMemo(() => {
@@ -175,7 +177,7 @@ const LotteryCard = ({
   const group7to10 = prizes.slice(6, 10); // 7th–10th
 
   const ordinal = (n: number) => {
-    if (n === 1) return '1st Prize';
+    if (n === 1) return '1st';
     if (n === 2) return '2nd';
     if (n === 3) return '3rd';
     return `${n}th`;
@@ -183,43 +185,38 @@ const LotteryCard = ({
   
 
   return (
-    <div className="lotteries-card-items bg-dark pb-2" style={{border: `1px solid ${borderColor}`}}>
-      <span className="serial">{serial}</span>
-      <span className="price">
-        <i className="fa-solid fa-star"></i>R-{round?.round}
-      </span>
-
-      <div
-        className="thumb"
-        style={{ width: 100, height: 100, position: "relative" }}
-      >
-        <Image
-          fill
-          style={{ objectFit: "cover" }}
-          src={
-            round?.img && !round.img.endsWith("/storage")
-              ? round.img
-              : "/images/new/lucky-day.png"
-          }
-          alt={round?.name ?? "Lottery"}
-        />
+    <div className={boardStyles.boardCard} style={{ "--lottery-primary": themeColor } as React.CSSProperties}>
+      <div className={boardStyles.boardTop}>
+        <span className={boardStyles.roundBadge}>{serial}</span>
+        <div className={boardStyles.brandLogo} aria-label="Zio Lottery">
+          <i className="fa-solid fa-crown" aria-hidden="true" />
+          <strong>ZIO</strong>
+          <span>LOTTERY</span>
+        </div>
+        <span className={boardStyles.roundCode}><i className="fa-solid fa-star" /> R-{round?.round}</span>
       </div>
-
-      <div className="content">
-        <Link
-          href={`/lottery-details/${round?.slug}`}
-          className="fw-bolder fs-4"
-        >
-          {round?.name}
+      <div className={boardStyles.boardHeading}>
+        <span className={boardStyles.themeTicket} aria-hidden="true">
+          <i className="fa-solid fa-crown" />
+          <b>LOTTERY</b>
+          <span className={boardStyles.ticketLines} />
+          <span className={boardStyles.ticketBarcode} />
+        </span>
+        <span className={boardStyles.themeBall} aria-hidden="true">
+          <i className="fa-solid fa-crown" />
+          <span>{round?.round}</span>
+        </span>
+        <Link href={`/lottery-details/${round?.slug}`}>
+          {round?.lottery_name || round?.name} – Round {round?.round}
         </Link>
-        <p>{drawAtText}</p>
+        <div className={boardStyles.pricingPill}><span><i className="fa-solid fa-ticket" /> Pricing List</span></div>
       </div>
 
       {/* 1st prize */}
       {prize1 && (
-        <div className="price-box">
-          <span className="price-1">1st Prize</span>
-          <span className="price-2">
+        <div className={boardStyles.firstPrize}>
+          <span className={boardStyles.firstPrizeBadge}><i className="fa-solid fa-crown" /> 1st Prize</span>
+          <span className={boardStyles.prizeAmount}>
             <PrizeDisplay prize={prize1.computed_amount ?? 0} />
           </span>
         </div>
@@ -227,12 +224,13 @@ const LotteryCard = ({
 
       {/* 2nd – 3rd */}
       {group2to3.length > 0 && (
-        <div className="price-wrap">
+        <div className={`${boardStyles.prizeRow} ${boardStyles.topPrizeRow}`}>
           {group2to3.map((p) => (
-            <div key={p.id} className="price-box2">
-              <span className="price-1">{ordinal(p.position)}</span>
-              <span className="price-2">
-                <PrizeDisplay prize={p.computed_amount ?? 0} />
+            <div key={p.id} className={`${boardStyles.prizeCapsule} ${p.position === 2 ? boardStyles.silverPrize : boardStyles.bronzePrize}`}>
+              <span className={boardStyles.medalIcon} aria-hidden="true"><span className={boardStyles.medalNumber}>{p.position}</span></span>
+              <span className={boardStyles.prizeCopy}>
+                <span className={boardStyles.prizeTitle}>{ordinal(p.position)} Prize</span>
+                <span className={boardStyles.prizeAmount}><PrizeDisplay prize={p.computed_amount ?? 0} /></span>
               </span>
             </div>
           ))}
@@ -241,12 +239,13 @@ const LotteryCard = ({
 
       {/* 4th – 6th */}
       {group4to6.length > 0 && (
-        <div className="price-wrap">
+        <div className={`${boardStyles.prizeRow} ${boardStyles.middlePrizeRow}`}>
           {group4to6.map((p) => (
-            <div key={p.id} className="price-box3">
-              <span className="price-1">{ordinal(p.position)}</span>
-              <span className="price-2">
-                <PrizeDisplay prize={p.computed_amount ?? 0} />
+            <div key={p.id} className={`${boardStyles.prizeCapsule} ${boardStyles.purplePrize}`}>
+              <i className={`fa-solid fa-gift ${boardStyles.prizeIcon}`} />
+              <span className={boardStyles.prizeCopy}>
+                <span className={boardStyles.prizeTitle}>{ordinal(p.position)} Prize</span>
+                <span className={boardStyles.prizeAmount}><PrizeDisplay prize={p.computed_amount ?? 0} /></span>
               </span>
             </div>
           ))}
@@ -254,13 +253,14 @@ const LotteryCard = ({
       )}
 
       {/* 7th – 10th */}
-      {roundShow >= 4 && group7to10.length > 0 && (
-        <div className="price-wrap d-none d-md-flex">
+      {group7to10.length > 0 && (
+        <div className={`${boardStyles.prizeRow} ${boardStyles.lastPrizeRow}`}>
           {group7to10.map((p) => (
-            <div key={p.id} className="price-box4">
-              <span className="price-1">{ordinal(p.position)}</span>
-              <span className="price-2">
-                <PrizeDisplay prize={p.computed_amount ?? 0} />
+            <div key={p.id} className={`${boardStyles.prizeCapsule} ${boardStyles.bluePrize}`}>
+              <i className={`fa-solid fa-gift ${boardStyles.prizeIcon}`} />
+              <span className={boardStyles.prizeCopy}>
+                <span className={boardStyles.prizeTitle}>{ordinal(p.position)} Prize</span>
+                <span className={boardStyles.prizeAmount}><PrizeDisplay prize={p.computed_amount ?? 0} /></span>
               </span>
             </div>
           ))}
@@ -268,75 +268,74 @@ const LotteryCard = ({
       )}
 
       {/* countdown using real end_time */}
-      <div className="time-left-items">
-        <p>Time Left :</p>
-        <CountdownTimerNew targetDate={round?.end_time} />
+      <div className={boardStyles.timeLeft}>
+        <p><i className="fa-regular fa-hourglass-half" />Time Left to Buy</p>
+        <CountdownTimerNew targetDate={round?.end_time} variant="lottery-board" className={boardStyles.countdown} />
       </div>
 
       {/* buy section */}
-      <div className="lottery-details-wrap m-0 p-0">
-        <div className="lotteries-card-items style-lottery px-3 border-top-0 pt-1 mt-1 mb-0 pb-4">
-          <div className="ticket-card py-2 mb-10">
-            <div className="border-0 text-center px-2 pb-0">
-              <span className="text-lg fw-bold textColor_1">
-                Per Ticket Price:
+      <div className={boardStyles.purchasePanel}>
+          <div className={boardStyles.ticketPrice}>
+                <span>
+                <i className="fa-solid fa-ticket" />Per Ticket Price:
               </span>
-              <span className="value ps-3 text-lg fw-bold text-info">
+              <span className={boardStyles.ticketPriceValue}>
                 ${ticketPrice}
               </span>
-            </div>
+          </div>
 
-            <div className="counter-container border-info">
-              {ticketCount !== 0 && <span>No of Tickets</span>}
-              <input
-                className="rounded-3 w-25 bg-navy-blue px-2 text-center"
-                type="text"
-                inputMode="numeric"
-                value={ticketCount}
-                onChange={handleTicketInput}
-                onBlur={handleTicketBlur}
-                placeholder="0"
-              />
-              <div className="controls">
+          <div className={boardStyles.ticketCounter}>
+              <span>No of Tickets</span>
+              <div className={boardStyles.ticketControls}>
                 <button type="button" onClick={handleMinus}>
                   -
                 </button>
-                <span className="px-3">{ticketCount}</span>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  value={ticketCount}
+                  onChange={handleTicketInput}
+                  onBlur={handleTicketBlur}
+                  aria-label="Number of tickets"
+                />
                 <button type="button" onClick={handlePlus}>
                   +
                 </button>
               </div>
-            </div>
           </div>
 
-          <div className="lotterie-btn style-3">
+          <div className={boardStyles.payArea}>
             {round?.end_time && new Date(round.end_time).getTime() - 60000 < Date.now() ? (
                 <span>Wait few minutes for the next draw</span>
               ) : (
                 <button
                   onClick={(e) => handleBuy(round?.id, e)}
-                  className="btn--primary py-2 px-3 d-flex align-items-center justify-content-center"
+                  className={boardStyles.payButton}
                 >
-                  Pay Now <span className="fw-bold text-xl ms-2">${totalAmount}</span>
-                  <i className="fa-solid fa-angle-right ps-2 iconSize"></i>
+                  <i className="fa-solid fa-cart-shopping" /> Pay Now <span>${totalAmount}</span>
+                  <i className="fa-solid fa-angle-right"></i>
                 </button>
               )}
           </div>
+      </div>
 
-          <div className="move-down">
+      <div className={boardStyles.trustRow}>
+            <span><i className="fa-solid fa-bolt" /> Instant Purchase</span>
+            <span><i className="fa-solid fa-shield-halved" /> Secure Payment</span>
+            <span><i className="fa-solid fa-ticket" /> View History</span>
+          </div>
+      <div className={boardStyles.historyAction}>
             <button
               onClick={() => setShowHistory(!showHistory)}
-              className="border-0 text-xl-start bg-navy-blue text-warning border px-3 py-2 rounded-pill border-warning"
+              className={boardStyles.historyButton}
             >
-              View History
+              <i className="fa-solid fa-clock-rotate-left" /> View History <i className="fa-solid fa-angle-right" />
             </button>
-          </div>
-        </div>
       </div>
 
       {/* history panel */}
       {showHistory && (
-        <>
+        <section className={boardStyles.historyPanel}>
           <h6 className="py-3 mt-1">
             Recent <span className="fw-7 text-warning">10</span> Tickets
             Purchase
@@ -395,7 +394,7 @@ const LotteryCard = ({
               </span>
             </Link>
           </div>
-        </>
+        </section>
       )}
     </div>
   );
@@ -449,11 +448,6 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
     };
   }, [allRounds]);
 
-  const borderColors = [
-    "#45b7d1",
-    "#fdc544d3",
-  ];
-
   return (
     <div className="container px-2 px-md-0">
       <div className="row gutter-24">
@@ -461,7 +455,7 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
           <div
             suppressHydrationWarning
             key={round.id}
-            className="col-12 col-md-6 col-xxxl-4"
+            className={`col-12 col-md-6 col-xl-4 ${boardStyles.boardColumn}`}
             data-aos="fade-up"
             data-aos-duration="600"
           >
@@ -470,7 +464,6 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
               roundShow={roundShow}
               serial={`#${idx + 1}`}
               onPurchaseSuccess={getRounds}
-              borderColor={borderColors[idx % borderColors.length]}
             />
           </div>
         ))}

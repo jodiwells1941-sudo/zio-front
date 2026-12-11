@@ -80,7 +80,7 @@ export default function LocalPaymentHistory() {
     const channel = echo.private(channelName);
     const refresh = () => setRevision(value => value + 1);
     channel.listen(".p2p-orders-list.updated", refresh);
-    return () => { channel.stopListening(".p2p-orders-list.updated"); echo.leave(channelName); };
+    return () => { channel.stopListening(".p2p-orders-list.updated", refresh); };
   }, []);
 
   const caseTotals = useMemo(() => {

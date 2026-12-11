@@ -37,7 +37,6 @@ export default function IncomingChatSound() {
       window.removeEventListener("keydown", unlock, true);
       window.removeEventListener("touchend", unlock, true);
       channel?.stopListening(".p2p-order-message.update", onMessage);
-      echo?.leave(channelName);
       // Keep the unlocked audio context across navigation and Strict Mode remounts.
     };
   }, [isLoggedIn, userId]);

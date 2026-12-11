@@ -13,6 +13,28 @@ type TradeChannel = { name: string };
 type TradeAuthorizerCallback = (error: boolean, data: unknown) => void;
 
 let echoInstance: TradeEcho | null = null;
+let echoUserId: string | null = null;
+let authListenersReady = false;
+
+function currentUserId(): string | null {
+  try {
+    return String(JSON.parse(localStorage.getItem("user") || "null")?.id ?? "") || null;
+  } catch {
+    return null;
+  }
+}
+
+function watchAuthChanges(): void {
+  if (authListenersReady) return;
+  authListenersReady = true;
+  window.addEventListener("authStateChanged", () => {
+    if (!localStorage.getItem("access_token") || currentUserId() !== echoUserId) disconnectTradeEcho();
+  });
+  window.addEventListener("storage", event => {
+    if ((event.key === "access_token" || event.key === "user") &&
+        (!localStorage.getItem("access_token") || currentUserId() !== echoUserId)) disconnectTradeEcho();
+  });
+}
 
 function apiOrigin(): string {
   const base = process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000/api";
@@ -34,8 +56,11 @@ export function getTradeEcho(): TradeEcho | null {
   if (typeof window === "undefined") return null;
   const key = process.env.NEXT_PUBLIC_REVERB_APP_KEY;
   if (!key) return null;
+  watchAuthChanges();
+  if (echoInstance && currentUserId() !== echoUserId) disconnectTradeEcho();
 
   if (!echoInstance) {
+    echoUserId = currentUserId();
     window.Pusher = Pusher;
     const scheme = process.env.NEXT_PUBLIC_REVERB_SCHEME || "http";
     const port = Number(process.env.NEXT_PUBLIC_REVERB_PORT || (scheme === "https" ? 443 : 8080));
@@ -78,5 +103,6 @@ export function disconnectTradeEcho(): void {
   if (echoInstance) {
     echoInstance.disconnect();
     echoInstance = null;
+    echoUserId = null;
   }
 }

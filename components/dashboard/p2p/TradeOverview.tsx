@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import styles from "./TradeOverview.module.css";
+import { merchantSellAmounts } from "@/utils/merchantSellAmounts";
 
 type Props = {
   side: "buy" | "sell";
@@ -19,6 +20,7 @@ type Props = {
   sellChargePercent?: number | null;
   bonus?: number;
   merchantTier?: { name?: string; charge_percent: number; charge_usd: number; bonus_percent: number; bonus_usd: number } | null;
+  merchantRateGapUsd?: number;
   secondsLeft?: number;
   paymentFields?: Record<string, string | number | null | undefined>;
   methodNameOnly?: boolean;
@@ -27,7 +29,7 @@ type Props = {
 
 const money = (value: number) => Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, merchantTier, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true }: Props) {
+export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, merchantTier, merchantRateGapUsd = 0, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true }: Props) {
   const [open, setOpen] = useState(defaultOpen);
   const [copied, setCopied] = useState(false);
   useEffect(() => setOpen(defaultOpen), [defaultOpen]);
@@ -43,38 +45,41 @@ export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, 
   const isSell = side === "sell";
   // The order saves the USD principal when it is created. The displayed rate can
   // differ from the settlement rate, so deriving USD from fiat / price is unsafe.
-  const base = Math.max(0, assetAmount);
-  const total = isSell ? base + fee : Math.max(0, base + bonus - fee);
+  const base = Math.max(0, assetAmount - (merchantTier && !isSell ? merchantRateGapUsd : 0));
+  const merchantSell = isSell && merchantTier
+    ? merchantSellAmounts(assetAmount, merchantRateGapUsd, merchantTier.charge_usd)
+    : null;
+  const total = merchantSell?.total ?? (isSell ? base + fee : Math.max(0, base + bonus - fee));
   const clock = secondsLeft == null ? null : `${String(Math.floor(Math.max(0, secondsLeft) / 60)).padStart(2, "0")}:${String(Math.max(0, secondsLeft) % 60).padStart(2, "0")}`;
   const rows: Array<{ icon: string; label: string; value: string; kind?: string }> = [
     { icon: "fa-hashtag", label: "Order ID", value: orderId },
     { icon: "fa-credit-card", label: "Payment Method", value: paymentMethod },
     { icon: "fa-coins", label: "Currency", value: fiat },
-    { icon: "fa-arrow-trend-up", label: "Market Price (1 USD)", value: `${money(price)} ${fiat}` },
+    { icon: "fa-arrow-trend-up", label: merchantTier ? "Merchant Rate (1 USD)" : "Market Price (1 USD)", value: `${money(price)} ${fiat}` },
     ...(isSell ? [
       { icon: "fa-coins", label: "You Receive", value: `+ ${money(fiatAmount)} ${fiat}`, kind: "receive" },
-      { icon: "fa-layer-group", label: "Sell Amount", value: `- ${money(base)} USD`, kind: "negative" },
+      { icon: "fa-layer-group", label: "Sell Amount", value: `- ${money(merchantSell?.sellAmount ?? base)} USD`, kind: "negative" },
       ...(platformChargeAmount != null ? [
         { icon: "fa-percent", label: `Selling Fee${(sellChargePercent ?? 0) > 0 ? ` (${money(sellChargePercent!)}%)` : ""}`, value: `- ${money(sellChargeAmount ?? 0)} USD`, kind: "negative" },
         { icon: "fa-percent", label: `Platform Charge${(platformChargePercent ?? 0) > 0 ? ` (${money(platformChargePercent!)}%)` : ""}`, value: `- ${money(platformChargeAmount)} USD`, kind: "negative" },
       ] : merchantTier ? [] : [{ icon: "fa-percent", label: `Platform Charge${chargePercent > 0 ? ` (${money(chargePercent)}%)` : ""}`, value: `- ${money(fee)} USD`, kind: "negative" }]),
     ] : [
       { icon: "fa-layer-group", label: "You Pay", value: `${money(fiatAmount)} ${fiat}`, kind: "pay" },
-      { icon: "fa-wallet", label: "Received USD", value: `+ ${money(base)} USD`, kind: "positive" },
+      { icon: "fa-wallet", label: merchantTier ? "Amount USD" : "Received USD", value: `+ ${money(base)} USD`, kind: "positive" },
       ...(!merchantTier ? [{ icon: "fa-gift", label: "Bonus", value: `+ ${money(bonus)} USD`, kind: "positive" }] : []),
       ...(!merchantTier ? [{ icon: "fa-percent", label: `Platform Charge${(platformChargePercent ?? chargePercent) > 0 ? ` (${money(platformChargePercent ?? chargePercent)}%)` : ""}`, value: `- ${money(platformChargeAmount ?? fee)} USD`, kind: "negative" }] : []),
     ]),
   ];
   if (merchantTier) {
-    if (merchantTier.bonus_usd > 0) rows.push({ icon: "fa-gift", label: `Merchant Tier Bonus${merchantTier.bonus_percent > 0 ? ` (${money(merchantTier.bonus_percent)}%)` : ""}`, value: `+ ${money(merchantTier.bonus_usd)} USD`, kind: "positive" });
-    if (merchantTier.charge_usd > 0) rows.push({ icon: "fa-percent", label: `Platform Charge${merchantTier.charge_percent > 0 ? ` (${money(merchantTier.charge_percent)}%)` : ""}`, value: `- ${money(merchantTier.charge_usd)} USD`, kind: "negative" });
+    if (merchantTier.bonus_usd > 0) rows.push({ icon: "fa-gift", label: `Commission${merchantTier.bonus_percent > 0 ? ` (${money(merchantTier.bonus_percent)}%)` : ""}`, value: `+ ${money(merchantTier.bonus_usd)} USD`, kind: "positive" });
+    if (merchantTier.charge_usd > 0) rows.push({ icon: "fa-percent", label: `Platform Charge${merchantTier.charge_percent > 0 ? ` (${money(merchantTier.charge_percent)}%)` : ""}`, value: `- ${money(merchantSell?.charge ?? merchantTier.charge_usd)} USD`, kind: "negative" });
   }
   const fields = Object.entries(paymentFields || {}).filter(([, value]) => value != null && String(value).trim() !== "");
 
   return <div className={`${styles.overview} ${isSell ? styles.sell : styles.buy}`}>
     <div className={styles.amount}>
       <div className={styles.amountLabel}><i className={`fa-solid ${isSell ? "fa-hand-holding-dollar" : "fa-sack-dollar"}`} aria-hidden="true" /><strong>{isSell ? "You Receive" : "Pay Now"}</strong></div>
-      <div className={styles.amountValue}><strong>{money(fiatAmount)} {fiat}</strong><small>{isSell ? "Sell USD" : "You Will Receive"}: {isSell ? "-" : "+"}{money(total)} USD</small></div>
+      <div className={styles.amountValue}><strong>{money(fiatAmount)} {fiat}</strong><small>{isSell ? "Sell USD" : "You Will Receive"}: {isSell ? "-" : "+"}{money(merchantTier && !isSell ? base : total)} USD</small></div>
     </div>
     <div className={styles.summary}>
       <button type="button" className={styles.summaryButton} onClick={() => setOpen(!open)} aria-expanded={open}><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span><i className={`fa-solid fa-chevron-${open ? "up" : "down"}`} aria-hidden="true" /></button>

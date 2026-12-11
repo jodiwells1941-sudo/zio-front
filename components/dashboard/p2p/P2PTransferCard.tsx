@@ -64,6 +64,7 @@ export interface TradeData {
   user_sell_charge_percent?: number | null;
   bonus_amount?: number;
   bonus_percent?: number;
+  merchant_rate_gap_usd?: number | null;
   merchant_tier?: { id: string; name: string; bonus_percent: number; charge_percent: number; bonus_usd: number; charge_usd: number } | null;
   current_status: {
     id: number;
@@ -267,6 +268,7 @@ function PaymentProofModal({
   const orderDetailsId = useId();
   const receiptInputRef = useRef<HTMLInputElement>(null);
   const orderView = trade ? getViewerOrderAmountDisplay(trade) : null;
+  const merchantBuyProof = trade?.is_ad_owner === true && trade.p2p_ad?.ad_create_type === "merchant" && trade.p2p_ad?.type === "buy";
 
   useEffect(() => {
     const urls = proofFiles.map(file => URL.createObjectURL(file));
@@ -279,12 +281,12 @@ function PaymentProofModal({
       setOrderDetailsExpanded(false);
       setProofFiles([]);
       setUploadedProofCount(0);
-      setNote("I have paid the seller.");
+      setNote(merchantBuyProof ? "I have paid the buyer." : "I have paid the seller.");
       setSubmitting(false);
       setProofError(false);
       return;
     }
-  }, [isOpen]);
+  }, [isOpen, merchantBuyProof]);
 
   if (!isOpen || !trade) return null;
 
@@ -313,9 +315,16 @@ function PaymentProofModal({
     + Number(trade.bonus_amount || 0) - Number(trade.charge_amount || 0);
   const merchantTier = trade.is_ad_owner === true && trade.p2p_ad?.ad_create_type === "merchant" ? trade.merchant_tier : null;
   const displayedReceiveAmount = merchantTier
-    ? Math.max(0, Number(trade.receivable_amount || 0) + Number(merchantTier.bonus_usd || 0) - Number(merchantTier.charge_usd || 0))
+    ? Math.max(0, Number(trade.receivable_amount || 0) - Number(trade.merchant_rate_gap_usd || 0) + Number(merchantTier.bonus_usd || 0) - Number(merchantTier.charge_usd || 0))
     : adjustedTotalAmount;
+  const merchantBaseAmount = Number(trade.receivable_amount || 0) - Number(trade.merchant_rate_gap_usd || 0);
   const totalAmountCurrency = getTradeAssetLabel(trade.p2p_ad);
+  const proofDetailRows = merchantBuyProof ? [
+    { label: "Order ID", value: trade.order_id },
+    { label: "Currency", value: trade.p2p_ad.with_fiat },
+    { label: `Merchant Rate (1 ${totalAmountCurrency})`, value: `${Number(trade.user_price).toFixed(2)} ${trade.p2p_ad.with_fiat}` },
+    { label: "You Pay", value: orderView?.youPayLine ?? "—" },
+  ] : orderView?.detailRows ?? [];
   const paymentProofSide = getCompletionThemeSide(
     trade.p2p_ad?.type,
     trade.is_ad_owner,
@@ -323,7 +332,7 @@ function PaymentProofModal({
   );
 
   const handleSubmit = async () => {
-    if (proofFiles.length === 0) {
+    if (!merchantBuyProof && proofFiles.length === 0) {
       setProofError(true);
       toast.error("Please upload at least one payment proof image before submitting.");
       return;
@@ -341,8 +350,8 @@ function PaymentProofModal({
         uploadedCount = index + 1;
         setUploadedProofCount(uploadedCount);
       }
-      await updateTradeStatus(trade.id, 5, "Buyer confirms payment sent with proof attachment");
-      toast.success(proofFiles.length === 1 ? "Payment proof sent successfully." : `${proofFiles.length} payment receipts sent successfully.`);
+      await updateTradeStatus(trade.id, 5, merchantBuyProof ? note.trim() || "Merchant confirms payment sent." : "Buyer confirms payment sent with proof attachment");
+      toast.success(proofFiles.length === 0 ? "Payment sent confirmation submitted." : proofFiles.length === 1 ? "Payment proof sent successfully." : `${proofFiles.length} payment receipts sent successfully.`);
       onSuccess();
       onClose();
     } catch (e: any) {
@@ -364,7 +373,7 @@ function PaymentProofModal({
           <div className={proofStyles.headerCopy}>
             <span className={proofStyles.eyebrow}><i className="fa-solid fa-shield-halved" aria-hidden="true" />Payment Confirmation</span>
             <h2 id="p2p-proof-title" className={proofStyles.title}>Submit Payment <span>Proof</span></h2>
-            <p className={proofStyles.subtitle}>Upload a clear receipt so the seller can verify your payment.</p>
+            <p className={proofStyles.subtitle}>{merchantBuyProof ? "Confirm your payment to the buyer. You can attach a receipt if available." : "Upload a clear receipt so the seller can verify your payment."}</p>
           </div>
           <div className={proofStyles.headerArt} aria-hidden="true"><i className="fa-solid fa-receipt" /><span><i className="fa-solid fa-check" /></span></div>
           <button type="button" className={proofStyles.closeButton} aria-label="Close modal" onClick={onClose} disabled={submitting || uploadedProofCount > 0} title={uploadedProofCount > 0 ? "Finish submitting uploaded receipts" : undefined}><i className="fas fa-times" /></button>
@@ -374,7 +383,7 @@ function PaymentProofModal({
           className={proofStyles.form}
           onSubmit={(event) => {
             event.preventDefault();
-            if (proofFiles.length === 0) {
+            if (!merchantBuyProof && proofFiles.length === 0) {
               setProofError(true);
               toast.error("Please upload at least one payment proof image before submitting.");
               return;
@@ -387,7 +396,7 @@ function PaymentProofModal({
             {orderView && <div className={proofStyles.payAmount}>
               <span className={proofStyles.payAmountLabel}><span className={proofStyles.payAmountIcon}><i className="fa-solid fa-sack-dollar" /></span>You Pay</span>
               <strong>{orderView.youPayLine}</strong>
-              <small className={proofStyles.receiveBadge}>You Will Receive: <b>+ {Number(displayedReceiveAmount).toFixed(2)} {totalAmountCurrency}</b></small>
+              <small className={proofStyles.receiveBadge}>You Will Receive: <b>+ {Number(merchantBuyProof ? merchantBaseAmount : displayedReceiveAmount).toFixed(2)} {totalAmountCurrency}</b></small>
             </div>}
 
             <section className={proofStyles.orderDetails}>
@@ -395,26 +404,27 @@ function PaymentProofModal({
                 <span><i className="fa-solid fa-clipboard-list" aria-hidden="true" />Order Summary</span><i className="fa-solid fa-chevron-down" aria-hidden="true" />
               </button>
               {orderDetailsExpanded && <div id={orderDetailsId} className={proofStyles.orderDetailsContent}>
-                {orderView?.detailRows.map((row, index) => <div key={`${row.label}-${index}`} className={proofStyles.summaryRow}><span><i className="fa-solid fa-coins" aria-hidden="true" />{row.label}</span><strong>{row.value}</strong></div>)}
+                {proofDetailRows.map((row, index) => <div key={`${row.label}-${index}`} className={proofStyles.summaryRow}><span><i className="fa-solid fa-coins" aria-hidden="true" />{row.label}</span><strong>{row.value}</strong></div>)}
                 {!merchantTier && Number(trade.bonus_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Buy Bonus</span><strong>+ {Number(trade.bonus_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_platform_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(trade.user_platform_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_platform_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_sell_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Selling Fee ({Number(trade.user_sell_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_sell_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
-                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Merchant Tier Bonus ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {merchantBuyProof && <div className={proofStyles.summaryRow}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Amount USD</span><strong>+ {merchantBaseAmount.toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Commission ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantTier && Number(merchantTier.charge_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(merchantTier.charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(merchantTier.charge_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 <div className={`${proofStyles.summaryRow} ${proofStyles.summaryTotal}`}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Total Receive USD</span><strong>{displayedReceiveAmount.toFixed(2)} {totalAmountCurrency}</strong></div>
               </div>}
             </section>
 
             <section className={proofStyles.uploadSection}>
-              <div className={proofStyles.sectionHeading}><div><span className={proofStyles.sectionTitle}>Payment Receipt</span><span className={proofStyles.sectionHint}>JPEG, PNG, GIF or WebP · Multiple images allowed · 5 MB each</span></div><i className="fa-regular fa-image" aria-hidden="true" /></div>
+              <div className={proofStyles.sectionHeading}><div><span className={proofStyles.sectionTitle}>Payment Receipt {merchantBuyProof && "(Optional)"}</span><span className={proofStyles.sectionHint}>JPEG, PNG, GIF or WebP · Multiple images allowed · 5 MB each</span></div><i className="fa-regular fa-image" aria-hidden="true" /></div>
               {proofFiles.length === 0 && <label htmlFor={uploadInputId} className={`${proofStyles.uploadDropzone} ${proofError ? proofStyles.uploadError : ""}`}>
                 <span className={proofStyles.uploadIcon}><i className="fa-solid fa-cloud-arrow-up" aria-hidden="true" /></span>
                 <span className={proofStyles.uploadCopy}><strong>Choose receipt images</strong><span>Tap to browse from your device</span></span>
                 <span className={proofStyles.browseButton}><i className="fa-regular fa-folder-open" aria-hidden="true" />Browse</span>
               </label>}
-              <input ref={receiptInputRef} id={uploadInputId} type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple className={proofStyles.fileInput} onChange={handleFileChange} disabled={submitting || uploadedProofCount > 0} aria-required="true" aria-invalid={proofError} />
-              <div className={proofStyles.uploadHelp}><i className="fa-solid fa-circle-info" aria-hidden="true" />{uploadedProofCount > 0 ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.` : "Use a receipt showing the amount, recipient and transaction time."}</div>
-              {proofError && <div className={proofStyles.errorMessage}>Please upload at least one payment proof image.</div>}
+              <input ref={receiptInputRef} id={uploadInputId} type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple className={proofStyles.fileInput} onChange={handleFileChange} disabled={submitting || uploadedProofCount > 0} aria-required={!merchantBuyProof} aria-invalid={proofError} />
+              <div className={proofStyles.uploadHelp}><i className="fa-solid fa-circle-info" aria-hidden="true" />{uploadedProofCount > 0 ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.` : merchantBuyProof ? "Receipt image is optional for this merchant payment." : "Use a receipt showing the amount, recipient and transaction time."}</div>
+              {proofError && !merchantBuyProof && <div className={proofStyles.errorMessage}>Please upload at least one payment proof image.</div>}
             </section>
 
             {proofFiles.length > 0 && <div className={proofStyles.previewSection}>
@@ -580,6 +590,7 @@ export default function P2PTransferCard({
   const activePhaseSeconds = trade?.status === 5 ? releaseCountdown.secondsLeft : secondsLeft;
   const activePhaseExpiry = trade?.status === 5 ? trade.release_expires_at ?? trade.payment_expires_at : trade?.payment_expires_at;
   const [isMerchant, setIsMerchant] = useState(false);
+  const tradeRequest = useRef(0);
 
   useEffect(() => {
     const checkMerchant = async () => {
@@ -595,11 +606,13 @@ export default function P2PTransferCard({
   }, []);
 
   // ── Fetch ─────────────────────────────────────────────────────────────────
-  const fetchTrade = useCallback(async () => {
+  const fetchTrade = useCallback(async (silent = false) => {
     if (!tradeId) return;
+    const request = ++tradeRequest.current;
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const res = await getTrade(Number(tradeId));
+      if (request !== tradeRequest.current) return;
       const t: TradeData = res?.data;
       setTrade(t);
       setUiStatus(resolveUIStatus(t.status));
@@ -613,9 +626,9 @@ export default function P2PTransferCard({
         setTimerExpired(sec <= 0);
       }
     } catch (e: any) {
-      toast.error(e?.response?.data?.message ?? "Failed to load trade.");
+      if (!silent && request === tradeRequest.current) toast.error(e?.response?.data?.message ?? "Failed to load trade.");
     } finally {
-      setLoading(false);
+      if (request === tradeRequest.current) setLoading(false);
     }
   }, [tradeId, onStatusChange]);
 
@@ -634,17 +647,26 @@ export default function P2PTransferCard({
 
     const channelName = `p2p-order.${tradeIdNum}`;
     const channel = echo.private(channelName);
-    const onOrderUpdate = (payload: { data?: { refresh?: boolean } }) => {
-      if (payload?.data?.refresh) void fetchTrade();
-    };
+    const onOrderUpdate = () => { void fetchTrade(true); };
 
     channel.listen(".p2p-order-details.update", onOrderUpdate);
 
     return () => {
-      channel.stopListening(".p2p-order-details.update");
-      echo.leave(channelName);
+      channel.stopListening(".p2p-order-details.update", onOrderUpdate);
     };
   }, [tradeId, fetchTrade]);
+
+  // Reconcile after a websocket reconnect, a missed event, or tab suspension.
+  useEffect(() => {
+    if (!tradeId || !trade || [3, 4, 8, 9].includes(trade.status)) return;
+    const refresh = () => { if (!document.hidden) void fetchTrade(true); };
+    const poll = window.setInterval(refresh, 15000);
+    window.addEventListener("focus", refresh);
+    return () => {
+      window.clearInterval(poll);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [tradeId, trade?.status, fetchTrade]);
 
   // ── Poll while pending (status=1) ─────────────────────────────────────────
   useEffect(() => {
@@ -946,6 +968,7 @@ export default function P2PTransferCard({
   };
   const merchantTierProps = isMerchantAdOwner ? {
     merchantTier: trade.merchant_tier ?? null,
+    merchantRateGapUsd: Number(trade.merchant_rate_gap_usd ?? 0),
   } : {};
   const overviewFee = isMerchantAdOwner ? Number(trade.merchant_tier?.charge_usd ?? 0) : fee;
   const overviewBonus = isMerchantAdOwner ? Number(trade.merchant_tier?.bonus_usd ?? 0) : bonus;
@@ -1095,7 +1118,7 @@ export default function P2PTransferCard({
                       className="p2pPrimaryBtn"
                       type="button"
                       onClick={() => {
-                        if (notifyTransferredLabel === "Payment Proof") {
+                        if (notifyTransferredLabel === "Payment Proof" && !isMerchant) {
                           void handleStatusUpdate(5);
                           return;
                         }

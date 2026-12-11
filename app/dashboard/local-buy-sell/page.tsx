@@ -825,7 +825,6 @@ export default function Page() {
 
     return () => {
       channel.stopListening('.p2p-local-marketplace.updated', onMarketplaceUpdate);
-      echo.leave(channelName);
     };
   }, []);
 

@@ -158,7 +158,6 @@ export default function Header({
       active = false;
       window.clearInterval(poll);
       channel?.stopListening(".notification.created", handleNotification);
-      if (echo) echo.leave(channelName);
     };
   }, [formatNotificationTime, isLoggedIn, userId]);
 
