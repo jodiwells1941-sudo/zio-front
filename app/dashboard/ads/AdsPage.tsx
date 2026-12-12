@@ -11,6 +11,7 @@ import { createAd, updateAd, P2pAdPayload } from '@/app/api/p2padsapi';
 import MyAds from '../p2p-profile/MyAds';
 import AddSecurityMoneyModal from './AddSecurityMonyModal';
 import { useAuth } from '@/hooks/useAuth';
+import MerchantAdsPage from '../merchant/ads/AdsPage';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -281,7 +282,11 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         </div>
      )}
 
-      {createdAd && (
+      {createdAd && !isEditMode && (
+        <MerchantAdsPage startCreate embedded onBackToAds={() => setCreatedAd(false)} />
+      )}
+
+      {createdAd && isEditMode && (
         <div className="container-lg p-3">
           <div className="form-wrapper">
             <h6 className="pb-4 fw-7">{isEditMode ? 'Edit Ad' : 'Post Normal Ad'}</h6>

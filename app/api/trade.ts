@@ -204,6 +204,11 @@ export const getLocalOrderHistory = async (params?: Record<string, string | numb
   return response.data;
 };
 
+export const getMerchantOrderHistory = async (params?: Record<string, string | number>) => {
+  const response = await apiClient.get('/user/trade/merchant-history', { params });
+  return response.data;
+};
+
 export const getLocalPaymentHistory = async (params?: Record<string, string | number>) => {
   const response = await apiClient.get('/user/local-trade/history/payments', { params });
   return response.data;
