@@ -50,8 +50,8 @@ export default function MyAds({ showAllTab = false }: { showAllTab?: boolean }) 
       name: ad.merchant?.full_name || "Unknown",
       platform: `${showAllTab ? formatUsdLabel(ad.asset) : ad.asset}/${ad.with_fiat}`,
       paymentMethods: getAdPaymentMethods(ad),
-      rate: ad.fixed_price,
-      limit: `${formatMoney(ad.order_limit_min * ad.fixed_price)} - ${formatMoney(ad.order_limit_max * ad.fixed_price)} ${ad.with_fiat}`,
+      rate: Number(ad.merchant_price ?? ad.fixed_price),
+      limit: `${formatMoney(ad.order_limit_min * Number(ad.merchant_price ?? ad.fixed_price))} - ${formatMoney(ad.order_limit_max * Number(ad.merchant_price ?? ad.fixed_price))} ${ad.with_fiat}`,
       available: showAllTab
         ? Number.isFinite(rate) && rate > 0 ? `${formatMoney(Number(ad.total_amount) * rate)} ${currency}` : "—"
         : formatMoney(ad.total_amount),

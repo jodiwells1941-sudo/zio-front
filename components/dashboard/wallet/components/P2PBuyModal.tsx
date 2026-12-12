@@ -81,7 +81,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
     return Number.isFinite(n) ? n : Number.NaN;
   };
 
-  const savedRate = Number(ad.fixed_price);
+  const savedRate = Number(ad.merchant_price ?? ad.fixed_price);
   const netMultiplier = merchantBuyNetMultiplier(marketPrice, savedRate, bonus, platformCharge);
   const netFromBase = (base: number) => merchantBuyNetFromBase(base, netMultiplier);
   const baseFromNet = (net: number) => merchantBuyBaseFromNet(net, netMultiplier);
@@ -102,7 +102,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
     : amountSource === 'fiat'
     ? (parseAmount(payAmount) > 0 && marketPrice > 0 ? fiatToAssetAmount(parseAmount(payAmount), marketPrice) : 0)
     : baseFromNet(parseAmount(receiveAmt))) * 1e8) / 1e8 || 0;
-  const grossAtSavedRate = Number(ad.fixed_price) > 0 ? (baseReceive * marketPrice) / Number(ad.fixed_price) : 0;
+  const grossAtSavedRate = savedRate > 0 ? (baseReceive * marketPrice) / savedRate : 0;
   const bonusAmount = useMemo(() => (grossAtSavedRate * bonus) / 100, [grossAtSavedRate, bonus]);
   const platformChargeAmount = useMemo(() => (grossAtSavedRate * platformCharge) / 100, [grossAtSavedRate, platformCharge]);
   const totalReceive = useMemo(() => baseReceive + bonusAmount - platformChargeAmount, [baseReceive, bonusAmount, platformChargeAmount]);

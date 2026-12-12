@@ -14,6 +14,7 @@ export type P2pAdsData = {
   price_type: "fixed" | "floating";
   fixed_price: number;
   market_price?: number;
+  merchant_price?: number;
   market_price_label?: string;
   advertised_fiat_amount?: number;
   market_buy_rate?: number;
@@ -92,7 +93,7 @@ export function getEffectiveOrderMaximum(ad: P2pAdsData): number {
 }
 
 export function formatMerchantAdLimits(ad: P2pAdsData, minimumFractionDigits = 2): string {
-  const format = (amount: number) => (amount * ad.fixed_price).toLocaleString(undefined, {
+  const format = (amount: number) => (amount * Number(ad.market_price ?? ad.fixed_price)).toLocaleString(undefined, {
     minimumFractionDigits,
     maximumFractionDigits: 2,
   });
