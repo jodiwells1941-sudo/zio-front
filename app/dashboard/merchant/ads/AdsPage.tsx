@@ -52,6 +52,9 @@ interface AdsPageProps {
   /** Pass an existing ad id + data to enter edit mode */
   editId?: number;
   defaultValues?: Partial<FormData>;
+  startCreate?: boolean;
+  onBackToAds?: () => void;
+  embedded?: boolean;
 }
 
 // ─── Validation ───────────────────────────────────────────────────────────────
@@ -136,7 +139,7 @@ const DEFAULT_FORM: FormData = {
 
 // ─── Component ────────────────────────────────────────────────────────────────
 
-export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
+export default function AdsPage({ editId, defaultValues, startCreate = false, onBackToAds, embedded = false }: AdsPageProps) {
   const isEditMode = Boolean(editId);
   const router = useRouter();
 
@@ -146,7 +149,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   const [autoCurrency, setAutoCurrency] = useState('BDT');
   const currencyChangedByUser = useRef(false);
   const lastValidPrice = useRef(formData.fixedPrice);
-  const [createdAd, setCreatedAd] = useState(isEditMode);
+  const [createdAd, setCreatedAd] = useState(isEditMode || startCreate);
   const [activeTier, setActiveTier] = useState<{ name: string; platform_charge_percent: number; sell_platform_charge: number; buy_platform_charge: number; buy_bonus_percent: number; sell_bonus_percent: number; order_limit_per_ad: number } | null>(null);
 
   const [walletBalance, setWalletBalance] = useState<number | null>(null);
@@ -295,7 +298,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
         resetForm();
         setCreatedAd(false);
         toast.success('Ad posted successfully!');
-        router.push('/dashboard/merchant/ads/');
+        router.push(onBackToAds ? '/dashboard/ads/?tab=tab5' : '/dashboard/merchant/ads/');
       }
     } catch (e: unknown) {
       const error = e as {
@@ -337,6 +340,10 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
   }, [defaultValues]);
 
   const openAds = () => {
+    if (onBackToAds) {
+      onBackToAds();
+      return;
+    }
     if (isEditMode) {
       router.push('/dashboard/merchant/ads/');
       return;
@@ -346,7 +353,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
 
   return (
     <div className={styles.page}>
-      <header className={styles.header}>
+      {!embedded && <header className={styles.header}>
         <div>
           <h1><i className="fa-solid fa-bullhorn" aria-hidden="true" /> Merchant Ads</h1>
           <p>Manage your buy and sell ads.</p>
@@ -357,7 +364,7 @@ export default function AdsPage({ editId, defaultValues }: AdsPageProps) {
             <i className="fa-solid fa-plus" aria-hidden="true" /> Create Ad
           </button>}
         </div>
-      </header>
+      </header>}
 
       {!createdAd ? <div className={styles.list}><MyAds showAllTab /></div> : (
         <form className={`${styles.form} ${formData.type === 'sell' ? styles.sell : ''}`} onSubmit={handleSubmit} noValidate>

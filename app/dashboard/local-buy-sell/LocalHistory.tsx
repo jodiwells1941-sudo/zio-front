@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { getLocalOrderHistory } from "@/app/api/trade";
+import { getLocalOrderHistory, getMerchantOrderHistory } from "@/app/api/trade";
 import { getUserInfo } from "@/utils/auth";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import { maskOrderId } from "./my-orders/orderListUi";
@@ -18,6 +18,7 @@ type Row = {
   asset_total: number; payment_method: string | null;
   created_at: string | null; payment_sent_at: string | null;
   payment_received_at: string | null; completed_at: string | null;
+  details_url?: string | null;
 };
 type Summary = {
   asset: string; fiat: string; orders_count: number | string;
@@ -26,7 +27,7 @@ type Summary = {
   bonus_received: number | string; fee_paid: number | string;
 };
 type HistoryPayload = {
-  records: { data: Row[]; current_page: number; last_page: number; total: number };
+  records: { data: Row[]; current_page: number; last_page: number; per_page: number; total: number };
   total: number; settled: Summary[];
 };
 
@@ -43,10 +44,11 @@ const money = (value: number | string | null | undefined, currency?: string | nu
 const dateTime = (value: string | null) => value ? new Date(value).toLocaleString() : "—";
 const statusLabel = (value: string) => ({ payment_sent: "Payment sent", payment_received: "Payment confirmed" }[value] || value.replaceAll("_", " "));
 
-export default function LocalHistory() {
+export default function LocalHistory({ merchant = false }: { merchant?: boolean }) {
   const [draft, setDraft] = useState({ search: "", from_date: "", to_date: "", side: "", status: "" });
   const [filters, setFilters] = useState(draft);
   const [page, setPage] = useState(1);
+  const [perPage, setPerPage] = useState(20);
   const [payload, setPayload] = useState<HistoryPayload | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -55,16 +57,16 @@ export default function LocalHistory() {
   const fetchHistory = useCallback(async () => {
     setError("");
     try {
-      const params: Record<string, string | number> = { page };
+      const params: Record<string, string | number> = { page, per_page: perPage };
       for (const [key, value] of Object.entries(filters)) if (value) params[key] = value;
-      const response = await getLocalOrderHistory(params);
+      const response = await (merchant ? getMerchantOrderHistory(params) : getLocalOrderHistory(params));
       setPayload(response.data as HistoryPayload);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not load history.");
     } finally {
       setLoading(false);
     }
-  }, [filters, page]);
+  }, [filters, page, perPage, merchant]);
 
   useEffect(() => { void fetchHistory(); }, [fetchHistory, revision]);
   useEffect(() => {
@@ -87,19 +89,19 @@ export default function LocalHistory() {
     setLoading(true); setPage(1); setFilters({ ...draft });
   };
   const reset = () => { const empty = { search: "", from_date: "", to_date: "", side: "", status: "" }; setDraft(empty); setFilters(empty); setPage(1); setLoading(true); };
-  const title = "All Buy & Sell History";
+  const title = merchant ? "Buy & Sell History" : "All Buy & Sell History";
   const rows = payload?.records?.data || [];
   const pageCount = payload?.records?.last_page || 1;
 
-  return <main className="local-history-page">
+  return <main className={`local-history-page${merchant ? " merchant-history-page" : ""}`}>
     <header className="local-history-heading">
       <span className="local-history-heading-icon"><i className="fa-solid fa-clock-rotate-left" aria-hidden="true" /></span>
-      <div><span className="local-history-eyebrow">LOCAL BUY & SELL</span><h1>{title}</h1>
-        <p>Your local orders, with settled amounts calculated from completed trades.</p></div>
+      <div><span className="local-history-eyebrow">{merchant ? "MERCHANT P2P" : "LOCAL BUY & SELL"}</span><h1>{title}</h1>
+        <p>{merchant ? "Orders on your merchant ads, with settled amounts calculated from completed trades." : "Your local orders, with settled amounts calculated from completed trades."}</p></div>
     </header>
 
     <nav className="local-history-tabs" aria-label="History pages">
-      <Link className="active" href="/dashboard/local-buy-sell/history">Buy &amp; Sell History</Link>
+      <Link className="active" href={merchant ? "/dashboard/merchant/history" : "/dashboard/local-buy-sell/history"}>Buy &amp; Sell History</Link>
     </nav>
 
     <form className="local-history-filters" onSubmit={applyFilters}>
@@ -155,19 +157,22 @@ export default function LocalHistory() {
               {rows.map(row => {
                 const isBuy = row.side === "buy";
                 const asset = row.asset === "USDT" ? "USD" : row.asset;
-                const path = `/dashboard/local-buy-sell/my-orders/${row.order_side === "buy" ? "buy-view" : "sell-view"}/?trade_id=${row.id}`;
+                const path = merchant ? row.details_url : `/dashboard/local-buy-sell/my-orders/${row.order_side === "buy" ? "buy-view" : "sell-view"}/?trade_id=${row.id}`;
                 return (
                   <tr key={row.id}>
                     <td><span className={`lbs-type-badge lbs-type-badge--${row.side}`}>{isBuy ? "Buy" : "Sell"}</span></td>
-                    <th scope="row"><Link className="local-history-order-link" href={path}>{maskOrderId(row.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link></th>
+                    <th scope="row"><Link className="local-history-order-link" href={path || "#"}>{maskOrderId(row.order_id)} <i className="fa-solid fa-arrow-up-right-from-square" aria-hidden="true" /></Link></th>
                     <td className="lbs-history-money">{money(row.fiat_amount, row.fiat)}</td>
                     <td className="lbs-history-money">{money(row.unit_price, row.fiat)}</td>
                     <td className="lbs-history-money">{money(row.asset_amount, asset)}</td>
                     <td className="lbs-history-money">
-                      <span className={isBuy ? "lbs-history-bonus" : "lbs-history-fee"}>
+                      {merchant ? <>
+                        <span className="lbs-history-bonus">+{money(row.bonus_amount, asset)} bonus</span><br />
+                        <span className="lbs-history-fee">−{money(row.charge_amount, asset)} charge</span>
+                      </> : <span className={isBuy ? "lbs-history-bonus" : "lbs-history-fee"}>
                         <span className="visually-hidden">{isBuy ? "Bonus " : "Fee "}</span>
                         {isBuy ? "+" : "−"}{money(Math.abs(Number(isBuy ? row.bonus_amount : row.charge_amount)), asset)}
-                      </span>
+                      </span>}
                     </td>
                     <td className="lbs-history-money"><strong title={isBuy ? "Asset received on completion" : "Asset paid on completion"}>{money(row.asset_total, asset)}</strong></td>
                     <td>{row.payment_method || "—"}</td>
@@ -180,15 +185,16 @@ export default function LocalHistory() {
           </table>
         </div>
       )}
-      {pageCount > 1 && (
-        <nav className="lbs-recent-pagination" aria-label="Order history pages">
-          <span>Page {page} of {pageCount}</span>
+      <nav className="lbs-recent-pagination" aria-label="Order history pages">
+          <label>Rows per page <select aria-label="Rows per page" value={perPage} disabled={loading} onChange={event => { setPerPage(Number(event.target.value)); setPage(1); setLoading(true); }}>
+            {[10, 20, 50, 100].map(limit => <option key={limit} value={limit}>{limit}</option>)}
+          </select></label>
+          <span>Page {payload?.records?.current_page ?? page} of {pageCount}</span>
           <div className="lbs-recent-pages">
             <button type="button" disabled={page <= 1 || loading} onClick={() => { setPage(p => p - 1); setLoading(true); }} aria-label="Previous page"><i className="fa-solid fa-chevron-left" aria-hidden="true" /></button>
             <button type="button" disabled={page >= pageCount || loading} onClick={() => { setPage(p => p + 1); setLoading(true); }} aria-label="Next page"><i className="fa-solid fa-chevron-right" aria-hidden="true" /></button>
           </div>
-        </nav>
-      )}
+      </nav>
     </section>
   </main>;
 }

@@ -1,6 +1,8 @@
 .local-history-page{--lh-card:#2a2d34;--lh-field:#1d1e24;--lh-line:rgba(255,255,255,.12);--lh-muted:#a7adbb;min-width:0;padding:20px;border:1px solid var(--lh-line);border-radius:16px;background:#17191f;color:#f8fafc}
 .local-history-page *{box-sizing:border-box}
 .local-history-page button:focus-visible,.local-history-page a:focus-visible,.local-history-page input:focus-visible,.local-history-page select:focus-visible{outline:2px solid #fbbf24;outline-offset:2px}
+.local-history-page .lbs-recent-pagination label{display:inline-flex;align-items:center;gap:8px}
+.local-history-page .lbs-recent-pagination select{padding:5px 8px;border:1px solid var(--lh-line);border-radius:7px;background:var(--lh-field);color:#fff;color-scheme:dark;font-size:12px}
 .local-history-heading{display:flex;gap:14px;align-items:center;margin-bottom:16px;padding:19px;border:1px solid rgba(251,191,36,.22);border-radius:13px;background:radial-gradient(90% 160% at 0 0,rgba(251,191,36,.09),transparent 70%),var(--lh-card)}
 .local-history-heading-icon{display:grid;flex:none;place-items:center;width:46px;height:46px;border:1px solid rgba(251,191,36,.35);border-radius:11px;background:rgba(251,191,36,.12);color:#fbbf24;font-size:19px}
 .local-history-eyebrow{color:#fbbf24;font-size:10px;font-weight:800;letter-spacing:.13em}
@@ -88,3 +90,23 @@
 .local-history-orders .local-history-order-status { text-transform: capitalize; }
 .local-history-orders .local-history-order-status.completed { background: #34d39919; color: #86efac; }
 .local-history-orders .local-history-order-status:is(.cancelled, .rejected, .refunded) { background: #fb71851c; color: #fda4af; }
+
+/* Merchant history uses the merchant panel accent; local history keeps its gold theme. */
+.merchant-history-page { --mh-accent: #9cecfe; --mh-tint: rgba(156, 236, 254, .13); --mh-border: rgba(156, 236, 254, .35); }
+.merchant-history-page :is(button, a, input, select):focus-visible { outline-color: var(--mh-accent); }
+.merchant-history-page .local-history-heading { border-color: var(--mh-border); background: radial-gradient(90% 160% at 0 0, rgba(156, 236, 254, .09), transparent 70%), var(--lh-card); }
+.merchant-history-page .local-history-heading-icon { border-color: var(--mh-border); background: var(--mh-tint); color: var(--mh-accent); }
+.merchant-history-page .local-history-eyebrow,
+.merchant-history-page .local-history-tabs a:is(:hover, .active),
+.merchant-history-page .local-history-summary > strong,
+.merchant-history-page .local-history-order-link:hover { color: var(--mh-accent); }
+.merchant-history-page .local-history-tabs a:is(:hover, .active) { border-bottom-color: var(--mh-accent); }
+.merchant-history-page .local-history-filter-actions button { color: var(--mh-accent); }
+.merchant-history-page .local-history-filter-actions button:first-child { border-color: var(--mh-accent); background: var(--mh-accent); color: #10212a; }
+.merchant-history-page .local-history-summary { border-color: var(--mh-border); }
+.merchant-history-page .lbs-history-card .lbs-card-head { background: linear-gradient(110deg, rgba(156, 236, 254, .06), transparent 60%), #21252d; }
+.merchant-history-page .lbs-history-card .lbs-card-icon { background: var(--mh-tint); color: var(--mh-accent); }
+.merchant-history-page .lbs-history-table .lbs-history-money strong { color: var(--mh-accent); }
+.merchant-history-page .local-history-orders .lbs-type-badge--buy { background: var(--mh-accent); color: #10212a; }
+.merchant-history-page .local-history-orders .local-history-order-status:not(.completed, .cancelled, .rejected, .refunded) { background: var(--mh-tint); color: var(--mh-accent); }
+.merchant-history-page .lbs-recent-pages button:hover:not(:disabled) { border-color: var(--mh-accent); color: var(--mh-accent); }
