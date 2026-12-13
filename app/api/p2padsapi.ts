@@ -89,7 +89,9 @@ export type P2pAdsData = {
 };
 
 export function getEffectiveOrderMaximum(ad: P2pAdsData): number {
-  return Math.min(Number(ad.effective_order_limit_max ?? ad.order_limit_max), Number(ad.total_amount));
+  return ad.effective_order_limit_max == null
+    ? Math.min(Number(ad.order_limit_max), Number(ad.total_amount))
+    : Math.min(Number(ad.order_limit_max), Number(ad.effective_order_limit_max));
 }
 
 export function formatMerchantAdLimits(ad: P2pAdsData, minimumFractionDigits = 2): string {
