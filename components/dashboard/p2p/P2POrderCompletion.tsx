@@ -81,8 +81,8 @@ export default function P2POrderCompletion({ trade, feedbackRedirectTo = "/dashb
           ...(Number(trade?.user_sell_charge_amount ?? 0) > 0 ? [{ label: `Selling Fee${sellPercent > 0 ? ` (${money(sellPercent)}%)` : ""}`, value: `- ${money(Number(trade.user_sell_charge_amount))} USD`, icon: "fa-percent", tone: "negative" as const }] : []),
           ...(Number(trade?.user_platform_charge_amount ?? 0) > 0 ? [{ label: `Platform Charge${platformPercent > 0 ? ` (${money(platformPercent)}%)` : ""}`, value: `- ${money(Number(trade.user_platform_charge_amount))} USD`, icon: "fa-percent", tone: "negative" as const }] : []),
         ] : actualSellCharge > 0 ? [{ label: `Platform Charge${platformPercent > 0 ? ` (${money(platformPercent)}%)` : ""}`, value: `- ${money(actualSellCharge)} USD`, icon: "fa-percent", tone: "negative" as const }] : []),
-        ...(merchantSell && bonus > 0 ? [{ label: `Sell Bonus (${money(Number(trade?.merchant_tier?.bonus_percent ?? 0))}%)`, value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" as const }] : []),
-        { label: merchantSell ? "Net Sell Cost (USD)" : "Sell Total (USD)", value: `- ${money(merchantSell?.netTotal ?? userSell?.total ?? assetAmount + actualSellCharge)} USD`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
+        ...(merchantSell && bonus > 0 ? [{ label: `Sell Commission (${money(Number(trade?.merchant_tier?.bonus_percent ?? 0))}%)`, value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" as const }] : []),
+        { label: merchantSell ? "Total Sell (USD)" : "Sell Total (USD)", value: `- ${money(merchantSell?.netTotal ?? userSell?.total ?? assetAmount + actualSellCharge)} USD`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
       );
     } else {
       const chargePercent = isAdOwner
@@ -91,7 +91,7 @@ export default function P2POrderCompletion({ trade, feedbackRedirectTo = "/dashb
       rows.push(
         { label: "You Pay", value: `${money(fiatAmount)} ${fiat}`, icon: "fa-layer-group" },
         { label: isMerchantBuyOwner ? "Amount USD" : "Received USD", value: `+ ${money(buyBaseAmount)} USD`, icon: "fa-wallet", tone: "positive" },
-        { label: `Buy Bonus${(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent) == null ? "" : ` (${money(Number(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent))}%)`}`, value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" },
+        { label: `Buy Commission${(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent) == null ? "" : ` (${money(Number(isAdOwner ? trade?.merchant_tier?.bonus_percent : trade?.bonus_percent))}%)`}`, value: `+ ${money(bonus)} USD`, icon: "fa-gift", tone: "positive" },
         ...(actualPlatformCharge > 0 ? [{ label: `Platform Charge${chargePercent > 0 ? ` (${money(chargePercent)}%)` : ""}`, value: `- ${money(actualPlatformCharge)} USD`, icon: "fa-percent", tone: "negative" as const }] : []),
         { label: "Total Receive USD", value: `+ ${money(Math.max(0, buyBaseAmount + bonus - actualPlatformCharge))} USD`, icon: "fa-coins", tone: "positive", total: true },
       );

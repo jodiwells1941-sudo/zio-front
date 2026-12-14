@@ -738,8 +738,8 @@ export default function MerchantProfile({
                 <div className="merchant-tier-benefits">
                   <div><span>Sell platform charge</span><strong>{Number(activeTier.sell_platform_charge ?? activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Buy platform charge</span><strong>{Number(activeTier.buy_platform_charge ?? activeTier.platform_charge_percent ?? 0).toFixed(2)}%</strong></div>
-                  <div><span>Buy bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0).toFixed(2)}%</strong></div>
-                  <div><span>Sell bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Buy commission</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0).toFixed(2)}%</strong></div>
+                  <div><span>Sell commission</span><strong>{Number(activeTier.sell_bonus_percent ?? 0).toFixed(2)}%</strong></div>
                   <div><span>Active ad limit</span><strong>{activeTier.max_active_ads ?? 0}</strong></div>
                   <div><span>Security deposit held</span><strong>{formatMoney(application.tier_security_deposit_amount)} USD</strong></div>
                 </div>

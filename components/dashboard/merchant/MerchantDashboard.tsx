@@ -284,8 +284,8 @@ export default function MerchantDashboard() {
               <div><span>Security deposit</span><strong>{activeTier.security_deposit_required ? `$${Number(activeTier.security_deposit_amount ?? 0).toLocaleString()} USD` : "Not required"}</strong></div>
               <div><span>Sell platform charge</span><strong>{Number(activeTier.sell_platform_charge ?? activeTier.platform_charge_percent ?? 0)}%</strong></div>
               <div><span>Buy platform charge</span><strong>{Number(activeTier.buy_platform_charge ?? activeTier.platform_charge_percent ?? 0)}%</strong></div>
-              <div><span>Buy Bonus</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0)}%</strong></div>
-              <div><span>Sell Bonus</span><strong>{Number(activeTier.sell_bonus_percent ?? 0)}%</strong></div>
+              <div><span>Buy Commission</span><strong>{Number(activeTier.buy_bonus_percent ?? activeTier.bonus_percent ?? 0)}%</strong></div>
+              <div><span>Sell Commission</span><strong>{Number(activeTier.sell_bonus_percent ?? 0)}%</strong></div>
               <div><span>Maximum active ads</span><strong>{Number(activeTier.max_active_ads ?? 0).toLocaleString()}</strong></div>
               {activeTier.priority_support && <div><span>Priority support</span><strong>{activeTier.priority_support}</strong></div>}
               {activeTier.payout_time_hours != null && <div><span>Payout time</span><strong>{activeTier.payout_time_hours} hours</strong></div>}
@@ -488,8 +488,8 @@ export default function MerchantDashboard() {
                     <strong className="dashboard-tier-group-title">Benefits</strong>
                     <span>Sell platform charge <strong>{Number(tier.sell_platform_charge ?? tier.platform_charge_percent ?? 0)}%</strong></span>
                     <span>Buy platform charge <strong>{Number(tier.buy_platform_charge ?? tier.platform_charge_percent ?? 0)}%</strong></span>
-                    <span>Buy bonus <strong>{Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0)}%</strong></span>
-                    <span>Sell bonus <strong>{Number(tier.sell_bonus_percent ?? 0)}%</strong></span>
+                    <span>Buy commission <strong>{Number(tier.buy_bonus_percent ?? tier.bonus_percent ?? 0)}%</strong></span>
+                    <span>Sell commission <strong>{Number(tier.sell_bonus_percent ?? 0)}%</strong></span>
                     <span>Maximum active ads <strong>{Number(tier.max_active_ads ?? 0).toLocaleString()}</strong></span>
                     {tier.priority_support && <span>Priority support <strong>{tier.priority_support}</strong></span>}
                     {tier.payout_time_hours != null && <span>Payout time <strong>{tier.payout_time_hours} hours</strong></span>}

@@ -267,8 +267,8 @@ export default function PaymentProofSubmittedPrompt() {
     { label: "Sell Amount", value: `- ${money(merchantSell?.sellAmount ?? order.assetAmount)} ${order.asset}`, icon: "fa-layer-group", tone: "negative" },
     ...(order.sellingFeeAmount > 0 ? [{ label: `Selling Fee (${money(order.sellingFeePercent)}%)`, value: `- ${money(order.sellingFeeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" as const }] : []),
     { label: `Platform Charge (${money(order.platformChargePercent)}%)`, value: `- ${money(merchantSell?.charge ?? order.platformChargeAmount)} ${order.asset}`, icon: "fa-percent", tone: "negative" },
-    ...(order.merchantSellOwner && order.merchantBonusAmount > 0 ? [{ label: `Sell Bonus (${money(order.merchantBonusPercent)}%)`, value: `+ ${money(order.merchantBonusAmount)} ${order.asset}`, icon: "fa-gift", tone: "positive" as const }] : []),
-    { label: order.merchantSellOwner ? `Net Sell Cost (${order.asset})` : `Sell Total (${order.asset})`, value: `- ${money(merchantSell?.netTotal ?? userSell?.total ?? order.assetAmount + order.sellingFeeAmount + order.platformChargeAmount)} ${order.asset}`, icon: "fa-hand-holding-dollar", tone: "negative", total: true },
+    ...(order.merchantSellOwner && order.merchantBonusAmount > 0 ? [{ label: `Sell Commission (${money(order.merchantBonusPercent)}%)`, value: `+ ${money(order.merchantBonusAmount)} ${order.asset}`, icon: "fa-gift", tone: "positive" as const }] : []),
+    { label: order.merchantSellOwner ? `Total Sell (${order.asset})` : `Sell Total (${order.asset})`, value: `- ${money(merchantSell?.netTotal ?? userSell?.total ?? order.assetAmount + order.sellingFeeAmount + order.platformChargeAmount)} ${order.asset}`, icon: "fa-hand-holding-dollar", tone: "negative", total: true },
   ];
   const summaryRows: LocalOrderSummaryRow[] = [
     { label: "Order ID", value: order.orderId, icon: "fa-hashtag" },
@@ -315,7 +315,7 @@ export default function PaymentProofSubmittedPrompt() {
             </div>
             {total && (
               <small className={promptStyles.amountNote}>
-                {isSell ? "Sell USD" : "You Will Receive"} = <b>{total.value}</b>
+                {isSell ? (order.merchantSellOwner ? "Sell Amount" : "Sell USD") : "You Will Receive"} = <b>{total.value}</b>
               </small>
             )}
           </div>

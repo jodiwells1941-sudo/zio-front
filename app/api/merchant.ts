@@ -123,6 +123,11 @@ export const getMerchantAppeals = async (params: { page?: number; per_page?: num
   return response?.data;
 };
 
+export const getUserAppeals = async (params: { page?: number; per_page?: number } = {}): Promise<{ total_appeal_count: number; data: PaginatedAppeals }> => {
+  const response = await apiClient.get('/user/merchant/appeal-list', { params: { ...params, mine: 1 } });
+  return response?.data;
+};
+
 export interface EarningsChartResponse {
   labels: string[];
   earnings: number[];
@@ -164,6 +169,11 @@ export interface AppealStats {
 
 export const getMerchantAppealStats = async (days = 30): Promise<AppealStats> => {
   const response = await apiClient.get('/user/merchant/appeal-stats', { params: { days } });
+  return response?.data;
+};
+
+export const getUserAppealStats = async (days = 30): Promise<AppealStats> => {
+  const response = await apiClient.get('/user/merchant/appeal-stats', { params: { days, mine: 1 } });
   return response?.data;
 };
 

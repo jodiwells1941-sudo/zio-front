@@ -1,7 +1,7 @@
 "use client";
 
 import { getMerchantAccount } from "@/app/api/merchant";
-import { acceptTradeCancellation, extendTradePaymentTime, getTrade, requestTradeCancellation, sendTradeMessage, updateTradeStatus } from "@/app/api/trade";
+import { acceptTradeCancellation, declineTradeCancellation, extendTradePaymentTime, getTrade, requestTradeCancellation, sendTradeMessage, updateTradeStatus } from "@/app/api/trade";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -15,6 +15,8 @@ import OrderDetailsCard from "../wallet/sell/OrderDetailsCard";
 import PendingTradeReview from "./PendingTradeReview";
 import TradeProgressSteps from "@/app/dashboard/local-buy-sell/my-orders/TradeProgressSteps";
 import TradeOverview from "./TradeOverview";
+import CancellationRequestCard from "./CancellationRequestCard";
+import { getUserInfo } from "@/utils/auth";
 import CancelledTradeDetails from "./CancelledTradeDetails";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import proofStyles from "@/app/dashboard/local-buy-sell/my-orders/buy-view/PaymentProofModal.module.css";
@@ -57,6 +59,9 @@ export interface TradeData {
   payment_expires_at?: string | null;
   release_expires_at?: string | null;
   cancel_requested_at?: string | null;
+  cancel_requested_by?: number | null;
+  seller_id?: number;
+  buyer_id?: number;
   charge_amount?: number;
   charge_percent?: number;
   user_platform_charge_amount?: number | null;
@@ -263,6 +268,7 @@ function PaymentProofModal({
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [uploadedProofCount, setUploadedProofCount] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [activeUploadIndex, setActiveUploadIndex] = useState<number | null>(null);
   const [proofError, setProofError] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
   const uploadInputId = useId();
@@ -284,6 +290,7 @@ function PaymentProofModal({
       setUploadedProofCount(0);
       setNote(merchantBuyProof ? "I have paid the buyer." : "I have paid the seller.");
       setSubmitting(false);
+      setActiveUploadIndex(null);
       setProofError(false);
       return;
     }
@@ -344,6 +351,7 @@ function PaymentProofModal({
     let uploadedCount = uploadedProofCount;
     try {
       for (let index = uploadedCount; index < proofFiles.length; index += 1) {
+        setActiveUploadIndex(index);
         await sendTradeMessage(trade.id, {
           message: index === 0 ? note.trim() || "I have paid the seller." : `Additional payment receipt ${index + 1} of ${proofFiles.length}.`,
           attachment: proofFiles[index],
@@ -351,6 +359,7 @@ function PaymentProofModal({
         uploadedCount = index + 1;
         setUploadedProofCount(uploadedCount);
       }
+      setActiveUploadIndex(null);
       await updateTradeStatus(trade.id, 5, merchantBuyProof ? note.trim() || "Merchant confirms payment sent." : "Buyer confirms payment sent with proof attachment");
       toast.success(proofFiles.length === 0 ? "Payment sent confirmation submitted." : proofFiles.length === 1 ? "Payment proof sent successfully." : `${proofFiles.length} payment receipts sent successfully.`);
       onSuccess();
@@ -364,6 +373,7 @@ function PaymentProofModal({
         : `Failed to send payment proof. ${error}`);
     } finally {
       setSubmitting(false);
+      setActiveUploadIndex(null);
     }
   };
 
@@ -406,11 +416,11 @@ function PaymentProofModal({
               </button>
               {orderDetailsExpanded && <div id={orderDetailsId} className={proofStyles.orderDetailsContent}>
                 {proofDetailRows.map((row, index) => <div key={`${row.label}-${index}`} className={`${proofStyles.summaryRow} ${String(row.value).trimStart().startsWith("+") ? proofStyles.p2pPositiveAmount : ""}`}><span><i className="fa-solid fa-coins" aria-hidden="true" />{row.label}</span><strong>{row.value}</strong></div>)}
-                {!merchantTier && Number(trade.bonus_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Buy Bonus{trade.bonus_percent != null ? ` (${Number(trade.bonus_percent).toFixed(2)}%)` : ""}</span><strong>+ {Number(trade.bonus_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {!merchantTier && Number(trade.bonus_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />Buy Commission{trade.bonus_percent != null ? ` (${Number(trade.bonus_percent).toFixed(2)}%)` : ""}</span><strong>+ {Number(trade.bonus_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_platform_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(trade.user_platform_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_platform_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {!merchantTier && Number(trade.user_sell_charge_amount || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Selling Fee ({Number(trade.user_sell_charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(trade.user_sell_charge_amount).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantBuyProof && <div className={`${proofStyles.summaryRow} ${proofStyles.p2pPositiveAmount}`}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Amount USD</span><strong>+ {merchantBaseAmount.toFixed(2)} {totalAmountCurrency}</strong></div>}
-                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />{merchantTier.bonus_side === "sell" ? "Sell" : "Buy"} Bonus ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
+                {merchantTier && Number(merchantTier.bonus_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryPositive}`}><span><i className="fa-solid fa-gift" aria-hidden="true" />{merchantTier.bonus_side === "sell" ? "Sell" : "Buy"} Commission ({Number(merchantTier.bonus_percent || 0).toFixed(2)}%)</span><strong>+ {Number(merchantTier.bonus_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 {merchantTier && Number(merchantTier.charge_usd || 0) > 0 && <div className={`${proofStyles.summaryRow} ${proofStyles.summaryNegative}`}><span><i className="fa-solid fa-percent" aria-hidden="true" />Platform Charge ({Number(merchantTier.charge_percent || 0).toFixed(2)}%)</span><strong>- {Number(merchantTier.charge_usd).toFixed(2)} {totalAmountCurrency}</strong></div>}
                 <div className={`${proofStyles.summaryRow} ${proofStyles.summaryTotal}`}><span><i className="fa-solid fa-wallet" aria-hidden="true" />Total Receive USD</span><strong>{displayedReceiveAmount.toFixed(2)} {totalAmountCurrency}</strong></div>
               </div>}
@@ -424,7 +434,7 @@ function PaymentProofModal({
                 <span className={proofStyles.browseButton}><i className="fa-regular fa-folder-open" aria-hidden="true" />Browse</span>
               </label>}
               <input ref={receiptInputRef} id={uploadInputId} type="file" accept="image/jpeg,image/png,image/gif,image/webp" multiple className={proofStyles.fileInput} onChange={handleFileChange} disabled={submitting || uploadedProofCount > 0} aria-required={!merchantBuyProof} aria-invalid={proofError} />
-              <div className={proofStyles.uploadHelp}><i className="fa-solid fa-circle-info" aria-hidden="true" />{uploadedProofCount > 0 ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.` : merchantBuyProof ? "Receipt image is optional for this merchant payment." : "Use a receipt showing the amount, recipient and transaction time."}</div>
+              <div className={proofStyles.uploadHelp}><i className="fa-solid fa-circle-info" aria-hidden="true" />{activeUploadIndex !== null ? `Uploading receipt ${activeUploadIndex + 1} of ${proofFiles.length}…` : uploadedProofCount > 0 ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.` : merchantBuyProof ? "Receipt image is optional for this merchant payment." : "Use a receipt showing the amount, recipient and transaction time."}</div>
               {proofError && !merchantBuyProof && <div className={proofStyles.errorMessage}>Please upload at least one payment proof image.</div>}
             </section>
 
@@ -434,6 +444,8 @@ function PaymentProofModal({
                 {proofFiles.map((file, index) => <div key={`${file.name}-${file.lastModified}-${index}`} className={proofStyles.previewCard}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={previewUrls[index]} alt={`Payment receipt ${index + 1}`} className={proofStyles.previewImage} />
+                  {activeUploadIndex === index && <span className={proofStyles.uploadingOverlay} role="status" aria-label={`Uploading receipt ${index + 1}`}><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" /></span>}
+                  {uploadedProofCount > index && <span className={proofStyles.uploadedBadge} aria-label="Uploaded"><i className="fa-solid fa-check" aria-hidden="true" /></span>}
                   <button type="button" className={proofStyles.removeButton} aria-label={`Remove ${file.name}`} onClick={() => removeProof(index)} disabled={submitting || uploadedProofCount > 0}><i className="fa-solid fa-xmark" aria-hidden="true" /></button>
                   <span className={proofStyles.fileName}>{file.name}</span>
                 </div>)}
@@ -446,7 +458,7 @@ function PaymentProofModal({
 
           <div className={proofStyles.footer}>
             <button type="button" className={proofStyles.cancelButton} onClick={onClose} disabled={submitting || uploadedProofCount > 0}>Cancel</button>
-            <button type="submit" className={proofStyles.submitButton} disabled={submitting}><i className="fa-regular fa-paper-plane" aria-hidden="true" />{submitting ? "Submitting…" : "Submit Proof"}</button>
+            <button type="submit" className={proofStyles.submitButton} disabled={submitting}><i className={submitting ? "fa-solid fa-spinner fa-spin" : "fa-regular fa-paper-plane"} aria-hidden="true" />{submitting ? activeUploadIndex !== null ? `Uploading ${activeUploadIndex + 1}/${proofFiles.length}…` : "Confirming payment…" : "Submit Proof"}</button>
           </div>
         </form>
       </div>
@@ -476,7 +488,7 @@ export function PaymentInfoCard({
 
   const extraFeeOrBonusRow =
     trade.type === "buy" && bonusPercent > 0
-      ? { label: "Buy Bonus", value: `+${bonusPercent}%` }
+      ? { label: "Buy Commission", value: `+${bonusPercent}%` }
       : trade.type === "sell" && sellFeePercent > 0
         ? { label: "Selling Fee", value: `${sellFeePercent}%` }
         : null;
@@ -753,7 +765,7 @@ export default function P2PTransferCard({
 
     if (newStatus === 10) {
       const orderId = trade.order_id || String(trade.id);
-      router.push(`/dashboard/appeal-center/create?order_id=${encodeURIComponent(orderId)}&trade_id=${trade.id}`);
+      router.push(`${panel === "merchant" ? "/dashboard/merchant/appeal-center/create" : "/dashboard/appeal-center/create"}?order_id=${encodeURIComponent(orderId)}&trade_id=${trade.id}`);
       return;
     }
 
@@ -878,22 +890,32 @@ export default function P2PTransferCard({
 
   const handleCancellationRequest = async () => {
     if (!trade || submitting !== null) return;
-    const result = await Swal.fire({ title: "Request Cancellation?", text: "The user must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
+    const result = await Swal.fire({ title: "Request Cancellation?", text: "The buyer must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
     if (!result.isConfirmed) return;
     setSubmitting(11);
     try {
       const response = await requestTradeCancellation(trade.id);
       setTrade(response.data);
-      toast.success("Cancellation request sent to the user.");
+      toast.success("Cancellation request sent to the buyer.");
     } catch (error: any) {
       toast.error(error?.response?.data?.message ?? "Could not request cancellation.");
     } finally { setSubmitting(null); }
   };
 
+  const handleDeclineCancellation = async () => {
+    if (!trade || submitting !== null) return;
+    setSubmitting(13);
+    try {
+      const response = await declineTradeCancellation(trade.id);
+      setTrade(response.data);
+      toast.success("Cancellation request declined. The order remains active.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not decline cancellation.");
+    } finally { setSubmitting(null); }
+  };
+
   const handleAcceptCancellation = async () => {
     if (!trade || submitting !== null) return;
-    const result = await Swal.fire({ title: "Accept Cancellation Request?", text: "The order will be cancelled and reserved funds will be refunded.", icon: "warning", showCancelButton: true, confirmButtonText: "Accept and Cancel", background: "#1d2229", color: "#eef4f8" });
-    if (!result.isConfirmed) return;
     setSubmitting(12);
     try {
       const response = await acceptTradeCancellation(trade.id);
@@ -949,7 +971,7 @@ export default function P2PTransferCard({
   const methodName = trade.p2p_ad?.payment_method?.sell_method?.name ?? "N/A";
   const orderDetailRows = [...vd.detailRows];
   if (trade.type === "buy" && bonusPercent > 0) {
-    orderDetailRows.push({ label: "Buy Bonus", value: `+${bonusPercent}%`, copyText: `${bonusPercent}%` });
+    orderDetailRows.push({ label: "Buy Commission", value: `+${bonusPercent}%`, copyText: `${bonusPercent}%` });
   }
   if (trade.type === "sell" && sellFeePercent > 0) {
     orderDetailRows.push({ label: "Selling Fee", value: `${sellFeePercent}%`, copyText: `${sellFeePercent}%` });
@@ -1051,9 +1073,9 @@ export default function P2PTransferCard({
               {/* Payment countdown for status=2 */}
               {uiStatus === "payment" && trade.status === 2 && (
                 <>
-                  {isBuyFlow ? "Pay the Seller within " : "Pay the Buyer within "}
-                  <span className="p2pTimer">
-                    {pad(mm)}:{pad(ss)}
+                  <span>{isBuyFlow ? "Pay the Seller within" : "Pay the Buyer within"}</span>
+                  <span className="p2pTimer" role="timer" aria-label="Time left to pay">
+                    <i className="fa-regular fa-clock" aria-hidden="true" /> {pad(mm)}:{pad(ss)}
                   </span>
                 </>
               )}
@@ -1062,13 +1084,13 @@ export default function P2PTransferCard({
                 <>
                   {isBuyFlow ? (
                     <>
-                      Pending the Seller to Release <span className="p2pTimer">{pad(releaseCountdown.mm)}:{pad(releaseCountdown.ss)}</span>{" "}
-                      <i className="fa-regular fa-circle-question text-xs" />
+                      <span>Pending the Seller to Release <i className="fa-regular fa-circle-question text-xs" /></span>
+                      <span className="p2pTimer" role="timer" aria-label="Time left to release"><i className="fa-regular fa-clock" aria-hidden="true" /> {pad(releaseCountdown.mm)}:{pad(releaseCountdown.ss)}</span>
                     </>
                   ) : (
                     <>
-                      Pending the Buyer to Confirm <span className="p2pTimer">{pad(releaseCountdown.mm)}:{pad(releaseCountdown.ss)}</span>{" "}
-                      <i className="fa-regular fa-circle-question text-xs" />
+                      <span>Pending the Buyer to Confirm <i className="fa-regular fa-circle-question text-xs" /></span>
+                      <span className="p2pTimer" role="timer" aria-label="Time left to confirm"><i className="fa-regular fa-clock" aria-hidden="true" /> {pad(releaseCountdown.mm)}:{pad(releaseCountdown.ss)}</span>
                     </>
                   )}
                 </>
@@ -1123,6 +1145,7 @@ export default function P2PTransferCard({
       ══════════════════════════════════════════════════════════════════ */}
       {uiStatus === "payment" && !isPending && (
         <div className="p2pStepWrap">
+          {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && trade.cancel_requested_at && Number(trade.buyer_id) === Number(getUserInfo()?.id) && <CancellationRequestCard side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} fiat={fiat} busy={submitting !== null} onDecline={() => void handleDeclineCancellation()} onAccept={() => void handleAcceptCancellation()} summary={<TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} defaultOpen={false} summaryOnly />} />}
           <TradeOverview side="buy" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={fiat} paymentMethod={methodName} fee={overviewFee} chargePercent={Number(trade.charge_percent ?? 0)} {...merchantChargeProps} {...merchantTierProps} bonus={overviewBonus} bonusPercent={trade.bonus_percent ?? null} secondsLeft={secondsLeft} defaultOpen={summaryDefaultOpen} paymentFields={Object.fromEntries((trade.p2p_ad?.payment_method?.sell_method?.fields ?? []).map(field => [field.label, trade.p2p_ad?.payment_method?.field_values?.[field.key] ?? ""]))} />
           <div className="p2pStepRow">
             <div className="p2pStepNo d-flex justify-content-center align-items-center bg-warning">
@@ -1138,9 +1161,9 @@ export default function P2PTransferCard({
             <div className="p2pStep2">
               <div className="p2pStep2Body">
                 <div className="p2pActions">
-                  {trade.status === 2 && (panel === "merchant"
-                    ? <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting !== null || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>
-                    : <><button className="p2pGhostBtn" type="button" onClick={() => void handleStatusUpdate(8)} disabled={submitting !== null}>Cancel Order</button>{trade.cancel_requested_at && <button className="p2pPrimaryBtn" type="button" onClick={() => void handleAcceptCancellation()} disabled={submitting !== null}>Accept Cancel Request</button>}</>)}
+                  {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && Number(trade.seller_id) === Number(getUserInfo()?.id) && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting !== null || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>}
+                  {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && Number(trade.buyer_id) === Number(getUserInfo()?.id) && <button className="p2pGhostBtn" type="button" onClick={() => void handleStatusUpdate(8)} disabled={submitting !== null}>Cancel Order</button>}
+                  {trade.status === 2 && trade.p2p_ad?.ad_create_type !== "merchant" && panel !== "merchant" && <button className="p2pGhostBtn" type="button" onClick={() => void handleStatusUpdate(8)} disabled={submitting !== null}>Cancel Order</button>}
                   {[2, 5].includes(trade.status) && activePhaseSeconds > 0 && activePhaseSeconds <= 5 * 60 && (
                     <button className={`${paymentTimeStyles.openExtension} ${paymentTimeStyles[extensionThemeSide === "buy" ? "p2pBuy" : "p2pSell"]}`} type="button" onClick={() => setShowTimeExtension(true)} disabled={extendingTime || submitting !== null}>
                       <i className="fa-regular fa-clock" aria-hidden="true" /> Need more time

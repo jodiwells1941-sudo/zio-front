@@ -2,7 +2,7 @@
 
 import { getTradeAssetLabel } from "@/components/dashboard/p2p/p2pOrderDisplay";
 import { getMerchantAccount } from "@/app/api/merchant";
-import { acceptTradeCancellation, getTrade, requestTradeCancellation, updateTradeStatus } from "@/app/api/trade";
+import { acceptTradeCancellation, declineTradeCancellation, getTrade, requestTradeCancellation, updateTradeStatus } from "@/app/api/trade";
 import { useExpiryTimer } from "@/hooks/useExpiryTimer";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import Link from "next/link";
@@ -13,6 +13,8 @@ import Swal from "sweetalert2";
 import PaymentCompleted from "./PaymentCompleted";
 import { PaymentReceivedModel } from "./PaymentReceivedModel";
 import TradeOverview from "../../p2p/TradeOverview";
+import CancellationRequestCard from "../../p2p/CancellationRequestCard";
+import { getUserInfo } from "@/utils/auth";
 import { merchantSellAmounts, userSellAmounts } from "@/utils/merchantSellAmounts";
 import CancelledTradeDetails from "../../p2p/CancelledTradeDetails";
 import PendingTradeReview from "../../p2p/PendingTradeReview";
@@ -42,6 +44,9 @@ interface TradeData {
   payment_expires_at: string | null; // ← new field
   release_expires_at?: string | null;
   cancel_requested_at?: string | null;
+  cancel_requested_by?: number | null;
+  seller_id?: number;
+  buyer_id?: number;
   charge_amount?: number; // ← fee shown in Order details (release quantity / fee breakdown)
   charge_percent?: number;
   user_platform_charge_amount?: number | null;
@@ -185,6 +190,16 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
     };
   }, [tradeIdNum, fetchTrade]);
 
+  useEffect(() => {
+    if (!trade || trade.status !== 2) return;
+    const timer = window.setInterval(() => {
+      void getTrade(trade.id).then((response) => {
+        if (response?.data) setTrade(response.data);
+      }).catch(() => {});
+    }, 15000);
+    return () => window.clearInterval(timer);
+  }, [trade?.id, trade?.status]);
+
   // 6 = payment received (release path); 9 = completed. 10 = appealed/claimed — not "Payment Completed".
   useEffect(() => {
     if (!trade) return;
@@ -244,13 +259,18 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
   };
 
   const handleAppeal = async () => {
+    if (panel === "user" && trade) {
+      const orderId = trade.order_id || String(trade.id);
+      router.push(`/dashboard/appeal-center/create?order_id=${encodeURIComponent(orderId)}&trade_id=${trade.id}`);
+      return;
+    }
     await doUpdate(7, "Dispute raised by seller");
   };
 
   const handleClaimToAdmin = async () => {
     if (!trade) return;
     const orderId = trade.order_id || String(trade.id);
-    router.push(`/dashboard/merchant/appeal-center/create?order_id=${encodeURIComponent(orderId)}&trade_id=${trade.id}`);
+    router.push(`${panel === "merchant" ? "/dashboard/merchant/appeal-center/create" : "/dashboard/appeal-center/create"}?order_id=${encodeURIComponent(orderId)}&trade_id=${trade.id}`);
   };
 
   const handleApproveTrade = async () => {
@@ -283,22 +303,32 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
 
   const handleCancellationRequest = async () => {
     if (!trade || submitting) return;
-    const result = await Swal.fire({ title: "Request Cancellation?", text: "The user must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
+    const result = await Swal.fire({ title: "Request Cancellation?", text: "The buyer must accept before this order is cancelled.", icon: "question", showCancelButton: true, confirmButtonText: "Send Request", background: "#1d2229", color: "#eef4f8" });
     if (!result.isConfirmed) return;
     setSubmitting(true);
     try {
       const response = await requestTradeCancellation(trade.id);
       setTrade(response.data);
-      toast.success("Cancellation request sent to the user.");
+      toast.success("Cancellation request sent to the buyer.");
     } catch (error: any) {
       toast.error(error?.response?.data?.message ?? "Could not request cancellation.");
     } finally { setSubmitting(false); }
   };
 
+  const handleDeclineCancellation = async () => {
+    if (!trade || submitting) return;
+    setSubmitting(true);
+    try {
+      const response = await declineTradeCancellation(trade.id);
+      setTrade(response.data);
+      toast.success("Cancellation request declined. The order remains active.");
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message ?? "Could not decline cancellation.");
+    } finally { setSubmitting(false); }
+  };
+
   const handleAcceptCancellation = async () => {
     if (!trade || submitting) return;
-    const result = await Swal.fire({ title: "Accept Cancellation Request?", text: "The order will be cancelled and reserved funds will be refunded.", icon: "warning", showCancelButton: true, confirmButtonText: "Accept and Cancel", background: "#1d2229", color: "#eef4f8" });
-    if (!result.isConfirmed) return;
     setSubmitting(true);
     try {
       const response = await acceptTradeCancellation(trade.id);
@@ -417,8 +447,8 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
       { icon: 'fa-percent', label: `Platform Charge (${Number(trade.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${sellerFee.toFixed(2)} USD`, tone: 'negative' as const },
     ]),
     ...(isMerchantSellOwner && merchantTierCharge > 0 ? [{ icon: 'fa-percent', label: `Platform Charge (${Number(trade.merchant_tier?.charge_percent ?? 0).toFixed(2)}%)`, value: `- ${merchantSell?.charge.toFixed(2)} USD`, tone: 'negative' as const }] : []),
-    ...(isMerchantSellOwner && Number(trade.merchant_tier?.bonus_usd ?? 0) > 0 ? [{ icon: 'fa-gift', label: `Sell Bonus (${Number(trade.merchant_tier?.bonus_percent ?? 0).toFixed(2)}%)`, value: `+ ${merchantSell?.bonus.toFixed(2)} USD`, tone: 'receive' as const }] : []),
-    { icon: 'fa-coins', label: isMerchantSellOwner ? 'Net Sell Cost (USD)' : 'Sell Total (USD)', value: `- ${Number(merchantSell?.netTotal ?? userSell?.total ?? (Number(trade.receivable_amount) + sellerFee)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, total: true },
+    ...(isMerchantSellOwner && Number(trade.merchant_tier?.bonus_usd ?? 0) > 0 ? [{ icon: 'fa-gift', label: `Sell Commission (${Number(trade.merchant_tier?.bonus_percent ?? 0).toFixed(2)}%)`, value: `+ ${merchantSell?.bonus.toFixed(2)} USD`, tone: 'receive' as const }] : []),
+    { icon: 'fa-coins', label: isMerchantSellOwner ? 'Total Sell (USD)' : 'Sell Total (USD)', value: `- ${Number(merchantSell?.netTotal ?? userSell?.total ?? (Number(trade.receivable_amount) + sellerFee)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} USD`, total: true },
   ];
 
   // if (trade.type === "buy" && bonusPercent > 0) {
@@ -490,9 +520,9 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
               ) : trade.status === 10 ? (
                 <>{trade.current_status?.status_text ?? "Appealed"}</>
               ) : isBuyerDispatched ? (
-                <>Buyer has paid — verify &amp; release crypto <i className="fa-regular fa-circle-question text-xs" /> <span className="p2pTimer">{pad(mm)}:{pad(ss)}</span></>
+                <><span>Buyer has paid — verify &amp; release crypto <i className="fa-regular fa-circle-question text-xs" /></span><span className="p2pTimer" role="timer" aria-label="Time left to release"><i className="fa-regular fa-clock" aria-hidden="true" /> {pad(mm)}:{pad(ss)}</span></>
               ) : (
-                <>{`Waiting Buyer's Payment`} <span className="p2pTimer">{pad(mm)}:{pad(ss)}</span></>
+                <><span>Waiting Buyer&apos;s Payment</span><span className="p2pTimer" role="timer" aria-label="Time left for buyer payment"><i className="fa-regular fa-clock" aria-hidden="true" /> {pad(mm)}:{pad(ss)}</span></>
               )}
             </h2>
             {trade.status != 1 && (
@@ -572,6 +602,7 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
           />
         ) : (
         <div className="p2pStepWrap">
+          {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && trade.cancel_requested_at && Number(trade.buyer_id) === Number(getUserInfo()?.id) && <CancellationRequestCard side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} fiat={withFiat || "BDT"} busy={submitting} onDecline={() => void handleDeclineCancellation()} onAccept={() => void handleAcceptCancellation()} summary={<TradeOverview side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={withFiat || "BDT"} paymentMethod={methodName} fee={sellerFee} chargePercent={sellerChargePercent} {...merchantChargeProps} {...merchantTierProps} bonus={bonus} defaultOpen={false} summaryOnly />} />}
           <TradeOverview side="sell" orderId={orderId} fiatAmount={Number(trade.payable_amount)} assetAmount={Number(trade.receivable_amount)} price={Number(trade.user_price)} fiat={withFiat || "BDT"} paymentMethod={methodName} fee={sellerFee} chargePercent={sellerChargePercent} {...merchantChargeProps} {...merchantTierProps} bonus={bonus} secondsLeft={mm * 60 + ss} defaultOpen={false} paymentFields={byerWalletNumber ? { [`${byerPaymentMethod} Number`]: byerWalletNumber } : undefined} />
 
           {/* Step 2 — action buttons from backend status_list */}
@@ -585,9 +616,9 @@ export default function BuyerPaymentCard({ onStatusChange, panel = "user" }: { o
                       Once you have confirmed the payment has been credited to your account, click the button below to release the crypto.
                     </div>
                     <div className="p2pActions">
-                      {trade.status === 2 && (panel === "merchant"
-                        ? <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>
-                        : <><button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>{trade.cancel_requested_at && <button className="p2pPrimaryBtn" type="button" onClick={() => void handleAcceptCancellation()} disabled={submitting}>Accept Cancel Request</button>}</>)}
+                      {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && Number(trade.seller_id) === Number(getUserInfo()?.id) && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancellationRequest()} disabled={submitting || !!trade.cancel_requested_at}>{trade.cancel_requested_at ? "Cancel Request Sent" : "Request Cancellation"}</button>}
+                      {trade.status === 2 && trade.p2p_ad?.ad_create_type === "merchant" && Number(trade.buyer_id) === Number(getUserInfo()?.id) && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>}
+                      {trade.status === 2 && trade.p2p_ad?.ad_create_type !== "merchant" && panel !== "merchant" && <button className="p2pGhostBtn" type="button" onClick={() => void handleCancelTrade()} disabled={submitting}>Cancel Order</button>}
                       
                       {isBuyerDispatched && canRelease && (
                         <button

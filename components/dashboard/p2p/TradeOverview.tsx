@@ -26,11 +26,12 @@ type Props = {
   paymentFields?: Record<string, string | number | null | undefined>;
   methodNameOnly?: boolean;
   defaultOpen?: boolean;
+  summaryOnly?: boolean;
 };
 
 const money = (value: number) => Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, bonusPercent, merchantTier, merchantRateGapUsd = 0, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true }: Props) {
+export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, price, fiat, paymentMethod, fee = 0, chargePercent = 0, platformChargeAmount, platformChargePercent, sellChargeAmount, sellChargePercent, bonus = 0, bonusPercent, merchantTier, merchantRateGapUsd = 0, secondsLeft, paymentFields, methodNameOnly = false, defaultOpen = true, summaryOnly = false }: Props) {
   const [open, setOpen] = useState(defaultOpen);
   const [copied, setCopied] = useState(false);
   useEffect(() => setOpen(defaultOpen), [defaultOpen]);
@@ -70,28 +71,32 @@ export default function TradeOverview({ side, orderId, fiatAmount, assetAmount, 
     ] : [
       { icon: "fa-layer-group", label: "You Pay", value: `${money(fiatAmount)} ${fiat}`, kind: "pay" },
       { icon: "fa-wallet", label: merchantTier ? "Amount USD" : "Received USD", value: `+ ${money(base)} USD`, kind: "positive" },
-      ...(!merchantTier ? [{ icon: "fa-gift", label: `Buy Bonus${bonusPercent == null ? "" : ` (${money(bonusPercent)}%)`}`, value: `+ ${money(bonus)} USD`, kind: "positive" }] : []),
+      ...(!merchantTier ? [{ icon: "fa-gift", label: `Buy Commission${bonusPercent == null ? "" : ` (${money(bonusPercent)}%)`}`, value: `+ ${money(bonus)} USD`, kind: "positive" }] : []),
       ...(!merchantTier ? [{ icon: "fa-percent", label: `Platform Charge${(platformChargePercent ?? chargePercent) > 0 ? ` (${money(platformChargePercent ?? chargePercent)}%)` : ""}`, value: `- ${money(platformChargeAmount ?? fee)} USD`, kind: "negative" }] : []),
     ]),
   ];
   if (merchantTier) {
-    if (merchantTier.bonus_usd > 0) rows.push({ icon: "fa-gift", label: `${merchantTier.bonus_side === "sell" ? "Sell" : "Buy"} Bonus${merchantTier.bonus_percent > 0 ? ` (${money(merchantTier.bonus_percent)}%)` : ""}`, value: `+ ${money(merchantTier.bonus_usd)} USD`, kind: "positive" });
+    if (merchantTier.bonus_usd > 0) rows.push({ icon: "fa-gift", label: `${merchantTier.bonus_side === "sell" ? "Sell" : "Buy"} Commission${merchantTier.bonus_percent > 0 ? ` (${money(merchantTier.bonus_percent)}%)` : ""}`, value: `+ ${money(merchantTier.bonus_usd)} USD`, kind: "positive" });
     if (merchantTier.charge_usd > 0) rows.push({ icon: "fa-percent", label: `Platform Charge${merchantTier.charge_percent > 0 ? ` (${money(merchantTier.charge_percent)}%)` : ""}`, value: `- ${money(merchantSell?.charge ?? merchantTier.charge_usd)} USD`, kind: "negative" });
   }
   const fields = Object.entries(paymentFields || {}).filter(([, value]) => value != null && String(value).trim() !== "");
 
+  const summary = <div className={styles.summary}>
+    <button type="button" className={styles.summaryButton} onClick={() => setOpen(!open)} aria-expanded={open}><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span><i className={`fa-solid fa-chevron-${open ? "up" : "down"}`} aria-hidden="true" /></button>
+    {open && <div className={styles.rows}>
+      {rows.map(row => <div key={row.label} className={`${styles.row} ${row.kind ? styles[row.kind as keyof typeof styles] : ""}`}><span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span><strong>{row.value}{row.label === "Order ID" && <button type="button" className={styles.copy} aria-label={copied ? "Order ID copied" : "Copy order ID"} title={copied ? "Copied" : "Copy order ID"} onClick={copyOrderId}><i className={`fa-${copied ? "solid fa-check" : "regular fa-copy"}`} aria-hidden="true" /></button>}</strong></div>)}
+      <div className={`${styles.row} ${styles.total}`}><span><i className="fa-solid fa-coins" aria-hidden="true" />{isSell && merchantTier ? "Total Sell (USD)" : isSell ? "Sell Total (USD)" : "Total Receive USD"}</span><strong>{isSell ? "-" : "+"} {money(total)} USD</strong></div>
+    </div>}
+  </div>;
+
+  if (summaryOnly) return <div className={`${styles.overview} ${isSell ? styles.sell : styles.buy}`}>{summary}</div>;
+
   return <div className={`${styles.overview} ${isSell ? styles.sell : styles.buy}`}>
     <div className={styles.amount}>
       <div className={styles.amountLabel}><i className={`fa-solid ${isSell ? "fa-hand-holding-dollar" : "fa-sack-dollar"}`} aria-hidden="true" /><strong>{isSell ? "You Receive" : "Pay Now"}</strong></div>
-      <div className={styles.amountValue}><strong>{money(fiatAmount)} {fiat}</strong><small>{isSell && merchantSell ? "Sell Amount" : isSell ? "Sell USD" : "You Will Receive"}: {isSell ? "-" : "+"}{money(merchantSell?.sellAmount ?? total)} USD</small></div>
+      <div className={styles.amountValue}><strong>{money(fiatAmount)} {fiat}</strong><small>{isSell && merchantSell ? "Sell Amount" : isSell ? "Sell USD" : "You Will Receive"}: {isSell ? "-" : "+"}{money(merchantSell?.netTotal ?? total)} USD</small></div>
     </div>
-    <div className={styles.summary}>
-      <button type="button" className={styles.summaryButton} onClick={() => setOpen(!open)} aria-expanded={open}><span><i className="fa-solid fa-clipboard-list" aria-hidden="true" /> Order Summary</span><i className={`fa-solid fa-chevron-${open ? "up" : "down"}`} aria-hidden="true" /></button>
-      {open && <div className={styles.rows}>
-        {rows.map(row => <div key={row.label} className={`${styles.row} ${row.kind ? styles[row.kind as keyof typeof styles] : ""}`}><span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label}</span><strong>{row.value}{row.label === "Order ID" && <button type="button" className={styles.copy} aria-label={copied ? "Order ID copied" : "Copy order ID"} title={copied ? "Copied" : "Copy order ID"} onClick={copyOrderId}><i className={`fa-${copied ? "solid fa-check" : "regular fa-copy"}`} aria-hidden="true" /></button>}</strong></div>)}
-        <div className={`${styles.row} ${styles.total}`}><span><i className="fa-solid fa-coins" aria-hidden="true" />{isSell && merchantTier ? "Net Sell Cost (USD)" : isSell ? "Sell Total (USD)" : "Total Receive USD"}</span><strong>{isSell ? "-" : "+"} {money(total)} USD</strong></div>
-      </div>}
-    </div>
+    {summary}
     <div className={styles.method}>
       <span className={styles.methodIcon}><i className="fa-solid fa-credit-card" aria-hidden="true" /></span>
       <span className={styles.methodName}><strong>{paymentMethod || "Payment Method"}</strong>{!methodNameOnly && <small>{fiat} Payment Details</small>}</span>

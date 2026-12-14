@@ -1,0 +1,15 @@
+.page{padding:0 0 42px;color:#f5f8fa;border-radius:0}
+.content{max-width:1350px;padding:22px 20px 0}
+.header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:18px;padding:17px 18px;border:1px solid rgba(156,236,254,.22);border-radius:14px;background:linear-gradient(110deg,rgba(156,236,254,.09),transparent 56%),#272b33}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;align-items:start;gap:16px}
+.formColumn{display:flex;min-width:0;flex-direction:column;gap:16px}
+.sidebar{display:flex;min-width:0;flex-direction:column;gap:14px}
+.page :global(.appeal-content-card){border-color:rgba(156,236,254,.18);background:#292d35;box-shadow:none}
+.page :global(.appeal-content-title){color:#f6f9fb;font-weight:750}
+.page :global(.appeal-content-subtitle){color:#aab9c5}
+.orderCard{margin-top:12px;padding:13px 15px;border:1px solid rgba(156,236,254,.18);border-radius:10px}
+.orderFacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 22px;font-size:12px}
+.orderFacts>div{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding:6px 0;border-bottom:1px solid rgba(156,236,254,.1)}
+.orderFacts>div>*:last-child{text-align:right;overflow-wrap:anywhere}
+@media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.content{padding:14px 10px 0}.header{padding:14px}.header>button{width:100%;justify-content:center}.orderFacts{grid-template-columns:1fr}.sidebar{grid-template-columns:1fr}}

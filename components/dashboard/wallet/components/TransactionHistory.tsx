@@ -16,7 +16,9 @@ const typeLabelMap: Record<string, string> = {
   withdraw: 'Withdraw',
   withdraw_fee: 'Withdraw Fee',
   p2p_buy: 'P2P Buy',
-  p2p_buy_bonus: 'P2P Buy Bonus',
+  p2p_buy_bonus: 'P2P Buy Commission',
+  merchant_tier_bonus: 'Merchant Tier Commission',
+  merchant_user_buy_bonus: 'P2P Buy Commission',
   p2p_sell: 'P2P Sell',
   p2p_sell_fee: 'P2P Sell Fee',
   merchant_buy: 'Merchant Buy',
@@ -130,6 +132,14 @@ export default function TransactionHistory() {
     return typeLabelMap[key] || key.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase());
   };
 
+  const getDescription = (row: TransactionRow) => {
+    if (row.case_type === 'local_rate_margin') return 'Local trade adjustment';
+    if (['p2p_buy_bonus', 'merchant_tier_bonus', 'merchant_user_buy_bonus'].includes(row.case_type || '')) {
+      return row.description?.replace(/\bbonus\b/gi, 'commission');
+    }
+    return row.description;
+  };
+
   const [selectedTx, setSelectedTx] = useState<TransactionRow | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -188,7 +198,7 @@ export default function TransactionHistory() {
                       <span>{getTypeLabel(r.case_type || r.type || r.trx_type || 'Transfer')}</span>
                     </div>
                   </td>
-                  <td>{r.case_type === 'local_rate_margin' ? 'Local trade adjustment' : r.description}</td>
+                  <td>{getDescription(r)}</td>
                   <td>
                     <div className="d-flex align-items-center">
                       {r.payment_method_icon && (
@@ -343,7 +353,7 @@ export default function TransactionHistory() {
 
                   <div style={{ padding: '14px 16px', background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 12 }}>
                     <div style={{ color: '#9aa9c2', fontSize: 12, marginBottom: 6 }}>Description</div>
-                    <div style={{ color: '#fff', lineHeight: 1.6 }}>{selectedTx.case_type === 'local_rate_margin' ? 'Local trade adjustment' : selectedTx.description}</div>
+                    <div style={{ color: '#fff', lineHeight: 1.6 }}>{getDescription(selectedTx)}</div>
                   </div>
                 </div>
               </form>
