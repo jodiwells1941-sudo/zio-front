@@ -219,7 +219,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
                 </div>
                 {bonus > 0 && (
                   <div className="d-flex align-items-center justify-content-between">
-                    <span className="text-white-50 text-lg"><i className="fa-solid fa-gift" aria-hidden="true" /> Buy Bonus</span>
+                    <span className="text-white-50 text-lg"><i className="fa-solid fa-gift" aria-hidden="true" /> Buy Commission</span>
                     <span className="val text-success">+{bonus}%</span>
                   </div>
                 )}
@@ -321,7 +321,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
 
                 {bonus > 0 && (
                   <div className="text-sm fw-6 text-success pt-2">
-                    Buy Bonus +{bonus}%
+                    Buy Commission +{bonus}%
                   </div>
                 )}
 
@@ -333,7 +333,7 @@ export default function P2PBuyModal({ onClose, ad, selectedPaymentMethod }: Prop
                       <span className="text-light">{baseReceive.toFixed(2)} {ad.asset}</span>
                     </div>
                     <div className="d-flex align-items-center justify-content-between text-sm mt-1">
-                      <span className="text-white-50">Bonus (+{bonus}%)</span>
+                      <span className="text-white-50">Commission (+{bonus}%)</span>
                       <span className="text-success">+ {bonusAmount.toFixed(2)} {ad.asset}</span>
                     </div>
                     <div className="d-flex align-items-center justify-content-between text-sm mt-1">

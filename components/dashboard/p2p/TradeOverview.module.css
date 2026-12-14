@@ -11,7 +11,7 @@
 .amountValue strong{align-self:flex-end;line-height:1.05}
 .amountValue small{align-self:flex-end;margin-top:auto;padding:3px 7px;border-bottom:0;line-height:1.05}
 .copy:focus-visible{outline:2px solid var(--tone);outline-offset:2px}
-.amountValue{justify-content:flex-end;gap:2px}
+.amountValue{justify-content:flex-end;gap:7px;padding-top:0}
 .amountValue small{margin-top:0}
 .amountLabel,.amountLabel strong{color:#fff}
 .sell .row.positive > span,.sell .row.positive > span i,.sell .row.positive > strong{color:#9cecfe}

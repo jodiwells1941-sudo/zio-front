@@ -44,7 +44,7 @@ const HeaderButton: React.FC<P2PHeaderButtonProps> = ({
 
 const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
   return (
-    <div className="wallet-order-wrap">
+    <div className={`wallet-order-wrap ${hideChat ? "p2pNavFive" : "p2pNavSix"}`}>
       <HeaderButton
         href="/dashboard/wallet/?tab=tab3"
         title="Home"
@@ -100,6 +100,12 @@ const P2PHeaderButton = ({ hideChat = false }: { hideChat?: boolean }) => {
         }
       />
       )}
+
+      <HeaderButton
+        href="/dashboard/appeal-center/"
+        title="Appeal"
+        icon={<i className="fa-solid fa-scale-balanced" style={{ fontSize: 19 }} aria-hidden="true" />}
+      />
 
       <HeaderButton
         href="/dashboard/p2p-profile/"

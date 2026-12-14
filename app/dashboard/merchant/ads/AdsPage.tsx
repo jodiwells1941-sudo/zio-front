@@ -376,7 +376,7 @@ export default function AdsPage({ editId, defaultValues, startCreate = false, on
             {activeTier && <dl className={styles.tier}>
               <div><dt>Tier</dt><dd>{activeTier.name}</dd></div>
               <div><dt>{formData.type === 'buy' ? 'Buy platform charge' : 'Sell platform charge'}</dt><dd>{(formData.type === 'buy' ? activeTier.buy_platform_charge : activeTier.sell_platform_charge).toFixed(2)}%</dd></div>
-              <div><dt>{formData.type === 'buy' ? 'Buy Bonus' : 'Sell Bonus'}</dt><dd>{(formData.type === 'buy' ? activeTier.buy_bonus_percent : activeTier.sell_bonus_percent).toFixed(2)}%</dd></div>
+              <div><dt>{formData.type === 'buy' ? 'Buy Commission' : 'Sell Commission'}</dt><dd>{(formData.type === 'buy' ? activeTier.buy_bonus_percent : activeTier.sell_bonus_percent).toFixed(2)}%</dd></div>
             </dl>}
           </div>
           <fieldset disabled={submitting}>

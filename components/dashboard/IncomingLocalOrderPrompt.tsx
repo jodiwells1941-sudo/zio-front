@@ -435,7 +435,7 @@ export default function IncomingLocalOrderPrompt() {
     { label: `Merchant Rate (1 ${asset})`, value: `${formatAmount(Number(order.user_price ?? 0), fiat)}`, icon: "fa-arrow-trend-up" },
     { label: YOU_PAY_LABEL, value: formatAmount(Number(order.payable_amount ?? 0), fiat), icon: "fa-layer-group" },
     { label: "Amount USD", value: `+ ${formatAmount(merchantBaseUsd, asset)}`, icon: "fa-wallet", tone: "positive" },
-    { label: `Buy Bonus${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" },
+    { label: `Buy Commission${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" },
     { label: `Platform Charge${order.merchant_tier?.charge_percent == null ? "" : ` (${Number(order.merchant_tier.charge_percent).toFixed(2)}%)`}`, value: `- ${formatAmount(merchantTierCharge, asset)}`, icon: "fa-percent", tone: "negative" },
     { label: "Total Receive USD", value: `+ ${formatAmount(merchantNetUsd, asset)}`, icon: "fa-coins", tone: "positive", total: true },
   ] : isMerchantSellAd ? [
@@ -443,9 +443,9 @@ export default function IncomingLocalOrderPrompt() {
     { label: `Merchant Rate (1 ${asset})`, value: formatAmount(Number(order.user_price ?? 0), fiat), icon: "fa-arrow-trend-up" },
     { label: YOU_RECEIVE_LABEL, value: `+ ${formatAmount(Number(order.payable_amount ?? 0), fiat)}`, icon: "fa-layer-group", tone: "received" },
     { label: "Sell Amount", value: `- ${formatAmount(merchantSell.sellAmount, asset)}`, icon: "fa-layer-group", tone: "negative" },
-    ...(merchantTierBonus > 0 ? [{ label: `Sell Bonus${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" as const }] : []),
+    ...(merchantTierBonus > 0 ? [{ label: `Sell Commission${order.merchant_tier?.bonus_percent == null ? "" : ` (${Number(order.merchant_tier.bonus_percent).toFixed(2)}%)`}`, value: `+ ${formatAmount(merchantTierBonus, asset)}`, icon: "fa-gift", tone: "positive" as const }] : []),
     { label: `Platform Charge${order.merchant_tier?.charge_percent == null ? "" : ` (${Number(order.merchant_tier.charge_percent).toFixed(2)}%)`}`, value: `- ${formatAmount(merchantSell.charge, asset)}`, icon: "fa-percent", tone: "negative" },
-    { label: `Net Sell Cost (${asset})`, value: `- ${formatAmount(merchantSell.netTotal, asset)}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
+    { label: `Total Sell (${asset})`, value: `- ${formatAmount(merchantSell.netTotal, asset)}`, icon: "fa-hand-holding-dollar", tone: "received", total: true },
   ] : localSummaryRows;
   const creator = [order.client, order.customer].find(
     party => Number(party?.id) === Number(order.created_by)
@@ -492,7 +492,7 @@ export default function IncomingLocalOrderPrompt() {
             <strong className="pb-3">{formatAmount(order.payable_amount, fiat)}</strong>
             <small>
               {isMerchantSellAd ? "Sell Amount: " : order.type === "buy" ? "Sell USD: " : "You Will Receive: "}
-              <b>{formatAmount(isMerchantBuyAd ? merchantNetUsd : isMerchantSellAd ? merchantSell.sellAmount : baseAssetAmount + adjustmentAmount, "USD")}</b>
+              <b>{formatAmount(isMerchantBuyAd ? merchantNetUsd : isMerchantSellAd ? merchantSell.netTotal : baseAssetAmount + adjustmentAmount, "USD")}</b>
             </small>
           </div>
         </div>
@@ -523,7 +523,7 @@ export default function IncomingLocalOrderPrompt() {
               <strong>{paymentMethod || "—"}</strong>
             </div>
             {summaryRows.map(row => (
-              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${isMerchantSellAd && row.label.startsWith("Sell Bonus (") ? styles.sellBonusRow : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""} ${isMerchantOrder && !row.total && row.value.trimStart().startsWith("+") ? styles.p2pPositiveAmount : ""}`} key={row.label}>
+              <div className={`${styles.summaryRow} ${row.total ? styles.summaryTotal : ""} ${isMerchantSellAd && row.label.startsWith("Sell Commission (") ? styles.sellBonusRow : ""} ${row.label === YOU_PAY_LABEL ? styles.summaryPay : row.label === YOU_RECEIVE_LABEL ? styles.summaryReceive : ""} ${isMerchantOrder && !row.total && row.value.trimStart().startsWith("+") ? styles.p2pPositiveAmount : ""}`} key={row.label}>
                 <span><i className={`fa-solid ${row.icon}`} aria-hidden="true" />{row.label === "Total You Will Receive" ? "Total Receive USD" : row.label}</span>
                 <strong className={row.total ? styles.summaryTotalValue : row.label === YOU_RECEIVE_LABEL || row.tone === "received" ? styles.receivedValue : row.tone === "negative" ? styles.feeValue : row.tone === "positive" ? styles.bonusValue : undefined}>{row.value}</strong>
               </div>

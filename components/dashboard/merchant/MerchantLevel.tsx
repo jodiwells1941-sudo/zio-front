@@ -28,8 +28,8 @@ type Level = {
 const tierBenefits = (level: Level) => [
   { icon: "fa-solid fa-percent", title: "Sell Platform Charge", value: `${level.sellPlatformCharge ?? 0}%` },
   { icon: "fa-solid fa-percent", title: "Buy Platform Charge", value: `${level.buyPlatformCharge ?? 0}%` },
-  { icon: "fa-solid fa-gift", title: "Buy Bonus", value: `${level.buyBonusPercent ?? 0}%` },
-  { icon: "fa-solid fa-gift", title: "Sell Bonus", value: `${level.sellBonusPercent ?? 0}%` },
+  { icon: "fa-solid fa-gift", title: "Buy Commission", value: `${level.buyBonusPercent ?? 0}%` },
+  { icon: "fa-solid fa-gift", title: "Sell Commission", value: `${level.sellBonusPercent ?? 0}%` },
   { icon: "fa-solid fa-rectangle-ad", title: "Maximum Active Ads", value: Number(level.maxAds ?? 0).toLocaleString() },
   ...(level.prioritySupport ? [{ icon: "fa-solid fa-headset", title: "Priority Support", value: level.prioritySupport }] : []),
   ...(level.payoutHours != null ? [{ icon: "fa-solid fa-clock", title: "Payout Time", value: `${level.payoutHours} hours` }] : []),

@@ -16,3 +16,8 @@ test('merchant buyer request header uses the same net receive as Order Summary',
   assert.match(source, /label: "Total Receive USD", value: `\+ \$\{formatAmount\(merchantNetUsd, asset\)\}`/);
   assert.match(source, /<b>\{formatAmount\(isMerchantBuyAd \? merchantNetUsd :/);
 });
+
+test('merchant seller request header uses total sell value from Order Summary', () => {
+  assert.match(source, /label: `Total Sell \(\$\{asset\}\)`, value: `- \$\{formatAmount\(merchantSell\.netTotal, asset\)\}`/);
+  assert.match(source, /isMerchantSellAd \? merchantSell\.netTotal : baseAssetAmount/);
+});

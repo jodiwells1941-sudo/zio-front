@@ -394,6 +394,28 @@
   border-radius: 7px;
   object-fit: cover;
 }
+.uploadingOverlay {
+  position: absolute;
+  inset: 4px 4px 21px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: rgba(9, 18, 23, .68);
+  color: var(--proof-accent);
+}
+.uploadedBadge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--proof-accent);
+  color: #102026;
+  font-size: 10px;
+}
 .addReceiptTile {
   display: flex;
   min-width: 0;

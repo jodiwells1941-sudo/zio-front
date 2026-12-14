@@ -399,7 +399,7 @@ export default function AdsTable() {
                   <th>Order ID</th>
                   <th>Price</th>
                   <th>Amount</th>
-                  <th>Bonus / Fee</th>
+                  <th>Commission / Fee</th>
                   <th>Counterparty</th>
                   <th>Status</th>
                   <th>Next step</th>
@@ -521,7 +521,7 @@ export default function AdsTable() {
                   </div>
 
                   <div className="d-flex justify-content-between mt-3">
-                    <span className="text-white-50">{trade.type === 'Buy' ? 'Bonus' : 'Fee'}</span>
+                    <span className="text-white-50">{trade.type === 'Buy' ? 'Commission' : 'Fee'}</span>
                     <span className={trade.type === 'Buy' ? 'user-orders-bonus' : 'user-orders-fee'}>{trade.type === 'Buy' ? '+' : '−'}{Number.isFinite(adjustment) ? Math.abs(adjustment).toFixed(2) : '0.00'} USD</span>
                   </div>
 

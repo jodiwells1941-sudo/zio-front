@@ -51,7 +51,7 @@ export function useTradeChat(tradeId: number | null) {
     if (el) el.scrollTop = el.scrollHeight;
   };
 
-  const loadThread = useCallback(async () => {
+  const loadThread = useCallback(async (showLoading = true) => {
     if (tradeId == null || tradeId < 1 || !Number.isFinite(tradeId)) {
       setLoading(false);
       setMessages([]);
@@ -61,7 +61,7 @@ export function useTradeChat(tradeId: number | null) {
       return;
     }
     try {
-      setLoading(true);
+      if (showLoading) setLoading(true);
       const [tradeRes, msgRes] = await Promise.all([getTrade(tradeId), getTradeMessages(tradeId)]);
       const trade = tradeRes?.data;
       // console.log('trade ===', trade);
@@ -92,12 +92,17 @@ export function useTradeChat(tradeId: number | null) {
         });
       }
       loadedMessageIds.current.set(scope, new Set(rows.map(row => Number(row.id))));
-      setMessages(rows.map((r) => withSenderFlag(r, meId)));
+      setMessages((current) => {
+        const merged = new Map<number, TradeMessageRow>();
+        current.filter(row => Number(row.trade_id) === tradeId).forEach(row => merged.set(Number(row.id), row));
+        rows.forEach(row => merged.set(Number(row.id), withSenderFlag(row, meId)));
+        return [...merged.values()].sort((a, b) => Number(a.id) - Number(b.id));
+      });
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : "Failed to load chat.";
       toast.error(msg);
     } finally {
-      setLoading(false);
+      if (showLoading) setLoading(false);
     }
   }, [tradeId, meId]);
 
@@ -157,17 +162,16 @@ export function useTradeChat(tradeId: number | null) {
       });
     };
 
-    const onDetailsUpdate = () => {
-      void loadThread();
+  const onDetailsUpdate = () => {
+      void loadThread(false);
     };
     channel?.listen(".p2p-order-message.update", handler);
     channel?.listen(".p2p-order-details.update", onDetailsUpdate);
 
-    // Reverb is the primary transport, but a short fallback keeps the chat
-    // correct after a reconnect or a mobile network handoff.
+    // Keep proof images visible promptly if Reverb reconnects or is unavailable.
     const fallback = window.setInterval(() => {
-      if (document.visibilityState !== "hidden") void loadThread();
-    }, 15000);
+      if (document.visibilityState !== "hidden") void loadThread(false);
+    }, 4000);
 
     return () => {
       channel?.stopListening(".p2p-order-message.update", handler);

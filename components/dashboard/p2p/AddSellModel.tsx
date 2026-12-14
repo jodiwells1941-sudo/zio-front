@@ -42,7 +42,7 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
   const [editingMethod, setEditingMethod] = useState<UserPaymentMethod | null>(null);
   const [charge, setCharge] = useState(0);
   const [platformCharge, setPlatformCharge] = useState(0);
-  const [walletBalance, setWalletBalance] = useState(0);
+  const [walletBalance, setWalletBalance] = useState<number | null>(null);
 
   const loadMethods = useCallback(async () => {
     setLoadingMethods(true);
@@ -59,17 +59,36 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
   useEffect(() => { loadMethods(); }, [loadMethods]);
 
   useEffect(() => {
+    let active = true;
+    const applyBalance = (value: unknown) => {
+      if (!active || value == null) return;
+      const amount = Number(value);
+      if (Number.isFinite(amount)) setWalletBalance(amount);
+    };
     const fetchWalletSettings = async () => {
       try {
         const res = await walletSettingsDataApi();
-        setWalletBalance(Number(res?.data?.wallet?.amount ?? 0));
+        applyBalance(res?.data?.wallet?.amount);
       } catch (error) {
         console.error("Failed to load wallet settings:", error);
-        setWalletBalance(0);
       }
     };
 
     void fetchWalletSettings();
+    const poll = window.setInterval(() => {
+      if (document.visibilityState !== "hidden") void fetchWalletSettings();
+    }, 15000);
+    const onWalletBalanceChanged = (event: Event) => {
+      applyBalance((event as CustomEvent<{ amount?: number }>).detail?.amount);
+    };
+    window.addEventListener("focus", fetchWalletSettings);
+    window.addEventListener("walletBalanceChanged", onWalletBalanceChanged);
+    return () => {
+      active = false;
+      window.clearInterval(poll);
+      window.removeEventListener("focus", fetchWalletSettings);
+      window.removeEventListener("walletBalanceChanged", onWalletBalanceChanged);
+    };
   }, []);
 
   // Close on Escape
@@ -291,7 +310,7 @@ export default function AddSellModel({ onClose, ad, selectedPaymentMethod }: Pro
                 <div className="d-flex justify-content-between align-items-center">
                   <div className="apr">Sell Amount</div>
                   <small className="text-sm text-white-50">
-                    Available: <span className="text-warning">{Number(ad.total_amount).toFixed(2)} {ad.asset}</span>
+                    Available: <span className="text-warning">{walletBalance === null ? "—" : walletBalance.toFixed(2)} {ad.asset}</span>
                   </small>
                 </div>
                 <div className="inputWrap">

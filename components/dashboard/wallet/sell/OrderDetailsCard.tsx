@@ -98,7 +98,7 @@ export default function OrderDetailsCard({
             <div className="p2pCardRow px-3 ps-4">
               <div className="p2pCardLabel text-white-50 d-flex align-items-center gap-2">
                 <i className="fa-solid fa-chevron-right small text-white-50" />
-                <span>Bonus</span>
+                <span>Commission</span>
               </div>
               <div className="p2pCardValue">{fmt(bonus)} {asset}</div>
             </div>

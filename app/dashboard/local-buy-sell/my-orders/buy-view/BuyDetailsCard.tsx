@@ -259,6 +259,7 @@ function PaymentProofModal({
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [uploadedProofCount, setUploadedProofCount] = useState(0);
   const [submitting, setSubmitting] = useState(false);
+  const [activeUploadIndex, setActiveUploadIndex] = useState<number | null>(null);
   const [proofError, setProofError] = useState(false);
   const [orderDetailsExpanded, setOrderDetailsExpanded] = useState(false);
   const orderDetailsId = useId();
@@ -299,6 +300,7 @@ function PaymentProofModal({
       setUploadedProofCount(0);
       setNote("Payment proof.");
       setSubmitting(false);
+      setActiveUploadIndex(null);
       setProofError(false);
       setOrderDetailsExpanded(false);
       return;
@@ -347,6 +349,7 @@ function PaymentProofModal({
     try {
       const proofMessage = note.trim() || "Payment proof.";
       for (let index = uploadedCount; index < proofFiles.length; index += 1) {
+        setActiveUploadIndex(index);
         await sendTradeMessage(trade.id, {
           message: index === 0 ? proofMessage : `Additional payment proof image ${index + 1} of ${proofFiles.length}.`,
           attachment: proofFiles[index],
@@ -354,6 +357,7 @@ function PaymentProofModal({
         uploadedCount = index + 1;
         setUploadedProofCount(uploadedCount);
       }
+      setActiveUploadIndex(null);
       await updateTradeStatus(trade.id, 5, "Buyer confirms payment sent with proof attachment");
       toast.success("Payment proof sent successfully.");
       onSuccess();
@@ -371,6 +375,7 @@ function PaymentProofModal({
       }
     } finally {
       setSubmitting(false);
+      setActiveUploadIndex(null);
     }
   };
 
@@ -483,7 +488,9 @@ function PaymentProofModal({
               />
               <div className={proofModalStyles.uploadHelp}>
                 <i className="fa-solid fa-circle-info" aria-hidden="true" />
-                {uploadedProofCount > 0
+                {activeUploadIndex !== null
+                  ? `Uploading receipt ${activeUploadIndex + 1} of ${proofFiles.length}…`
+                  : uploadedProofCount > 0
                   ? `${uploadedProofCount} of ${proofFiles.length} images uploaded.`
                   : "Use a receipt showing the amount, recipient and transaction time."}
               </div>
@@ -507,6 +514,8 @@ function PaymentProofModal({
                         alt={`Payment proof ${index + 1}`}
                         className={proofModalStyles.previewImage}
                       />
+                      {activeUploadIndex === index && <span className={proofModalStyles.uploadingOverlay} role="status" aria-label={`Uploading receipt ${index + 1}`}><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" /></span>}
+                      {uploadedProofCount > index && <span className={proofModalStyles.uploadedBadge} aria-label="Uploaded"><i className="fa-solid fa-check" aria-hidden="true" /></span>}
                       <button
                         type="button"
                         className={proofModalStyles.removeButton}
@@ -564,9 +573,9 @@ function PaymentProofModal({
               className={proofModalStyles.submitButton}
               disabled={submitting}
             >
-              <i className="fa-regular fa-paper-plane" aria-hidden="true" />
+              <i className={submitting ? "fa-solid fa-spinner fa-spin" : "fa-regular fa-paper-plane"} aria-hidden="true" />
               {submitting
-                ? "Submitting…"
+                ? activeUploadIndex !== null ? `Uploading ${activeUploadIndex + 1}/${proofFiles.length}…` : "Confirming payment…"
                 : uploadedProofCount === proofFiles.length && uploadedProofCount > 0
                   ? "Retry Notification"
                   : uploadedProofCount > 0

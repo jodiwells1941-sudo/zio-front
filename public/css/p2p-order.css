@@ -2306,11 +2306,19 @@
   font-weight: 750;
   letter-spacing: .01em;
 }
+.p2pTradeDetailsPage .p2pOrderHeader--detail .p2pCountdownTitle {
+  flex: 1;
+  justify-content: space-between;
+  min-width: 0;
+}
 .p2pTradeDetailsPage .p2pOrderHeader--detail .p2pCountdownTitle .p2pTimer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 82px;
+  gap: 7px;
+  margin-left: auto;
+  white-space: nowrap;
   padding: 5px 10px;
   border: 1px solid rgb(var(--detail-rgb) / .42);
   border-radius: 8px;
@@ -2321,6 +2329,9 @@
   font-variant-numeric: tabular-nums;
   letter-spacing: .04em;
   box-shadow: inset 0 1px rgb(255 255 255 / .04);
+}
+.p2pTradeDetailsPage .p2pOrderHeader--detail .p2pCountdownTitle .p2pTimer i {
+  font-size: .7em;
 }
 .p2pTradeDetailsPage .p2pStepWrap { margin-top: 14px; }
 .p2pTradeDetailsPage .p2pStepRow { gap: 0; }
@@ -2383,6 +2394,19 @@
 }
 
 /* Match the marketplace navigation accent on the other P2P pages. */
+.p2pTopNavInner .wallet-order-wrap.p2pNavSix {
+  width: min(420px, 100%);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  flex-shrink: 0;
+}
+@media (max-width: 767px) {
+  .p2pTopNavInner .wallet-order-wrap.p2pNavSix {
+    width: 100% !important;
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 4px;
+  }
+}
 .p2pTopNavInner .wallet-order-wrap a[aria-current="page"] .order-box,
 .p2pTopNavInner .wallet-order-wrap a:hover .order-box,
 .p2pTopNavInner .wallet-order-wrap a:focus-visible .order-box {

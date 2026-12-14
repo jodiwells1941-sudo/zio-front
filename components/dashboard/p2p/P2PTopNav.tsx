@@ -16,6 +16,7 @@ export default function P2PTopNav() {
               {pathname == '/dashboard/ads/' && 'Ads'}
               {pathname == '/dashboard/chat/' && 'Chat'}
               {pathname == '/dashboard/p2p-profile/' && 'Profile'}
+              {pathname.startsWith('/dashboard/appeal-center') && 'Appeal'}
             </h6>
           </div>
         </div>

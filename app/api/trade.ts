@@ -129,6 +129,11 @@ export const acceptTradeCancellation = async (id: number) => {
   return response?.data;
 };
 
+export const declineTradeCancellation = async (id: number) => {
+  const response = await apiClient.post(`/user/trade/${id}/cancellation-request/decline`);
+  return response?.data;
+};
+
 export const extendTradePaymentTime = async (tradeId: number, minutes: number) => {
   const response = await apiClient.post("/user/trade/time-update", {
     trade_id: tradeId,

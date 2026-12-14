@@ -5,6 +5,8 @@ import React, { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { toast } from "react-toastify";
+import P2PTopNav from "@/components/dashboard/p2p/P2PTopNav";
+import styles from "./CreateAppeal.module.css";
 import {
   lookupMerchantOrderForAppeal,
   createMerchantAppeal,
@@ -71,7 +73,7 @@ const APPEAL_TYPES: AppealTypeOption[] = [
     label: "Other Issue",
     description: "Other issues not listed above.",
     icon: "fa-regular fa-comments",
-    iconBg: "#a855f7",
+    iconBg: "#9cecfe",
   },
 ];
 
@@ -192,25 +194,26 @@ export default function CreateAppealPage() {
   };
 
   return (
-    <div className="appeal-page">
-      <div className="container-fluid appeal-container">
+    <div className={`appeal-page ${styles.page}`}>
+      <P2PTopNav />
+      <div className={`container-fluid appeal-container mt-3 ${styles.content}`}>
         <div className="appeal-section">
 
           {/* =========================================
               HEADER
           ========================================== */}
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 20 }}>
+          <div className={styles.header}>
             <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
               <div
                 style={{
                   width: 44,
                   height: 44,
                   borderRadius: 12,
-                  background: "linear-gradient(135deg,#7c3aed,#a855f7)",
+                  background: "linear-gradient(135deg,#52bfd7,#9cecfe)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "#fff",
+                  color: "#12262e",
                   fontSize: 18,
                   flexShrink: 0,
                 }}
@@ -226,6 +229,7 @@ export default function CreateAppealPage() {
             </div>
 
             <button
+              className="bg-dark"
               type="button"
               onClick={() => router.push("/dashboard/appeal-center")}
               style={{
@@ -234,24 +238,23 @@ export default function CreateAppealPage() {
                 gap: 8,
                 padding: "10px 16px",
                 borderRadius: 10,
-                background: "#171a24",
-                border: "1px solid rgba(255,255,255,0.08)",
+                border: "1px solid rgba(156,236,254,0.18)",
                 color: "rgba(255,255,255,0.8)",
                 fontSize: 13,
               }}
             >
               <i className="fa-solid fa-arrow-left" />
-              Back to Dashboard
+              Back to Appeals
             </button>
           </div>
 
           {/* =========================================
               MAIN GRID: form (left) + sidebar (right)
           ========================================== */}
-          <div style={{ display: "flex", gap: 18, alignItems: "flex-start", flexWrap: "wrap" }}>
+          <div className={styles.layout}>
 
             {/* ── Left column: form ── */}
-            <div style={{ flex: "1 1 560px", minWidth: 320, display: "flex", flexDirection: "column", gap: 18 }}>
+            <div className={styles.formColumn}>
 
               {/* Step 1: Select Order */}
               <section className="appeal-content-card p-3">
@@ -268,6 +271,7 @@ export default function CreateAppealPage() {
                       style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "rgba(255,255,255,0.35)" }}
                     />
                     <input
+                      className="bg-dark"
                       value={orderQuery}
                       onChange={(e) => setOrderQuery(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleSearch()}
@@ -276,22 +280,21 @@ export default function CreateAppealPage() {
                         width: "100%",
                         padding: "10px 12px 10px 38px",
                         borderRadius: 10,
-                        background: "#0e1017",
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        border: "1px solid rgba(156,236,254,0.18)",
                         color: "#fff",
                         fontSize: 13,
                       }}
                     />
                   </div>
                   <button
+                    className="bg-dark"
                     type="button"
                     onClick={handleSearch}
                     disabled={searching}
                     style={{
                       padding: "0 16px",
                       borderRadius: 10,
-                      background: "#171a24",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(156,236,254,0.18)",
                       color: "#fff",
                       fontSize: 13,
                     }}
@@ -301,15 +304,7 @@ export default function CreateAppealPage() {
                 </div>
 
                 {order && (
-                  <div
-                    style={{
-                      marginTop: 14,
-                      background: "#0e1017",
-                      border: "1px solid rgba(255,255,255,0.08)",
-                      borderRadius: 12,
-                      padding: 14,
-                    }}
-                  >
+                  <div className={`${styles.orderCard} bg-dark`}>
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                       <strong style={{ color: "#fff", fontSize: 14 }}>{order.order_id}</strong>
                     </div>
@@ -340,7 +335,7 @@ export default function CreateAppealPage() {
                       </span>
                     </div>
 
-                    <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: 13 }}>
+                    <div className={styles.orderFacts}>
                       <div style={{ display: "flex", justifyContent: "space-between" }}>
                         <span style={{ color: "rgba(255,255,255,0.5)" }}>Amount</span>
                         <strong style={{ color: "#fff" }}>{order.amount} {order.asset}</strong>
@@ -364,7 +359,7 @@ export default function CreateAppealPage() {
                             }}
                           >
                             {order.merchant_avatar && (
-                              <Image src={order.merchant_avatar} alt={order.merchant_name} fill unoptimized />
+                              <Image src={order.merchant_avatar} alt={order.merchant_name} fill unoptimized onError={(event) => { event.currentTarget.style.display = "none"; }} />
                             )}
                           </span>
                           {order.merchant_name}
@@ -413,8 +408,8 @@ export default function CreateAppealPage() {
 
                     <button
                       type="button"
-                      onClick={() => router.push(`/dashboard/ads/p2p/?trade_id=${order.id}`)}
-                      style={{ background: "transparent", border: "none", color: "#a855f7", fontSize: 12.5, marginTop: 12, padding: 0 }}
+                      onClick={() => router.push(order.details_url || `/dashboard/wallet/p2p/?trade_id=${order.id}`)}
+                      style={{ background: "transparent", border: "none", color: "#9cecfe", fontSize: 12.5, marginTop: 12, padding: 0 }}
                     >
                       View Order Details <i className="fa-solid fa-arrow-right ms-1" />
                     </button>
@@ -439,6 +434,7 @@ export default function CreateAppealPage() {
                     const selected = appealType === opt.key;
                     return (
                       <button
+                        className="bg-dark"
                         key={opt.key}
                         type="button"
                         onClick={() => setAppealType(opt.key)}
@@ -446,8 +442,7 @@ export default function CreateAppealPage() {
                           textAlign: "left",
                           borderRadius: 12,
                           padding: 14,
-                          border: selected ? "1.5px solid #a855f7" : "1px solid rgba(255,255,255,0.08)",
-                          background: selected ? "rgba(168,85,247,0.08)" : "#0e1017",
+                          border: selected ? "1.5px solid #9cecfe" : "1px solid rgba(156,236,254,0.18)",
                           cursor: "pointer",
                           display: "flex",
                           flexDirection: "column",
@@ -475,7 +470,7 @@ export default function CreateAppealPage() {
                               width: 16,
                               height: 16,
                               borderRadius: 999,
-                              border: selected ? "5px solid #a855f7" : "1.5px solid rgba(255,255,255,0.25)",
+                              border: selected ? "5px solid #9cecfe" : "1.5px solid rgba(255,255,255,0.25)",
                               background: "transparent",
                               flexShrink: 0,
                             }}
@@ -510,6 +505,7 @@ export default function CreateAppealPage() {
                       Amount You Sent <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
                     </label>
                     <input
+                      className="bg-dark"
                       value={amountSent}
                       onChange={(e) => setAmountSent(e.target.value)}
                       inputMode="decimal"
@@ -518,8 +514,7 @@ export default function CreateAppealPage() {
                         width: "100%",
                         padding: "10px 12px",
                         borderRadius: 10,
-                        background: "#0e1017",
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        border: "1px solid rgba(156,236,254,0.18)",
                         color: "#fff",
                         fontSize: 13,
                       }}
@@ -531,6 +526,7 @@ export default function CreateAppealPage() {
                       Date &amp; Time of Payment <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
                     </label>
                     <input
+                      className="bg-dark"
                       type="datetime-local"
                       value={paymentDateTime}
                       onChange={(e) => setPaymentDateTime(e.target.value)}
@@ -538,8 +534,7 @@ export default function CreateAppealPage() {
                         width: "100%",
                         padding: "10px 12px",
                         borderRadius: 10,
-                        background: "#0e1017",
-                        border: "1px solid rgba(255,255,255,0.08)",
+                        border: "1px solid rgba(156,236,254,0.18)",
                         color: "#fff",
                         fontSize: 13,
                         colorScheme: "dark",
@@ -553,6 +548,7 @@ export default function CreateAppealPage() {
                     Upload Payment Proof <span style={{ color: "rgba(255,255,255,0.3)" }}>(optional)</span>
                   </label>
                   <input
+                    className="bg-dark"
                     type="file"
                     accept="image/jpeg,image/png,image/gif,image/webp,application/pdf"
                     onChange={handleProofChange}
@@ -560,8 +556,7 @@ export default function CreateAppealPage() {
                       width: "100%",
                       padding: "9px 12px",
                       borderRadius: 10,
-                      background: "#0e1017",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(156,236,254,0.18)",
                       color: "rgba(255,255,255,0.75)",
                       fontSize: 12.5,
                     }}
@@ -606,6 +601,7 @@ export default function CreateAppealPage() {
                     <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{subject.length}/{SUBJECT_MAX}</span>
                   </div>
                   <input
+                    className="bg-dark"
                     value={subject}
                     maxLength={SUBJECT_MAX}
                     onChange={(e) => setSubject(e.target.value)}
@@ -615,8 +611,7 @@ export default function CreateAppealPage() {
                       marginTop: 6,
                       padding: "10px 12px",
                       borderRadius: 10,
-                      background: "#0e1017",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(156,236,254,0.18)",
                       color: "#fff",
                       fontSize: 13,
                     }}
@@ -629,6 +624,7 @@ export default function CreateAppealPage() {
                     <span style={{ fontSize: 11, color: "rgba(255,255,255,0.35)" }}>{description.length}/{DESC_MAX}</span>
                   </div>
                   <textarea
+                    className="bg-dark"
                     value={description}
                     maxLength={DESC_MAX}
                     onChange={(e) => setDescription(e.target.value)}
@@ -639,8 +635,7 @@ export default function CreateAppealPage() {
                       marginTop: 6,
                       padding: "10px 12px",
                       borderRadius: 10,
-                      background: "#0e1017",
-                      border: "1px solid rgba(255,255,255,0.08)",
+                      border: "1px solid rgba(156,236,254,0.18)",
                       color: "#fff",
                       fontSize: 13,
                       resize: "vertical",
@@ -652,13 +647,13 @@ export default function CreateAppealPage() {
               {/* Footer actions */}
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 12 }}>
                 <button
+                  className="bg-dark"
                   type="button"
                   onClick={() => router.back()}
                   style={{
                     padding: "10px 20px",
                     borderRadius: 10,
-                    background: "#171a24",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    border: "1px solid rgba(156,236,254,0.18)",
                     color: "rgba(255,255,255,0.8)",
                     fontSize: 13,
                   }}
@@ -672,9 +667,9 @@ export default function CreateAppealPage() {
                   style={{
                     padding: "10px 20px",
                     borderRadius: 10,
-                    background: canSubmit ? "linear-gradient(135deg,#7c3aed,#a855f7)" : "rgba(168,85,247,0.3)",
+                    background: canSubmit ? "linear-gradient(135deg,#52bfd7,#9cecfe)" : "rgba(156,236,254,0.3)",
                     border: "none",
-                    color: "#fff",
+                    color: "#12262e",
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: canSubmit ? "pointer" : "not-allowed",
@@ -686,10 +681,10 @@ export default function CreateAppealPage() {
             </div>
 
             {/* ── Right column: guidelines + tips (kept — image 2 only) ── */}
-            <div style={{ flex: "0 1 260px", minWidth: 240, display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className={styles.sidebar}>
               <div className="appeal-content-card p-3">
                 <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-                  <i className="fa-solid fa-shield-halved" style={{ color: "#a855f7" }} />
+                  <i className="fa-solid fa-shield-halved" style={{ color: "#9cecfe" }} />
                   <h5 style={{ margin: 0, fontSize: 14, color: "#fff" }}>Appeal Guidelines</h5>
                 </div>
                 <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -700,7 +695,7 @@ export default function CreateAppealPage() {
                     "You will be notified about the decision.",
                   ].map((tip, i) => (
                     <li key={i} style={{ display: "flex", gap: 8, fontSize: 12.5, color: "rgba(255,255,255,0.55)", lineHeight: 1.4 }}>
-                      <i className="fa-solid fa-check" style={{ color: "#a855f7", marginTop: 3, fontSize: 11 }} />
+                      <i className="fa-solid fa-check" style={{ color: "#9cecfe", marginTop: 3, fontSize: 11 }} />
                       {tip}
                     </li>
                   ))}

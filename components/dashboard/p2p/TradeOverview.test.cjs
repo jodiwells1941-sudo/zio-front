@@ -34,6 +34,19 @@ test('merchant buy detail header and summary show the same net USD amount', () =
   assert.match(markup, /Amount USD<\/span><strong>\+ 23\.62 USD/);
 });
 
+test('merchant sell detail header matches Total Sell in the summary', () => {
+  const markup = renderToStaticMarkup(React.createElement(TradeOverview, {
+    side: 'sell', orderId: 'example', fiatAmount: 3000,
+    assetAmount: 23.2, price: 128.19, fiat: 'BDT', paymentMethod: 'Bkash',
+    merchantRateGapUsd: 0.2,
+    merchantTier: { charge_percent: 7, charge_usd: 1.64, bonus_percent: 2, bonus_usd: 0.47, bonus_side: 'sell' },
+  }));
+
+  assert.match(markup, /Sell Amount: -24\.57 USD/);
+  assert.match(markup, /Total Sell \(USD\)<\/span><strong>- 24\.57 USD/);
+  assert.match(markup, /Sell Amount<\/span><strong>- 23\.40 USD/);
+});
+
 test('P2P buy summary shows the saved bonus percentage without changing the amount', () => {
   const markup = renderToStaticMarkup(React.createElement(TradeOverview, {
     side: 'buy', orderId: 'example', fiatAmount: 3000,
@@ -41,7 +54,7 @@ test('P2P buy summary shows the saved bonus percentage without changing the amou
     bonus: 0.24, bonusPercent: 1,
   }));
 
-  assert.match(markup, /Buy Bonus \(1\.00%\)<\/span><strong>\+ 0\.24 USD/);
+  assert.match(markup, /Buy Commission \(1\.00%\)<\/span><strong>\+ 0\.24 USD/);
 });
 
 test('shared P2P summary omits a percentage when the order has no saved rate', () => {

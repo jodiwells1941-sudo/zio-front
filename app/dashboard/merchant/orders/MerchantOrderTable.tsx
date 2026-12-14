@@ -395,7 +395,7 @@ export default function MerchantOrderTable() {
                   <th>Order ID</th>
                   <th>Price</th>
                   <th>Amount</th>
-                  <th>Bonus / Charge</th>
+                  <th>Commission / Charge</th>
                   <th>Counterparty</th>
                   <th>Status</th>
                   <th>Next step</th>
@@ -478,7 +478,7 @@ export default function MerchantOrderTable() {
                     <span className="text-white-50">Price</span>
                     <span>{trade.price}</span>
                   </div>
-                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">Tier bonus / charge</span><span>{Number(trade.merchant_tier.bonus_usd) > 0 && <><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / </>}<span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
+                  {trade.merchant_tier && <div className="d-flex justify-content-between mt-2"><span className="text-white-50">Tier commission / charge</span><span>{Number(trade.merchant_tier.bonus_usd) > 0 && <><span className="text-success">+${Number(trade.merchant_tier.bonus_usd).toFixed(2)}</span> / </>}<span className="text-danger">-${Number(trade.merchant_tier.charge_usd).toFixed(2)}</span></span></div>}
 
                   <div className="d-flex justify-content-between mt-3">
                     <span className="text-white-50">USD amount</span>
