@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import TopRoundCard from "./TopRoundCard";
+import SidebarLotteryCard from "./SidebarLotteryCard";
 import TopInvestmentSection from "./TopInvestmentCard";
 import LatestRoundSection from "./LatestRoundSection";
 
@@ -13,7 +13,7 @@ export default function RightSidebar({ open }: { open: boolean }) {
           🏆 Top Lottery Prize
         </h2>
 
-        <TopRoundCard />
+        <SidebarLotteryCard />
 
         <h2 className="main-head border-bottom border-dark-light mb-4 mt-4">
           💵 Investment

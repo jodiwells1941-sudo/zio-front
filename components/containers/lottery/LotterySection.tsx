@@ -16,6 +16,7 @@ import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import boardStyles from "./LotteryBoard.module.css";
+import LotteryBrandLogo from "./LotteryBrandLogo";
 
 type Prize = {
   id: number;
@@ -190,11 +191,7 @@ const LotteryCard = ({
     <div className={boardStyles.boardCard} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
-        <div className={boardStyles.brandLogo} aria-label="Zio Lottery">
-          <i className="fa-solid fa-crown" aria-hidden="true" />
-          <strong>ZIO</strong>
-          <span>LOTTERY</span>
-        </div>
+        <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />
         <span className={boardStyles.roundCode}><i className="fa-solid fa-star" /> R-{round?.round}</span>
       </div>
       <div className={boardStyles.boardHeading}>
