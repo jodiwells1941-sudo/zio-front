@@ -1131,3 +1131,146 @@
   .boardCard { min-height: 0; }
 }
 
+/* Layered ticket artwork for every lottery board, with a smaller sidebar variant. */
+.boardCard .themeTicket {
+  top: -7px;
+  right: 3%;
+  z-index: 0;
+  width: 35px;
+  height: 46px;
+  gap: 2px;
+  padding: 9px 4px 4px;
+  transform: rotate(19deg);
+  clip-path: none;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  filter: drop-shadow(0 4px 5px #03020c);
+  opacity: .72;
+}
+.boardCard .themeTicket::before,
+.boardCard .themeTicket::after {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 68%, #d3a9e8);
+  border-radius: 3px;
+  clip-path: polygon(7% 0, 93% 0, 100% 8%, 100% 92%, 93% 100%, 7% 100%, 0 92%, 0 8%);
+  content: "";
+}
+.boardCard .themeTicket::before {
+  top: 0;
+  left: 0;
+  width: 80%;
+  height: 85%;
+  transform: translate(9px, -5px) rotate(7deg);
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--lottery-primary) 48%, #9472a8),
+    color-mix(in srgb, var(--lottery-primary) 24%, #261238));
+}
+.boardCard .themeTicket::after {
+  inset: 4px 4px 1px 0;
+  background: linear-gradient(140deg,
+    color-mix(in srgb, var(--lottery-primary) 45%, #ba98cb),
+    color-mix(in srgb, var(--lottery-primary) 22%, #2d183e) 72%);
+}
+.boardCard .themeTicket > * { position: relative; z-index: 1; }
+.boardCard.compactCard { gap: 8px; width: 100%; min-height: 0; height: auto; padding: 10px 9px 12px; border-radius: 15px; }
+.compactCard .boardTop { min-height: 70px; }
+.compactCard .boardTop::before { top: 12px; }
+.compactCard .roundBadge, .compactCard .roundCode { min-width: 38px; margin-top: 3px; padding: 3px 6px; font-size: 9px; }
+.compactCard .brandLogo { width: 100px; height: 70px; }
+.compactCard .brandLogo::before, .compactCard .brandLogo::after { bottom: 9px; width: 13px; height: 30px; }
+.compactCard .brandLogo > i { font-size: 15px; }
+.compactCard .brandLogo > strong { font-size: 28px; }
+.compactCard .brandLogo > span { font-size: 9px; }
+.compactCard .boardHeading { margin-top: -6px; }
+.compactCard .boardHeading a { width: calc(100% - 55px); min-height: 30px; font-size: 13px; }
+.compactCard .themeBall { top: -2px; width: 34px; height: 34px; }
+.compactCard .themeTicket {
+  top: -9px;
+  right: 3%;
+  width: 29px;
+  height: 39px;
+  padding: 7px 3px 3px;
+  opacity: .85;
+}
+.compactCard .themeTicket::before { transform: translate(7px, -4px) rotate(7deg); }
+.compactCard .themeTicket > i { font-size: 9px; }
+.compactCard .themeTicket > b { font-size: 6px; font-weight: 850; letter-spacing: .03em; }
+.compactCard .ticketLines { height: 5px; border-width: 1px; }
+.compactCard .ticketBarcode { height: 6px; }
+.compactCard .pricingPill { margin-top: 3px; }
+.compactCard .pricingPill span { padding: 3px 8px; font-size: 10px; }
+.compactCard .firstPrize { width: 70%; height: 49px; min-height: 0; flex: 0 0 49px; margin-top: 18px; }
+.compactCard .firstPrizeBadge { top: -13px; min-height: 23px; padding: 2px 8px; font-size: 10px; }
+.compactCard .firstPrizeBadge i { font-size: 11px; }
+.compactCard .firstPrize .prizeAmount { font-size: 26px; transform: translateY(2px); }
+.compactCard .firstPrize::before, .compactCard .firstPrize::after { width: 21px; height: 30px; }
+.compactCard .topPrizeRow { width: 92%; gap: 7px; margin-top: 0; }
+.compactCard .topPrizeRow .prizeCapsule { min-height: 40px; padding: 3px 5px; }
+.compactCard .topPrizeRow .prizeTitle { font-size: 9px; }
+.compactCard .topPrizeRow .prizeAmount { font-size: 16px; }
+.compactCard .medalIcon { width: 19px; height: 19px; flex-basis: 19px; }
+.compactCard .middlePrizeRow, .compactCard .lastPrizeRow { width: 100%; gap: 4px; margin-top: 0; }
+.compactCard .middlePrizeRow .prizeCapsule, .compactCard .lastPrizeRow .prizeCapsule { min-height: 36px; gap: 2px; padding: 2px 3px; }
+.compactCard .middlePrizeRow .prizeTitle, .compactCard .lastPrizeRow .prizeTitle { font-size: 7px; }
+.compactCard .middlePrizeRow .prizeAmount, .compactCard .lastPrizeRow .prizeAmount { font-size: 11px; }
+.compactCard .middlePrizeRow .prizeIcon, .compactCard .lastPrizeRow .prizeIcon { font-size: 8px; margin-top: 4px; }
+.compactCard .timeLeft { gap: 3px; margin-top: 0; padding: 4px 0; }
+.compactCard .timeLeft > p { font-size: 10px; }
+.compactCard .countdown { gap: 2px; }
+.compactCard .countdown > span { min-height: 39px; padding: 3px 1px; border-radius: 6px; }
+.compactCard .countdown > span > b { font-size: 13px; }
+.compactCard .countdown > span > small { font-size: 7px; }
+.compactCard .countdown > i { font-size: 10px; }
+.compactCard .purchasePanel { gap: 7px; margin-top: 0; padding: 9px; border-radius: 10px; }
+.compactCard .ticketPrice { gap: 4px; font-size: 11px; }
+.compactCard .ticketPriceValue { font-size: 12px; }
+.compactCard .ticketCounter { min-height: 38px; padding: 4px; font-size: 10px; }
+.compactCard .ticketControls { gap: 3px; }
+.compactCard .ticketControls button { width: 23px; height: 23px; font-size: 15px; }
+.compactCard .ticketControls input { width: 35px; height: 23px; font-size: 10px; }
+.compactCard .payButton { width: 100%; min-height: 35px; padding: 5px 7px; gap: 5px; font-size: 11px; }
+.compactCard .payButton > span { font-size: 11px; }
+.compactCard .trustRow { flex-wrap: wrap; gap: 4px; font-size: 8px; }
+.compactCard .trustRow span { padding: 0 3px; }
+.compactCard .trustRow i { font-size: 9px; }
+.compactCard .historyButton { min-height: 28px; padding: 4px 10px; font-size: 9px; }
+
+.brandLogo.dynamicBrandLogo::before,
+.brandLogo.dynamicBrandLogo::after { display: none; }
+.brandLogo.dynamicBrandLogo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  filter: drop-shadow(0 2px 5px #0008);
+}
+
+/* Anchor the logo to the card center, independent of badge widths. */
+.boardTop .roundBadge { grid-column: 1; }
+.boardTop .roundCode { grid-column: 3; }
+.boardTop .brandLogo {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Keep logos and prize capsules slightly slimmer across card sizes. */
+.boardCard:not(.compactCard) .brandLogo { width: 138px; height: 88px; }
+.boardCard:not(.compactCard) .brandLogo > strong { font-size: 36px; }
+.boardCard:not(.compactCard) .brandLogo > span { font-size: 12px; }
+.compactCard .brandLogo { width: 90px; height: 63px; }
+.compactCard .brandLogo > strong { font-size: 25px; }
+.compactCard .brandLogo > span { font-size: 8px; }
+.boardCard:not(.compactCard) .firstPrize { height: 56px; flex-basis: 56px; }
+.boardCard:not(.compactCard) .topPrizeRow .prizeCapsule { min-height: 44px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule { height: 35px; min-height: 35px; padding-block: 1px; }
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule { height: 33px; min-height: 33px; padding-block: 1px; }
+.compactCard .firstPrize { height: 45px; flex-basis: 45px; }
+.compactCard .topPrizeRow .prizeCapsule { min-height: 37px; }
+.compactCard .middlePrizeRow .prizeCapsule { height: 28px; min-height: 28px; padding-block: 1px; }
+.compactCard .lastPrizeRow .prizeCapsule { height: 27px; min-height: 27px; padding-block: 1px; }
+
