@@ -1,5 +1,6 @@
 "use client";
 import { lotteryThemeColor } from "../containers/lottery/lotteryThemeOpacity";
+import { lotteryCardAccent, lotteryCardBackground } from "../containers/lottery/lotteryCardBackground";
 
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -182,7 +183,7 @@ export const LotteryCard = ({
   };
 
   return (
-    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity) } as React.CSSProperties}>
+    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />
@@ -205,6 +206,8 @@ export const LotteryCard = ({
         <div className={boardStyles.pricingPill}><span><i className="fa-solid fa-ticket" /> Pricing List</span></div>
       </div>
 
+      <div className={boardStyles.playPanel}>
+      <div className={boardStyles.prizeSection}>
       {/* 1st prize */}
       {prize1 && (
         <div className={boardStyles.firstPrize}>
@@ -259,6 +262,7 @@ export const LotteryCard = ({
           ))}
         </div>
       )}
+      </div>
 
       {/* countdown using real end_time */}
       <div className={boardStyles.timeLeft}>
@@ -307,8 +311,8 @@ export const LotteryCard = ({
       <div className={boardStyles.trustRow}>
             <span><i className="fa-solid fa-bolt" /> Instant Purchase</span>
             <span><i className="fa-solid fa-shield-halved" /> Secure Payment</span>
-            <span><i className="fa-solid fa-ticket" /> View History</span>
           </div>
+      </div>
       <div className={boardStyles.historyAction}>
             <button
               onClick={() => setShowHistory(!showHistory)}

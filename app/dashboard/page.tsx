@@ -32,7 +32,7 @@ const HomePage: React.FC = () => {
       <DashboardPage />
 
       {/* Lottery Cards Section */}
-      <div className="investment-area d-none d-md-block">
+      <div className={`investment-area d-none d-md-block ${styles.lotterySection}`}>
         <div className="sec-title-content2">
           <h2>
             Play the Lottery Online with <br className="d-none d-lg-block" /> Official Tickets
@@ -48,18 +48,18 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Latest Results Section */}
-      <div className="investment-history-area mt-100 d-none d-md-block mx-5 mx-lg-0">
+      <div className={`investment-history-area mt-100 d-none d-md-block mx-5 mx-lg-0 ${styles.resultsSection}`}>
         <div className="sec-title-content2">
           <h2>Recent Champions in Action</h2>
         </div>
         <BettingWinners winners={winners} />
       </div>
 
-      <div className="investment-history-area mt-100 d-none d-md-block">
+      <div className={`investment-history-area mt-100 d-none d-md-block ${styles.resultsSection}`}>
         <div className="sec-title-content2">
           <h2>Pick Your Winning Numbers</h2>
           <p>
-            Explore our featured games at Zio Lottery, where every spin and every bet brings you closer to huge.
+            Explore the latest draws and find your next winning number.
           </p>
         </div>
         <LotteryWinnerCards />

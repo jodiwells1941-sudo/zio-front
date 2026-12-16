@@ -201,8 +201,8 @@
   box-shadow: 0 0 10px color-mix(in srgb, var(--prize-border) 26%, transparent), inset 0 0 10px color-mix(in srgb, var(--prize-border) 10%, transparent);
   text-align: center;
 }
-.silverPrize { --prize-border: #e4c34b; --prize-icon: #d8dce2; }
-.bronzePrize { --prize-border: #eb8c38; --prize-icon: #f0a449; }
+.silverPrize { --prize-border: #d9e1ec; --prize-icon: #d8dce2; }
+.bronzePrize { --prize-border: #d89155; --prize-icon: #f0a449; }
 .purplePrize { --prize-border: #ce65ef; --prize-icon: #e7a1ff; }
 .bluePrize { --prize-border: #42d3f5; --prize-icon: #98edff; }
 .prizeIcon { flex: 0 0 auto; color: var(--prize-icon); font-size: 18px; }
@@ -787,7 +787,7 @@
   width: 118%;
   height: 80px;
   transform: rotate(-3deg);
-  border-top: 1px solid color-mix(in srgb, var(--lottery-primary) 24%, #2f1e55);
+  border-top: 0;
   border-radius: 50% 45% 0 0 / 44% 55% 0 0;
   background: linear-gradient(180deg, color-mix(in srgb, var(--lottery-primary) 9%, #24133d), transparent 85%);
   box-shadow: 0 -9px 22px color-mix(in srgb, var(--lottery-primary) 9%, transparent);
@@ -1273,4 +1273,287 @@
 .compactCard .topPrizeRow .prizeCapsule { min-height: 37px; }
 .compactCard .middlePrizeRow .prizeCapsule { height: 28px; min-height: 28px; padding-block: 1px; }
 .compactCard .lastPrizeRow .prizeCapsule { height: 27px; min-height: 27px; padding-block: 1px; }
+
+/* Final card polish: clear hierarchy, comfortable controls and narrow layouts. */
+.boardCard:not(.compactCard) {
+  gap: 11px;
+  min-height: 0;
+  height: auto;
+  padding-bottom: 17px;
+  border-color: color-mix(in srgb, var(--lottery-primary) 82%, #e5d2ee);
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff0c 1px, transparent 1.5px) 0 0 / 14px 14px,
+    radial-gradient(ellipse 95% 32% at 50% -3%, color-mix(in srgb, var(--lottery-primary) 43%, transparent), transparent 86%),
+    radial-gradient(ellipse 90% 20% at 50% 108%, color-mix(in srgb, var(--lottery-primary) 25%, transparent), transparent 85%),
+    linear-gradient(165deg, color-mix(in srgb, var(--lottery-primary) 22%, #0b0910), #09090e 48%, color-mix(in srgb, var(--lottery-primary) 15%, #0a0910));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--lottery-primary) 30%, transparent), 0 16px 36px #05020e85, inset 0 0 12px color-mix(in srgb, var(--lottery-primary) 19%, transparent);
+}
+.boardCard.compactCard {
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff0b 1px, transparent 1.5px) 0 0 / 14px 14px,
+    radial-gradient(ellipse 95% 32% at 50% -3%, color-mix(in srgb, var(--lottery-primary) 40%, transparent), transparent 86%),
+    linear-gradient(155deg, color-mix(in srgb, var(--lottery-primary) 20%, #0b0910), #09090e 58%, color-mix(in srgb, var(--lottery-primary) 12%, #0a0910));
+  box-shadow: 0 10px 26px #05020e65, inset 0 1px 0 #ffffff18;
+}
+.boardCard::after {
+  display: block;
+  z-index: 0;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  border: 0;
+  border-radius: inherit;
+  background: var(--lottery-primary);
+  box-shadow: none;
+  opacity: .9;
+  -webkit-mask: url('/images/lottery/card-frame-mask.svg') center / 100% 100% no-repeat;
+  mask: url('/images/lottery/card-frame-mask.svg') center / 100% 100% no-repeat;
+}
+.boardCard::before {
+  z-index: 0;
+  inset: 1px;
+  border: 1px solid #ffffff0c;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 55% 18% at 50% 0%, color-mix(in srgb, var(--lottery-primary) 16%, transparent), transparent 95%),
+    linear-gradient(90deg, color-mix(in srgb, var(--lottery-primary) 10%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--lottery-primary) 10%, transparent));
+}
+.boardCard > * { position: relative; z-index: 1; }
+.boardCard .brandLogo { filter: drop-shadow(0 3px 7px #0008); }
+.boardCard:not(.compactCard) .boardHeading a { margin-inline: auto; }
+.boardCard:not(.compactCard) .firstPrize {
+  background: linear-gradient(110deg, #063c20, #07542a 50%, #063c20);
+  box-shadow: 0 0 16px #20e45a75, inset 0 1px 0 #c4ffc441;
+}
+.boardCard:not(.compactCard) .prizeCapsule {
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--prize-border) 13%, transparent), inset 0 1px 0 #ffffff1c;
+}
+.boardCard:not(.compactCard) .purchasePanel {
+  border-color: color-mix(in srgb, var(--lottery-primary) 48%, #a795b4);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--lottery-primary) 10%, #21192e), #171221 80%);
+  box-shadow: inset 0 1px 0 #ffffff13, 0 6px 20px #08031245;
+}
+/* Give the draw, prize and purchase action a clear reading order. */
+.boardCard:not(.compactCard) .boardHeading a { font-weight: 750; letter-spacing: -.015em; }
+.boardCard .pricingPill::before, .boardCard .pricingPill::after { opacity: .38; }
+.boardCard .pricingPill span {
+  border-color: color-mix(in srgb, var(--lottery-primary) 42%, #776a86);
+  background: #ffffff0b;
+  box-shadow: none;
+  color: #ded6e7;
+}
+.boardCard:not(.compactCard) .firstPrize {
+  border-color: #65b981;
+  background: linear-gradient(110deg, #123e2a, #174c33 50%, #123e2a);
+  box-shadow: 0 4px 15px #06170e85, inset 0 1px 0 #b8f8c238;
+}
+.boardCard:not(.compactCard) .topPrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule {
+  border: 1px solid color-mix(in srgb, var(--prize-border) 42%, #65556d);
+  background: color-mix(in srgb, var(--prize-border) 9%, #1c1627);
+  box-shadow: inset 0 1px 0 #ffffff12;
+}
+.boardCard:not(.compactCard) .prizeTitle { color: #cbc3d4; font-weight: 650; }
+.boardCard:not(.compactCard) .topPrizeRow .prizeAmount { font-size: 22px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeTitle,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeTitle { font-size: 10px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeAmount,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeAmount { font-size: 16px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule { height: 42px; min-height: 42px; }
+.boardCard .timeLeft { border-top-color: #ffffff26; }
+.boardCard .timeLeft > p { color: #d7cfdf; font-weight: 700; }
+.boardCard .timeLeft > p i { color: #eacb66; }
+.boardCard .countdown > span {
+  border-color: color-mix(in srgb, var(--lottery-primary) 32%, #766b83);
+  background: #ffffff0b;
+  box-shadow: none;
+}
+.boardCard .countdown > span > small { color: #bdb5c8; }
+.boardCard .countdown > i { color: #877c93; }
+.boardCard:not(.compactCard) .ticketCounter { border-color: #ffffff2c; background: #100e1b; font-size: 13px; }
+.boardCard:not(.compactCard) .ticketControls button { border-color: color-mix(in srgb, var(--lottery-primary) 35%, #8d7e9c); background: color-mix(in srgb, var(--lottery-primary) 30%, #261b33); }
+.boardCard:not(.compactCard) .payButton { width: 100%; border-color: #f5d676; box-shadow: 0 5px 14px #09070e70, inset 0 1px 0 #ffffff8c; }
+.boardCard .trustRow { justify-content: center; gap: 13px; color: #bdb5c8; }
+.boardCard .trustRow i { color: #d2b75d; }
+.boardCard .historyButton {
+  border-color: color-mix(in srgb, var(--lottery-primary) 48%, #a9a0b4);
+  background: #120f1ee8;
+  box-shadow: 0 3px 12px #05030a66;
+  color: #f4f0f8;
+}
+.boardCard .purchasePanel { margin-top: 0; }
+.boardCard .historyAction { margin-top: 0; }
+.ticketControls button, .payButton, .historyButton { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+.ticketControls button:hover:not(:disabled), .historyButton:hover { filter: brightness(1.2); transform: translateY(-1px); }
+.ticketControls button:disabled, .payButton:disabled { cursor: not-allowed; opacity: .55; }
+.ticketControls input:focus-visible, .ticketControls button:focus-visible,
+.payButton:focus-visible, .historyButton:focus-visible, .boardHeading a:focus-visible {
+  outline: 2px solid #ffe678;
+  outline-offset: 3px;
+}
+.historyButton { color: #ead5ff; }
+.historyButton:hover { box-shadow: 0 0 12px color-mix(in srgb, var(--lottery-primary) 30%, transparent); }
+@container (max-width: 390px) {
+  .boardCard:not(.compactCard) { gap: 8px; }
+  .boardCard:not(.compactCard) .topPrizeRow { width: 88%; }
+  .boardCard:not(.compactCard) .middlePrizeRow { width: 100%; }
+  .boardCard:not(.compactCard) .prizeCapsule { gap: 3px; }
+  .boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule .prizeAmount { font-size: 13px; }
+  .boardCard:not(.compactCard) .trustRow { flex-wrap: wrap; row-gap: 5px; }
+  .boardCard:not(.compactCard) .payButton { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticketControls button, .payButton, .historyButton { transition: none; }
+}
+
+/* Background artwork derived from the supplied card reference. */
+.boardCard {
+  border-color: color-mix(in srgb, var(--lottery-primary) 70%, white 30%);
+  background: var(--lottery-card-background, url('/images/lottery/card-demo-purple.png')) center / 100% 100% no-repeat;
+  box-shadow: 0 14px 34px #020107a6;
+}
+.boardCard:not(.compactCard),
+.boardCard.compactCard {
+  background:
+    linear-gradient(color-mix(in srgb, var(--lottery-primary) 26%, transparent), color-mix(in srgb, var(--lottery-primary) 26%, transparent)) 0 0 / 100% 100% no-repeat,
+    var(--lottery-card-background, url('/images/lottery/card-demo-purple.png')) center / 100% 100% no-repeat;
+}
+.boardCard::before {
+  display: block;
+  z-index: 0;
+  inset: 7px;
+  border: 0;
+  border-radius: 15px;
+  background: linear-gradient(
+    to bottom,
+    #08071018 0%,
+    #08071075 11%,
+    #080710c7 19%,
+    #080710aa 31%,
+    #08071038 43%,
+    #08071024 77%,
+    #0807109e 89%,
+    #080710b0 100%
+  );
+  pointer-events: none;
+}
+.boardCard::after { display: none; }
+.boardCard .boardHeading a { text-shadow: 0 2px 7px #05030be6; }
+.boardCard .pricingPill span {
+  background: #130f20e8;
+  color: #f6efff;
+  text-shadow: 0 1px 3px #000;
+}
+.boardCard .trustRow { text-shadow: 0 1px 4px #000; }
+
+/* Refine the live content over the image without changing its artwork. */
+.boardCard:not(.compactCard) { gap: 10px; }
+.boardCard:not(.compactCard) .boardHeading a {
+  font-size: clamp(17px, 4.6cqi, 20px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.boardCard:not(.compactCard) .pricingPill span { font-size: 12px; font-weight: 700; }
+.boardCard:not(.compactCard) .firstPrize .prizeAmount { font-size: 34px; }
+.boardCard:not(.compactCard) .topPrizeRow .prizeTitle { font-size: 11px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeTitle { font-size: 10px; }
+.boardCard:not(.compactCard) .lastPrizeRow .prizeTitle { font-size: 9px; }
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule { min-height: 40px; }
+.boardCard:not(.compactCard) .timeLeft > p { font-size: 12px; letter-spacing: .01em; }
+.boardCard:not(.compactCard) .countdown > span > small { font-size: 9px; }
+.boardCard:not(.compactCard) .ticketPrice { color: #eee8f5; }
+.boardCard:not(.compactCard) .trustRow { gap: 10px; color: #e4dfea; font-size: 11px; }
+.boardCard:not(.compactCard) .historyButton {
+  min-height: 36px;
+  padding: 7px 17px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Match the first-prize amount capsule to each card's theme. */
+.boardCard .firstPrize,
+.boardCard:not(.compactCard) .firstPrize {
+  border: 2px solid var(--lottery-prize-accent, var(--lottery-primary));
+  background:
+    radial-gradient(ellipse at 50% 0%, color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 32%, transparent), transparent 72%),
+    linear-gradient(115deg,
+      color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 26%, #080812),
+      color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 17%, #080812) 50%,
+      color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 26%, #080812));
+  box-shadow:
+    0 0 8px color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 68%, transparent),
+    0 0 22px color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 34%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--lottery-prize-accent, var(--lottery-primary)) 20%, transparent);
+}
+.boardCard .firstPrize .prizeAmount { text-shadow: 0 2px 5px #000b; }
+.boardCard .firstPrizeBadge {
+  background: linear-gradient(#fff4a2 0%, #ffd84d 48%, #efad23 100%);
+  box-shadow: 0 2px 8px #0009, 0 0 12px #ffda5799;
+}
+
+.boardCard .topPrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .topPrizeRow .prizeCapsule {
+  border: 1.5px solid var(--prize-border);
+  background: linear-gradient(120deg,
+    color-mix(in srgb, #ffd34d 24%, #0a0a14),
+    color-mix(in srgb, #ffd34d 14%, #0a0a14) 50%,
+    color-mix(in srgb, #ffd34d 24%, #0a0a14));
+  box-shadow:
+    0 0 9px color-mix(in srgb, var(--prize-border) 72%, transparent),
+    0 0 20px color-mix(in srgb, var(--prize-border) 36%, transparent),
+    inset 0 0 9px color-mix(in srgb, var(--prize-border) 13%, transparent);
+}
+
+/* Low-opacity card color behind the prizes only. */
+.prizeSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 2px 8px 10px;
+  background: radial-gradient(ellipse 76% 72% at 50% 50%,
+    color-mix(in srgb, var(--lottery-prize-accent, #ce42f5) 8%, transparent) 0%,
+    color-mix(in srgb, var(--lottery-prize-accent, #ce42f5) 4%, transparent) 53%,
+    transparent 100%);
+}
+.compactCard .prizeSection { gap: 7px; padding: 1px 3px 6px; }
+
+/* Keep the prize and purchase area readable while tinting it with the round color. */
+.playPanel {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  gap: 10px;
+  width: calc(100% + 2 * clamp(10px, 1vw, 18px));
+  margin-inline: calc(-1 * clamp(10px, 1vw, 18px));
+  padding: 12px calc(clamp(10px, 1vw, 18px) + 8px) 10px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.compactCard .playPanel {
+  width: calc(100% + 18px);
+  margin-inline: -9px;
+  gap: 7px;
+  padding: 8px 14px;
+}
+.playPanel .prizeSection { padding-inline: 0; }
+.playPanel .timeLeft { margin-top: auto; }
+.playPanel .purchasePanel { margin-top: 0; }
+
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule {
+  height: 36px;
+  min-height: 36px;
+  padding-block: 1px;
+}
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule {
+  height: 34px;
+  min-height: 34px;
+  padding-block: 1px;
+}
 

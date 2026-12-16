@@ -1,5 +1,6 @@
 "use client";
 import { lotteryThemeColor } from "./lotteryThemeOpacity";
+import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
 
 import {
   getAllActiveRoundsWithTickets,
@@ -76,6 +77,7 @@ const LotteryCard = ({
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
   const [showHistory, setShowHistory] = useState(false);
+  const [isPurchasing, setIsPurchasing] = useState(false);
 
   const ticketPrice = round?.price ?? 0;
   const prizes = round?.prizes ?? [];
@@ -100,7 +102,7 @@ const LotteryCard = ({
 
   const handleTicketInput = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
-    if (!/^\d*$/.test(val)) return;
+    if (!/^\d{0,4}$/.test(val)) return;
     setTicketCount(val === "" ? "" : Number(val));
   };
 
@@ -141,6 +143,7 @@ const LotteryCard = ({
       return;
     }
 
+      setIsPurchasing(true);
       try {
           const response = await ticketPurchase(roundId, count);
           if (response?.error) {
@@ -170,6 +173,8 @@ const LotteryCard = ({
             icon: "error",
             confirmButtonText: "OK",
           });
+        } finally {
+          setIsPurchasing(false);
         }
 
   };
@@ -188,7 +193,7 @@ const LotteryCard = ({
   
 
   return (
-    <div className={boardStyles.boardCard} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity) } as React.CSSProperties}>
+    <div className={boardStyles.boardCard} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />
@@ -211,6 +216,7 @@ const LotteryCard = ({
         <div className={boardStyles.pricingPill}><span><i className="fa-solid fa-ticket" /> Pricing List</span></div>
       </div>
 
+      <div className={boardStyles.prizeSection}>
       {/* 1st prize */}
       {prize1 && (
         <div className={boardStyles.firstPrize}>
@@ -265,6 +271,7 @@ const LotteryCard = ({
           ))}
         </div>
       )}
+      </div>
 
       {/* countdown using real end_time */}
       <div className={boardStyles.timeLeft}>
@@ -286,7 +293,7 @@ const LotteryCard = ({
           <div className={boardStyles.ticketCounter}>
               <span>No of Tickets</span>
               <div className={boardStyles.ticketControls}>
-                <button type="button" onClick={handleMinus}>
+                <button type="button" onClick={handleMinus} disabled={ticketCount === 1} aria-label="Remove one ticket">
                   -
                 </button>
                 <input
@@ -296,8 +303,9 @@ const LotteryCard = ({
                   onChange={handleTicketInput}
                   onBlur={handleTicketBlur}
                   aria-label="Number of tickets"
+                  maxLength={4}
                 />
-                <button type="button" onClick={handlePlus}>
+                <button type="button" onClick={handlePlus} disabled={ticketCount === 9999} aria-label="Add one ticket">
                   +
                 </button>
               </div>
@@ -310,8 +318,9 @@ const LotteryCard = ({
                 <button
                   onClick={(e) => handleBuy(round?.id, e)}
                   className={boardStyles.payButton}
+                  disabled={isPurchasing}
                 >
-                  <i className="fa-solid fa-cart-shopping" /> Pay Now <span>${totalAmount}</span>
+                  <i className="fa-solid fa-cart-shopping" /> {isPurchasing ? "Processing…" : "Pay Now"} <span>${totalAmount}</span>
                   <i className="fa-solid fa-angle-right"></i>
                 </button>
               )}
@@ -321,12 +330,12 @@ const LotteryCard = ({
       <div className={boardStyles.trustRow}>
             <span><i className="fa-solid fa-bolt" /> Instant Purchase</span>
             <span><i className="fa-solid fa-shield-halved" /> Secure Payment</span>
-            <span><i className="fa-solid fa-ticket" /> View History</span>
           </div>
       <div className={boardStyles.historyAction}>
             <button
               onClick={() => setShowHistory(!showHistory)}
               className={boardStyles.historyButton}
+              aria-expanded={showHistory}
             >
               <i className="fa-solid fa-clock-rotate-left" /> View History <i className="fa-solid fa-angle-right" />
             </button>

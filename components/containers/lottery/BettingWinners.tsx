@@ -3,6 +3,7 @@
 import { useCountdown } from "@/components/dashboard/Tickets/TicketHistoryPage";
 import Image from "next/image";
 import { useState } from "react";
+import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 
 type WinnerRow = {
   rank: string;
@@ -32,7 +33,7 @@ type LotteryRoundPrize = {
   winner_user?: { uu_id: string };
 };
 
-type LotteryRound = {
+type LotteryRound = WinnerTheme & {
   id: number;
   count?: number;
   name?: string;
@@ -42,7 +43,7 @@ type LotteryRound = {
   lottery_round_prizes?: LotteryRoundPrize[];
 };
 
-type LotteryApi = {
+type LotteryApi = WinnerTheme & {
   id: number;
   name?: string;
   feature_img_url?: string | null;
@@ -152,7 +153,7 @@ function NextDrawCountdown({ isoTime }: { isoTime?: string }) {
 
 // ─── Single winner card ──────────────────────────────────────────────────────
 
-function WinnerCardItem({ idx, rounds, lotteryImage }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null }) {
+function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null; lottery: LotteryApi }) {
   // Start at the latest round (last index)
   const [index, setIndex] = useState(rounds.length - 1);
   const card = mapRoundToCard(rounds[index]);  
@@ -164,7 +165,7 @@ function WinnerCardItem({ idx, rounds, lotteryImage }: { idx: number; rounds: Lo
   const isNewest = index === rounds.length - 1;   
 
   return (
-    <div className="lotteries-card-items style-lottery">
+    <div className="lotteries-card-items style-lottery" style={winnerCardThemeStyle(lottery, rounds[index])}>
       <span className="serial">{idx + 1}</span>
       <span className="price">{card.serial}</span>
 
@@ -320,7 +321,7 @@ export default function BettingWinners({
             data-aos="fade-up"
             data-aos-duration="600"
           >
-            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} />
+            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} lottery={lottery} />
           </div>
         );
       })}
