@@ -1418,7 +1418,7 @@
 .boardCard:not(.compactCard),
 .boardCard.compactCard {
   background:
-    linear-gradient(color-mix(in srgb, var(--lottery-primary) 26%, transparent), color-mix(in srgb, var(--lottery-primary) 26%, transparent)) 0 0 / 100% 100% no-repeat,
+    linear-gradient(color-mix(in srgb, var(--lottery-primary) 38%, transparent), color-mix(in srgb, var(--lottery-primary) 38%, transparent)) 0 0 / 100% 100% no-repeat,
     var(--lottery-card-background, url('/images/lottery/card-demo-purple.png')) center / 100% 100% no-repeat;
 }
 .boardCard::before {
@@ -1439,6 +1439,7 @@
     #080710b0 100%
   );
   pointer-events: none;
+  opacity: .6;
 }
 .boardCard::after { display: none; }
 .boardCard .boardHeading a { text-shadow: 0 2px 7px #05030be6; }
@@ -1556,4 +1557,61 @@
   min-height: 34px;
   padding-block: 1px;
 }
+
+.boardCard:not(.compactCard),
+.boardCard.compactCard {
+  padding: 0;
+  border: 0;
+}
+.boardCard .playPanel,
+.boardCard.compactCard .playPanel {
+  width: 100%;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.boardCard .prizeSection {
+  background: radial-gradient(ellipse 85% 80% at 50% 50%,
+    color-mix(in srgb, var(--lottery-primary) 56%, transparent),
+    transparent 85%);
+}
+.boardCard .countdown > span {
+  background: color-mix(in srgb, var(--lottery-primary) 54%, #14111b);
+}
+.boardCard .purchasePanel,
+.boardCard:not(.compactCard) .purchasePanel {
+  background: linear-gradient(145deg,
+    color-mix(in srgb, var(--lottery-primary) 72%, #21192e),
+    color-mix(in srgb, var(--lottery-primary) 62%, #171221));
+}
+.boardCard .ticketCounter,
+.boardCard:not(.compactCard) .ticketCounter {
+  background: color-mix(in srgb, var(--lottery-primary) 60%, #100e1b);
+}
+
+/* Fade only the decorative artwork; keep the theme surface and content opaque. */
+.boardCard:not(.compactCard),
+.boardCard.compactCard {
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--lottery-primary) 82%, #090910),
+    color-mix(in srgb, var(--lottery-primary) 72%, #090910) 52%,
+    color-mix(in srgb, var(--lottery-primary) 80%, #090910));
+}
+.boardCard::before {
+  display: block;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--lottery-card-background, url('/images/lottery/card-demo-purple.png')) center / 100% 100% no-repeat;
+  opacity: .25;
+}
+
+/* Keep every row and action inside the artwork's inner frame. */
+.boardCard:not(.compactCard) { padding: 14px 16px 16px; }
+.boardCard.compactCard { padding: 10px 9px 12px; }
+
+.boardCard:not(.compactCard) .playPanel { padding-top: 16px; }
+.boardCard:not(.compactCard) .prizeSection { padding-top: 0; }
+.boardCard:not(.compactCard) .firstPrize { margin-top: 0; }
+.boardCard.compactCard .playPanel { padding-top: 16px; }
+.boardCard.compactCard .prizeSection { padding-top: 0; }
+.boardCard.compactCard .firstPrize { margin-top: 0; }
 
