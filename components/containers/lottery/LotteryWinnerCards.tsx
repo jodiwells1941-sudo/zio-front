@@ -258,7 +258,7 @@ export default function LotteryWinnerCards() {
         return (
           <div
             key={lottery.id}
-            className="col-12 col-md-6 col-xxxl-4"
+            className="col-12 col-md-6 col-xxxl-4 d-flex"
             data-aos="fade-up"
             data-aos-duration="600"
           >

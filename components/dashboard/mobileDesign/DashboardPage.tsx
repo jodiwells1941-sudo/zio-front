@@ -26,12 +26,12 @@ export default function DashboardPage() {
             {/* Top balance card */}
             <section className={`${styles.balanceCard}`}>
               <div className={styles.balanceCardInner}>
-                <div className="d-flex justify-content-between align-items-end">
+                <div className={`d-flex justify-content-between align-items-end ${styles.topRowCompact}`}>
                   <div>
                     <div className={styles.label}>Total Won Balance</div>
                     <div className={styles.balanceValue}>$12,458.50</div>
                   </div>
-                  <div className="text-end d-flex align-items-center gap-1">
+                  <div className={`${styles.balanceActions} text-end d-flex align-items-center gap-1`}>
                     <button
                       type="button"
                       onClick={() => setModalType("deposit")}
@@ -69,7 +69,7 @@ export default function DashboardPage() {
             </section>
 
             {/* Bottom nav */}
-            <nav className={`${styles.bottomNav} mb-5 py-3`}>
+            <nav className={`${styles.bottomNav} py-3`}>
               <div className="row g-0 text-center">
                 <div className="col-3">
                   <Link href="/dashboard/lottery">
@@ -139,28 +139,28 @@ export default function DashboardPage() {
         </div>
 
         {/* Trending Lotteries */}
-         <div className="mt-5">
+         <div className={styles.mobileSection}>
           <LotterySliderCard roundShow={3} />
         </div>
 
         {/* Top Winners Mobile Card */}
-        <div className="mt-5">
+        <div className={styles.mobileSection}>
           <TopWinnersMobileCard />
         </div>
 
-        <div className="mt-5">
+        <div className={styles.mobileSection}>
           <LatestDrawMobileCard />
         </div>
 
-        <div className="mt-5">
+        <div className={styles.mobileSection}>
           <ReferEarnMobileCard bgImageUrl="/images/refer_bg_image.svg" />
         </div>
 
-        <div className="mt-5">
+        <div className={styles.mobileSection}>
           <PopularLotteryMobileCard />
         </div>
 
-        <div className="mt-5">
+        <div className={styles.mobileSection}>
           <LotteryResultMobileCard />
         </div>
 

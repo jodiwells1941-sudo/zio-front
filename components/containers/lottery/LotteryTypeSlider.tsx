@@ -4,22 +4,29 @@ import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, FreeMode } from "swiper/modules";
 import "swiper/swiper-bundle.css";
+import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 
-type Winner = {
+type Winner = WinnerTheme & {
 	id: number;
-	position: number;
-	img: string;
-	prize: number;
-	winner_amount: number;
-	lottery_name: string;
-	slug: string;
-	lottery_round_prizes: {
+	name?: string;
+	slug?: string;
+	lottery?: WinnerTheme & { feature_img_url?: string | null };
+	lottery_round_prizes?: {
 		position: number;
-		prize: number;
+		winner_amount?: number | string | null;
+		computed_amount?: number | string | null;
+		prize?: number | string | null;
 	}[];
 };
 
-const LotteryTypeSlider = ({ winners }: { winners: any }) => {	
+function firstPrizeAmount(winner: Winner): string {
+	const firstPrize = winner.lottery_round_prizes?.find((prize) => prize.position === 1)
+		?? winner.lottery_round_prizes?.[0];
+	const amount = Number(firstPrize?.winner_amount ?? firstPrize?.computed_amount ?? firstPrize?.prize ?? 0);
+	return Number.isFinite(amount) ? amount.toLocaleString("en-US") : "0";
+}
+
+const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
 
 	return (
 		<div className="row">
@@ -53,15 +60,15 @@ const LotteryTypeSlider = ({ winners }: { winners: any }) => {
 								},
 							}}
 						>
-							{winners?.map((winner: any) => (
+							{winners?.map((winner) => (
 								<SwiperSlide key={winner.id}>
-									<div className="lottery__type lt-type-two text-center">
+									<div className="lottery__type lt-type-two text-center" style={winnerCardThemeStyle(winner.lottery ?? winner, winner)}>
 										<div className="thumb text-center w-100">
 											<Image
 												width={150}
 												height={150}
-												src={winner?.lottery?.feature_img_url || "/images/new/lucky-day.png"}
-												alt={"Img"}
+													src={winner?.lottery?.feature_img_url || "/images/new/lucky-day.png"}
+													alt={winner.name || "Lottery logo"}
 											/>
 										</div>
 										<div className="content">
@@ -69,7 +76,7 @@ const LotteryTypeSlider = ({ winners }: { winners: any }) => {
 												<Link
 													href={`/lottery-details/${winner?.slug ?? ""}`}
 												>
-													{winner.name || "Lottery Name"}
+															{winner.name || "Lottery Name"}
 												</Link>
 											</h6>
 
@@ -81,15 +88,15 @@ const LotteryTypeSlider = ({ winners }: { winners: any }) => {
 													alt="rank"
 												/>
 												<span className="text-xl">
-													<b>1st Prize</b>
+																<b>1st Prize</b>
 												</span>
 											</div>
 
 											<h4 className="pl-3 d-none d-md-block">
-												<b>${winner?.lottery_round_prizes[0].winner_amount}</b>
+													<b>${firstPrizeAmount(winner)}</b>
 											</h4>
 											<h2 className="pl-3 d-md-none">
-												<b>${winner?.lottery_round_prizes[0].winner_amount}</b>
+													<b>${firstPrizeAmount(winner)}</b>
 											</h2>
 										</div>
 									</div>

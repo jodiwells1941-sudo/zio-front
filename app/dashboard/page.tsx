@@ -24,8 +24,8 @@ const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <main className={`content-area flex-grow-1 px-0 ${styles.homeContent}`}>
-      <div className="px-3 px-xl-0 pt-3">
+    <main className={`content-area flex-grow-1 ${styles.homeContent}`}>
+      <div className="pt-3">
         <InvestmentSection title="Choose an Investment Package" description="Compare active plans, then select one to review its duration and payout details." wrapperClassName="" />
       </div>
 
@@ -48,7 +48,7 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Latest Results Section */}
-      <div className={`investment-history-area mt-100 d-none d-md-block mx-5 mx-lg-0 ${styles.resultsSection}`}>
+      <div className={`investment-history-area mt-100 d-none d-md-block ${styles.resultsSection}`}>
         <div className="sec-title-content2">
           <h2>Recent Champions in Action</h2>
         </div>

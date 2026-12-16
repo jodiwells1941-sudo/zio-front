@@ -22,6 +22,7 @@ import one from "@/public/images/chart.png";
 import two from "@/public/images/btc-two.png";
 import three from "@/public/images/rocket.png";
 import four from "@/public/images/left-th.png";
+import styles from "./homePage.module.css";
 
 const Sponsors = dynamic(() => import("@/components/containers/Sponsors"));
 
@@ -56,7 +57,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 
 const page = () => {
 	return (
-		<div className="page-wrapper a-cursor">
+		<div className={`page-wrapper a-cursor ${styles.homePage}`}>
 			<Header showTopGames={false} />
 			<HeroSectionThree />
 			<Sponsors />
