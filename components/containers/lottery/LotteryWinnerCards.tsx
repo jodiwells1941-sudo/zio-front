@@ -4,6 +4,7 @@ import { getLotteryWinners } from "@/app/api/lottery";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import CountdownTimerNew from "../CountdownTimerNew";
+import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -36,7 +37,7 @@ type LotteryRoundPrize = {
   winner_user?: { uu_id: string };
 };
 
-type LotteryRound = {
+type LotteryRound = WinnerTheme & {
   id: number;
   count?: number;
   name?: string;
@@ -51,7 +52,7 @@ type LotteryRound = {
   };
 };
 
-type LotteryApi = {
+type LotteryApi = WinnerTheme & {
   id: number;
   name?: string;
   feature_img_url?: string | null;
@@ -151,10 +152,12 @@ function WinnerCardStyle2({
   idx,
   rounds,
   lotteryImage,
+  lottery,
 }: {
   idx: number;
   rounds: LotteryRound[];
   lotteryImage?: string | null;
+  lottery: LotteryApi;
 }) {
   // Start at the latest round (last index) — same as BettingWinners
   const [index, setIndex] = useState(rounds.length - 1);
@@ -171,7 +174,7 @@ function WinnerCardStyle2({
     isValidImageUrl(lotteryImage) ? (lotteryImage as string) : card.thumb;
 
   return (
-    <div className="lotteries-card-items style-2">
+    <div className="lotteries-card-items style-2" style={winnerCardThemeStyle(lottery, rounds[index])}>
       <span className="serial">{idx + 1}</span>
       <span className="price">{card.serial}</span>
 
@@ -181,7 +184,6 @@ function WinnerCardStyle2({
           alt="Lottery"
           width={200}
           height={200}
-          style={{ width: "100%", height: "auto" }}
         />
       </div>
 
@@ -264,6 +266,7 @@ export default function LotteryWinnerCards() {
               idx={idx}
               rounds={rounds}
               lotteryImage={lottery.feature_img_url}
+              lottery={lottery}
             />
           </div>
         );
