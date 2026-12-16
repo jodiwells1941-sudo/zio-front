@@ -18,6 +18,8 @@ import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import boardStyles from "./LotteryBoard.module.css";
 import LotteryBrandLogo from "./LotteryBrandLogo";
+import TicketStackIcon from "./TicketStackIcon";
+import TicketPriceIcon from "./TicketPriceIcon";
 
 type Prize = {
   id: number;
@@ -213,13 +215,13 @@ const LotteryCard = ({
         <Link href={`/lottery-details/${round?.slug}`}>
           {round?.lottery_name || round?.name} – Round {round?.round}
         </Link>
-        <div className={boardStyles.pricingPill}><span><i className="fa-solid fa-ticket" /> Pricing List</span></div>
+        <div className={boardStyles.pricingPill}><span><TicketPriceIcon /> Pricing List</span></div>
       </div>
 
       <div className={boardStyles.prizeSection}>
       {/* 1st prize */}
       {prize1 && (
-        <div className={boardStyles.firstPrize}>
+        <div className={`${boardStyles.firstPrize} ${Math.floor(prize1.computed_amount ?? 0).toString().length >= 5 ? boardStyles.longPrize : ""}`}>
           <span className={boardStyles.firstPrizeBadge}><i className="fa-solid fa-crown" /> 1st Prize</span>
           <span className={boardStyles.prizeAmount}>
             <PrizeDisplay prize={prize1.computed_amount ?? 0} />
@@ -283,7 +285,7 @@ const LotteryCard = ({
       <div className={boardStyles.purchasePanel}>
           <div className={boardStyles.ticketPrice}>
                 <span>
-                <i className="fa-solid fa-ticket" />Per Ticket Price:
+                <TicketPriceIcon />Per Ticket Price:
               </span>
               <span className={boardStyles.ticketPriceValue}>
                 ${ticketPrice}
@@ -291,7 +293,7 @@ const LotteryCard = ({
           </div>
 
           <div className={boardStyles.ticketCounter}>
-              <span>No of Tickets</span>
+              <span><TicketStackIcon /> No. of Tickets</span>
               <div className={boardStyles.ticketControls}>
                 <button type="button" onClick={handleMinus} disabled={ticketCount === 1} aria-label="Remove one ticket">
                   -
@@ -345,23 +347,23 @@ const LotteryCard = ({
       {showHistory && (
         <section className={boardStyles.historyPanel}>
           <h6 className="py-3 mt-1">
-            Recent <span className="fw-7 text-warning">10</span> Tickets
+            Recent <span className="fw-7 text-warning">9</span> Tickets
             Purchase
           </h6>
 
           <div className="ticket-purchase-history-box pb-2">
             <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span>Your Tickets</span>
+              <span className={boardStyles.historyStatLabel}><TicketPriceIcon />Your Tickets</span>
               <span className="value">{round?.auth_ticket_count ?? 0}</span>
             </div>
 
             <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span>Total Sold</span>
+              <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-layer-group" aria-hidden="true" />Total Sold</span>
               <span className="value">{round?.total_tickets_sold ?? 0}</span>
             </div>
 
             <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span>Winning Chance</span>
+              <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" />Winning Chance</span>
               <span className="value text-warning">
                 {round?.winning_chance != null
                   ? `${round.winning_chance}%`
@@ -369,22 +371,15 @@ const LotteryCard = ({
               </span>
             </div>
 
-            <div className="ticket-header">
-              <h3 className="text-xl text-white py-1 fw-7">Ticket No</h3>
-              <div className="short-line"></div>
-            </div>
+            <div className={boardStyles.historyTicketHeading}>Ticket No</div>
 
             {authTickets.length > 0 ? (
-              <div className="ticket-grid">
-                {authTickets.map((item, idx) => (
-                  <div key={idx} className="gap-2 align-items-center">
-                    <span>
-                      <i className="fa-solid fa-ticket me-1 text-warning"></i>
-                      {item.ticket_code}
-                      <small className="fs-9 text-muted text-white-50 d-block">
-                        {moment(item.created_at).format("DD MMM YY, hh:mm A")}
-                      </small>
-                    </span>
+              <div className={boardStyles.historyTicketGrid}>
+                {authTickets.slice(0, 9).map((item, idx) => (
+                  <div key={idx} className={boardStyles.historyTicket}>
+                    <TicketPriceIcon />
+                    <span>{item.ticket_code}</span>
+                    <small>{moment(item.created_at).format("DD MMM YY, hh:mm A")}</small>
                   </div>
                 ))}
               </div>
