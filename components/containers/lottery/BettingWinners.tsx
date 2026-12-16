@@ -317,7 +317,7 @@ export default function BettingWinners({
         return (
           <div
             key={idx}
-            className="col-12 col-md-6 col-xxxl-4"
+            className="col-12 col-md-6 col-xxxl-4 d-flex"
             data-aos="fade-up"
             data-aos-duration="600"
           >

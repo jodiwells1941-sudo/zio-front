@@ -337,7 +337,7 @@
   cursor: pointer;
 }
 .payButton:hover { filter: brightness(1.05); transform: translateY(-1px); }
-.payButton > span { color: #291804; font-size: 18px; }
+.payButton > span { color: #291804; font-size: 18px; font-weight: 900; }
 .payButton > i { font-size: 15px; }
 .trustRow { display: flex; align-items: center; justify-content: space-around; width: 100%; padding: 0 4px; color: #f5f0fd; font-size: 10px; }
 .trustRow span { display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px; white-space: nowrap; }
@@ -1088,9 +1088,11 @@
   width: 100%;
   margin-top: 4px;
   padding: 11px 12px;
-  border: 1px solid color-mix(in srgb, var(--lottery-primary) 40%, #4b3862);
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 62%, #4b3862);
   border-radius: 13px;
-  background: color-mix(in srgb, var(--lottery-primary) 8%, #130e23);
+  background: linear-gradient(155deg,
+    color-mix(in srgb, var(--lottery-primary) 34%, #130e23),
+    color-mix(in srgb, var(--lottery-primary) 22%, #130e23));
 }
 .historyPanel > h6 {
   margin: 0 !important;
@@ -1614,4 +1616,28 @@
 .boardCard.compactCard .playPanel { padding-top: 16px; }
 .boardCard.compactCard .prizeSection { padding-top: 0; }
 .boardCard.compactCard .firstPrize { margin-top: 0; }
+
+.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule,
+.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule,
+.boardCard.compactCard .middlePrizeRow .prizeCapsule,
+.boardCard.compactCard .lastPrizeRow .prizeCapsule {
+  border: 1.5px solid var(--prize-border);
+  box-shadow:
+    0 0 6px color-mix(in srgb, var(--prize-border) 72%, transparent),
+    0 0 12px color-mix(in srgb, var(--prize-border) 36%, transparent),
+    inset 0 0 9px color-mix(in srgb, var(--prize-border) 13%, transparent);
+}
+.boardCard:not(.compactCard) .ticketPrice { font-size: 17px; }
+.boardCard:not(.compactCard) .ticketPriceValue { font-size: 19px; }
+.boardCard.compactCard .ticketPrice { font-size: 13px; }
+.boardCard.compactCard .ticketPriceValue { font-size: 15px; }
+
+.boardCard:not(.compactCard) .firstPrize { width: 60%; }
+.boardCard:not(.compactCard) .topPrizeRow { width: 76%; align-self: center; }
+.boardCard.compactCard .firstPrize { width: 64%; }
+.boardCard.compactCard .topPrizeRow { width: 90%; align-self: center; }
+.boardCard:not(.compactCard) .middlePrizeRow { width: 91%; align-self: center; }
+.boardCard.compactCard .middlePrizeRow { width: 91%; align-self: center; }
+
+.publicCard .prizeSection { margin-top: 8px; }
 

@@ -193,7 +193,7 @@ const LotteryCard = ({
   
 
   return (
-    <div className={boardStyles.boardCard} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
+    <div className={`${boardStyles.boardCard} ${boardStyles.publicCard}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />

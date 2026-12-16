@@ -2,6 +2,53 @@
   width: 100%;
   min-width: 0;
   max-width: none;
+  box-sizing: border-box;
+  padding-inline: clamp(16px, 2vw, 32px);
+  container-type: inline-size;
+}
+
+.lotterySection :global(.container) {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0 !important;
+}
+
+.lotterySection :global(.row.gutter-24),
+.resultsSection :global(.row.g-4) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+}
+
+.lotterySection :global(.row.gutter-24 > *),
+.resultsSection :global(.row.g-4 > *) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding: 0;
+}
+
+.resultsSection :global(.lotteries-card-items) {
+  width: 100%;
+}
+
+@container (max-width: 1040px) {
+  .lotterySection :global(.row.gutter-24),
+  .resultsSection :global(.row.g-4) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 660px) {
+  .lotterySection :global(.row.gutter-24),
+  .resultsSection :global(.row.g-4) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .homeContent:global(.content-area) { padding-inline: 16px; }
 }
 
 .lotterySection {

@@ -1,0 +1,5 @@
+.detailsContent { padding-bottom: 64px; }
+
+@media (max-width: 600px) {
+  .detailsContent { padding-bottom: 40px; }
+}
