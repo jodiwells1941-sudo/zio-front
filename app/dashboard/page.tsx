@@ -48,14 +48,14 @@ const HomePage: React.FC = () => {
       </div>
 
       {/* Latest Results Section */}
-      <div className={`investment-history-area mt-100 d-none d-md-block ${styles.resultsSection}`}>
+      <div className={`investment-history-area d-none d-md-block ${styles.resultsSection}`}>
         <div className="sec-title-content2">
           <h2>Recent Champions in Action</h2>
         </div>
         <BettingWinners winners={winners} />
       </div>
 
-      <div className={`investment-history-area mt-100 d-none d-md-block ${styles.resultsSection}`}>
+      <div className={`investment-history-area d-none d-md-block ${styles.resultsSection} ${styles.pickNumbersSection}`}>
         <div className="sec-title-content2">
           <h2>Pick Your Winning Numbers</h2>
           <p>

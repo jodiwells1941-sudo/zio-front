@@ -1,0 +1,135 @@
+.timer.timer:global(.time-left-items) {
+  --footer-accent: var(--winner-accent, var(--result-accent, #00d5e8));
+  position: relative;
+  margin: 12px 0 9px;
+  padding: 11px 2px 13px;
+  border: 0;
+  background:
+    linear-gradient(90deg, transparent, var(--footer-accent), transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--footer-accent), transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--footer-accent) 30%, transparent), transparent 65%);
+  text-align: center;
+}
+
+.timer.timer:global(.time-left-items) p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  color: #fff;
+  font-size: clamp(14px, 1.45vw, 18px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.timer p::before, .timer p::after {
+  content: "";
+  width: clamp(12px, 8%, 34px);
+  height: 1px;
+  background: #ffffffb0;
+}
+
+.timer.timer:global(.time-left-items) p i {
+  color: #fff;
+  font-size: 24px;
+  text-shadow: 0 0 8px var(--footer-accent);
+}
+
+.timer.timer:global(.time-left-items) span {
+  width: clamp(36px, 14%, 54px);
+  min-width: 0;
+  padding: 5px 2px;
+  border: 1px solid var(--footer-accent) !important;
+  border-radius: 9px;
+  background: linear-gradient(#08131b, color-mix(in srgb, var(--footer-accent) 33%, #08131b)) !important;
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--footer-accent) 54%, transparent);
+  color: #fff;
+  font-size: clamp(13px, 1.35vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+
+.nav:global(.lotterie-btn) {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 5%, 25px);
+  margin: 4px 0 0;
+}
+
+.nav.nav:global(.lotterie-btn) :global(.btns) {
+  display: inline-flex;
+  width: min(44%, 146px);
+  min-width: 0;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 5px;
+  border: 1px solid #7799ac;
+  border-radius: 999px;
+  background: linear-gradient(#293a4b, #070b13 58%, #132d3a);
+  box-shadow: inset 0 1px 4px #dbf3ff46;
+  color: white;
+  font-size: clamp(14px, 1.45vw, 18px);
+  font-weight: 700;
+}
+
+.nav.nav:global(.lotterie-btn) :global(.btns:last-child) {
+  border-color: #ffe285;
+  background: linear-gradient(#ffed9a, #ffce35 47%, #e6a000);
+  box-shadow: inset 0 1px 5px #fff8c1;
+  color: #1b1200;
+}
+
+.nav button:disabled { cursor: default; }
+
+.timer.timer:global(.time-left-items) {
+  margin-top: 15px;
+  background:
+    linear-gradient(90deg, transparent, var(--footer-accent), transparent) bottom / 100% 1px no-repeat,
+    radial-gradient(ellipse at 50% 115%, color-mix(in srgb, var(--footer-accent) 30%, transparent), transparent 65%);
+}
+
+.timer::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  inset-inline: -7px;
+  height: 37px;
+  pointer-events: none;
+  background: linear-gradient(130deg, color-mix(in srgb, var(--footer-accent) 52%, transparent), transparent 35%);
+  clip-path: polygon(0 0, 100% 0, 100% 3%, 16% 3%, 0 100%);
+}
+
+.timer::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  inset-inline: 3%;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--footer-accent) 31%, #e8ffff 50%, var(--footer-accent) 69%, transparent);
+  filter: drop-shadow(0 0 5px var(--footer-accent)) drop-shadow(0 0 10px var(--footer-accent));
+}
+
+.nav:global(.lotterie-btn) {
+  position: relative;
+  z-index: 2;
+}
+
+.nav.nav:global(.lotterie-btn) :global(.btns):disabled {
+  opacity: 1 !important;
+  color: #bcc8d0;
+  background: linear-gradient(#253443, #111824);
+  border-color: #627585;
+}
+
+.nav.nav:global(.lotterie-btn) :global(.btns):last-child:disabled {
+  color: #392b0c;
+  background: linear-gradient(#e3ca79, #b38d34);
+  border-color: #d9bd67;
+}
+
+.nav.nav:global(.lotterie-btn) :global(.btns:last-child):not(:disabled):hover {
+  color: #fff;
+}

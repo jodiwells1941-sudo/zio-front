@@ -40,7 +40,7 @@
 //         </div>
 
 //         <div className="row gutter-24">
-//           {champions.slice(4).map((c) => (
+//           {champions.map((c) => (
 //             <LotteryWinnerSlider key={c.serial} item={c} />
 //           ))}
 //         </div>
@@ -143,7 +143,8 @@ const LotteryWinner: React.FC<Props> = ({
       setLoading(true);
       try {
         const res = await getLotteryWinners();
-        const lotteries: any[] = res?.data ?? [];
+        const data = res?.data;
+        const lotteries = Array.isArray(data) ? data : data ? [data] : [];
         setChampions(mapLotteriesToChampions(lotteries));
       } catch (err) {
         console.error("Failed to fetch lottery winners:", err);
@@ -157,6 +158,7 @@ const LotteryWinner: React.FC<Props> = ({
   }, []);
 
   if (loading) return <LotterySkeleton />;
+  if (!champions.length) return null;
 
   return (
     <section
@@ -185,7 +187,7 @@ const LotteryWinner: React.FC<Props> = ({
         </div>
 
         <div className="row gutter-24">
-          {champions.slice(4).map((c) => (
+          {champions.map((c) => (
             <LotteryWinnerSlider key={c.serial} item={c} />
           ))}
         </div>

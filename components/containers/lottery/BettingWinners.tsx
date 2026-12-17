@@ -7,6 +7,9 @@ import type { CSSProperties } from "react";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
 import styles from "./BettingWinners.module.css";
+import footerStyles from "./WinnerCardFooter.module.css";
+import WinnerCardArtwork from "./WinnerCardArtwork";
+import WinnerShield, { Laurels } from "./WinnerShield";
 
 type WinnerRow = {
   rank: string;
@@ -14,7 +17,6 @@ type WinnerRow = {
   winningNo: string;
   amount: string;
   tickets: string;
-  showAward?: boolean;
 };
 
 type WinnerCard = {
@@ -102,7 +104,6 @@ function mapRoundToCard(round: LotteryRound): WinnerCard {
       winningNo: p.winner_ticket?.ticket_code || "-",
       amount: formatMoney(p.winner_amount),
       tickets: String(p.winner_total_tickets ?? 0),
-      showAward: p.position <= 3,
     })),
   };
 }
@@ -145,11 +146,11 @@ function toTimeLeftFromIso(isoTime?: string): Parameters<typeof useCountdown>[0]
 function NextDrawCountdown({ isoTime }: { isoTime?: string }) {
   const { d, h, m, s } = useCountdown(toTimeLeftFromIso(isoTime));
   return (
-    <div className="d-flex align-items-center justify-content-center gap-1">
-      <span className="bg-success">{d}</span>
-      <span className="bg-success">{h}</span>
-      <span className="bg-success">{m}</span>
-      <span className="bg-success">{s}</span>
+    <div>
+      <p><i className="ti ti-clock" aria-hidden="true" /> Time Left to Buy</p>
+      <div className="d-flex align-items-center justify-content-center gap-1">
+        <span>{d}</span><span>{h}</span><span>{m}</span><span>{s}</span>
+      </div>
     </div>
   );
 }
@@ -170,13 +171,14 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
   const color = savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : "#a855f7";
   const cardStyle = {
     ...winnerCardThemeStyle(lottery, rounds[index]),
-    "--winner-accent": lotteryCardAccent(color, lottery.name),
+    "--artwork-color": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : undefined,
+    "--winner-accent": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : lotteryCardAccent(color, lottery.name),
     "--winner-art": `url('${lotteryCardBackground(color, lottery.name)}')`,
   } as CSSProperties;
 
   return (
-    <div className={`lotteries-card-items style-lottery ${styles.winnerCard}`} style={cardStyle}>
-      <span className="serial">{idx + 1}</span>
+    <div className={`lotteries-card-items style-lottery ${styles.winnerCard}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+      <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 
       <div className="thumb">
@@ -184,112 +186,61 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
       </div>
 
       <div className="content">
-        <h5>{card.title}</h5>
-        <p className="text-white">{card.drawAt}</p>
+        <h5>{card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}</h5>
+        <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>
+        <p className="text-white"><i className="ti ti-calendar-event" aria-hidden="true" /> {card.drawAt}</p>
       </div>
 
-      <h6>Today's Top 10 Winning Number</h6>
+      <WinnerCardArtwork firstPlace={idx === 0} />
 
-      {/* Desktop table */}
-      <div className="winner-table-container d-none d-lg-block px-1">
-        <table className="winner-table-item">
+      <h6><i className="ti ti-sparkles" aria-hidden="true" /> Today&apos;s Top 10 <strong>Winning Number</strong> <i className="ti ti-sparkles" aria-hidden="true" /></h6>
+
+      <div className={styles.resultsTable}>
+        <table aria-label="Winning numbers">
           <thead>
             <tr>
-              <th>Rank</th>
-              <th>User ID</th>
-              <th>Winning No</th>
-              <th>Amount</th>
-              <th>Tickets</th>
+              <th scope="col" aria-label="Rank">#</th>
+              <th scope="col">User ID</th>
+              <th scope="col">Winning No</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Tickets</th>
             </tr>
           </thead>
           <tbody>
-            {card.rows.map((r, i) => (
-              <tr key={i}>
-                <td>
-                  <span className="rank-badge my-2 my-md-0">
-                    <div>
-                      <Image
-                        width={20} height={20}
-                        className={r.showAward ? "" : "opacity-0"}
-                        src="/images/new/award.png" alt=""
-                      />
-                    </div>
-                    {r.rank}
-                  </span>
-                </td>
-                <td>
-                  <span className="user-id my-2 my-md-0">
-                    <Image width={20} height={20} className="d-none d-md-block" src="/images/new/user.png" alt="" />
-                    {/* {r.userId} */}
-                    {(() => {
-                      const raw = r.userId;
-                      return raw ? raw.replace(/^(.{2}).*(.{2})$/, '$1$2') : "—";
-                    })()}
-                  </span>
-                </td>
-                <td>
-                  <span className="win-no my-2 my-md-0">
-                    <Image width={20} height={20} className="d-none d-md-block" src="/images/new/win.png" alt="" />
-                    {r.winningNo}
-                  </span>
-                </td>
-                <td>
-                  <span className="amount my-2 my-md-0 text-info fw-bold">
-                    <Image width={20} height={20} className="d-none d-md-block" src="/images/new/cash.png" alt="" />
-                    {r.amount}
-                  </span>
-                </td>
-                <td><span className="my-2 my-md-0">{r.tickets}</span></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Mobile table */}
-      <div className="d-lg-none">
-        <table className="winner-table-item w-full">
-          <thead>
-            <tr className="border-bottom pb-2">
-              <th className="fw-bold text-info px-1">Rank</th>
-              <th className="fw-bold text-info px-1">User ID</th>
-              <th className="fw-bold text-info px-1">Winning No</th>
-              <th className="fw-bold text-info px-1">Amount</th>
-              <th className="fw-bold text-info px-1">Tickets</th>
-            </tr>
-          </thead>
-          <tbody>
-            {card.rows.map((r, i) => (
-              <tr key={i} className="border-bottom border-secondary">
-                <td>
-                  <span className="rank-badge my-2 my-lg-0">
-                    <Image
-                      width={22} height={22}
-                      className={r.showAward ? "d-none d-lg-block" : "opacity-0 d-none d-lg-block"}
-                      src="/images/new/award.png" alt=""
-                    />
-                    <span className="ps-2">
-                      {r.showAward ? <b className="text-info">{r.rank}</b> : r.rank}
-                    </span>
-                  </span>
-                </td>
-                <td><span className="user-id my-2 my-lg-0 ms-2">{r.userId}</span></td>
-                <td><span className="win-no my-2 my-lg-0">{r.winningNo}</span></td>
-                <td><span className="amount my-2 my-lg-0 text-warning fw-bold">{r.amount}</span></td>
-                <td><span className="my-2 my-lg-0">{r.tickets}</span></td>
-              </tr>
-            ))}
+            {card.rows.map((row) => {
+              const rank = parseInt(row.rank, 10);
+              return (
+                <tr key={row.rank}>
+                  <td><span className={styles.rank} data-rank={rank}>{rank}</span></td>
+                  <td><span className={styles.resultCell}>
+                    <Image width={16} height={16} src="/images/new/user.png" alt="" />
+                    {row.userId.replace(/^(.{2}).*(.{2})$/, "$1$2")}
+                  </span></td>
+                  <td>{row.winningNo}</td>
+                  <td><span className={styles.resultAmount}>
+                    <svg width="18" height="15" viewBox="0 0 24 18" aria-hidden="true" focusable="false">
+                      <path d="M2 7 14 2l8 4v6l-12 5-8-4Z" fill="#39a73a" />
+                      <path d="M2 7 14 2l8 4-12 5Z" fill="#8aef64" />
+                      <path d="m2 9 8 4 12-5M2 11l8 4 12-5" fill="none" stroke="#b5fd95" strokeWidth=".7" />
+                      <path d="m7 5 8 4v6l3-1.3V8l-8-4Z" fill="#ddffc0" />
+                    </svg>
+                    {row.amount}
+                  </span></td>
+                  <td><span className={styles.ticketCount}>{row.tickets}</span></td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
 
       {/* Countdown */}
-      <div className="time-left-items">
+      <div className={`time-left-items ${footerStyles.timer}`}>
         <NextDrawCountdown isoTime={card.nextDrawTime} />
       </div>
 
       {/* Older / Newer navigation */}
-      <div className="lotterie-btn style-3">
+      <div className={`lotterie-btn style-3 ${footerStyles.nav}`}>
         <button
           className={`btns ${isOldest ? "opacity-50" : ""}`}
           onClick={goOlder}
