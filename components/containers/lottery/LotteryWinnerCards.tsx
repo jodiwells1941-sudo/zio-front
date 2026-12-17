@@ -8,13 +8,16 @@ import CountdownTimerNew from "../CountdownTimerNew";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
 import styles from "./LotteryWinnerCards.module.css";
+import footerStyles from "./WinnerCardFooter.module.css";
+import WinnerCardArtwork from "./WinnerCardArtwork";
+import WinnerShield, { Laurels } from "./WinnerShield";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
 type RankItem = {
   rank: string;
   number: string;
-  highlight?: boolean;
+  position: number;
 };
 
 type LotteryCardStyle2 = {
@@ -95,7 +98,7 @@ function mapRoundToCard(round: LotteryRound): LotteryCardStyle2 {
   const allRanks: RankItem[] = prizes.map((p) => ({
     rank: ordinal(p.position),
     number: p.winner_ticket?.ticket_code || "-",
-    highlight: p.position === 3 || p.position === 8,
+    position: p.position,
   }));
 
   const imgUrl = round.lottery?.feature_img_url;
@@ -119,28 +122,32 @@ function mapRoundToCard(round: LotteryRound): LotteryCardStyle2 {
 
 function RankBox({ items }: { items: RankItem[] }) {
   return (
-    <div className="pricing-rank-box">
-      <div className="rank-top">
+    <div className={styles.rankGroup}>
+      <div className={styles.rankHeading} aria-hidden="true">
         <span>Rank</span>
         <span>Winning No</span>
       </div>
-      <ul>
-        {items.map((it, i) => (
-          <li
-            key={i}
-            className={
-              it.highlight
-                ? "color-2 px-2 px-md-2.5 py-2 py-md-2"
-                : "mb-2 px-2 py-2 px-md-2.5"
-            }
-          >
-            <span className="rank-text">
-              <Image width={100} height={100} src="/images/new/award.png" alt="award" />
-              <span className="text-sm">{it.rank}</span>
+      <ul className={styles.rankList}>
+        {items.map(({ position, rank, number }) => (
+          <li key={position} className={styles.rankRow}>
+            <span className={styles.rankPlace}>
+              {position <= 3 ? (
+                <span className={styles.medal} data-place={position} aria-hidden="true">{position}</span>
+              ) : (
+                <svg viewBox="0 0 24 20" aria-hidden="true">
+                  <path fill="currentColor" d="M2 6l5 4 5-7 5 7 5-4-3 10H5zm3 11h14v2H5z" />
+                  <path d="m12 8 2 3-2 3-2-3z" fill="#10262e" />
+                  <circle cx="2" cy="5" r="1.5" fill="currentColor" /><circle cx="12" cy="2" r="1.5" fill="currentColor" /><circle cx="22" cy="5" r="1.5" fill="currentColor" />
+                </svg>
+              )}
+              {rank}
             </span>
-            <span className="number-text">
-              <Image width={100} height={100} src="/images/new/cash.png" alt="cash" />
-              <span className="text-xs">{it.number}</span>
+            <span className={styles.winningCode}>
+              <svg viewBox="0 0 26 20" aria-hidden="true">
+                <path d="M4 4h18v3a3 3 0 0 0 0 6v3H4v-3a3 3 0 0 0 0-6z" fill="#36e969" stroke="#9aff9b" strokeWidth="1.5" />
+                <path d="M8 8h7m-7 4h7m3-5v6" stroke="#dbffce" strokeWidth="1.3" strokeLinecap="round" />
+              </svg>
+              <span>{number}</span>
             </span>
           </li>
         ))}
@@ -179,16 +186,17 @@ function WinnerCardStyle2({
   const themeColor = savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : "#a855f7";
   const cardStyle = {
     ...winnerCardThemeStyle(lottery, rounds[index]),
-    "--result-accent": lotteryCardAccent(themeColor, card.lotteryName),
+    "--artwork-color": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : undefined,
+    "--result-accent": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : lotteryCardAccent(themeColor, card.lotteryName),
     "--result-art": `url('${lotteryCardBackground(themeColor, card.lotteryName)}')`,
   } as CSSProperties;
 
   return (
     <div className={`lotteries-card-items style-2 ${styles.resultCard}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
-      <span className="serial">{idx + 1}</span>
+      <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 
-      <div className="thumb">
+      <div className={styles.logoSlot}>
         <Image
           src={resolvedThumb}
           alt="Lottery"
@@ -198,27 +206,30 @@ function WinnerCardStyle2({
       </div>
 
       <div className="content">
-        <h5>{card.title}</h5>
-        <p className="text-white">{card.drawAt}</p>
+        <h5>{card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}</h5>
+        <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>
+        <p className="text-white"><i className="ti ti-calendar-event" aria-hidden="true" /> {card.drawAt}</p>
       </div>
 
-      <h6>Today's Top 10 Winning Number</h6>
+      <WinnerCardArtwork firstPlace={idx === 0} />
 
-      <div className="pricing-rank-area px-1 gap-2">
+      <h6><i className="ti ti-sparkles" aria-hidden="true" /> Today&apos;s Top 10 <strong>Winning Number</strong> <i className="ti ti-sparkles" aria-hidden="true" /></h6>
+
+      <div className={styles.rankGrid}>
         <RankBox items={card.leftRanks} />
         <RankBox items={card.rightRanks} />
       </div>
 
       {/* Countdown */}
-      <div className="time-left-items">
-        <p>Time Left :</p>
+      <div className={`time-left-items ${footerStyles.timer} ${styles.pickTimer}`}>
+        <p><i className="ti ti-clock" aria-hidden="true" /> Time Left to Buy</p>
         <div className="d-flex align-items-center justify-content-center gap-1">
           <CountdownTimerNew targetDate={card.nextDrawTime} />
         </div>
       </div>
 
       {/* Older / Newer navigation — identical to BettingWinners */}
-      <div className="lotterie-btn style-2">
+      <div className={`lotterie-btn style-2 ${footerStyles.nav}`}>
         <button
           className={`btns ${isOldest ? "opacity-50" : ""}`}
           onClick={goOlder}

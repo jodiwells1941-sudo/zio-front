@@ -61,8 +61,16 @@
   }
 }
 
+.resultsSection {
+  margin-top: clamp(36px, 4.5vw, 56px);
+}
+
 .resultsSection :global(.sec-title-content2) {
   margin-bottom: 30px;
+}
+
+.pickNumbersSection :global(.lotteries-card-items.style-2 .content h5) {
+  margin-top: 14px;
 }
 
 .resultsSection :global(.sec-title-content2 h2) {
