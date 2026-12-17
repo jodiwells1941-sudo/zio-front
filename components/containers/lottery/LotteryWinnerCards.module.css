@@ -1,0 +1,69 @@
+.resultsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: min(100%, 1440px);
+  margin: 0 auto 60px;
+  align-items: stretch;
+}
+.resultColumn { display: flex; min-width: 0; }
+:global(.lotteries-card-items.style-2).resultCard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding: 20px 18px 22px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--result-accent) 70%, #8b8296);
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, #100d1bc9, #100d1be8 48%, #100d1bf0),
+    var(--result-art) center / 100% 100% no-repeat;
+  box-shadow: 0 12px 30px #0005, 0 0 16px color-mix(in srgb, var(--result-accent) 13%, transparent);
+}
+.resultCard :global(.thumb) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 92px;
+  margin: 0 auto 8px !important;
+  text-align: center;
+}
+.resultCard :global(.thumb img) { display: block; width: auto; max-width: 116px; height: 74px; margin-inline: auto; object-fit: contain; }
+.resultCard[data-brand="XCU"] :global(.thumb img),
+.resultCard[data-brand="CBU"] :global(.thumb img) { transform: translateX(14px); }
+.resultCard :global(.content) { min-height: 78px; text-align: center; }
+.resultCard :global(.content h5) { margin-bottom: 5px; color: #fff; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.2; }
+.resultCard :global(.content p) { color: #d6cedc !important; font-size: 12px; }
+.resultCard > h6 { margin: 12px 0 9px; padding-top: 4px; color: color-mix(in srgb, var(--result-accent) 60%, white) !important; text-align: center; }
+.resultCard :global(.pricing-rank-area) { gap: 8px; padding-inline: 0 !important; }
+.resultCard :global(.pricing-rank-box ul) { margin: 0; padding: 0; }
+.resultCard :global(.pricing-rank-box ul li),
+.resultCard :global(.pricing-rank-box ul li.color-2) {
+  min-height: 34px;
+  margin-bottom: 5px;
+  padding: 6px 8px !important;
+  border: 1px solid color-mix(in srgb, var(--result-accent) 26%, #544c60);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--result-accent) 15%, #25202d);
+  gap: 3px;
+  flex-wrap: nowrap;
+}
+.resultCard :global(.pricing-rank-box ul li:hover) { background: color-mix(in srgb, var(--result-accent) 26%, #25202d); }
+.resultCard :global(.rank-top span) { color: #aaa0b4 !important; }
+.resultCard :global(.rank-text),
+.resultCard :global(.number-text) { display: inline-flex; align-items: center; min-width: 0; color: #f5f0f8; white-space: nowrap; }
+.resultCard :global(.rank-text) { flex: 0 0 auto; }
+.resultCard :global(.number-text) { flex: 1 1 auto; justify-content: flex-end; }
+.resultCard :global(.rank-text img),
+.resultCard :global(.number-text img) { width: 13px !important; height: 13px; margin-right: 2px !important; object-fit: contain; }
+.resultCard :global(.rank-text .text-sm) { font-size: 11px; white-space: nowrap; }
+.resultCard :global(.number-text .text-xs) { display: inline-block; min-width: 0; max-width: 100%; overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.resultCard :global(.time-left-items) { margin-top: 12px; padding: 10px 0; border-top: 1px solid #ffffff29; border-bottom: 1px solid #ffffff29; text-align: center; }
+.resultCard :global(.time-left-items p) { color: #ffd65a; }
+.resultCard :global(.lotterie-btn) { margin-top: 8px; }
+.resultCard :global(.btns) { border-color: color-mix(in srgb, var(--result-accent) 42%, #63566d); background: color-mix(in srgb, var(--result-accent) 13%, #211a29); }
+@media (max-width: 1100px) { .resultsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .resultsGrid { grid-template-columns: minmax(0, 1fr); width: min(100%, 460px); gap: 18px; } }

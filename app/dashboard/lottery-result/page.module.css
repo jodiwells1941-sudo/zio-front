@@ -1,0 +1,2 @@
+.resultContent { width: 100%; margin-left: 0; padding: 18px 0 48px; }
+@media (max-width: 650px) { .resultContent { width: 100%; margin-left: 0; padding: 12px 8px 32px; } }

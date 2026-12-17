@@ -2114,11 +2114,46 @@
   flex-wrap: nowrap;
   justify-content: center;
   gap: 3px;
-  font-size: 5px;
-  transform: scale(.85);
-  transform-origin: center;
+  font-size: 6px;
 }
-.boardCard.compactCard .trustRow span { padding-inline: 3px; }
+.boardCard.compactCard .trustRow span {
+  gap: 2px;
+  padding-inline: 1px;
+  font-size: 11px !important;
+  line-height: 1.1;
+}
 .boardCard.compactCard .trustRow i { font-size: 6px; }
+
+/* Full-width dashboard details card. */
+.boardCard.detailsCard {
+  max-width: 1120px;
+  min-height: 0;
+  margin-inline: auto;
+  padding: 24px clamp(18px, 4vw, 52px) 28px;
+  gap: 16px;
+}
+.detailsCard .boardHeading a { font-size: clamp(22px, 2.4vw, 30px) !important; }
+.detailsCard .prizeSection { gap: 12px; }
+.boardCard.detailsCard .firstPrize { height: 74px; flex-basis: 74px; }
+.boardCard.detailsCard .firstPrize .prizeAmount { font-size: 42px; }
+.boardCard.detailsCard .topPrizeRow .prizeCapsule { min-height: 62px; }
+.boardCard.detailsCard .topPrizeRow .prizeTitle { font-size: 15px; }
+.boardCard.detailsCard .topPrizeRow .prizeAmount { font-size: 27px; }
+.boardCard.detailsCard .middlePrizeRow .prizeCapsule,
+.boardCard.detailsCard .lastPrizeRow .prizeCapsule { height: 55px; min-height: 55px; }
+.boardCard.detailsCard .middlePrizeRow .prizeTitle,
+.boardCard.detailsCard .lastPrizeRow .prizeTitle { font-size: 13px; }
+.boardCard.detailsCard .middlePrizeRow .prizeAmount,
+.boardCard.detailsCard .lastPrizeRow .prizeAmount { font-size: 21px; }
+.boardCard.detailsCard .middlePrizeRow .prizeIcon,
+.boardCard.detailsCard .lastPrizeRow .prizeIcon { font-size: 16px; }
+@media (max-width: 640px) {
+  .boardCard.detailsCard { padding: 14px 10px 18px; gap: 10px; }
+  .boardCard.detailsCard .firstPrize { height: 58px; flex-basis: 58px; }
+  .boardCard.detailsCard .firstPrize .prizeAmount { font-size: 30px; }
+  .boardCard.detailsCard .topPrizeRow .prizeAmount { font-size: 18px; }
+  .boardCard.detailsCard .middlePrizeRow .prizeAmount,
+  .boardCard.detailsCard .lastPrizeRow .prizeAmount { font-size: 13px; }
+}
 
 

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/header/Header";
 import Breadcrumb from "@/components/layout/banner/Breadcrumb";
 import FooterTwo from "@/components/layout/footer/FooterTwo";
-import LotteryDetailsView from "@/components/containers/lottery/LotteryDetailsView";
+import LotteryDetails from "@/components/containers/lottery/LotteryDetails";
 import styles from "./page.module.css";
 
 const ClientWrapper = dynamic(
@@ -26,7 +26,7 @@ const page = async ({ params }: { params: Promise<{ slug: string }> }) => {
       <Header />
       <Breadcrumb title="Lottery Details" />
       <main className={styles.detailsContent}>
-        <LotteryDetailsView slug={slug} />
+        <LotteryDetails slug={slug} publicMode />
       </main>
       <FooterTwo />
       <ClientWrapper />

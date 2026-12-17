@@ -3,7 +3,10 @@
 import { useCountdown } from "@/components/dashboard/Tickets/TicketHistoryPage";
 import Image from "next/image";
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
+import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
+import styles from "./BettingWinners.module.css";
 
 type WinnerRow = {
   rank: string;
@@ -163,9 +166,16 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
 
   const isOldest = index === 0;
   const isNewest = index === rounds.length - 1;   
+  const savedColor = rounds[index]?.theme_color ?? rounds[index]?.theme_colors?.primary ?? lottery.theme_color ?? lottery.theme_colors?.primary;
+  const color = savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : "#a855f7";
+  const cardStyle = {
+    ...winnerCardThemeStyle(lottery, rounds[index]),
+    "--winner-accent": lotteryCardAccent(color, lottery.name),
+    "--winner-art": `url('${lotteryCardBackground(color, lottery.name)}')`,
+  } as CSSProperties;
 
   return (
-    <div className="lotteries-card-items style-lottery" style={winnerCardThemeStyle(lottery, rounds[index])}>
+    <div className={`lotteries-card-items style-lottery ${styles.winnerCard}`} style={cardStyle}>
       <span className="serial">{idx + 1}</span>
       <span className="price">{card.serial}</span>
 
@@ -309,7 +319,7 @@ export default function BettingWinners({
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
 
   return (
-    <div className="row g-4">
+    <div className={styles.winnerGrid}>
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;
@@ -317,7 +327,7 @@ export default function BettingWinners({
         return (
           <div
             key={idx}
-            className="col-12 col-md-6 col-xxxl-4 d-flex"
+            className={styles.winnerColumn}
             data-aos="fade-up"
             data-aos-duration="600"
           >
