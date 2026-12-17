@@ -1,0 +1,49 @@
+.winnerGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: min(100%, 1440px);
+  margin: 0 auto;
+  align-items: stretch;
+}
+.winnerColumn { display: flex; min-width: 0; }
+:global(.lotteries-card-items.style-lottery).winnerCard {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 20px 15px 18px;
+  overflow: hidden;
+  border: 1.5px solid color-mix(in srgb, var(--winner-accent) 72%, #8c8093);
+  border-radius: 19px;
+  background:
+    linear-gradient(180deg, #100d1bbd, #100d1bd9 46%, #100d1bed),
+    var(--winner-art) center / 100% 100% no-repeat;
+  box-shadow: 0 10px 26px #0005;
+}
+:global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: none;
+  height: 92px;
+  margin: 0 auto 4px !important;
+  text-align: center;
+}
+:global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) { display: block; width: auto; max-width: 116px; height: 74px; margin-inline: auto; object-fit: contain; }
+.winnerCard :global(.content) { min-height: 72px; text-align: center; }
+.winnerCard :global(.content h5) { margin-bottom: 6px; color: #fff; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.2; }
+.winnerCard :global(.content p) { margin-bottom: 6px; color: #d5ccdd !important; font-size: 12px; }
+.winnerCard > h6 { margin: 8px 0 10px; color: color-mix(in srgb, var(--winner-accent) 62%, white) !important; font-size: 15px; }
+.winnerCard :global(.winner-table-container) { width: 100%; overflow-x: auto; padding-inline: 0 !important; }
+.winnerCard :global(.winner-table-item) { width: 100%; border-spacing: 0 5px; }
+.winnerCard :global(.winner-table-item thead th) { color: #bdb2c8 !important; font-size: 10px !important; white-space: nowrap; }
+.winnerCard :global(.winner-table-item tbody tr) { background: color-mix(in srgb, var(--winner-accent) 16%, #24202b); }
+.winnerCard :global(.winner-table-item tbody tr:hover) { background: color-mix(in srgb, var(--winner-accent) 26%, #28212f); }
+.winnerCard :global(.winner-table-item tbody td) { border-color: color-mix(in srgb, var(--winner-accent) 24%, #514958) !important; font-size: 11px !important; white-space: nowrap; }
+.winnerCard :global(.time-left-items) { margin: 10px 0 8px; padding: 10px 0; border-top: 1px solid #ffffff2b; border-bottom: 1px solid #ffffff2b; }
+.winnerCard :global(.time-left-items span) { border-color: color-mix(in srgb, var(--winner-accent) 48%, transparent); background: color-mix(in srgb, var(--winner-accent) 24%, #211a2a); }
+.winnerCard :global(.lotterie-btn) { margin-top: 4px; }
+.winnerCard :global(.btns) { border-color: color-mix(in srgb, var(--winner-accent) 42%, #65576e); background: color-mix(in srgb, var(--winner-accent) 14%, #211a29); }
+@media (max-width: 1100px) { .winnerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .winnerGrid { grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 500px; } }

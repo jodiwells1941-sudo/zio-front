@@ -53,6 +53,8 @@ export type Round = {
 type LotteryCardProps = {
   round: Round;
   compact?: boolean;
+  detailsView?: boolean;
+  hideHistory?: boolean;
   roundShow?: number;
   serial?: string;
   drawAtText?: string;
@@ -74,6 +76,8 @@ const PrizeDisplay = ({ prize }: { prize: number }) => {
 export const LotteryCard = ({
   round,
   compact = false,
+  detailsView = false,
+  hideHistory = false,
   roundShow = 0,
   serial = "#1",
   drawAtText = "Pricing List",
@@ -185,7 +189,7 @@ export const LotteryCard = ({
   };
 
   return (
-    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
+    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""} ${detailsView ? boardStyles.detailsCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />
@@ -315,17 +319,17 @@ export const LotteryCard = ({
             <span><i className="fa-solid fa-shield-halved" /> Secure Payment</span>
           </div>
       </div>
-      <div className={boardStyles.historyAction}>
+      {!hideHistory && <div className={boardStyles.historyAction}>
             <button
               onClick={() => setShowHistory(!showHistory)}
               className={boardStyles.historyButton}
             >
               <i className="fa-solid fa-clock-rotate-left" /> View History <i className="fa-solid fa-angle-right" />
             </button>
-      </div>
+      </div>}
 
       {/* history panel */}
-      {showHistory && (
+      {!hideHistory && showHistory && (
         <section className={boardStyles.historyPanel}>
           <h6 className="py-3 mt-1">
             Recent <span className="fw-7 text-warning">9</span> Tickets Purchase

@@ -5,6 +5,7 @@ import BettingWinners from "@/components/containers/lottery/BettingWinners";
 import BreadcrumbTwo from "@/components/layout/banner/BreadcrumbTwo";
 import { getLotteryWinners } from "@/app/api/lottery";
 import LotterySkeleton from "@/components/dashboard/LotterySkeleton";
+import styles from "./page.module.css";
 
 const page = () => {
     const [winners, setWinners] = useState<any[]>([]);
@@ -27,7 +28,7 @@ const page = () => {
         <div>
             <BreadcrumbTwo title="Lottery Winner" />
             
-            <div className="pt-5 mt-md-5">
+            <div className={styles.winnerContent}>
                 <BettingWinners winners={winners} />
             </div>
         </div>

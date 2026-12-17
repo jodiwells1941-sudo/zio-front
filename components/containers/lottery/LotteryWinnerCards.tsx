@@ -3,8 +3,11 @@
 import { getLotteryWinners } from "@/app/api/lottery";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
 import CountdownTimerNew from "../CountdownTimerNew";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
+import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
+import styles from "./LotteryWinnerCards.module.css";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -172,9 +175,16 @@ function WinnerCardStyle2({
   // Resolve the thumbnail: prefer lottery-level image, then round-level
   const resolvedThumb =
     isValidImageUrl(lotteryImage) ? (lotteryImage as string) : card.thumb;
+  const savedColor = rounds[index]?.theme_color ?? rounds[index]?.theme_colors?.primary ?? lottery.theme_color ?? lottery.theme_colors?.primary;
+  const themeColor = savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : "#a855f7";
+  const cardStyle = {
+    ...winnerCardThemeStyle(lottery, rounds[index]),
+    "--result-accent": lotteryCardAccent(themeColor, card.lotteryName),
+    "--result-art": `url('${lotteryCardBackground(themeColor, card.lotteryName)}')`,
+  } as CSSProperties;
 
   return (
-    <div className="lotteries-card-items style-2" style={winnerCardThemeStyle(lottery, rounds[index])}>
+    <div className={`lotteries-card-items style-2 ${styles.resultCard}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
       <span className="serial">{idx + 1}</span>
       <span className="price">{card.serial}</span>
 
@@ -250,7 +260,7 @@ export default function LotteryWinnerCards() {
   if (loading) return null; // swap for <LotterySkeleton /> if desired
 
   return (
-    <div className="row g-4">
+    <div className={styles.resultsGrid}>
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;
@@ -258,7 +268,7 @@ export default function LotteryWinnerCards() {
         return (
           <div
             key={lottery.id}
-            className="col-12 col-md-6 col-xxxl-4 d-flex"
+            className={styles.resultColumn}
             data-aos="fade-up"
             data-aos-duration="600"
           >

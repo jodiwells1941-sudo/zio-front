@@ -13,8 +13,7 @@ import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import { toast } from "react-toastify";
 import themeStyles from "./LotteryDetailsTheme.module.css";
-import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
-import LotteryBrandLogo from "./LotteryBrandLogo";
+import { LotteryCard as DashboardLotteryCard, type Round as DashboardRound } from "@/components/dashboard/LotterySectionTwo";
 
 type LotteryThemeColors = {
   primary?: string; gold?: string; accent?: string; first_prize?: string;
@@ -60,7 +59,6 @@ type ApiRound = {
 
 // ─── Internal Types ───────────────────────────────────────────────────────────
 type PrizeTier = {
-  position: number;
   rank: string;
   amount: string;
   toneClass: string;
@@ -125,7 +123,6 @@ function buildDesktopRows(prizes: ApiPrize[], theme: Required<LotteryThemeColors
     const slice = prizes.slice(idx, idx + rowSize);
     rows.push(
       slice.map((p, i) => ({
-        position: p.position,
         rank: `${ORDINALS[(idx + i) % ORDINALS.length]} Prize`,
         amount: String(p.computed_amount),
         toneClass: TONE_CLASSES[rows.length % TONE_CLASSES.length],
@@ -161,7 +158,7 @@ const PrizeDisplay = ({ prize }: { prize: number }) => {
 const PrizeCard = ({ p }: { p: PrizeTier }) => {
   return (
     <div className={`prize-card ${p.toneClass}`} style={{ "--lottery-prize-color": p.color } as React.CSSProperties}>
-      <span className="prize-rank"><i className={`fa-solid ${p.position === 1 ? "fa-crown" : p.position <= 3 ? "fa-medal" : "fa-gift"}`} aria-hidden="true" /> {p.rank}</span>
+      <span className="prize-rank">{p.rank}</span>
       <h3>${PrizeDisplay({ prize: Number(p.amount) })}</h3>
     </div>
   );
@@ -177,7 +174,6 @@ type LotteryCardProps = {
   endTime?: string;
   prizes?: ApiPrize[];
   theme?: Required<LotteryThemeColors>;
-  logo?: string;
 };
 
 const LotteryCard = ({
@@ -189,7 +185,6 @@ const LotteryCard = ({
   endTime,
   prizes = [],
   theme = DEFAULT_THEME,
-  logo,
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
 
@@ -248,7 +243,7 @@ const LotteryCard = ({
         <i className="fa-solid fa-star"></i>R-458
       </span>
       <div className="thumb">
-        <LotteryBrandLogo src={logo} name={drawTitle} />
+        <Image width={500} height={500} src="/images/winnig_img.svg" alt="Image" />
       </div>
       <div className="content">
         <h5 className="fw-bolder">{drawTitle}</h5>
@@ -346,7 +341,7 @@ const MobilePrizeBox = ({ prize, label }: { prize: ApiPrize; label: string }) =>
 };
 
 // ─── Main Export ──────────────────────────────────────────────────────────────
-export default function LotteryDetails({ slug }: { slug?: string }) {
+export default function LotteryDetails({ slug, publicMode = false }: { slug?: string; publicMode?: boolean }) {
   const [round, setRound] = useState<ApiRound | null>(null);
   const [loading, setLoading] = useState(true);
   const [ticketCount, setTicketCount] = useState(1);
@@ -444,15 +439,31 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
 
   const prizeTitle = `PRIZE FOR ${details?.lottery_name?.toUpperCase() ?? "LOTTERY"} ( ROUND ${details?.round ?? 1} )`;
 
+  const cardRound: DashboardRound | null = details ? {
+    id: details.lottery_round_id,
+    round: details.round,
+    slug: slug ?? "",
+    name: details.round_name,
+    start_time: details.start_time,
+    end_time: details.end_time,
+    status: 1,
+    lottery_name: details.lottery_name,
+    price: ticketPrice,
+    img: details.img,
+    prizes: prizes.map((prize) => ({ id: prize.id, position: prize.position, prize: prize.prize_percent, winner_amount: 0, computed_amount: prize.computed_amount })),
+    auth_tickets: [],
+    auth_ticket_count: userTicket,
+    total_tickets_sold: totalTickets,
+    winning_chance: Number.parseFloat(winningPossibility) || 0,
+    theme_color: details.theme_color,
+    theme_opacity: details.theme_opacity,
+    theme_colors: details.theme_colors,
+  } : null;
+
   const storedThemeColor = details?.theme_color;
   const legacyThemeColor = details?.theme_colors?.primary;
   const selectedThemeColor = [storedThemeColor, legacyThemeColor].find(color => typeof color === "string" && /^#[0-9A-Fa-f]{6}$/.test(color)) ?? DEFAULT_THEME.primary;
-  const lotteryTheme = {
-    ...DEFAULT_THEME,
-    primary: lotteryThemeColor(selectedThemeColor, details?.theme_opacity),
-    first_prize: lotteryCardAccent(selectedThemeColor, details?.lottery_name),
-    other_prizes: selectedThemeColor,
-  };
+  const lotteryTheme = { ...DEFAULT_THEME, primary: lotteryThemeColor(selectedThemeColor, details?.theme_opacity) };
   const desktopRows = useMemo(() => buildDesktopRows(prizes, lotteryTheme), [prizes, lotteryTheme.first_prize, lotteryTheme.second_prize, lotteryTheme.third_prize, lotteryTheme.other_prizes, lotteryTheme.accent]);
   const winnerRows = useMemo(() => buildWinnerRows(prizes), [prizes]);
 
@@ -463,7 +474,7 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
   const [showAllTickets, setShowAllTickets] = useState(false);
 
   const handleLoginClick = () => {
-    router.push("/sign-in?redirect=/lottery-details/" + slug);
+    router.push("/sign-in?redirect=" + (publicMode ? "/lottery-details/" : "/dashboard/lottery-details/") + slug);
   };
 
   const handlePurchase = async () => {
@@ -565,12 +576,14 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
   };
 
   return (
-    <div className={`prize-pyramid py-5 ${themeStyles.themeShell} lottery-theme-shell`} style={{ "--lottery-primary": lotteryTheme.primary, "--lottery-gold": lotteryTheme.gold, "--lottery-accent": lotteryTheme.accent, "--lottery-first": lotteryTheme.first_prize, "--lottery-second": lotteryTheme.second_prize, "--lottery-third": lotteryTheme.third_prize, "--lottery-other": lotteryTheme.other_prizes, "--lottery-card-background": `url('${lotteryCardBackground(selectedThemeColor, details?.lottery_name)}')` } as React.CSSProperties}>
+    <div className={`prize-pyramid py-5 ${themeStyles.themeShell} ${themeStyles.dashboardThreeColumn} ${publicMode ? themeStyles.publicThreeColumn : ""} lottery-theme-shell`} style={{ "--lottery-primary": lotteryTheme.primary, "--lottery-gold": lotteryTheme.gold, "--lottery-accent": lotteryTheme.accent, "--lottery-first": lotteryTheme.first_prize, "--lottery-second": lotteryTheme.second_prize, "--lottery-third": lotteryTheme.third_prize, "--lottery-other": lotteryTheme.other_prizes } as React.CSSProperties}>
+      {!publicMode && <header className={themeStyles.dashboardTitle}><span>Lottery details</span><h1>{details?.lottery_name ?? "Lottery"} · Round {details?.round ?? 1}</h1><p>Review the prizes, draw results, and your tickets for this round.</p></header>}
+      {cardRound && <div className={themeStyles.referenceCard}><DashboardLotteryCard round={cardRound} hideHistory serial={`#${details?.round ?? 1}`} onPurchaseSuccess={fetchRound} /></div>}
       <div className="container px-0 mx-0">
         <div className={themeStyles.themeHeader}>
           <span className={themeStyles.roundBadge}>#{String(details?.round ?? 1).padStart(2, "0")}</span>
           <span className={themeStyles.roundCode}><i className="fa-solid fa-star" /> R-{String(details?.round ?? 1)}</span>
-          <div className={themeStyles.brandLogo}><LotteryBrandLogo src={details?.img} name={details?.lottery_name} /></div>
+          <Image className={themeStyles.brandLogo} src="/images/logo.png" width={148} height={64} alt="Zio Lottery" />
           <h1>{details?.lottery_name ?? "Lottery"} – Round {details?.round ?? 1}</h1>
           <div className={themeStyles.pricingRule}><span /> <strong><i className="fa-solid fa-ticket" /> Pricing List</strong> <span /></div>
         </div>
@@ -585,7 +598,6 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
               endTime={details?.end_time}
               prizes={prizes}
               theme={lotteryTheme}
-              logo={details?.img}
             />
           </div>
           <div className="lotteries-wrappers d-none d-lg-block">
@@ -683,10 +695,10 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
 
                 <div className="lotterie-btn style-3 mt-3">
                   {/*  Fixed: both buttons now pass event correctly */}
-                  <button className="btns" onClick={setOlder} disabled={currentRound === null || currentRound <= 0}>
+                  <button className="btns" onClick={setOlder}>
                     <i className="ti ti-chevron-left"></i> Older
                   </button>
-                  <button className="btns" onClick={setNewer} disabled={currentRound === null || !winnersData || currentRound >= winnersData.length - 1}>
+                  <button className="btns" onClick={setNewer}>
                     Newer <i className="ti ti-chevron-right"></i>
                   </button>
                 </div>
@@ -768,7 +780,7 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
                 <h6>Recent Tickets Purchase</h6>
                 <div className="ticket-purchase-history-box">
                   <div className="info-row">
-                    <span>Your Ticket</span>
+                    <span className={themeStyles.statLabel}><i className="fa-solid fa-ticket" aria-hidden="true" />Your Ticket</span>
                     {/* Shows count from current round's auth tickets if available, else falls back to round data */}
                     <span className="value">
                       {topWinners?.auth_tickets?.length ?? userTicket}
@@ -776,12 +788,12 @@ export default function LotteryDetails({ slug }: { slug?: string }) {
                   </div>
                   <div className="divider"></div>
                   <div className="info-row">
-                    <span>Total Amount</span>
+                    <span className={themeStyles.statLabel}><i className="fa-solid fa-coins" aria-hidden="true" />Total Amount</span>
                     <span className="value">${((topWinners?.auth_tickets?.length ?? userTicket) * ticketPrice).toFixed(2)}</span>
                   </div>
                   <div className="divider"></div>
                   <div className="info-row">
-                    <span>Winning Chance</span>
+                    <span className={themeStyles.statLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" />Winning Chance</span>
                     <span className="value">{winningPossibility}</span>
                   </div>
                   <div className="divider"></div>
