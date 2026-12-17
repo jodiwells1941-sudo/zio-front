@@ -13,10 +13,12 @@ type Prize = {
   winner_amount?: number;
   winner_ticket?: { ticket_code?: string };
 };
-type Round = {
+import { winnerCardThemeStyle, type WinnerTheme } from "@/components/containers/lottery/winnerCardTheme";
+
+type Round = WinnerTheme & {
   id: number; count?: number; name?: string; lottery_name?: string; end_time?: string; img?: string;
   theme_color?: string | null; theme_colors?: { primary?: string | null };
-  lottery?: { name?: string; feature_img_url?: string | null; theme_color?: string | null; theme_colors?: { primary?: string | null } };
+  lottery?: WinnerTheme & { name?: string; feature_img_url?: string | null; theme_color?: string | null; theme_colors?: { primary?: string | null } };
   lottery_round_prizes?: Prize[];
 };
 const money = (value?: number) => new Intl.NumberFormat("en-US", {
@@ -28,7 +30,7 @@ function LatestRoundCard({ round }: { round: Round }) {
   const name = round.name || round.lottery_name || round.lottery?.name || "Lottery";
   const savedColor = round.theme_color || round.theme_colors?.primary || round.lottery?.theme_color || round.lottery?.theme_colors?.primary || "#a855f7";
   const accent = lotteryCardAccent(savedColor, name);
-  const theme = { "--result-accent": accent, "--result-bg": `url("${lotteryCardBackground(savedColor, name)}")` } as CSSProperties;
+  const theme = { ...winnerCardThemeStyle(round.lottery ?? {}, round), "--result-accent": accent, "--result-bg": `url("${lotteryCardBackground(savedColor, name)}")` } as CSSProperties;
   const logo = round.lottery?.feature_img_url || round.img;
   const prizes = [...(round.lottery_round_prizes || [])].sort((a, b) => a.position - b.position).slice(0, 10);
   const date = round.end_time ? new Date(round.end_time) : null;

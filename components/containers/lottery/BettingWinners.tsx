@@ -171,8 +171,10 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
   const color = savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : "#a855f7";
   const cardStyle = {
     ...winnerCardThemeStyle(lottery, rounds[index]),
-    "--artwork-color": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : undefined,
-    "--winner-accent": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor) ? savedColor : lotteryCardAccent(color, lottery.name),
+    "--result-detail-color": savedColor && /^#[0-9a-f]{6}$/i.test(savedColor)
+      ? savedColor
+      : lotteryCardAccent(color, lottery.name),
+    "--winner-accent": "var(--lottery-primary)",
     "--winner-art": `url('${lotteryCardBackground(color, lottery.name)}')`,
   } as CSSProperties;
 

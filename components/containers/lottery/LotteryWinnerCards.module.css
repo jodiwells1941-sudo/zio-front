@@ -136,20 +136,24 @@
 :global(.lotteries-card-items.style-2).resultCard {
   --header-light: var(--result-accent);
   --card-surface: color-mix(in srgb, var(--lottery-primary) 26%, #090912);
-  background: linear-gradient(
-    color-mix(in srgb, var(--result-accent) 21%, var(--card-surface)),
-    var(--card-surface) 55%,
-    color-mix(in srgb, var(--result-accent) 14%, var(--card-surface))
-  );
-  border-color: var(--header-light);
+  background: linear-gradient(160deg,
+    color-mix(in srgb, var(--lottery-primary) 82%, #090910),
+    color-mix(in srgb, var(--lottery-primary) 72%, #090910) 52%,
+    color-mix(in srgb, var(--lottery-primary) 80%, #090910));
+  border: 2px solid color-mix(in srgb, var(--result-detail-color) 38%, transparent);
+  box-shadow:
+    0 0 13px color-mix(in srgb, var(--lottery-primary) 30%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--lottery-primary) 38%, transparent);
+  transition: border-color .22s ease, box-shadow .22s ease,
+    transform .22s cubic-bezier(.2, .75, .25, 1);
 }
 :global(.lotteries-card-items.style-2).resultCard::before { opacity: .73; }
 :global(.lotteries-card-items.style-2).resultCard::after {
   content: "";
   position: absolute;
   inset: 0 12% auto;
-  height: 3px;
-  background: radial-gradient(ellipse, white, var(--header-light) 18%, transparent 64%);
+  height: 2px;
+  background: radial-gradient(ellipse, var(--header-light), transparent 64%);
   filter: drop-shadow(0 0 5px var(--header-light));
   pointer-events: none;
 }
@@ -169,22 +173,16 @@
 }
 :global(.lotteries-card-items.style-2).resultCard > h6 { padding: 9px 8px; text-shadow: 0 2px 3px #000; }
 :global(.lotteries-card-items.style-2).resultCard > h6::before {
-  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--header-light) 65%, #090912), transparent 60%), linear-gradient(90deg, color-mix(in srgb, var(--header-light) 49%, #080911), #080911 24%, #080911 76%, color-mix(in srgb, var(--header-light) 49%, #080911));
-  box-shadow: inset 0 0 12px var(--header-light);
+  background: radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--result-detail-color, var(--header-light)) 65%, #090912), transparent 60%), linear-gradient(90deg, color-mix(in srgb, var(--result-detail-color, var(--header-light)) 49%, #080911), #080911 24%, #080911 76%, color-mix(in srgb, var(--result-detail-color, var(--header-light)) 49%, #080911));
+  box-shadow: inset 0 0 12px var(--result-detail-color, var(--header-light));
 }
 
-:global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] { --shield-border: #49dbed; --shield-face: #07617a; }
 :global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] .roundLabel span {
   color: #ffe653;
   background: linear-gradient(#103238, #040e14 55%, #0b262c);
   border-color: #d1a841;
 }
 :global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] :global(.content p) { font-size: clamp(11px, 1.15vw, 16px); padding: 4px 13px; }
-:global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] > h6 { background: #35bccf; }
-:global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] > h6::before {
-  background: linear-gradient(90deg, #07606e, #061419 18%, #061419 82%, #07606e);
-  box-shadow: inset 0 -3px 9px #13d4f377;
-}
 
 /* Draw header styling shared by the reference layouts. */
 :global(.lotteries-card-items.style-2).resultCard :global(.content h5) {
@@ -226,9 +224,7 @@
 
 :global(.lotteries-card-items.style-2).resultCard { padding-block: 16px 16px; isolation: isolate; }
 :global(.lotteries-card-items.style-2).resultCard::before {
-  background-color: var(--result-accent);
-  background-blend-mode: luminosity;
-  opacity: .52;
+  opacity: .25;
 }
 :global(.lotteries-card-items.style-2).resultCard .roundLabel svg { height: 30px !important; }
 :global(.lotteries-card-items.style-2).resultCard > h6 { margin-top: 0; padding-block: 7px; }
@@ -268,14 +264,14 @@
 
 .rankRow {
   min-height: 31px;
-  border: 1px solid color-mix(in srgb, var(--result-accent) 58%, #33404b);
+  border: 1px solid color-mix(in srgb, var(--result-detail-color) 58%, #33404b);
   border-radius: 999px;
   background: linear-gradient(
-    color-mix(in srgb, var(--result-accent) 26%, #080d15),
+    color-mix(in srgb, var(--result-detail-color) 26%, #080d15),
     #080d15 48%,
-    color-mix(in srgb, var(--result-accent) 21%, #080d15)
+    color-mix(in srgb, var(--result-detail-color) 21%, #080d15)
   );
-  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--result-accent) 30%, transparent);
+  box-shadow: inset 0 1px 3px color-mix(in srgb, var(--result-detail-color) 30%, transparent);
   color: #fff;
 }
 
@@ -284,7 +280,7 @@
 .winningCode { font-size: 8px; font-weight: 600; }
 .winningCode > span { font-size: 12px; min-width: 0; overflow-wrap: anywhere; }
 .rankPlace i, .winningCode i { flex: 0 0 auto; font-size: 15px; }
-.rankPlace i { color: color-mix(in srgb, var(--result-accent) 72%, white); }
+.rankPlace i { color: color-mix(in srgb, var(--result-detail-color) 72%, white); }
 .winningCode i { color: #58ee75; transform: rotate(-10deg); }
 
 .medal {
@@ -308,15 +304,15 @@
 .rankRow {
   min-height: 28px;
   grid-template-columns: 37% minmax(0, 1fr);
-  border-color: color-mix(in srgb, var(--result-accent) 66%, #243c45);
+  border-color: color-mix(in srgb, var(--result-detail-color) 42%, var(--card-surface));
   background:
-    radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--result-accent) 36%, transparent), transparent 67%),
-    linear-gradient(180deg, color-mix(in srgb, var(--result-accent) 24%, #061017), var(--card-surface, #061017) 49%, color-mix(in srgb, var(--result-accent) 23%, #061017));
-  box-shadow: inset 0 0 5px color-mix(in srgb, var(--result-accent) 31%, transparent);
+    radial-gradient(ellipse at 30% 0%, color-mix(in srgb, var(--result-detail-color) 22%, transparent), transparent 67%),
+    linear-gradient(180deg, color-mix(in srgb, var(--result-detail-color) 16%, var(--card-surface)), var(--card-surface, #061017) 49%, color-mix(in srgb, var(--result-detail-color) 14%, var(--card-surface)));
+  box-shadow: inset 0 0 5px color-mix(in srgb, var(--result-detail-color) 31%, transparent);
 }
 .rankPlace, .winningCode { gap: clamp(2px, .35vw, 5px); }
 .rankPlace svg, .winningCode svg { width: 16px; height: 15px; flex: 0 0 auto; }
-.rankPlace svg { color: color-mix(in srgb, var(--result-accent) 68%, #e6ffff); }
+.rankPlace svg { color: color-mix(in srgb, var(--result-detail-color) 68%, #e6ffff); }
 .winningCode svg { width: 19px; transform: rotate(-13deg); }
 .medal { box-shadow: inset 0 0 0 1px #fff9, 0 0 5px var(--medal-dark); }
 
@@ -328,14 +324,14 @@
 .logoSlot {
   display: grid;
   place-items: center;
-  flex: 0 0 65px;
+  flex: 0 0 88px;
   width: 100%;
 }
 
 .logoSlot img {
   display: block;
-  width: min(42%, 150px);
-  height: 61px;
+  width: min(138px, 46%);
+  height: 88px;
   object-fit: contain;
   object-position: center;
 }
@@ -343,4 +339,48 @@
 :global(.home-pick-numbers) .resultCard .pickTimer::before,
 :global(.home-pick-numbers) .resultCard .pickTimer::after {
   content: none;
+}
+
+:global(.lotteries-card-items.style-2).resultCard > h6 {
+  background: color-mix(in srgb, var(--result-detail-color, var(--header-light)) 72%, #18202b);
+}
+
+:global(.lotteries-card-items.style-2).resultCard :global(.price),
+:global(.lotteries-card-items.style-2).resultCard :global(.content p),
+:global(.lotteries-card-items.style-2).resultCard[data-brand="ZCU"] :global(.content p) {
+  border-color: color-mix(in srgb, var(--result-detail-color) 36%, #232332);
+  background: linear-gradient(
+    color-mix(in srgb, var(--result-detail-color) 24%, #12131b),
+    color-mix(in srgb, var(--result-detail-color) 10%, #10111a)
+  );
+  box-shadow: inset 0 0 5px color-mix(in srgb, var(--result-detail-color) 16%, transparent);
+}
+
+:global(.lotteries-card-items.style-2).resultCard > h6 {
+  background: color-mix(in srgb, var(--result-detail-color) 36%, var(--card-surface));
+}
+
+:global(.lotteries-card-items.style-2).resultCard > h6::before {
+  background: linear-gradient(
+    color-mix(in srgb, var(--result-detail-color) 24%, var(--card-surface)),
+    var(--card-surface) 48%,
+    color-mix(in srgb, var(--result-detail-color) 20%, var(--card-surface))
+  );
+  box-shadow: inset 0 0 7px color-mix(in srgb, var(--result-detail-color) 32%, transparent);
+}
+
+@media (hover: hover) {
+  :global(.lotteries-card-items.style-2).resultCard:hover {
+    border-color: color-mix(in srgb, var(--result-detail-color) 82%, #cbbfd4);
+    box-shadow:
+      0 12px 28px #0007,
+      0 0 14px color-mix(in srgb, var(--result-detail-color) 22%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--result-detail-color) 32%, transparent);
+    transform: translateY(-3px) scale(1.005);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(.lotteries-card-items.style-2).resultCard { transition: none; }
+  :global(.lotteries-card-items.style-2).resultCard:hover { transform: none; }
 }
