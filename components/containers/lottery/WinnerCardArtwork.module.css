@@ -1,14 +1,18 @@
 .artwork {
-  --scene-accent: var(--winner-accent, var(--result-accent, #00d5e8));
+  --scene-accent: var(--result-detail-color, #00d5e8);
   position: relative;
   flex: 0 0 auto;
   width: 88%;
   margin: -18px auto -16px;
-  background: transparent;
+  background: radial-gradient(
+    ellipse at 50% 68%,
+    color-mix(in srgb, var(--scene-accent) 22%, transparent),
+    transparent 73%
+  );
   mix-blend-mode: screen;
   pointer-events: none;
-  mask-image: linear-gradient(transparent, #000 9%, #000 93%, transparent),
-    linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(transparent, #000 23%, #000 91%, transparent),
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-composite: intersect;
 }
 
@@ -16,14 +20,15 @@
   display: block;
   width: 100%;
   height: auto;
-  filter: contrast(1.24);
+  filter: contrast(1.14);
+  mask: url("/images/lottery/lottery-crown-base.webp") center / 100% 100% no-repeat luminance;
 }
 
 .artwork::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--scene-accent);
+  background: color-mix(in srgb, var(--scene-accent) 56%, transparent);
   mask: url("/images/lottery/lottery-crown-light.webp") center / 100% 100% no-repeat;
   mix-blend-mode: screen;
 }
@@ -32,7 +37,11 @@
   --crown-cutout: linear-gradient(90deg, #000 28%, transparent 33% 67%, #000 72%);
 }
 
-.firstPlace .image { mask-image: var(--crown-cutout); }
+.firstPlace .image {
+  mask: url("/images/lottery/lottery-crown-base.webp") center / 100% 100% no-repeat luminance,
+    var(--crown-cutout);
+  mask-composite: intersect;
+}
 
 .firstPlace::after {
   mask: url("/images/lottery/lottery-crown-light.webp") center / 100% 100% no-repeat,

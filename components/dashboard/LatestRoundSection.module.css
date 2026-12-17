@@ -1,5 +1,8 @@
-.card { --result-accent: #b45cf2; position: relative; isolation: isolate; overflow: hidden; padding: 14px; border: 1px solid color-mix(in srgb, var(--result-accent) 62%, transparent); border-radius: 19px; background: #12121d; box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 0 0 1px color-mix(in srgb, var(--result-accent) 15%, transparent); color: #fff; }
-.card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--result-bg) center / 100% 100% no-repeat; opacity: .57; }
+.card { --result-accent: #b45cf2; position: relative; isolation: isolate; overflow: hidden; padding: 14px; border: 1px solid color-mix(in srgb, var(--result-accent) 62%, transparent); border-radius: 19px; background: linear-gradient(160deg,
+    color-mix(in srgb, var(--lottery-primary) 82%, #090910),
+    color-mix(in srgb, var(--lottery-primary) 72%, #090910) 52%,
+    color-mix(in srgb, var(--lottery-primary) 80%, #090910)); box-shadow: 0 12px 30px rgba(0,0,0,.2), inset 0 0 0 1px color-mix(in srgb, var(--result-accent) 15%, transparent); color: #fff; }
+.card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--result-bg) center / 100% 100% no-repeat; opacity: .25; }
 .header, .resultHeader, .row, .link { display: flex; align-items: center; justify-content: space-between; }
 .header { gap: 8px; font-size: 8px; font-weight: 700; }
 .round, .status { padding: 5px 9px; border: 1px solid color-mix(in srgb, var(--result-accent) 55%, transparent); border-radius: 999px; background: rgba(12,10,22,.72); }
