@@ -253,7 +253,7 @@ function WinnerCardStyle2({
 
 // ─── Main export ──────────────────────────────────────────────────────────────
 
-export default function LotteryWinnerCards() {
+export default function LotteryWinnerCards({ compact = false }: { compact?: boolean }) {
   const [lotteries, setLotteries] = useState<LotteryApi[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -273,7 +273,7 @@ export default function LotteryWinnerCards() {
   if (loading) return null; // swap for <LotterySkeleton /> if desired
 
   return (
-    <div className={styles.resultsGrid}>
+    <div className={compact ? `${styles.resultsGrid} ${styles.compactGrid}` : styles.resultsGrid}>
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;

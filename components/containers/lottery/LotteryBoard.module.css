@@ -2157,3 +2157,44 @@
 }
 
 
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) {
+  padding-block: 10px 12px;
+}
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .brandLogo { height: 72px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .playPanel { padding-top: 12px; padding-bottom: 5px; gap: 8px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .prizeSection { gap: 9px; }
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .firstPrize {
+  height: 46px;
+  min-height: 46px;
+  flex-basis: 46px;
+}
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .prizeRow .prizeCapsule {
+  padding-block: 2px;
+}
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .topPrizeRow .prizeCapsule { min-height: 35px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) :is(.middlePrizeRow, .lastPrizeRow) .prizeCapsule {
+  min-height: 28px;
+  height: auto;
+}
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .timeLeft { margin-block: 6px; padding-block: 4px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .purchasePanel { gap: 5px; padding-block: 7px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .ticketCounter { min-height: 38px; padding-block: 3px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .payButton { min-height: 36px; padding-block: 5px; }
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .trustRow { margin-block: 5px; }
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .ticketCounter > span:first-child {
+  font-size: 12px;
+}
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .firstPrizeBadge {
+  top: -20px;
+}
+
+:global(.dashboard-home-layout) .boardCard:not(.compactCard) .firstPrize .prizeAmount {
+  font-size: 32px;
+}

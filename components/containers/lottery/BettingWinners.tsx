@@ -266,13 +266,15 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
 
 export default function BettingWinners({
   winners,
+  compact = false,
 }: {
   winners: LotteryApi | LotteryApi[] | null | undefined;
+  compact?: boolean;
 }) {
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
 
   return (
-    <div className={styles.winnerGrid}>
+    <div className={compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid}>
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;

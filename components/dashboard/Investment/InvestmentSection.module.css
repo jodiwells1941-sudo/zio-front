@@ -1,5 +1,5 @@
 .section { width: 100%; }
-.section .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.section .grid { min-width: 0; }
 .banner { display: block; width: 100%; height: auto; margin-bottom: 24px; }
 .heading { margin-bottom: 22px; text-align: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #ffcb4b; font-size: 12px; font-weight: 800; letter-spacing: .12em; }

@@ -7,6 +7,7 @@ import { useAuth } from '@/hooks/useAuth';
 import InvestmentPlanCard, { type InvestmentPlan } from './InvestmentPlanCard';
 import planStyles from '@/app/dashboard/investment/investment.module.css';
 import styles from './InvestmentSection.module.css';
+import InvestmentBenefits from './InvestmentBenefits';
 
 type SectionProps = {
   bannerSrc?: string;
@@ -45,6 +46,7 @@ export default function InvestmentSection({ bannerSrc, title, description, wrapp
         <p>{description}</p>
       </div>
       {loading ? <p className={styles.state}>Loading investment packages…</p> : error ? <p className={styles.state} role="alert">{error}</p> : plans.length ? (
+        <>
         <div className={`${planStyles.planGrid} ${styles.grid}`}>
           {plans.map(plan => {
             const destination = `/dashboard/investment/?plan=${plan.id}`;
@@ -52,6 +54,8 @@ export default function InvestmentSection({ bannerSrc, title, description, wrapp
             return <InvestmentPlanCard key={plan.id} plan={plan} href={href} />;
           })}
         </div>
+        <InvestmentBenefits />
+        </>
       ) : <p className={styles.state}>No investment packages are available right now.</p>}
     </div>
   </section>;

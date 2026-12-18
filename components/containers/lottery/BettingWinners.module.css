@@ -382,3 +382,74 @@
   :global(.lotteries-card-items.style-lottery).winnerCard { transition: none; }
   :global(.lotteries-card-items.style-lottery).winnerCard:hover { transform: none; }
 }
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard {
+  padding-block: 14px 14px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb),
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) {
+  height: 57px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content) {
+  padding-bottom: 7px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard .roundLabel {
+  height: 27px;
+  font-size: 19px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content) + div {
+  width: min(76%, 275px);
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard > h6 {
+  margin-block: 4px 8px;
+  padding-block: 4px;
+}
+
+.compactGrid .resultsTable :is(td, th) { line-height: 1.1; }
+.compactGrid .resultsTable td > span { font-size: 12px; line-height: 1; }
+.compactGrid .resultsTable .ticketCount { padding-block: 1px; }
+.compactGrid .resultsTable :is(img, svg) { height: 13px; width: 14px; }
+.compactGrid .resultsTable table { border-spacing: 0 2px; }
+.compactGrid .resultsTable td { padding-block: 1px; }
+.compactGrid .rank { width: 18px; height: 18px; }
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items) {
+  margin: 13px 0 8px;
+  padding-block: 5px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.lotterie-btn) {
+  margin-block: 2px 0;
+}
+
+.compactGrid .resultsTable th {
+  font-size: 11px;
+  padding: 2px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.lotterie-btn .btns) {
+  min-height: 31px;
+  padding-block: 5px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items) {
+  padding-block: 3px;
+}
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p) {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p i) {
+  font-size: 18px;
+}
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items span) {
+  padding-block: 5px;
+  font-size: 12px;
+}
