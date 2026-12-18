@@ -243,3 +243,174 @@
     gap: 5px;
   }
 }
+
+@media (max-width: 767px) {
+  .homeContent :global([data-dashboard-card-track]),
+  .lotterySection :global(.row.gutter-24[data-dashboard-card-track]) {
+    display: grid;
+    grid-template: auto / none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(92%, 390px);
+    gap: 12px;
+    width: 100%;
+    max-width: none;
+    margin-inline: 0;
+    padding: 5px 2px 12px;
+    align-items: stretch;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline mandatory;
+    scroll-padding-inline: 2px;
+    scrollbar-width: thin;
+    scrollbar-color: #64778b transparent;
+  }
+
+  .homeContent :global([data-dashboard-card-track] > *) {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .homeContent :global([data-dashboard-card-track] > [data-aos]) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .homeContent :global([data-dashboard-card-track]:has(> :only-child)),
+  .lotterySection :global(.row.gutter-24[data-dashboard-card-track]:has(> :only-child)) {
+    grid-auto-columns: min(100%, 390px);
+  }
+
+  .lotterySection { padding-top: 28px; }
+  .resultsSection :global(.sec-title-content2) { margin-bottom: 15px; }
+  .resultsSection :global(.sec-title-content2 h2) { font-size: clamp(22px, 6vw, 28px); }
+}
+
+.cardSlider { min-width: 0; }
+.sliderControls { display: none; }
+
+@media (max-width: 767px) {
+  .homeContent .cardSlider :global([data-dashboard-card-track]),
+  .lotterySection .cardSlider :global(.row.gutter-24[data-dashboard-card-track]) {
+    grid-auto-columns: 100%;
+    box-sizing: border-box;
+    gap: 12px;
+    margin: 0;
+    padding: 4px 3px 5px;
+    scrollbar-width: none;
+    scroll-padding-inline: 3px;
+  }
+  .cardSlider :global([data-dashboard-card-track])::-webkit-scrollbar { display: none; }
+  .sliderControls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding-top: 6px;
+  }
+  .sliderArrow {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #4a5a68;
+    border-radius: 50%;
+    background: #232e39;
+    color: #e5f6ff;
+    font-size: 21px;
+    line-height: 1;
+  }
+  .sliderArrow:disabled { opacity: .45; }
+  .sliderDots { display: flex; max-width: 65%; flex-wrap: wrap; justify-content: center; }
+  .sliderDots button {
+    display: grid;
+    width: 22px;
+    min-height: 32px;
+    padding: 0;
+    place-items: center;
+    border: 0;
+    background: none;
+  }
+  .sliderDots button::after {
+    width: 6px;
+    height: 6px;
+    border-radius: 8px;
+    background: #8290a1;
+    content: '';
+  }
+  .sliderDots button[aria-current="true"]::after { width: 14px; background: #8ce5f4; }
+  .sliderControls button:focus-visible { outline: 2px solid #8ce5f4; outline-offset: 2px; }
+}
+
+@media (max-width: 767px) {
+  .sliderArrow {
+    display: grid;
+    place-items: center;
+    padding: 0;
+  }
+  .homeContent .sliderControls { margin-bottom: 7px; }
+  .lotterySection :global(.sec-title-content2) { margin-bottom: 16px; }
+  .lotterySection :global(.sec-title-content2 p) { margin-bottom: 0; }
+}
+
+@media (max-width: 767px) {
+  .sliderArrow svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lotterySection .cardSlider { position: relative; }
+  .lotterySection .sliderArrow {
+    position: absolute;
+    z-index: 3;
+    top: calc(50% - 19px);
+    transform: translateY(-50%);
+    width: 28px;
+    height: 32px;
+    background: #19232ef5;
+  }
+  .lotterySection .sliderArrow:first-child { inset-inline-start: -10px; }
+  .lotterySection .sliderArrow:last-child { inset-inline-end: -10px; }
+}
+
+@media (max-width: 767px) {
+  :global(.dashboard-home-layout + div > .footer) {
+    margin-top: 22px;
+  }
+}
+
+@media (min-width: 768px) {
+  .resultsSection :global([data-dashboard-card-track="results"]) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  @container (max-width: 900px) {
+    .resultsSection :global([data-dashboard-card-track="results"]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 540px) {
+    .resultsSection :global([data-dashboard-card-track="results"]) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .homeContent .sliderArrow { width: 36px; height: 36px; }
+  .lotterySection .sliderArrow { width: 30px; height: 36px; }
+  .sliderDots button { width: 24px; min-height: 36px; }
+}
+
+@media (min-width: 768px) {
+  @container (min-width: 490px) and (max-width: 1080px) {
+    .resultsSection :global([data-dashboard-card-track="investment"]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

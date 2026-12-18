@@ -71,7 +71,7 @@ const page = () => {
 			<AboutTwoSection />
 
 			<section
-				className="ch-list ch-list-alternate ch-fcq pb-120"
+				className="ch-list ch-list-alternate ch-fcq home-compact-section"
 				style={{ backgroundImage: "url(images/game-bg.png)" }}
 			>
 				
@@ -80,7 +80,7 @@ const page = () => {
 						title="Secure Investment Platform"
 						description={baseDescription}
 						// items={history}
-						wrapperClassName="investment-history-area mt-100 investment-area"
+						wrapperClassName="investment-history-area investment-area"
 					/>
 				</div>
 

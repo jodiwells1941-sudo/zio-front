@@ -8,6 +8,7 @@ import InvestmentSection from '@/components/dashboard/Investment/InvestmentSecti
 import LotterySectionTwo from '@/components/dashboard/LotterySectionTwo';
 import { getLotteryWinners } from '../api/lottery';
 import styles from './dashboardHome.module.css';
+import DashboardCardSlider from './DashboardCardSlider';
 
 // Main Page Component
 const HomePage: React.FC = () => {
@@ -25,14 +26,10 @@ const HomePage: React.FC = () => {
 
   return (
     <main className={`content-area flex-grow-1 ${styles.homeContent}`}>
-      <div className="pt-3">
-        <InvestmentSection title="Choose an Investment Package" description="Compare active plans, then select one to review its duration and payout details." wrapperClassName="" />
-      </div>
-
       <DashboardPage />
 
       {/* Lottery Cards Section */}
-      <div className={`investment-area d-none d-md-block ${styles.lotterySection}`}>
+      <div className={`investment-area compact-lottery-board ${styles.lotterySection}`}>
         <div className="sec-title-content2">
           <h2>
             Play the Lottery Online with <br className="d-none d-lg-block" /> Official Tickets
@@ -42,27 +39,29 @@ const HomePage: React.FC = () => {
           </p>
         </div>
 
-        <div>
-          <LotterySectionTwo roundShow={4} />
-        </div>
+        <DashboardCardSlider label="lottery"><LotterySectionTwo roundShow={4} /></DashboardCardSlider>
+      </div>
+
+      <div className={styles.resultsSection}>
+        <InvestmentSection title="Choose an Investment Package" description="Compare active plans, then select one to review its duration and payout details." wrapperClassName="" renderCards={(cards) => <DashboardCardSlider label="investment">{cards}</DashboardCardSlider>} />
       </div>
 
       {/* Latest Results Section */}
-      <div className={`investment-history-area d-none d-md-block ${styles.resultsSection}`}>
+      <div className={`investment-history-area ${styles.resultsSection}`}>
         <div className="sec-title-content2">
           <h2>Recent Champions in Action</h2>
         </div>
-        <BettingWinners winners={winners} compact />
+        <DashboardCardSlider label="champions"><BettingWinners winners={winners} compact /></DashboardCardSlider>
       </div>
 
-      <div className={`investment-history-area d-none d-md-block ${styles.resultsSection} ${styles.pickNumbersSection}`}>
+      <div className={`investment-history-area ${styles.resultsSection} ${styles.pickNumbersSection}`}>
         <div className="sec-title-content2">
           <h2>Pick Your Winning Numbers</h2>
           <p>
             Explore the latest draws and find your next winning number.
           </p>
         </div>
-        <LotteryWinnerCards compact />
+        <DashboardCardSlider label="winning numbers"><LotteryWinnerCards compact /></DashboardCardSlider>
       </div>
 
     </main>

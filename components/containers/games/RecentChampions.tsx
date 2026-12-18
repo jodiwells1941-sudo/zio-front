@@ -40,7 +40,7 @@ const RecentChampions = () => {
 
 	return (
 		<section
-			className="ch-list ch-list-alternate ch-fcq pt-120 pb-120"
+			className="ch-list ch-list-alternate ch-fcq home-compact-section"
 			style={{ backgroundImage: "url(images/game-bg.png)" }}
 		>
 			<div className="container">
@@ -64,7 +64,7 @@ const RecentChampions = () => {
 					</div>
 				</div>
 				<LotteryTypeSlider winners={latestWinners} />
-				<BettingWinners winners={winners} />
+				<BettingWinners winners={winners} compact />
 			</div>
 
 			<div className="chart">

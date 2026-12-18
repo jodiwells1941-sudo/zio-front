@@ -1,45 +1,21 @@
-"use client";
-
-import React from "react";
+import Link from "next/link";
 import styles from "./dashboard.module.css";
 
-type Props = {
-  bgImage?: string;
-  badgeText?: string;
-  title?: string;
-  ctaText?: string;
-  onCtaClick?: () => void;
-};
-
-export default function LotteryResultMobileCard({
-  bgImage = "/images/winnig_img.svg",
-  badgeText = "Live Draw",
-  title = "Lottery Result",
-  ctaText = "Check My Number",
-  onCtaClick,
-}: Props) {
+export default function LotteryResultMobileCard() {
   return (
-    <section className={styles.resultSection}>
+    <section className={styles.resultSection} aria-label="Lottery results">
       <div className={styles.resultCard}>
-        {/* top image */}
-        <div
-          className={styles.resultImage}
-          style={{ backgroundImage: `url(${bgImage})` }}
-          aria-label="Lottery Result"
-        >
-          <div className={styles.resultImageOverlay} />
+        <div className={styles.resultImage} aria-hidden="true">
+          <span className={styles.resultBadge}><i className="fa-solid fa-trophy" /> Draw results</span>
         </div>
-
-        {/* bottom content */}
         <div className={styles.resultBottom}>
           <div className={styles.resultLeft}>
-            <span className={styles.resultBadge}>{badgeText}</span>
-            <div className={styles.resultTitle}>{title}</div>
+            <h3 className={styles.resultTitle}>Lottery Results</h3>
+            <p>Find the winning numbers for recent draws.</p>
           </div>
-
-          <button className={styles.resultCta} type="button" onClick={onCtaClick}>
-            {ctaText}
-          </button>
+          <Link className={styles.resultCta} href="/dashboard/lottery-result/">
+            Check My Number <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

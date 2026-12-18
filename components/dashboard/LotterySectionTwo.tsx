@@ -432,7 +432,7 @@ const LotterySectionTwo = ({ roundShow = 0 }: LotterySectionProps) => {
 
   return (
     <div className="container px-2 px-md-0">
-      <div className="row gutter-24">
+      <div className="row gutter-24" data-dashboard-card-track>
         {allRounds.map((round, idx) => (
           <div
             suppressHydrationWarning

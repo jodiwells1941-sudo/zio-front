@@ -1,55 +1,17 @@
-"use client";
-
-import React from "react";
+import Link from "next/link";
 import styles from "./dashboard.module.css";
 
-type Props = {
-  title?: string;
-  subtitle?: string;
-  bgImageUrl?: string; // e.g. "/images/new/refer-bg.png"
-  onClick?: () => void;
-};
-
-export default function ReferEarnMobileCard({
-  title = "Refer & Earn Bonus\nTickets",
-  subtitle = "Invite your friends and receive 1 free ticket for every\nsignup they complete.",
-  bgImageUrl = "/images/new/refer-bg.png", // change to your actual image
-  onClick,
-}: Props) {
+export default function ReferEarnMobileCard({ bgImageUrl = "/images/new/refer-bg.png" }: { bgImageUrl?: string }) {
   return (
-   <section className={styles.referWrap}>
-    <div
-      className={styles.referCard}
-      style={{ backgroundImage: `url(${bgImageUrl})` }}
-      role="button"
-      tabIndex={0}
-      onClick={onClick}
-      onKeyDown={(e) => (e.key === "Enter" ? onClick?.() : null)}
-    >
-      <div className={styles.referOverlay} />
-
-      <div className={styles.referContent}>
-        <h3 className={styles.referTitle}>
-          {title.split("\n").map((t, i) => (
-            <span key={i} className={styles.referLine}>
-              {t}
-            </span>
-          ))}
-        </h3>
-
-        <p className={styles.referSubtitle}>
-          {subtitle.split("\n").map((t, i) => (
-            <span key={i} className={styles.referLine} >
-              {t}
-            </span>
-          ))}
-        </p>
-      </div>
-
-      <button className={styles.referAction} type="button" aria-label="Open">
-        <i className="fa-solid fa-arrow-right" />
-      </button>
-    </div>
-  </section>
+    <section className={styles.referWrap}>
+      <Link className={styles.mobileReferBanner} href="/dashboard/affiliate/" style={{ backgroundImage: `url("${bgImageUrl}")` }}>
+        <div>
+          <span className={styles.mobileReferLabel}><i className="fa-solid fa-gift" aria-hidden="true" /> Referral rewards</span>
+          <h3>Refer &amp; earn bonus tickets</h3>
+          <p>Earn one free ticket for every friend who completes signup.</p>
+        </div>
+        <span className={styles.mobileReferArrow}><i className="fa-solid fa-arrow-right" aria-hidden="true" /></span>
+      </Link>
+    </section>
   );
 }

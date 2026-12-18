@@ -32,7 +32,7 @@ const SelectLottery = () => {
 
 	return (
 		<section
-			className="lottery-details lottery-alternate lottery pt-120 pb-120 home-pick-numbers"
+			className="lottery-details lottery-alternate lottery home-compact-section home-pick-numbers"
 			style={{ backgroundImage: "url(images/lottery-bg.png)" }}
 		>
 			<div className="container">
@@ -70,7 +70,7 @@ const SelectLottery = () => {
 					</div>
 				</div>
 				<LotteryTypeSlider winners={winners} />
-				<LotteryWinnerCards />
+				<LotteryWinnerCards compact />
 			</div>
 			<div className="left-thumb">
 				<Image src={one} alt="Image" />

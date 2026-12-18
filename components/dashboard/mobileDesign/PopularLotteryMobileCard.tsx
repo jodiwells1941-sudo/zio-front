@@ -1,119 +1,10 @@
-// "use client";
-
-// import React, { useEffect, useState } from "react";
-// import styles from "./dashboard.module.css";
-// import { getPopularLottery } from "@/app/api/lottery";
-// import LotterySkeleton from "../LotterySkeleton";
-
-// type Card = {
-//   badge: "Hot" | "New";
-//   title: string;
-//   subtitle: string;
-//   subtitleIcon?: React.ReactNode;
-//   bgImage: string;
-//   badgeTone: "hot" | "new";
-// };
-
-// export default function PopularLotteryMobileCard() {
-//   const cards: Card[] = [
-//     {
-//       badge: "Hot",
-//       badgeTone: "hot",
-//       title: "Win Big Tonight",
-//       subtitle: "Powerball",
-//       subtitleIcon: <span className={styles.popularSubIcon}>🎟️</span>,
-//       bgImage: "/images/popular_img_1.svg",
-//     },
-//     {
-//       badge: "New",
-//       badgeTone: "new",
-//       title: "Chase the Millions",
-//       subtitle: "Mega Millions",
-//       subtitleIcon: <span className={styles.popularSubIcon}>💰</span>,
-//       bgImage: "/images/popular_img_2.svg",
-//     },
-//   ];
-
-//   // const
-//     const [allLottery, setAllLottery] = useState<any | []>([]);
-//     const [loading, setLoading] = useState(true);
-  
-//     const getPopulerLottery = async () => {
-//       setLoading(true);
-//       const res = await getPopularLottery();
-//       setAllLottery(res?.data || null);
-//       setLoading(false);
-//     };
-  
-//     useEffect(() => {
-//       getPopulerLottery();
-//     }, []);
-  
-//     if (loading) return <LotterySkeleton />;
-//     if (!allLottery) return null;
-
-//     console.log('== allLottery== ', allLottery);
-    
-
-//   return (
-//     <section className={styles.popularSection}>
-//       {/* Header */}
-//       <div className={styles.popularHeader}>
-//         <div className={styles.popularHeading}>
-//           Popular <span className={styles.popularHeadingAccent}>Lottery</span>
-//         </div>
-
-//         <a className={styles.popularSeeAll} href="#">
-//           See All <i className="fa-solid fa-arrow-right" />
-//         </a>
-//       </div>
-
-//       {/* Cards */}
-//       <div className={styles.popularRow}>
-//         {cards.map((c) => (
-//           <div
-//             key={c.title}
-//             className={styles.popularCard}
-//             style={{ backgroundImage: `url(${c.bgImage})` }}
-//           >
-//             <div className={styles.popularCardOverlay} />
-
-//             <span
-//               className={`${styles.popularBadge} ${
-//                 c.badgeTone === "hot" ? styles.popularBadgeHot : styles.popularBadgeNew
-//               }`}
-//             >
-//               {c.badge}
-//             </span>
-
-//             <div className={styles.popularCardContent}>
-//               <div className={styles.popularCardTitle}>{c.title}</div>
-
-//               <div className={styles.popularCardSubRow}>
-//                 <div className={styles.popularCardSub}>{c.subtitle}</div>
-//                 {c.subtitleIcon}
-//               </div>
-//             </div>
-//           </div>
-//         ))}
-//       </div>
-
-//       {/* Dots */}
-//       <div className={styles.popularDots}>
-//         <span className={styles.popularDot} />
-//         <span className={styles.popularDot} />
-//         <span className={`${styles.popularDot} ${styles.popularDotActive}`} />
-//         <span className={styles.popularDot} />
-//         <span className={styles.popularDot} />
-//       </div>
-//     </section>
-//   );
-// }
-
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
 import Slider from "react-slick";
+import Link from "next/link";
+import Image from "next/image";
+import sliderStyles from "../TopInvestmentCard.module.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import styles from "./dashboard.module.css";
@@ -145,6 +36,7 @@ type LotteryApi = {
 
 type Card = {
   id: number;
+  slug: string;
   badge: string;
   badgeTone: "hot" | "new" | "default";
   title: string;
@@ -174,6 +66,7 @@ function mapLotteryToCard(item: LotteryApi): Card {
 
   return {
     id:        item.id,
+    slug:      item.slug,
     badge:     item.tag || "Hot",
     badgeTone: getBadgeTone(item.tag),
     title:     item.round?.name || item.name || item.lottery_name || "Lottery",
@@ -195,6 +88,8 @@ export default function PopularLotteryMobileCard() {
       const data = res?.data;
       // handles both single object and array
       setAllLottery(Array.isArray(data) ? data : data ? [data] : []);
+    } catch {
+      setAllLottery([]);
     } finally {
       setLoading(false);
     }
@@ -212,11 +107,11 @@ export default function PopularLotteryMobileCard() {
   const settings = {
     dots:           false,
     arrows:         false,
-    infinite:       true,
+    infinite:       false,
     speed:          500,
-    slidesToShow:   1,
+    slidesToShow:   Math.min(cards.length, 2),
     slidesToScroll: 1,
-    autoplay:       true,
+    autoplay:       false,
     afterChange:    (idx: number) => setActiveIdx(idx),
   };
 
@@ -225,58 +120,42 @@ export default function PopularLotteryMobileCard() {
 
       {/* Header — identical to your static */}
       <div className={styles.popularHeader}>
-        <div className={styles.popularHeading}>
-          Popular <span className={styles.popularHeadingAccent}>Lottery</span>
-        </div>
-        <a className={styles.popularSeeAll} href="#">
+        <h2 className={styles.popularHeading}>Popular lotteries</h2>
+        <Link className={styles.popularSeeAll} href="/dashboard/lottery/">
           See All <i className="fa-solid fa-arrow-right" />
-        </a>
+        </Link>
       </div>
 
       {/* Cards — same div/className structure as your static map */}
-      <div className={styles.popularRow}>
+      <Slider ref={sliderRef} {...settings}>
         {cards.map((c) => (
-          <div
-            key={c.id}
-            className={styles.popularCard}
-            style={{ backgroundImage: `url(${c.bgImage})` }}
-          >
-            <div className={styles.popularCardOverlay} />
-
-            <span
-              className={`${styles.popularBadge} ${
-                c.badgeTone === "hot"
-                  ? styles.popularBadgeHot
-                  : styles.popularBadgeNew
-              }`}
-            >
-              {c.badge}
-            </span>
-
-            <div className={styles.popularCardContent}>
-              <div className={styles.popularCardTitle}>{c.title}</div>
-
-              <div className={styles.popularCardSubRow}>
-                <div className={styles.popularCardSub}>{c.subtitle}</div>
-                <span className={styles.popularSubIcon}>🎟️</span>
-              </div>
-            </div>
+          <div key={c.id} className={styles.popularSlide}>
+            <Link className={styles.mobilePopularCard}
+              href={c.slug ? `/dashboard/lottery-details/${encodeURIComponent(c.slug)}` : "/dashboard/lottery/"}>
+              <span className={styles.mobilePopularImage}>
+                <Image src={c.bgImage} alt="" width={110} height={78} unoptimized />
+                <span className={styles.mobilePopularTag} data-tone={c.badgeTone}>{c.badge}</span>
+              </span>
+              <span className={styles.mobilePopularBody}>
+                <strong>{c.title}</strong>
+                <span>{c.subtitle}<i className="fa-solid fa-chevron-right" aria-hidden="true" /></span>
+              </span>
+            </Link>
           </div>
         ))}
-      </div>
-
-      {/* Dynamic dots — replaces your 5 hardcoded spans */}
-      <div className={styles.popularDots}>
-        {cards.map((_, idx) => (
-          <span
-            key={idx}
-            className={`${styles.popularDot} ${
-              idx === activeIdx ? styles.popularDotActive : ""
-            }`}
-          />
-        ))}
-      </div>
-
+      </Slider>
+      {cards.length > 2 && (
+        <div className={sliderStyles.pagination} role="group" aria-label="Choose popular lottery cards">
+          {cards.slice(0, -1).map((card, index) => (
+            <button key={card.id} type="button"
+              className={`${sliderStyles.dot} ${index === activeIdx ? sliderStyles.activeDot : ""}`}
+              aria-label={`Show lotteries ${index + 1} and ${index + 2}`}
+              aria-current={index === activeIdx ? "true" : undefined}
+              onClick={() => sliderRef.current?.slickGoTo(index)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

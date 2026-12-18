@@ -12,6 +12,7 @@ import { getTradeEcho } from "@/utils/tradeEcho";
 import moment from "moment";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import LotteryCardsLoading from "./LotteryCardsLoading";
 import React, { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
@@ -411,9 +412,16 @@ type LotterySectionProps = {
 const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
   const [allRounds, setAllRounds] = useState<Round[]>([]);
 
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
+
   const getRounds = async () => {
-    const res = await getAllActiveRoundsWithTickets();
-    setAllRounds(res?.data ?? []);
+    try {
+      const response = await getAllActiveRoundsWithTickets();
+      setAllRounds(Array.isArray(response?.data) ? response.data : []);
+      setStatus("ready");
+    } catch {
+      setStatus("error");
+    }
   };
 
   useEffect(() => {
@@ -450,6 +458,19 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
       });
     };
   }, [allRounds]);
+
+  if (status === "loading") {
+    return (
+      <div className="container px-2 px-md-0">
+        <LotteryCardsLoading label="Loading active lotteries…" kind="tickets" gridClassName="row gutter-24" itemClassName="col-12 col-md-6 col-xl-4" />
+      </div>
+    );
+  }
+  if (!allRounds.length) {
+    return status === "error"
+      ? <p role="alert" className="text-center py-4">Active lotteries could not be loaded. Refresh to try again.</p>
+      : <p role="status" className="text-center py-4">No active lottery draws are available right now.</p>;
+  }
 
   return (
     <div className="container px-2 px-md-0">

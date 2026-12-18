@@ -24,3 +24,67 @@
 .empty { margin: 8px 0; color: #bbb6c6; font-size: 12px; text-align: center; }
 .link { gap: 8px; width: 100%; margin-top: 12px; padding: 9px 12px; border: 1px solid color-mix(in srgb, var(--result-accent) 55%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--result-accent) 19%, #181620); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; transition: background .2s ease, border-color .2s ease; }
 .link:hover { border-color: var(--result-accent); background: color-mix(in srgb, var(--result-accent) 32%, #181620); color: #fff; }
+
+.slider, .slide { min-width: 0; }
+.slide { padding: 2px 1px 4px; }
+.card { padding: 9px; border-radius: 16px; }
+.logoWrap { height: 44px; margin-top: 1px; }
+.logo { max-width: 95px; max-height: 42px; }
+.title { font-size: 15px; }
+.drawDate { margin: 4px 0 7px; }
+.resultHeader { padding-block: 5px; }
+.rows { gap: 3px; }
+.row { gap: 4px; padding: 4px; border-radius: 999px; }
+.rank { flex-basis: auto; }
+.amount { font-size: 10px; overflow-wrap: anywhere; max-width: 42%; }
+.link { margin-top: 7px; padding: 5px 8px; border-radius: 999px; font-size: 11px; }
+.loading {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid #435361;
+  border-radius: 16px;
+  background: #19232e;
+}
+.loading span[aria-hidden] { height: 24px; border-radius: 12px; background: #adcfe625; }
+
+
+
+
+.card { padding: 10px 10px 9px; }
+.header { margin-bottom: 4px; }
+.logoWrap { height: 48px; }
+.title { font-size: 16px; letter-spacing: -.01em; }
+.drawDate { margin-bottom: 10px; }
+.resultHeader { padding: 6px 4px; font-weight: 800; }
+.row {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--result-accent) 9%, #10151e);
+}
+.row:first-child { background: color-mix(in srgb, var(--result-accent) 16%, #10151e); }
+.row .rank, .row .ticket, .row .amount { font-size: 11px; line-height: 1.2; }
+.row .ticket { text-align: center; }
+.row .amount { max-width: none; }
+.medal {
+  display: inline-grid;
+  width: 16px;
+  height: 16px;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  color: #24180c;
+  background: linear-gradient(#fff3ac, #eab23a);
+  font-size: 10px;
+}
+.medal[data-rank="2"] { background: linear-gradient(#fff, #99abb9); }
+.medal[data-rank="3"] { background: linear-gradient(#ffe0b2, #d38043); }
+.card .link {
+  justify-content: center;
+  margin-top: 8px;
+  padding-block: 7px;
+  background: color-mix(in srgb, var(--result-accent) 17%, #111924);
+}
+.card .link:hover { background: color-mix(in srgb, var(--result-accent) 31%, #111924); }

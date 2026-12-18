@@ -7,7 +7,7 @@ import LotterySection from "./LotterySection";
 const LotteryTypesServer = () => {
 	return (
 		<section
-			className="lt-type pt-120 pb-120"
+			className="lt-type home-compact-section compact-lottery-board"
 			style={{ backgroundImage: "url(images/lottery-details.png)" }}
 		>
 			<div className="container">
