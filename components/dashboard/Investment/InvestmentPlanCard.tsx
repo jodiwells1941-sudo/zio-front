@@ -2,6 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useId, type CSSProperties } from 'react';
+import { Laurels } from '@/components/containers/lottery/WinnerShield';
 import styles from '@/app/dashboard/investment/investment.module.css';
 
 export type InvestmentPlan = {
@@ -11,6 +13,8 @@ export type InvestmentPlan = {
   icon_key?: string | null;
   icon_image_url?: string | null;
   card_image_url?: string | null;
+  theme_color?: string | null;
+  theme_opacity?: number | null;
   duration: number;
   investment_amount: number | string;
   return_amount: number | string;
@@ -27,7 +31,16 @@ const periodDays = (frequency?: string) => ({ daily: 1, weekly: 7, monthly: 30 }
 const periodName = (frequency?: string) => ({ daily: 'day', weekly: 'week', monthly: 'month' }[frequency || ''] || 'term');
 const payoutLabel = (frequency?: string) => ({ daily: 'Every day', weekly: 'Every 7 days', monthly: 'Every 30 days' }[frequency || ''] || 'At maturity');
 const yearlyPeriods: Record<string, number> = { daily: 365, weekly: 52, monthly: 12 };
-const iconClass = (plan: InvestmentPlan) => ({ crown: 'fa-crown', daily: 'fa-calendar-day', weekly: 'fa-calendar-week', monthly: 'fa-calendar-days', coins: 'fa-coins', growth: 'fa-chart-line', shield: 'fa-shield-halved', gem: 'fa-gem' }[plan.icon_key || ''] || (plan.payout_frequency === 'fixed' ? 'fa-crown' : 'fa-calendar-days'));
+const planIcons: Record<string, string> = {
+  crown: 'fa-crown',
+  daily: 'fa-calendar-day',
+  weekly: 'fa-calendar-week',
+  monthly: 'fa-calendar-days',
+  coins: 'fa-coins',
+  growth: 'fa-chart-line',
+  shield: 'fa-shield-halved',
+  gem: 'fa-gem',
+};
 const planDays = (plan: InvestmentPlan) => plan.duration_rates?.length ? plan.duration_rates.map(row => Number(row.duration_days)) : plan.profit_rate != null && plan.duration_options?.length ? plan.duration_options.map(Number) : [Number(plan.duration)];
 const totalRate = (plan: InvestmentPlan) => {
   if (plan.duration_rates?.length) return Math.max(...plan.duration_rates.map(row => Number(row.total_profit_rate)));
@@ -58,6 +71,7 @@ type Props = {
 };
 
 export default function InvestmentPlanCard({ plan, selected = false, onSelect, href, compact = false }: Props) {
+  const ribbonGradient = useId();
   const frequency = plan.payout_frequency || 'fixed';
   const rate = totalRate(plan);
   const perPaymentRate = paymentRate(plan);
@@ -65,31 +79,82 @@ export default function InvestmentPlanCard({ plan, selected = false, onSelect, h
   const availableDays = planDays(plan).filter(Number.isFinite).sort((a, b) => a - b);
   const action = <>{selected ? 'Selected plan' : 'Invest Now'} <i className={`fa-solid ${selected ? 'fa-check' : 'fa-arrow-right'}`} aria-hidden="true" /></>;
 
-  return <article className={`${styles.plan} ${styles[`plan_${frequency}`] || ''} ${selected ? styles.selectedPlan : ''} ${compact ? styles.planCompact : ''}`}>
-    {(frequency === 'fixed' || frequency === 'daily') && <span className={styles.planRibbon}>{frequency === 'fixed' ? 'Most Stable' : <>Popular <i className="fa-solid fa-star ms-1 fs-10" aria-hidden="true" /></>}</span>}
-    <span className={styles.planIcon}>{plan.icon_image_url ? <Image src={plan.icon_image_url} alt="" width={43} height={40} unoptimized /> : <i className={`fa-solid ${iconClass(plan)}`} aria-hidden="true" />}</span>
-    <div className={`${styles.planFrame} mb-4`}>
-      <span className={`${styles.planFrameCorner} ${styles.planFrameTopLeft}`} />
-      <span className={`${styles.planFrameCorner} ${styles.planFrameTopRight}`} />
-      <span className={`${styles.planFrameText} fs-5`}>{plan.name}</span>
-      <span className={`${styles.planFrameCorner} ${styles.planFrameBottomLeft}`} />
-      <span className={`${styles.planFrameCorner} ${styles.planFrameBottomRight}`} />
-    </div>
+  const color = plan.theme_color;
+  const opacity = Math.min(100, Math.max(0, plan.theme_opacity ?? 100)) / 100;
+  const theme = {
+    '--plan-opacity': opacity,
+    ...(color && /^#[0-9a-f]{6}$/i.test(color) ? {
+    '--plan-accent': color,
+    '--plan-line': `color-mix(in srgb, ${color} 55%, #24303a)`,
+    '--plan-tint': `color-mix(in srgb, ${color} 22%, transparent)`,
+    } : {}),
+  } as CSSProperties;
+
+  return <article style={theme} className={`${styles.plan} ${styles[`plan_${frequency}`] || ''} ${selected ? styles.selectedPlan : ''} ${compact ? styles.planCompact : ''}`}>
+    {(frequency === 'fixed' || frequency === 'daily') && (
+      <span className={styles.planRibbon}>
+        <svg viewBox="0 0 160 85" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id={ribbonGradient} x2=".25" y2="1">
+              <stop stopColor="#fff8b8" />
+              <stop offset=".48" stopColor="#ffce42" />
+              <stop offset="1" stopColor="#d98a0b" />
+            </linearGradient>
+          </defs>
+          <path d="M139 3Q151 0 158 10L144 11Z" fill="#9a5c0d" />
+          <path d="M5 83Q3 52 12 40Q23 26 60 18L135 2Q148 0 154 8Q145 8 141 23Q139 35 127 38L51 54Q18 63 5 83Z"
+            fill={`url(#${ribbonGradient})`} stroke="#ffe9a0" strokeWidth="1.2" />
+        </svg>
+        <span><i className="fa-solid fa-star" aria-hidden="true" />
+          {frequency === 'fixed' ? 'Most Stable' : 'Popular'}
+        </span>
+      </span>
+    )}
+    <span className={styles.planIcon}>
+      <svg className={styles.planIconFrame} viewBox="0 0 68 62" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id={`${ribbonGradient}-badge`} cx=".46" cy=".16" r=".83">
+            <stop stopColor="var(--badge-fill)" />
+            <stop offset=".54" stopColor="var(--badge-base)" />
+            <stop offset="1" stopColor="var(--badge-base)" />
+          </radialGradient>
+        </defs>
+        <path
+          d="M29 4Q34 1 39 4L59 16Q64 19 64 25V39Q64 45 59 48L39 59Q34 62 29 59L9 48Q4 45 4 39V25Q4 19 9 16Z"
+          fill={`url(#${ribbonGradient}-badge)`}
+          stroke="var(--badge-rim)"
+          strokeWidth="2"
+        />
+      </svg>
+      {plan.icon_image_url ? (
+        <Image src={plan.icon_image_url} alt="" width={43} height={40} unoptimized />
+      ) : (
+        <>
+        <i className={`fa-solid ${planIcons[plan.icon_key || ''] || (frequency === 'fixed' ? 'fa-crown' : 'fa-calendar-days')}`} aria-hidden="true" />
+          {(planIcons[plan.icon_key || ''] || '').startsWith('fa-calendar') && (
+            <i className={`fa-solid fa-coins ${styles.badgeCoins}`} aria-hidden="true" />
+          )}
+        </>
+      )}
+    </span>
+    <h3>{plan.name}</h3>
     <p className={styles.planDescription}>{plan.short_description || (frequency === 'fixed' ? 'One Time Return' : `Profit ${payoutLabel(frequency).toLowerCase()}`)}</p>
-    <div className={styles.planRate}><small>Up to</small> <strong>{Number.isFinite(rate) ? `${rate.toFixed(2)}%` : '—'}</strong> <span>Profit</span></div>
+    {plan.card_image_url && (
+      <div className={styles.planArt} aria-hidden="true">
+        <Image src={plan.card_image_url} alt="" width={180} height={92} unoptimized />
+      </div>
+    )}
+    <div className={styles.planRate}><Laurels /><small>Up to</small> <strong>{Number.isFinite(rate) ? `${rate.toFixed(2)}%` : '—'}</strong> <span>Profit</span><Laurels right /></div>
     
     <div className={`${styles.planHighlights} gap-2 mt-2`}>
-      <div><i className="fa-solid fa-coins" aria-hidden="true" /><span>Profit Rate: <strong>{Number.isFinite(perPaymentRate) ? `${perPaymentRate.toFixed(2)}%` : '—'} {frequency === 'fixed' ? '(One Time)' : `/ ${periodName(frequency)}`}</strong></span></div>
-      {annualRate !== null && Number.isFinite(annualRate) && <div className={styles.planAnnual}><i className="fa-solid fa-coins" aria-hidden="true" /><strong>≈ {annualRate.toFixed(2)}% / Year</strong></div>}
-    {/* </div>
-    <div className={styles.planFacts}> */}
+      <div><i className="fa-solid fa-chart-simple" aria-hidden="true" /><span>Profit Rate: <strong>{Number.isFinite(perPaymentRate) ? `${perPaymentRate.toFixed(2)}%` : '—'} {frequency === 'fixed' ? '(One Time)' : `/ ${periodName(frequency)}`}</strong></span></div>
+      {annualRate !== null && Number.isFinite(annualRate) && <div className={styles.planAnnual}><i className="fa-solid fa-coins" aria-hidden="true" /><span>≈ {annualRate.toFixed(2)}% / Year</span></div>}
       <div><i className="fa-regular fa-calendar-days" aria-hidden="true" /><span>Duration: {availableDays.length ? `${availableDays[0]} days${availableDays.length > 1 ? ` · Up to ${availableDays[availableDays.length - 1]} days` : ''}` : '—'}</span></div>
-      <div><i className="fa-solid fa-coins" aria-hidden="true" /><span>Payout: {frequency === 'fixed' ? '1 Time' : payoutLabel(frequency)}</span></div>
-      <div><i className="fa-regular fa-calendar-check" aria-hidden="true" /><span>{frequency === 'fixed' ? 'Total Payment' : 'Total Payment (Yearly)'}: {yearlyPeriods[frequency] ? `${yearlyPeriods[frequency]} times` : '1 Time'}</span></div>
-      <div><i className="fa-solid fa-circle-check" aria-hidden="true" /><span>Capital: 100% Return</span></div>
+      <div><i className="fa-solid fa-wallet" aria-hidden="true" /><span>Payout: {frequency === 'fixed' ? '1 Time' : payoutLabel(frequency)}</span></div>
+      <div><i className="fa-solid fa-arrows-rotate" aria-hidden="true" /><span>{frequency === 'fixed' ? 'Total Payment' : 'Total Payment (Yearly)'}: {yearlyPeriods[frequency] ? `${yearlyPeriods[frequency]} times` : '1 Time'}</span></div>
+      <div><i className="fa-solid fa-layer-group" aria-hidden="true" /><span>Capital: 100% Return</span></div>
       <div><i className="fa-solid fa-shield-halved" aria-hidden="true" /><span>Min: {money(plan.min_amount ?? plan.investment_amount)} · Max: {money(plan.max_amount ?? plan.investment_amount)}</span></div>
     </div>
-    <div className={styles.planArt} aria-hidden="true">{plan.card_image_url ? <Image src={plan.card_image_url} alt="" width={110} height={68} unoptimized /> : <><i className={`fa-solid ${frequency === 'fixed' ? 'fa-shield-halved' : 'fa-calendar-days'}`} /><i className="fa-solid fa-coins" /></>}</div>
     {href ? <Link className={styles.planSelect} href={href} aria-label={`Select ${plan.name} investment plan`}>{action}</Link> : <button type="button" className={styles.planSelect} onClick={onSelect} aria-label={selected ? `${plan.name} selected` : `Select ${plan.name} investment plan`}>{action}</button>}
   </article>;
 }

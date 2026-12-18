@@ -115,7 +115,7 @@
 .sectionTitle { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
 .sectionTitle h2 { margin: 3px 0 0; color: #f4f6fa; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.25; font-weight: 750; }
 .planSection { padding: 0; border: 0; background: transparent; box-shadow: none; }
-.planSectionTitle { align-items: center; min-height: 62px; padding: 10px 15px; border: 1px solid #303743; border-radius: 14px; background: linear-gradient(110deg, #292e38, #222731); }
+.planSectionTitle { align-items: center; min-height: 67px; padding: 10px 15px; border: 1px solid #303743; border-radius: 14px; background: linear-gradient(110deg, #292e38, #222731); }
 .planSectionTitle h2 { display: flex; align-items: center; gap: 12px; margin: 0; white-space: nowrap; }
 .planSectionTitle h2 i { color: #ffc93f; font-size: 23px; }
 .planFilters { display: flex; align-items: center; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: thin; }
@@ -194,10 +194,6 @@
 .planFacts { display: grid; gap: 6px; align-self: stretch; margin: 0 0 6px; }
 .planFacts div { display: flex; align-items: start; gap: 9px; color: #d7dce5; font-size: 11px; line-height: 1.3; }
 .planFacts i { flex: none; width: 15px; color: #ffc43c; text-align: center; font-size: 14px; }
-.planArt { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; min-height: 94px; margin-top: auto; color: var(--plan-accent); filter: drop-shadow(0 10px 8px #0007); }
-.planArt img { display: block; width: min(110px, 65%); height: 68px; object-fit: contain; }
-.planArt i:first-child { font-size: 56px; transform: rotate(-8deg); }
-.planArt i:last-child { color: #ffd25b; font-size: 36px; transform: translateY(16px); }
 .planSelect { display: flex; align-items: center; justify-content: center; gap: 13px; width: 100%; min-height: 43px; border: 1px solid #98e9f2; border-radius: 25px; background: linear-gradient(100deg, #8ce9f4, #6fd9ee); color: #11252c; font-size: 14px; font-weight: 850; text-decoration: none; box-shadow: 0 6px 16px #0004; }
 .planSelect::after { position: absolute; z-index: 3; inset: 0; border-radius: 19px; content: ''; }
 .planSelect:hover { color: #11252c; background: linear-gradient(100deg, #a3f1f8, #85e7f4); }
@@ -213,10 +209,6 @@
 .planCompact .planHighlights, .planCompact .planFacts { width: 100%; text-align: left; }
 .planCompact .planHighlights div, .planCompact .planFacts div { justify-content: flex-start; }
 .planCompact .planHighlights div, .planCompact .planFacts div { font-size: 9px; line-height: 1.3; }
-.planCompact .planArt { min-height: 67px; }
-.planCompact .planArt img { height: 50px; }
-.planCompact .planArt i:first-child { font-size: 43px; }
-.planCompact .planArt i:last-child { font-size: 29px; }
 .planCompact .planSelect { min-height: 37px; font-size: 12px; }
 
 .createGrid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 14px; align-items: stretch; }
@@ -520,4 +512,740 @@
 @media (max-width: 385px) {
   .metrics { grid-template-columns: 1fr; }
   .hero h1 { font-size: 25px; }
+}
+
+/* Investment packages use the same surfaces and accents as the champions cards. */
+.plan {
+  --plan-image: url('/images/lottery/card-demo-gold.png');
+  --plan-surface: color-mix(in srgb, var(--plan-accent) 14%, #101019);
+  isolation: isolate;
+  padding: 17px 11px 14px;
+  border: 2px solid color-mix(in srgb, var(--plan-accent) 38%, transparent);
+  border-radius: 22px;
+  background: linear-gradient(160deg, var(--plan-surface), #0d0d17 55%, var(--plan-surface));
+  box-shadow: inset 0 0 0 1px var(--plan-tint), 0 0 13px var(--plan-tint);
+  transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.plan_daily, .plan_monthly { --plan-image: url('/images/lottery/card-demo-cyan.png'); }
+.plan_weekly { --plan-image: url('/images/lottery/card-demo-purple.png'); }
+
+.plan::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--plan-image) center / 100% 100% no-repeat;
+  background-color: var(--plan-accent);
+  background-blend-mode: luminosity;
+  opacity: .28;
+  content: '';
+  pointer-events: none;
+}
+
+.plan:hover, .plan:focus-within {
+  border-color: color-mix(in srgb, var(--plan-accent) 76%, #cbbfd4);
+  box-shadow: 0 12px 28px #0007, 0 0 14px var(--plan-tint);
+}
+
+.plan:hover { transform: translateY(-3px) scale(1.005); }
+.plan.selectedPlan { border-color: var(--plan-accent); }
+.planCompact { padding: 13px 9px 11px; }
+
+.planRibbon {
+  top: 10px;
+  right: 10px;
+  left: auto;
+  width: auto;
+  padding: 2px 7px;
+  border: 1px solid var(--plan-line);
+  border-radius: 999px;
+  background: var(--plan-surface);
+  color: var(--plan-accent);
+  font-size: 10px;
+  transform: none;
+}
+
+.planIcon { margin-top: 8px; }
+.plan h3 { margin: 6px 0 7px; }
+.planDescription {
+  min-height: 24px;
+  background: var(--plan-surface);
+  color: #fff;
+  border-color: var(--plan-line);
+  box-shadow: none;
+  font-size: 11px;
+}
+
+.planRate {
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 12px 0 3px;
+  padding: 6px 10px;
+  background: linear-gradient(90deg, var(--plan-accent), var(--plan-surface) 10% 90%, var(--plan-accent));
+  clip-path: polygon(5% 0, 95% 0, 100% 50%, 95% 100%, 5% 100%, 0 50%);
+}
+.planRate::before, .planRate::after { content: none; }
+.planRate strong { font-size: clamp(21px, 2.35vw, 32px); }
+
+.planHighlights div {
+  min-height: 29px;
+  align-items: center;
+  padding: 5px 7px;
+  border: 1px solid color-mix(in srgb, var(--plan-accent) 34%, #34303e);
+  border-radius: 999px;
+  background: linear-gradient(var(--plan-surface), #0d0d17 55%, var(--plan-surface));
+  overflow-wrap: anywhere;
+}
+.planSelect, .planSelect:hover {
+  width: min(100%, 200px);
+  margin-top: 5px;
+  border-color: #ffe285;
+  background: linear-gradient(#ffed9a, #ffce35 47%, #e6a000);
+  color: #1b1200;
+}
+.planSelect:hover { background: linear-gradient(#fff2b3, #ffd84f 47%, #edb41f); }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan { transition: none; }
+  .plan:hover { transform: none; }
+}
+
+
+
+.planRate {
+  isolation: isolate;
+  min-height: 34px;
+  margin: 0 0 4px;
+  padding: 5px 12px;
+  background: color-mix(in srgb, var(--plan-accent) 58%, #202433);
+}
+
+.planRate::after {
+  z-index: -1;
+  inset: 1px;
+  height: auto;
+  clip-path: inherit;
+  background: linear-gradient(var(--plan-surface), #0b0c15 54%, var(--plan-surface));
+  box-shadow: inset 0 0 9px var(--plan-tint);
+  content: '';
+}
+
+.planRate strong { font-size: clamp(18px, 2vw, 26px); }
+.planHighlights { margin-bottom: 12px; }
+.planSelect, .planSelect:hover { margin-top: auto; }
+
+.planIcon {
+  width: 52px;
+  height: 46px;
+  margin-block: 7px 9px;
+  border-width: 1px;
+  background: linear-gradient(var(--plan-tint), transparent);
+  font-size: 29px;
+}
+
+.plan h3 { margin: 0 0 6px; }
+
+.planRate {
+  min-height: 36px;
+  margin-bottom: 9px;
+  box-shadow: inset 0 0 10px var(--plan-tint);
+}
+
+.planHighlights { gap: 6px !important; margin: 0 0 16px; }
+.planHighlights div {
+  min-height: 31px;
+  padding: 5px 9px;
+  background: linear-gradient(
+    color-mix(in srgb, var(--plan-accent) 14%, #151721),
+    #10111a 64%,
+    var(--plan-surface)
+  );
+  box-shadow: inset 0 1px #fff1;
+}
+.planHighlights div > span { min-width: 0; }
+.planHighlights .planAnnual { font-size: 11px; }
+
+.planSelect {
+  min-height: 40px;
+  box-shadow: inset 0 1px 3px #fff8, 0 4px 10px #0005;
+}
+
+@media (max-width: 575px) {
+  .planHighlights div { padding-inline: 7px; }
+  .planRate { padding-inline: 8px; }
+}
+
+/* Package presentation based on the investment card reference. */
+.plan {
+  --plan-surface: color-mix(in srgb, var(--plan-accent) 16%, #06101a);
+  padding: 18px 13px 16px;
+  border-color: color-mix(in srgb, var(--plan-accent) 76%, #e8fbff);
+  border-radius: 24px;
+  background: linear-gradient(160deg, var(--plan-surface), #05101b 54%, var(--plan-surface));
+  box-shadow: inset 0 0 10px var(--plan-tint), 0 0 14px var(--plan-tint);
+}
+.plan::before { opacity: .52; }
+.plan.selectedPlan { box-shadow: inset 0 0 18px var(--plan-tint), 0 0 18px var(--plan-tint); }
+
+.planRibbon {
+  top: 17px;
+  left: -25px;
+  right: auto;
+  width: 120px;
+  padding: 3px 0;
+  border: 1px solid #fff1a5;
+  border-radius: 3px 12px 3px 9px;
+  background: linear-gradient(#fff192, #f5ac1b);
+  color: #201406;
+  font-size: 11px;
+  transform: rotate(-24deg);
+}
+.planIcon {
+  width: 53px;
+  height: 50px;
+  margin: 0 0 4px;
+  border: 0;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%);
+  background: var(--plan-accent);
+  color: #ffda65;
+  position: relative;
+  isolation: isolate;
+}
+.planIcon::before {
+  position: absolute;
+  z-index: -1;
+  inset: 1px;
+  clip-path: inherit;
+  background: linear-gradient(var(--plan-surface), #05101a);
+  content: '';
+}
+
+.plan h3 { margin: 2px 0 5px; }
+.planDescription {
+  background: linear-gradient(var(--plan-surface), #071422, var(--plan-surface));
+  border-color: var(--plan-accent);
+  box-shadow: inset 0 0 5px var(--plan-tint), 0 0 8px var(--plan-tint);
+}
+
+.planRate {
+  gap: 4px;
+  border: 1px solid var(--plan-accent);
+  border-radius: 999px;
+  clip-path: none;
+  background: linear-gradient(var(--plan-surface), #071522 56%, var(--plan-surface));
+  box-shadow: inset 0 0 8px var(--plan-tint), 0 0 8px var(--plan-tint);
+}
+.planRate::after { content: none; }
+.planRate::before { content: none; }
+
+.planHighlights { gap: 2px !important; }
+.planHighlights div {
+  border: 0;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(90deg, var(--plan-tint), transparent);
+  box-shadow: none;
+}
+
+.planSelect {
+  width: min(100%, 222px);
+  border-color: var(--plan-accent);
+  background: linear-gradient(#e4ffff, var(--plan-accent));
+  color: #08141f;
+}
+.planSelect:hover {
+  border-color: var(--plan-accent);
+  background: linear-gradient(#f5ffff, color-mix(in srgb, var(--plan-accent) 80%, white));
+  color: #08141f;
+}
+
+.planRate > svg { width: 13px !important; height: 22px !important; }
+
+.plan {
+  --plan-surface: color-mix(in srgb, var(--plan-accent) calc(25% * var(--plan-opacity, 1)), #06101a);
+  --plan-mid: color-mix(in srgb, var(--plan-accent) calc(17% * var(--plan-opacity, 1)), #06101a);
+  background: linear-gradient(160deg, var(--plan-surface), var(--plan-mid) 54%, var(--plan-surface));
+  --plan-border: color-mix(in srgb, var(--plan-accent) calc(76% * var(--plan-opacity, 1)), #374354);
+  --plan-glow: color-mix(in srgb, var(--plan-tint) calc(100% * var(--plan-opacity, 1)), transparent);
+  border-color: var(--plan-border);
+  box-shadow: inset 0 0 10px var(--plan-glow), 0 0 14px var(--plan-glow);
+}
+.plan::before { opacity: calc(.52 * var(--plan-opacity, 1)); }
+.plan:hover, .plan:focus-within, .plan.selectedPlan { border-color: var(--plan-border); }
+.planHighlights div {
+  background: linear-gradient(
+    color-mix(in srgb, var(--plan-accent) calc(14% * var(--plan-opacity, 1)), #151721),
+    transparent
+  );
+}
+
+.planHighlights {
+  --detail-divider: color-mix(in srgb, var(--plan-accent) calc(32% * var(--plan-opacity, 1)), transparent);
+  gap: 0 !important;
+}
+
+.plan .planHighlights > div {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr);
+  min-height: 33px;
+  gap: 10px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--plan-glow), transparent 94%);
+  color: #f3f7fb;
+}
+
+.plan .planHighlights > div + div {
+  background:
+    linear-gradient(90deg, transparent, var(--detail-divider) 24% 78%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(90deg, var(--plan-glow), transparent 94%);
+}
+
+.plan .planHighlights i {
+  width: auto;
+  color: color-mix(in srgb, var(--plan-accent) 76%, white);
+  font-size: 17px;
+  text-shadow: 0 1px 5px var(--plan-glow);
+}
+
+.plan .planHighlights strong { color: inherit; font-weight: 600; }
+
+@media (max-width: 575px) {
+  .plan .planHighlights > div { gap: 6px; padding-inline: 5px; }
+}
+
+
+.plan .planRate small { font-size: clamp(14px, 1.4vw, 18px); }
+.plan .planRate strong { font-size: clamp(23px, 2.3vw, 31px); }
+.plan .planRate span { font-size: clamp(14px, 1.4vw, 18px); }
+
+.plan .planRibbon {
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  left: -4px;
+  width: clamp(106px, 40%, 150px);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  pointer-events: none;
+}
+.planRibbon > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 3px #0008);
+}
+.planRibbon > span {
+  position: absolute;
+  top: 37%;
+  left: 48%;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #211605;
+  font-size: clamp(9px, .83vw, 12px);
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-15deg);
+}
+
+.plan:has(> .planRibbon) { overflow: visible; }
+.plan .planRibbon { top: -8px; left: -5px; }
+
+.plan .planIcon {
+  width: 60px;
+  height: 55px;
+  clip-path: none;
+  background: none;
+  color: var(--plan-accent);
+  box-shadow: none;
+  filter: drop-shadow(0 0 4px var(--plan-accent));
+}
+.plan .planIcon::before, .plan .planIcon::after {
+  position: absolute;
+  clip-path: polygon(50% 0, 96% 24%, 96% 76%, 50% 100%, 4% 76%, 4% 24%);
+  content: '';
+}
+.plan .planIcon::before {
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(color-mix(in srgb, var(--plan-accent) 65%, white), var(--plan-accent) 48%, color-mix(in srgb, var(--plan-accent) 55%, #10202b));
+}
+.plan .planIcon::after {
+  inset: 2px;
+  z-index: -1;
+  background: radial-gradient(ellipse at 50% 92%, var(--plan-surface), #06111d 70%);
+}
+
+.plan .planSelect {
+  --button-light: color-mix(in srgb, var(--plan-accent) 82%, #eee);
+  --button-mid: color-mix(in srgb, var(--plan-accent) 90%, #4b5665);
+  --button-base: color-mix(in srgb, var(--plan-accent) 72%, #253243);
+  border-color: var(--button-light);
+  background: linear-gradient(180deg, var(--button-light), var(--button-mid) 46%, var(--button-base));
+  color: #081521;
+  box-shadow: inset 0 1px 2px #fff9, 0 3px 10px #0006, 0 0 10px var(--plan-glow);
+}
+
+.plan .planSelect:hover {
+  background: linear-gradient(180deg, var(--button-light), var(--button-mid) 68%, var(--button-mid));
+  color: #081521;
+}
+
+.planArt {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  padding: 8px 0 0;
+  background: radial-gradient(ellipse at 50% 100%, var(--plan-glow), transparent 65%);
+}
+
+.planArt img {
+  display: block;
+  width: min(74%, 158px);
+  height: 92px;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
+.planCompact .planArt img { height: 69px; }
+
+.plan {
+  --frame-light: color-mix(in srgb, var(--plan-accent) 62%, #effffa);
+  --frame-glow: color-mix(in srgb, var(--plan-accent) calc(46% * var(--plan-opacity, 1)), transparent);
+  border: 1px solid var(--plan-border);
+  border-radius: clamp(24px, 2.6vw, 37px);
+  background:
+    radial-gradient(ellipse at 48% 0%, var(--frame-glow), transparent 43%),
+    radial-gradient(ellipse at 52% 100%, var(--frame-glow), transparent 48%),
+    linear-gradient(162deg, var(--plan-surface), var(--plan-mid) 43%, var(--plan-surface));
+  box-shadow:
+    inset 0 0 12px var(--frame-glow),
+    0 0 11px var(--plan-glow),
+    0 9px 24px #0006;
+}
+
+.plan::before {
+  inset: 1px;
+  border-radius: inherit;
+  opacity: calc(.68 * var(--plan-opacity, 1));
+  background-size: 104% 102%;
+}
+
+.plan::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, transparent, var(--frame-light), transparent) top 0 left 50% / 63% 1px no-repeat,
+    linear-gradient(90deg, transparent, var(--frame-light), transparent) bottom 0 left 50% / 72% 1px no-repeat;
+  opacity: var(--plan-opacity, 1);
+  pointer-events: none;
+  content: '';
+}
+
+.plan {
+  border-radius: clamp(25px, 2.6vw, 36px);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--plan-glow), transparent 43%),
+    radial-gradient(ellipse at 50% 100%, var(--plan-glow), transparent 40%),
+    linear-gradient(180deg, var(--plan-mid), var(--plan-surface) 44%, var(--plan-mid) 74%, var(--plan-surface));
+  box-shadow:
+    inset 0 0 0 1px var(--plan-glow),
+    inset 0 0 14px var(--frame-glow),
+    0 0 12px var(--plan-glow);
+}
+
+.plan::before {
+  content: '';
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--plan-accent) 82%, white);
+  mask: url('/images/package-bg-img/investment-wave-frame.webp') center / 100% 100% no-repeat luminance;
+  opacity: var(--plan-opacity, 1);
+}
+
+.plan .planIcon {
+  filter:
+    drop-shadow(0 0 2px color-mix(in srgb, var(--plan-accent) 75%, transparent))
+    drop-shadow(0 0 6px color-mix(in srgb, var(--plan-accent) 42%, transparent));
+}
+
+.plan .planIcon::after {
+  background:
+    radial-gradient(ellipse at 50% 48%, #06111d 30%, transparent 79%),
+    linear-gradient(
+      color-mix(in srgb, var(--plan-accent) 42%, #06111d),
+      #06111d 48%,
+      color-mix(in srgb, var(--plan-accent) 35%, #06111d)
+    );
+}
+
+.plan .planIconInset {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: color-mix(in srgb, var(--plan-accent) 58%, transparent);
+  clip-path: polygon(50% 5%, 92% 27%, 92% 73%, 50% 95%, 8% 73%, 8% 27%);
+  filter: blur(1.4px);
+  pointer-events: none;
+}
+
+.planIcon > :is(i, img) { position: relative; z-index: 1; }
+
+.plan {
+  --header-halo: color-mix(in srgb, var(--plan-accent) calc(56% * var(--plan-opacity, 1)), transparent);
+  --header-edge: color-mix(in srgb, var(--plan-accent) 68%, #eafff4);
+  box-shadow:
+    inset 0 3px 12px var(--header-halo),
+    inset 0 0 0 1px var(--plan-glow),
+    0 0 12px var(--plan-glow);
+}
+
+.plan .planIcon {
+  width: 65px;
+  height: 59px;
+  margin: 0 0 3px;
+  filter: drop-shadow(0 0 3px var(--header-halo));
+}
+
+.plan .planIcon::before {
+  background: linear-gradient(var(--header-edge), var(--plan-accent) 38%, color-mix(in srgb, var(--plan-accent) 55%, #10202b));
+}
+
+.plan .planIcon::after {
+  background: radial-gradient(ellipse at 50% 60%, #06111d 30%, var(--plan-surface) 72%, var(--header-halo));
+}
+
+.plan h3 {
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.1;
+  margin: 1px 0 7px;
+  text-shadow: 0 2px 4px #0008;
+}
+
+.plan .planDescription {
+  min-height: 26px;
+  padding: 3px 13px;
+  border-color: var(--plan-border);
+  background: linear-gradient(180deg, var(--plan-surface), #07131b 49%, var(--plan-surface));
+  box-shadow: inset 0 0 7px var(--header-halo), 0 0 7px var(--plan-glow);
+  font-size: clamp(12px, 1.15vw, 15px);
+}
+
+.plan_fixed .planDescription {
+  border-color: var(--header-edge);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--plan-accent) 36%, #26202a),
+    #14111a 54%,
+    color-mix(in srgb, var(--plan-accent) 22%, #17131b)
+  );
+  box-shadow:
+    inset 0 1px 4px var(--header-halo),
+    inset 0 -2px 4px #0006,
+    0 2px 5px #0008,
+    0 0 9px var(--header-halo);
+  text-shadow: 0 1px 2px #0009;
+}
+
+.plan .planIcon {
+  width: 74px;
+  height: 67px;
+  margin-bottom: 2px;
+  filter: drop-shadow(0 0 2px var(--header-edge)) drop-shadow(0 0 6px var(--header-halo));
+}
+
+.plan .planIcon > .badgeCoins {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+  color: #ffd253;
+  font-size: 14px;
+  text-shadow: 0 1px 2px #583503;
+}
+
+.plan h3 {
+  font-weight: 850;
+  letter-spacing: -.015em;
+  margin-bottom: 8px;
+}
+
+.plan .planDescription {
+  padding-inline: 17px;
+  border-color: var(--header-edge);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--header-edge), transparent 35%),
+    linear-gradient(180deg, var(--plan-surface), #07131b 48%, var(--plan-surface));
+  box-shadow: inset 0 0 7px var(--header-halo), 0 0 8px var(--plan-glow);
+  text-shadow: 0 1px 2px #0009;
+}
+
+.plan_fixed .planIcon > img {
+  width: 47px;
+  height: 45px;
+  filter: drop-shadow(0 2px 3px #000a);
+}
+
+.plan_fixed .planIcon {
+  filter: drop-shadow(0 0 2px var(--header-edge)) drop-shadow(0 0 7px var(--header-halo));
+}
+
+.plan.plan_fixed .planDescription {
+  min-height: 28px;
+  background:
+    radial-gradient(ellipse at 50% 100%, var(--header-halo), transparent 65%),
+    linear-gradient(
+      color-mix(in srgb, var(--plan-accent) 33%, #16121a),
+      #101019 48%,
+      color-mix(in srgb, var(--plan-accent) 25%, #16121a)
+    );
+  box-shadow:
+    inset 0 1px 3px var(--header-halo),
+    inset 0 -1px 4px var(--header-halo),
+    0 2px 4px #0008,
+    0 0 10px var(--plan-glow);
+}
+
+.plan .planIcon > img {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  object-fit: contain;
+  object-position: center;
+  transform: translate(-50%, -50%);
+}
+
+.plan .planHighlights {
+  padding: 3px 4px;
+}
+
+.plan .planHighlights > div {
+  border-radius: 0;
+  background: none;
+}
+
+.plan .planHighlights > div + div {
+  background: linear-gradient(90deg, transparent, var(--detail-divider) 23% 78%, transparent) top / 100% 1px no-repeat;
+}
+
+.plan .planIcon > i:not(.badgeCoins) { font-size: 39px; }
+.plan .planIcon > img { width: 64px; height: 59px; }
+
+.plan .planArt + .planRate { margin-top: 0; }
+.planArt img { object-position: center bottom; }
+
+.plan .planArt {
+  padding-bottom: 0;
+  margin-bottom: -8px;
+}
+.plan .planArt + .planRate { margin-top: 0; }
+
+.plan .planIcon::after {
+  background: radial-gradient(
+    ellipse at 50% 64%,
+    color-mix(in srgb, var(--plan-accent) calc(23% * var(--plan-opacity, 1)), #07131e),
+    color-mix(in srgb, var(--plan-accent) calc(47% * var(--plan-opacity, 1)), #07131e)
+  );
+}
+
+.plan .planRate {
+  background:
+    radial-gradient(ellipse at 50% 100%, var(--header-halo), transparent 73%),
+    linear-gradient(
+      color-mix(in srgb, var(--plan-accent) calc(38% * var(--plan-opacity, 1)), #0b1320),
+      color-mix(in srgb, var(--plan-accent) calc(20% * var(--plan-opacity, 1)), #0b1320) 52%,
+      color-mix(in srgb, var(--plan-accent) calc(33% * var(--plan-opacity, 1)), #0b1320)
+    );
+}
+
+.plan .planIcon {
+  --badge-fill: color-mix(in srgb, var(--plan-accent) calc(65% * var(--plan-opacity, 1)), #130c25);
+  --badge-base: color-mix(in srgb, var(--plan-accent) calc(42% * var(--plan-opacity, 1)), #211b32);
+  --badge-rim: color-mix(in srgb, var(--plan-accent) 66%, #fff);
+  filter: none;
+}
+.plan .planIcon::before, .plan .planIcon::after { content: none; }
+.plan .planIconFrame {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 2px var(--badge-rim)) drop-shadow(0 0 6px var(--header-halo));
+  pointer-events: none;
+}
+
+.plan:focus-within {
+  border-color: var(--header-edge);
+}
+
+@media (hover: hover) {
+  .plan:hover {
+    border-color: color-mix(in srgb, var(--plan-accent) 40%, white);
+    box-shadow:
+      inset 0 0 0 1px var(--header-halo),
+      inset 0 0 18px var(--header-halo),
+      0 0 7px color-mix(in srgb, var(--plan-accent) 66%, white),
+      0 0 22px var(--frame-glow),
+      0 12px 28px #0007;
+  }
+}
+
+.plan .planHighlights > div { font-size: .9375rem; }
+.plan .planHighlights > div > span,
+.plan .planHighlights > div > span > strong { font-size: inherit; }
+
+/* The right sidebar uses a narrow version of the package card. */
+.plan.planCompact {
+  width: 100%;
+  min-height: 0;
+  padding: 13px clamp(7px, 4%, 11px) 12px;
+  border-radius: 24px;
+}
+
+.plan.planCompact h3 { font-size: clamp(17px, 1.6vw, 22px); }
+.plan.planCompact .planDescription {
+  max-width: 100%;
+  padding-inline: 10px;
+  line-height: 1.2;
+}
+
+.plan.planCompact .planRate {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 3px;
+  padding: 5px 4px;
+  white-space: nowrap;
+}
+.plan.planCompact .planRate > svg { width: 9px !important; height: 16px !important; }
+.plan.planCompact .planRate > small { font-size: 12px; }
+.plan.planCompact .planRate > strong { font-size: 20px; }
+.plan.planCompact .planRate > span { font-size: 12px; }
+
+.plan.planCompact .planHighlights { width: 100%; padding-inline: 3px; }
+.plan.planCompact .planHighlights > div {
+  grid-template-columns: 17px minmax(0, 1fr);
+  gap: 7px;
+  min-height: 29px;
+  padding: 4px 3px;
+  font-size: .8125rem;
+  line-height: 1.2;
+}
+
+.plan.planCompact .planHighlights i { font-size: 15px; }
+.plan.planCompact .planSelect {
+  width: calc(100% - 8px);
+  min-height: 35px;
+  padding-inline: 8px;
 }
