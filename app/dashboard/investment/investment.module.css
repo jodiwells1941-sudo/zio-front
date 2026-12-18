@@ -125,7 +125,7 @@
 .planFilters button:hover { color: #f7db9e; }
 .planFilters .currentFilter { border: 1px solid #ffdc73; border-radius: 22px; background: linear-gradient(110deg, #ffcf55, #efb934); color: #201d16; box-shadow: 0 3px 12px #f0ba3240; }
 
-.planGrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.planGrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: clamp(10px, 1.3vw, 16px); }
 .plan {
   --plan-accent: #ffc746;
   --plan-line: #98782b;
@@ -445,7 +445,6 @@
 
 @media (max-width: 1050px) {
   .metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .planGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
   .heroArt { flex-basis: 27%; }
@@ -492,7 +491,6 @@
   .metricIcon { width: 36px; height: 36px; font-size: 17px; }
   .metric small { font-size: 11px; }
   .metric strong { font-size: 17px; }
-  .planGrid { grid-template-columns: 1fr; }
   .plan { min-height: 0; }
   .fields { grid-template-columns: 1fr; }
   .quickAmounts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -908,14 +906,14 @@
 
 .planArt img {
   display: block;
-  width: min(74%, 158px);
-  height: 92px;
+  width: min(66%, 134px);
+  height: 76px;
   margin-inline: auto;
   object-fit: contain;
   object-position: center;
 }
 
-.planCompact .planArt img { height: 69px; }
+.planCompact .planArt img { height: 57px; }
 
 .plan {
   --frame-light: color-mix(in srgb, var(--plan-accent) 62%, #effffa);
@@ -1201,7 +1199,7 @@
   }
 }
 
-.plan .planHighlights > div { font-size: .9375rem; }
+.plan .planHighlights > div { font-size: .875rem; }
 .plan .planHighlights > div > span,
 .plan .planHighlights > div > span > strong { font-size: inherit; }
 
@@ -1239,7 +1237,7 @@
   gap: 7px;
   min-height: 29px;
   padding: 4px 3px;
-  font-size: .8125rem;
+  font-size: .75rem;
   line-height: 1.2;
 }
 
@@ -1248,4 +1246,102 @@
   width: calc(100% - 8px);
   min-height: 35px;
   padding-inline: 8px;
+}
+
+.investmentBenefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 10px 13px;
+  margin: 16px 0 0;
+  border: 1px solid transparent;
+  border-radius: 32px;
+  background:
+    linear-gradient(180deg, #252731, #1c2029 58%, #20242d) padding-box,
+    linear-gradient(110deg, #63583e, #424650 28%, #494455 57%, #4a4b48 81%, #63583e) border-box;
+  box-shadow: inset 0 1px 0 #ffffff08, 0 4px 12px #06080c45;
+  color: #e6e8ed;
+  list-style: none;
+}
+
+.investmentBenefits li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 0 17%;
+  gap: 8px;
+  padding: 4px 11px;
+  font-size: clamp(12px, 1vw, 15px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.investmentBenefits li + li { border-inline-start: 1px solid #b5b9c12b; }
+.investmentBenefits i {
+  flex: none;
+  color: #e6bd65;
+  font-size: clamp(18px, 2vw, 26px);
+  text-shadow: 0 1px 2px #100c08aa;
+}
+
+@media (max-width: 850px) {
+  .investmentBenefits { gap: 3px; padding: 8px; border-radius: 18px; }
+  .investmentBenefits li { flex-basis: 30%; }
+  .investmentBenefits li + li { border: 0; }
+}
+
+@media (max-width: 480px) {
+  .investmentBenefits li { flex-basis: 45%; }
+}
+
+
+/* Size the profit band by its card width, including inside dashboard sidebars. */
+.plan { container-type: inline-size; }
+
+.plan .planRate {
+  flex-wrap: nowrap;
+  gap: clamp(2px, 1.2cqi, 5px);
+  padding-inline: clamp(3px, 2cqi, 8px);
+  white-space: nowrap;
+}
+.plan .planRate > small,
+.plan .planRate > span { font-size: clamp(10px, 5.3cqi, 17px); }
+.plan .planRate > strong { font-size: clamp(17px, 10.2cqi, 30px); }
+.plan .planRate > svg { width: clamp(8px, 4cqi, 13px) !important; }
+.plan.planCompact .planRate > small,
+.plan.planCompact .planRate > span { font-size: clamp(10px, 5.6cqi, 12px); }
+.plan.planCompact .planRate > strong { font-size: clamp(17px, 9.5cqi, 20px); }
+
+.investmentBenefits li { flex: 1 1 155px; min-width: 0; }
+
+.investmentBenefits {
+  position: relative;
+  border-radius: 999px;
+  background:
+    linear-gradient(180deg, #292d33, #202328 48%, #24282e) padding-box,
+    linear-gradient(105deg, #d0a54e, #4a879b 20%, #9b74b0 40%, #658c74 61%, #8f784d 82%, #e9b449) border-box;
+  box-shadow: inset 0 0 10px #b9ced91c, 0 4px 12px #0007;
+}
+
+.investmentBenefits::after {
+  position: absolute;
+  inset: auto 6% -1px;
+  height: 2px;
+  background: radial-gradient(ellipse, #fff0ab 4%, #ffad33 12%, transparent 56%);
+  filter: drop-shadow(0 0 5px #ffaa38);
+  pointer-events: none;
+  content: '';
+}
+
+.investmentBenefits i {
+  color: #ffd560;
+  filter: drop-shadow(0 1px 2px #de931a55);
+}
+
+@media (min-width: 851px) {
+  .investmentBenefits li + li { border-inline-start-color: #c8a76a67; }
+}
+
+@media (max-width: 850px) {
+  .investmentBenefits { border-radius: 18px; }
 }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 import apiClient from '@/utils/apiClient';
+import InvestmentBenefits from '@/components/dashboard/Investment/InvestmentBenefits';
 import InvestmentPlanCard, { type InvestmentPlan } from '@/components/dashboard/Investment/InvestmentPlanCard';
 import styles from './investment.module.css';
 
@@ -333,6 +334,7 @@ export default function InvestmentPage() {
                   {visiblePlans.map(plan => <InvestmentPlanCard key={plan.id} plan={plan} selected={selectedId === plan.id} onSelect={() => choosePlan(plan)} />)}
                   {visiblePlans.length === 0 && <p className={styles.empty}>No plans are available in this category.</p>}
                 </div>
+                {visiblePlans.length > 0 && <InvestmentBenefits />}
               </section>
           )}
 

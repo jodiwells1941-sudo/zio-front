@@ -52,7 +52,7 @@ const HomePage: React.FC = () => {
         <div className="sec-title-content2">
           <h2>Recent Champions in Action</h2>
         </div>
-        <BettingWinners winners={winners} />
+        <BettingWinners winners={winners} compact />
       </div>
 
       <div className={`investment-history-area d-none d-md-block ${styles.resultsSection} ${styles.pickNumbersSection}`}>
@@ -62,7 +62,7 @@ const HomePage: React.FC = () => {
             Explore the latest draws and find your next winning number.
           </p>
         </div>
-        <LotteryWinnerCards />
+        <LotteryWinnerCards compact />
       </div>
 
     </main>

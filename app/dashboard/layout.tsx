@@ -86,7 +86,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
           <div className={`dash-layout-wrapper p-md-4 ${pathname === '/dashboard' || pathname === '/dashboard/' ? 'dashboard-home-layout' : ''} ${pathname.startsWith('/dashboard/merchant/orders') ? 'merchant-orders-layout' : ''}`}>
             <LeftSidebar />
             {/* content-area  */}
-            <main className="mx-auto page-wrapper a-cursor flex-grow-1 w-100 px-2 px-md-0">
+            <main className="mx-auto page-wrapper a-cursor flex-grow-1 w-100 px-2 px-md-0" style={{ minWidth: 0 }}>
               {/* show profile verification force link */}
               {user?.verify_status != 1 && (
                 <div className="alert alert-warning alert-dismissible py-1 bg-warning text-success-emphasis border-dark-light text-warning fade show z-index-1000" role="alert">

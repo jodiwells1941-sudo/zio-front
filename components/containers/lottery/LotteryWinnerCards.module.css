@@ -384,3 +384,45 @@
   :global(.lotteries-card-items.style-2).resultCard { transition: none; }
   :global(.lotteries-card-items.style-2).resultCard:hover { transform: none; }
 }
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard {
+  padding-block: 12px;
+}
+
+.compactGrid .logoSlot { flex-basis: 60px; }
+.compactGrid .logoSlot img { height: 58px; }
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard :global(.content) {
+  min-height: 0;
+  padding-bottom: 6px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard :global(.content) + div {
+  width: min(76%, 275px);
+}
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard .roundLabel {
+  height: 28px;
+  font-size: 19px;
+}
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard > h6 {
+  margin-block: 4px 7px;
+  padding-block: 5px;
+}
+
+.compactGrid .rankRow { min-height: 24px; }
+.compactGrid .rankList { gap: 3px; }
+
+.compactGrid :global(.lotteries-card-items.style-2).resultCard .pickTimer {
+  margin: 10px 0 6px;
+  padding-block: 4px;
+}
+.compactGrid :global(.lotteries-card-items.style-2).resultCard .pickTimer p {
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+.compactGrid :global(.lotteries-card-items.style-2).resultCard .pickTimer span {
+  padding-block: 5px;
+  font-size: 12px;
+}
