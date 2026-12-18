@@ -1,150 +1,16 @@
-// "use client";
-
-// import Image from "next/image";
-// import styles from "./dashboard.module.css";
-
-// type WinningRow = { rank: string; wonNo: string };
-
-// type Props = {
-//   serial?: string;
-//   title?: string;
-//   code?: string;
-//   drawAt?: string;
-//   nextDraw?: { d: string; h: string; m: string; s: string };
-//   leftLogoSrc?: string;
-//   rowsLeft?: WinningRow[];
-//   rowsRight?: WinningRow[];
-// };
-
-// export default function LatestDrawMobileCard({
-//   serial = "#1",
-//   title = "Lucky Day",
-//   code = "R-1000",
-//   drawAt = "Draw at November 21st 2025",
-//   nextDraw = { d: "02D", h: "05H", m: "25M", s: "37S" },
-//   leftLogoSrc = "/images/new/lucky-day.png",
-//   rowsLeft = [
-//     { rank: "1st", wonNo: "584X748" },
-//     { rank: "2nd", wonNo: "584X748" },
-//     { rank: "3rd", wonNo: "584X748" },
-//     { rank: "4th", wonNo: "584X748" },
-//     { rank: "5th", wonNo: "584X748" },
-//   ],
-//   rowsRight = [
-//     { rank: "6th", wonNo: "584X748" },
-//     { rank: "7th", wonNo: "584X748" },
-//     { rank: "8th", wonNo: "584X748" },
-//     { rank: "9th", wonNo: "584X748" },
-//     { rank: "10th", wonNo: "584X748" },
-//   ],
-// }: Props) {
-//   return (
-//     <section className={styles.section}>
-//       {/* header */}
-//       <div className={styles.header}>
-//         <div className={styles.heading}>
-//           Latest <span className={styles.headingAccent}>Draw</span>
-//         </div>
-
-//         <a className={styles.seeAll} href="#">
-//           See All <i className="fa-solid fa-arrow-right" />
-//         </a>
-//       </div>
-
-//       {/* card */}
-//       <div className={`${styles.card} position-relative`}>
-//         {/* Top content: left + right */}
-//         <div className={styles.topGrid}>
-//           {/* LEFT */}
-//           <div className={styles.left}>
-//             <div className={styles.serial}>{serial}</div>
-
-//             <div className={`${styles.logoRow}`}>
-//               <Image
-//                 src={leftLogoSrc}
-//                 alt="Logo"
-//                 width={92}
-//                 height={46}
-//                 className={styles.logo}
-//                 priority
-//               />
-//             </div>
-
-//             <div className={`${styles.title} d-flex gap-1`}>
-//               {title} <span className={styles.code}>[{code}]</span>
-//             </div>
-
-//             <div className={styles.drawAt}>{drawAt}</div>
-
-//             <div className={`${styles.nextDrawLabel} text-center pt-4 mt-1`}>Next Draw :</div>
-
-//             <div className={styles.chips}>
-//               <span className={styles.chip}>{nextDraw.d}</span>
-//               <span className={styles.chip}>{nextDraw.h}</span>
-//               <span className={styles.chip}>{nextDraw.m}</span>
-//               <span className={styles.chip}>{nextDraw.s}</span>
-//             </div>
-//           </div>
-
-//           {/* RIGHT */}
-//           <div className={styles.right}>
-//             <div className={styles.tableTitle}>Top 10 Winning Number</div>
-
-//             <div className={styles.tableWrap}>
-//               <div className={styles.tableCol}>
-//                 <div className={styles.tableHead}>
-//                   <span className={styles.thRank}>Rank</span>
-//                   <span className={styles.thWon}>Won No</span>
-//                 </div>
-
-//                 {rowsLeft.map((r) => (
-//                   <div key={r.rank} className={styles.tr}>
-//                     <span className={styles.tdRank}>{r.rank}</span>
-//                     <span className={styles.tdWon}>{r.wonNo}</span>
-//                   </div>
-//                 ))}
-//               </div>
-
-//               <div className={styles.tableCol}>
-//                 <div className={styles.tableHead}>
-//                   <span className={styles.thRank}>Rank</span>
-//                   <span className={styles.thWon}>Won No</span>
-//                 </div>
-
-//                 {rowsRight.map((r) => (
-//                   <div key={r.rank} className={styles.tr}>
-//                     <span className={styles.tdRank}>{r.rank}</span>
-//                     <span className={styles.tdWon}>{r.wonNo}</span>
-//                   </div>
-//                 ))}
-//               </div>
-//             </div>
-//           </div>
-//         </div>
-
-//       </div>
-//         {/* dots */}
-//         <div className={styles.dots}>
-//           <span className={styles.dot} />
-//           <span className={styles.dot} />
-//           <span className={`${styles.dot} ${styles.dotActive}`} />
-//           <span className={styles.dot} />
-//           <span className={styles.dot} />
-//         </div>
-//     </section>
-//   );
-// }
-
-
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Slider from "react-slick";
+import Link from "next/link";
+import carouselStyles from "../TopInvestmentCard.module.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import styles from "./dashboard.module.css";
 import { getLotteryLatestRounds } from "@/app/api/lottery";
+import { lotteryCardAccent } from "@/components/containers/lottery/lotteryCardBackground";
+import { winnerCardThemeStyle, type WinnerTheme } from "@/components/containers/lottery/winnerCardTheme";
 import LotterySkeleton from "../LotterySkeleton";
 
 // ── Types ────────────────────────────────────────────────────────────────────
@@ -152,10 +18,10 @@ type WinningRow = { rank: string; wonNo: string };
 
 type DrawCard = {
   serial: string;
+  theme: CSSProperties;
   title: string;
-  code: string;
   drawAt: string;
-  nextDraw: { d: string; h: string; m: string; s: string };
+  nextDraw?: string;
   leftLogoSrc: string;
   rowsLeft: WinningRow[];
   rowsRight: WinningRow[];
@@ -169,7 +35,7 @@ type LotteryRoundPrize = {
   winner_ticket?: { ticket_code?: string };
 };
 
-type LotteryRoundApi = {
+type LotteryRoundApi = WinnerTheme & {
   id: number;
   count?: number;
   name?: string;
@@ -177,7 +43,7 @@ type LotteryRoundApi = {
   end_time?: string;
   next_draw_time?: string;
   img?: string;
-  lottery?: { feature_img_url?: string | null };
+  lottery?: WinnerTheme & { feature_img_url?: string | null; name?: string };
   lottery_round_prizes?: LotteryRoundPrize[];
 };
 
@@ -201,9 +67,9 @@ function getDrawLabel(endTime?: string) {
   })}`;
 }
 
-function getNextDraw(endTime?: string) {
-  if (!endTime) return { d: "00D", h: "00H", m: "00M", s: "00S" };
-  const diff = Math.max(0, new Date(endTime).getTime() - Date.now());
+function getNextDraw(endTime: string | undefined, now: number) {
+  const diff = endTime ? new Date(endTime).getTime() - now : NaN;
+  if (!Number.isFinite(diff) || diff <= 0) return null;
   const pad  = (n: number) => String(n).padStart(2, "0");
   return {
     d: `${pad(Math.floor(diff / 86400000))}D`,
@@ -228,12 +94,22 @@ function mapRoundToDrawCard(round: LotteryRoundApi): DrawCard {
     wonNo: p.winner_ticket?.ticket_code || "-",
   }));
 
+  const brand = round.lottery?.name || round.lottery_name || round.name || "";
+  const fallback = lotteryCardAccent("#a855f7", brand);
+  const theme = winnerCardThemeStyle(round.lottery ?? { theme_color: fallback }, {
+    ...round,
+    theme_color: round.theme_color ?? round.theme_colors?.primary ?? round.lottery?.theme_color ?? round.lottery?.theme_colors?.primary ?? fallback,
+  });
+
   return {
+    theme: {
+      ...theme,
+      "--draw-highlight": round.theme_color ?? round.theme_colors?.primary ?? round.lottery?.theme_color ?? round.lottery?.theme_colors?.primary ?? fallback,
+    } as CSSProperties,
     serial:   `#${round.count ?? "-"}`,
     title:    round.name || round.lottery_name || "Lottery Round",
-    code:     `R-${round.id}`,
     drawAt:   getDrawLabel(round.end_time),
-    nextDraw: getNextDraw(round.next_draw_time),
+    nextDraw: round.next_draw_time,
     leftLogoSrc: isValidImageUrl(round.lottery?.feature_img_url)
       ? (round.lottery!.feature_img_url as string)
       : isValidImageUrl(round.img)
@@ -246,81 +122,60 @@ function mapRoundToDrawCard(round: LotteryRoundApi): DrawCard {
 
 // ── Single Card UI ────────────────────────────────────────────────────────────
 function DrawCardItem({ card }: { card: DrawCard }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    if (!card.nextDraw) return;
+    const end = Date.parse(card.nextDraw);
+    if (!Number.isFinite(end) || end <= Date.now()) return;
+    const timer = window.setInterval(() => {
+      setNow(Date.now());
+      if (Date.now() >= end) window.clearInterval(timer);
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [card.nextDraw]);
+  const remaining = getNextDraw(card.nextDraw, now);
+  const hasWinningNumbers = [...card.rowsLeft, ...card.rowsRight].some(({ wonNo }) => wonNo !== "-");
   return (
-    <div className={`${styles.card} position-relative`}>
-      <div className={styles.topGrid}>
-
-        {/* LEFT */}
-        <div className={styles.left}>
-          <div className={styles.serial}>{card.serial}</div>
-
-          <div className={styles.logoRow}>
-            <Image
-              src={card.leftLogoSrc}
-              alt="Logo"
-              width={92}
-              height={46}
-              className={styles.logo}
-              priority
-            />
-          </div>
-
-          <div className={`${styles.title} d-flex gap-1`}>
-            {card.title}
-            <span className={styles.code}>[{card.code}]</span>
-          </div>
-
-          <div className={styles.drawAt}>{card.drawAt}</div>
-
-          <div className={`${styles.nextDrawLabel} text-center pt-4 mt-1`}>
-            Next Draw :
-          </div>
-
-          <div className={styles.chips}>
-            <span className={styles.chip}>{card.nextDraw.d}</span>
-            <span className={styles.chip}>{card.nextDraw.h}</span>
-            <span className={styles.chip}>{card.nextDraw.m}</span>
-            <span className={styles.chip}>{card.nextDraw.s}</span>
-          </div>
+    <article className={styles.mobileDrawCard} style={card.theme}>
+      <header className={styles.mobileDrawIdentity}>
+        <Image src={card.leftLogoSrc} alt="" width={54} height={54} />
+        <div>
+          <h3>{card.title}</h3>
+          <p>{card.drawAt}</p>
         </div>
-
-        {/* RIGHT */}
-        <div className={styles.right}>
-          <div className={styles.tableTitle}>Top 10 Winning Number</div>
-
-          <div className={styles.tableWrap}>
-            {/* 1st–5th */}
-            <div className={styles.tableCol}>
-              <div className={styles.tableHead}>
-                <span className={styles.thRank}>Rank</span>
-                <span className={styles.thWon}>Won No</span>
-              </div>
-              {card.rowsLeft.map((r) => (
-                <div key={r.rank} className={styles.tr}>
-                  <span className={styles.tdRank}>{r.rank}</span>
-                  <span className={styles.tdWon}>{r.wonNo}</span>
-                </div>
-              ))}
-            </div>
-
-            {/* 6th–10th */}
-            <div className={styles.tableCol}>
-              <div className={styles.tableHead}>
-                <span className={styles.thRank}>Rank</span>
-                <span className={styles.thWon}>Won No</span>
-              </div>
-              {card.rowsRight.map((r) => (
-                <div key={r.rank} className={styles.tr}>
-                  <span className={styles.tdRank}>{r.rank}</span>
-                  <span className={styles.tdWon}>{r.wonNo}</span>
-                </div>
-              ))}
-            </div>
+        <span>{card.serial}</span>
+      </header>
+      <div className={styles.mobileDrawResults}>
+        <h4>Winning numbers</h4>
+        {hasWinningNumbers ? (
+          <div className={styles.mobileDrawRanks}>
+            {[card.rowsLeft, card.rowsRight].filter((rows) => rows.length > 0).map((rows) => (
+              <dl key={rows[0].rank}>
+                {rows.map((row) => (
+                  <div key={row.rank}>
+                    <dt>{row.rank}</dt>
+                    <dd>{row.wonNo === "-" ? "—" : row.wonNo}</dd>
+                  </div>
+                ))}
+              </dl>
+            ))}
           </div>
-        </div>
-
+        ) : (
+          <div className={styles.mobileDrawPending}>
+            <i className="fa-solid fa-ticket" aria-hidden="true" />
+            <p>Results pending</p>
+          </div>
+        )}
       </div>
-    </div>
+      <footer className={styles.mobileDrawFooter}>
+        <strong><i className="fa-regular fa-clock" aria-hidden="true" /> Next draw</strong>
+        {remaining ? (
+          <div className={styles.mobileDrawTimer}>
+            {Object.values(remaining).map((value) => <span key={value}>{value}</span>)}
+          </div>
+        ) : <span>Awaiting schedule</span>}
+      </footer>
+    </article>
   );
 }
 
@@ -335,6 +190,8 @@ export default function LatestDrawMobileCard() {
     try {
       const res = await getLotteryLatestRounds();
       setRounds(res?.data?.data || []);
+    } catch {
+      setRounds([]);
     } finally {
       setLoading(false);
     }
@@ -347,16 +204,17 @@ export default function LatestDrawMobileCard() {
   const settings = {
     dots:           false,
     arrows:         false,
-    infinite:       true,
+    infinite:       false,
     speed:          500,
     slidesToShow:   1,
     slidesToScroll: 1,
-    autoplay:       true,
+    autoplay:       false,
     afterChange:    (idx: number) => setActiveIdx(idx),
   };
 
   if (loading) return <LotterySkeleton />;
 
+  if (!rounds.length) return null;
   const cards = rounds.map(mapRoundToDrawCard);
 
   return (
@@ -367,32 +225,32 @@ export default function LatestDrawMobileCard() {
         <div className={styles.heading}>
           Latest <span className={styles.headingAccent}>Draw</span>
         </div>
-        <a className={styles.seeAll} href="#">
+        <Link className={styles.seeAll} href="/dashboard/lottery-result/">
           See All <i className="fa-solid fa-arrow-right" />
-        </a>
+        </Link>
       </div>
 
       {/* Slider */}
       <Slider ref={sliderRef} {...settings}>
         {cards.map((card, idx) => (
-          <div key={idx}>
+          <div key={rounds[idx].id}>
             <DrawCardItem card={card} />
           </div>
         ))}
       </Slider>
 
-      {/* Dynamic dots — one per slide, active tracks current */}
-      <div className={styles.dots}>
-        {cards.map((_, idx) => (
-          <span
-            key={idx}
-            onClick={() => sliderRef.current?.slickGoTo(idx)}
-            className={`${styles.dot} ${idx === activeIdx ? styles.dotActive : ""}`}
-            style={{ cursor: "pointer" }}
-          />
-        ))}
-      </div>
-
+      {cards.length > 1 && (
+        <div className={carouselStyles.pagination} role="group" aria-label="Choose a recent draw">
+          {rounds.map((round, index) => (
+            <button key={round.id} type="button"
+              aria-label={`Show draw ${index + 1} of ${rounds.length}`}
+              aria-current={index === activeIdx ? "true" : undefined}
+              className={`${carouselStyles.dot} ${index === activeIdx ? carouselStyles.activeDot : ""}`}
+              onClick={() => sliderRef.current?.slickGoTo(index)}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 }

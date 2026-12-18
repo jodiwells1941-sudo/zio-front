@@ -222,3 +222,11 @@
 .homePage :global(.lotteries-card-items .time-left-items) {
   margin-top: auto;
 }
+
+.homePage :global(.home-compact-section) {
+  padding-block: clamp(32px, 5vw, 64px);
+}
+
+.homePage :global(.home-compact-section .mb-55) {
+  margin-bottom: clamp(18px, 3vw, 30px);
+}

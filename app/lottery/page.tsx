@@ -41,7 +41,7 @@ const page = () => {
 		<div className="page-wrapper a-cursor">
 			<Header />
 			<Breadcrumb title="Lottery" />
-			<div className="pt-5 mt-md-5 px-2">
+			<div className="pt-5 mt-md-5 px-2 compact-lottery-board">
 				<LotterySection roundShow={4} />
 			</div>
 			<LotteryWinner />

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import { investmentsApi } from '@/app/api/lottery';
 import { useAuth } from '@/hooks/useAuth';
@@ -14,9 +14,10 @@ type SectionProps = {
   title: string;
   description: string;
   wrapperClassName?: string;
+  renderCards?: (cards: ReactNode) => ReactNode;
 };
 
-export default function InvestmentSection({ bannerSrc, title, description, wrapperClassName = 'investment-area' }: SectionProps) {
+export default function InvestmentSection({ bannerSrc, title, description, wrapperClassName = 'investment-area', renderCards }: SectionProps) {
   const { isLoggedIn } = useAuth();
   const [plans, setPlans] = useState<InvestmentPlan[]>([]);
   const [loading, setLoading] = useState(true);
@@ -37,6 +38,16 @@ export default function InvestmentSection({ bannerSrc, title, description, wrapp
     return () => { active = false; };
   }, []);
 
+  const cards = (
+        <div className={`${planStyles.planGrid} ${styles.grid}`} data-dashboard-card-track="investment">
+          {plans.map(plan => {
+            const destination = `/dashboard/investment/?plan=${plan.id}`;
+            const href = isLoggedIn ? destination : `/sign-in?redirect=${encodeURIComponent(destination)}`;
+            return <InvestmentPlanCard key={plan.id} plan={plan} href={href} />;
+          })}
+        </div>
+  );
+
   return <section className={styles.section}>
     {bannerSrc && <Image src={bannerSrc} alt="" width={1400} height={520} className={styles.banner} />}
     <div className={wrapperClassName}>
@@ -47,13 +58,7 @@ export default function InvestmentSection({ bannerSrc, title, description, wrapp
       </div>
       {loading ? <p className={styles.state}>Loading investment packages…</p> : error ? <p className={styles.state} role="alert">{error}</p> : plans.length ? (
         <>
-        <div className={`${planStyles.planGrid} ${styles.grid}`}>
-          {plans.map(plan => {
-            const destination = `/dashboard/investment/?plan=${plan.id}`;
-            const href = isLoggedIn ? destination : `/sign-in?redirect=${encodeURIComponent(destination)}`;
-            return <InvestmentPlanCard key={plan.id} plan={plan} href={href} />;
-          })}
-        </div>
+        {renderCards ? renderCards(cards) : cards}
         <InvestmentBenefits />
         </>
       ) : <p className={styles.state}>No investment packages are available right now.</p>}

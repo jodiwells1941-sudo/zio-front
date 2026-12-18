@@ -42,7 +42,7 @@ const page = () => {
 			<Header />
 			<Breadcrumb title="Lottery Results" />
 			<div className="pt-5 mt-md-5 px-0 px-md-2">
-				<div className="container"><LotteryWinnerCards /></div>
+				<div className="container"><LotteryWinnerCards compact /></div>
 			</div>
 			<LotteryWinner />
 

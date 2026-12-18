@@ -100,10 +100,10 @@ function mapRoundToCard(round: LotteryRound): WinnerCard {
     nextDrawTime: round.next_draw_time,
     rows: prizes.map((p) => ({
       rank: ordinal(p.position),
-      userId: `#${p.winner_user?.uu_id || p.winner_user_id}`,
+      userId: p.winner_user?.uu_id || p.winner_user_id ? `#${p.winner_user?.uu_id || p.winner_user_id}` : "—",
       winningNo: p.winner_ticket?.ticket_code || "-",
-      amount: formatMoney(p.winner_amount),
-      tickets: String(p.winner_total_tickets ?? 0),
+      amount: p.winner_ticket?.ticket_code || Number(p.winner_amount) > 0 ? formatMoney(p.winner_amount) : "—",
+      tickets: p.winner_total_tickets ? String(p.winner_total_tickets) : "—",
     })),
   };
 }
@@ -274,7 +274,7 @@ export default function BettingWinners({
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
 
   return (
-    <div className={compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid}>
+    <div className={compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid} data-dashboard-card-track="results">
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;

@@ -1,4 +1,4 @@
-.section { width: 100%; }
+.section { width: 100%; container-type: inline-size; }
 .section .grid { min-width: 0; }
 .banner { display: block; width: 100%; height: auto; margin-bottom: 24px; }
 .heading { margin-bottom: 22px; text-align: center; }

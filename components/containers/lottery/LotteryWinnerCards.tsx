@@ -9,6 +9,7 @@ import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
 import styles from "./LotteryWinnerCards.module.css";
 import footerStyles from "./WinnerCardFooter.module.css";
+import LotteryCardsLoading from "./LotteryCardsLoading";
 import WinnerCardArtwork from "./WinnerCardArtwork";
 import WinnerShield, { Laurels } from "./WinnerShield";
 
@@ -50,6 +51,7 @@ type LotteryRound = WinnerTheme & {
   start_time?: string;
   end_time?: string;
   next_round_time?: string;
+  next_draw_time?: string;
   feature_img?: string;
   lottery_round_prizes?: LotteryRoundPrize[];
   lottery?: {
@@ -111,7 +113,7 @@ function mapRoundToCard(round: LotteryRound): LotteryCardStyle2 {
     drawAt: getDrawLabel(round.end_time),
     leftRanks: allRanks.slice(0, 5),   // positions 1–5
     rightRanks: allRanks.slice(5, 10), // positions 6–10
-    nextDrawTime: round.next_round_time ?? undefined,
+    nextDrawTime: round.next_draw_time ?? round.next_round_time,
     start_time: round.start_time,
     end_time: round.end_time,
     lotteryName: round.lottery?.name ?? "",
@@ -255,25 +257,36 @@ function WinnerCardStyle2({
 
 export default function LotteryWinnerCards({ compact = false }: { compact?: boolean }) {
   const [lotteries, setLotteries] = useState<LotteryApi[]>([]);
-  const [loading, setLoading] = useState(false);
-
-  const fetchWinners = async () => {
-    setLoading(true);
-    const res = await getLotteryWinners();
-    const data = res?.data ?? [];
-    // Normalise: accept both a single object and an array
-    setLotteries(Array.isArray(data) ? data : [data]);
-    setLoading(false);
-  };
+  const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
   useEffect(() => {
-    fetchWinners();
+    let active = true;
+    getLotteryWinners()
+      .then((response) => {
+        if (!active) return;
+        const data = response?.data;
+        const entries: LotteryApi[] = Array.isArray(data) ? data : data ? [data] : [];
+        setLotteries(entries.filter((entry) => entry?.lottery_rounds?.length));
+        setStatus("ready");
+      })
+      .catch(() => {
+        if (active) setStatus("error");
+      });
+    return () => { active = false; };
   }, []);
 
-  if (loading) return null; // swap for <LotterySkeleton /> if desired
+  if (status === "loading") {
+    return <LotteryCardsLoading label="Loading lottery results…" kind="results" gridClassName={styles.resultsGrid} />;
+  }
+  if (status === "error") {
+    return <p role="alert" className="text-center py-4">Lottery results could not be loaded. Refresh to try again.</p>;
+  }
+  if (!lotteries.length) {
+    return <p role="status" className="text-center py-4">No lottery results are available yet.</p>;
+  }
 
   return (
-    <div className={compact ? `${styles.resultsGrid} ${styles.compactGrid}` : styles.resultsGrid}>
+    <div className={compact ? `${styles.resultsGrid} ${styles.compactGrid}` : styles.resultsGrid} data-dashboard-card-track="results">
       {lotteries.map((lottery, idx) => {
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;

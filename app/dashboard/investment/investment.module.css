@@ -1345,3 +1345,85 @@
 @media (max-width: 850px) {
   .investmentBenefits { border-radius: 18px; }
 }
+
+.plan.planCompact { padding-block: 9px 10px; }
+.plan.planCompact .planIcon { width: 55px; height: 50px; }
+.plan.planCompact .planIcon > img { width: 45px; height: 42px; }
+.plan.planCompact .planIcon > i:not(.badgeCoins) { font-size: 29px; }
+.plan.planCompact .planArt { padding-top: 5px; }
+.plan.planCompact .planArt img { height: 46px; }
+.plan.planCompact .planRate { min-height: 29px; padding-block: 3px; margin-bottom: 4px; }
+.plan.planCompact .planHighlights { margin-top: 4px !important; margin-bottom: 8px; }
+.plan.planCompact .planHighlights > div { min-height: 22px; padding-block: 2px; }
+.plan.planCompact .planSelect { min-height: 31px; }
+
+@media (max-width: 575px) {
+  .investmentBenefits {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    padding: 8px;
+    border-radius: 14px;
+  }
+
+  .investmentBenefits li {
+    justify-content: flex-start;
+    gap: 6px;
+    min-height: 36px;
+    padding: 5px;
+    border-radius: 7px;
+    background: #ffffff07;
+    font-size: 11px;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .investmentBenefits li:last-child {
+    grid-column: 1 / -1;
+    justify-content: center;
+    min-height: 30px;
+  }
+
+  .investmentBenefits i { width: 17px; font-size: 15px; text-align: center; }
+}
+
+.planSection { container-type: inline-size; }
+
+@media (min-width: 576px) {
+  .investmentBenefits {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    padding: 8px 11px;
+    border-radius: 18px;
+  }
+
+  .investmentBenefits li {
+    grid-column: span 2;
+    min-height: 34px;
+    padding: 3px 6px;
+    font-size: 12px;
+  }
+
+  .investmentBenefits li + li { border-inline-start: 0; }
+  .investmentBenefits li:nth-child(4) { grid-column: 2 / span 2; }
+  .investmentBenefits li:nth-child(5) { grid-column: 4 / span 2; }
+}
+
+@media (min-width: 576px) {
+  @container (min-width: 710px) {
+    .investmentBenefits {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0;
+      border-radius: 999px;
+    }
+
+    .investmentBenefits li:nth-child(n) {
+      grid-column: auto;
+      min-height: 39px;
+    }
+
+    .investmentBenefits li + li { border-inline-start: 1px solid #c8a76a55; }
+    .investmentBenefits i { font-size: 20px; }
+  }
+}
