@@ -9,7 +9,7 @@ import five from "@/public/images/line.png";
 
 const WorkSection = () => {
 	return (
-		<section className="work work-alter pt-120 pb-120">
+		<section id="how-it-works" className="work work-alter pt-120 pb-120">
 			<div className="container">
 				<div className="row justify-content-center">
 					<div className="col-12 col-xl-9">

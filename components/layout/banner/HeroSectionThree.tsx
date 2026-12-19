@@ -1,126 +1,61 @@
-import dynamic from "next/dynamic";
-import Link from "next/link";
 import Image from "next/image";
-import bannerBg from "@/public/images/banner/banner-two-bg.png";
-import bannerThumb from "@/public/images/banner/banner-two-thumb.png";
-import bannerLeft from "@/public/images/banner/banner-two-left.png";
-import bannerRight from "@/public/images/banner/banner-two-right.png";
-import rocket from "@/public/images/rocket.png";
-import avatarSeven from "@/public/images/avatar/seven.png";
-import avatarFive from "@/public/images/avatar/five.png";
-import avatarFour from "@/public/images/avatar/four.png";
-import avatarSix from "@/public/images/avatar/six.png";
+import Link from "next/link";
+import styles from "./HeroSectionThree.module.css";
 
-const Counter = dynamic(
-	() => import("@/components/widgets/Counter")
-);
+const highlights = [
+  ["ti-shield-check", "100%", "Secure & trusted"],
+  ["ti-bolt", "Instant", "Results"],
+  ["ti-headset", "24/7", "Support"],
+];
 
-const HeroSectionThree = () => {
-	return (
-		<section
-			className="banner-two"
-			style={{ backgroundImage: `url(${bannerBg.src})` }}
-		>
-			<div className="container">
-				<div className="row justify-content-center">
-					<div className="col-12 col-xl-10">
-						<div className="banner-three__content text-center mb-60">
-							<span className="fw-6 secondary-text text-xl sub-title">
-								<strong>Secure,</strong> trusted, and fast lottery experience.
-							</span>
-							<h1 className="title-animation fw-7 mt-20">
-								Join Zio Lottery And Be Among Millions{" "}
-								<span className="primary-text">Winning</span> Every Day
-							</h1>
-						</div>
-					</div>
-				</div>
-				<div className="row align-items-center gutter-24">
-					<div className="col-12 col-lg-4 col-xl-3">
-						<div className="banner-two__content text-center text-lg-end">
-							<div className="testimonial__thumb-content">
-								<i className="ti ti-rocket"></i>
-								<h4 className="fw-7 mt-4 mb-8">
-									<Counter value={15} />M<span className="prefix">+</span>
-								</h4>
-								<p className="text-sm fw-5 neutral-top">Total Players</p>
-							</div>
-							<p className="mt-25">
-								Join 5M+ members in thrilling, secure, and rewarding lottery
-								gaming.
-							</p>
-							<div className="join-users justify-content-center justify-content-lg-end mt-25">
-								<div className="single-user">
-									<Image src={avatarSeven} alt="User Avatar" />
-								</div>
-								<div className="single-user">
-									<Image src={avatarFive} alt="User Avatar" />
-								</div>
-								<div className="single-user">
-									<Image src={avatarFour} alt="User Avatar" />
-								</div>
-								<div className="single-user">
-									<Image src={avatarSix} alt="User Avatar" />
-								</div>
-								<div className="single-user">
-									<p className="fw-7 text-sm">25+</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div className="col-12 col-lg-4 col-xl-3 offset-lg-4 offset-xl-6">
-						<div className="banner-two__content text-center text-lg-start">
-							<p>
-								Welcome to the ultimate lottery experience, where every ticket
-								is a chance to change your life.
-							</p>
-							<div className="mt-25">
-								<Link
-									href="lottery"
-									aria-label="play online lottery"
-									title="play online lottery"
-									className="btn--secondary"
-								>
-									Join Lottery <i className="ti ti-arrow-narrow-right"></i>
-								</Link>
-							</div>
-							<div className="banner-three__group flex-row justify-content-center justify-content-lg-start">
-								<div className="left-content">
-									<h4 className="fw-6 mt-4 mb-8 primary-text">
-										<Counter value={20} />M
-										<span className="prefix secondary-text">+</span>
-									</h4>
-									<p className="fw-5">Total Winners</p>
-								</div>
-								<span className="divide d-none d-sm-block"></span>
-								<div className="left-content">
-									<h4 className="fw-6 mt-4 mb-8 primary-text">
-										<Counter value={5.2} />K
-										<span className="prefix secondary-text">+</span>
-									</h4>
-									<p className="fw-5">Total Payouts</p>
-								</div>
-							</div>
-						</div>
-					</div>
-					<div className="col-12 col-xl-6">
-						<div className="banner-two__thumb">
-							<Image src={bannerThumb} alt="Banner Thumb" />
-						</div>
-					</div>
-				</div>
-			</div>
-			<div className="left-thumb">
-				<Image src={bannerLeft} alt="Left Decoration" />
-			</div>
-			<div className="right-thumb">
-				<Image src={bannerRight} alt="Right Decoration" />
-			</div>
-			<div className="rocket">
-				<Image src={rocket} alt="Rocket" />
-			</div>
-		</section>
-	);
-};
+const statistics = [
+  ["ti-users", "15M+", "Total players"],
+  ["ti-trophy", "20M+", "Total winners"],
+  ["ti-coins", "5K+", "Total payouts"],
+  ["ti-ticket", "25M+", "Tickets sold"],
+];
 
-export default HeroSectionThree;
+export default function HeroSectionThree() {
+  return (
+    <section className={styles.hero} aria-labelledby="home-hero-title">
+      <div className="container">
+        <div className={styles.stage}>
+          <div className={styles.copy}>
+            <p className={styles.kicker}><i className="ti ti-shield-check" aria-hidden="true" /> Secure, trusted, and fast lottery experience.</p>
+            <h1 id="home-hero-title">
+              <span className={styles.titleLine}>Join Zio Lottery And Be</span>{" "}
+              <span className={styles.titleLine}>Among Millions <em className={styles.winning}>Winning
+                <svg viewBox="0 0 32 23" aria-hidden="true" focusable="false">
+                  <path d="M2 5 10 12 16 3 22 12 30 5 27 21H5Z" fill="currentColor" />
+                  <circle cx="2" cy="5" r="2" fill="currentColor" />
+                  <circle cx="16" cy="3" r="2" fill="currentColor" />
+                  <circle cx="30" cy="5" r="2" fill="currentColor" />
+                </svg>
+              </em></span>{" "}
+              <span className={styles.titleLine}>Every Day.</span>
+            </h1>
+            <p className={styles.description}>Welcome to the ultimate lottery experience, where every ticket is a chance to change your life.</p>
+            <div className={styles.actions}>
+              <Link href="/lottery/" className={styles.primary}>Join Lottery <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
+              <Link href="#how-it-works" className={styles.secondary}><span className={styles.playIcon}><i className="ti ti-player-play" aria-hidden="true" /></span> How It Works</Link>
+            </div>
+            <ul className={styles.highlights}>
+              {highlights.map(([icon, title, label]) => (
+                <li key={title}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{title}</strong>{label}</span></li>
+              ))}
+            </ul>
+          </div>
+          <div className={styles.artwork} aria-hidden="true">
+            <Image src="/images/banner/zio-gold-winner-hero.webp" alt="" width={1200} height={800}
+              sizes="(max-width: 767px) 100vw, 58vw" priority />
+          </div>
+        </div>
+        <ul className={styles.statistics} aria-label="Zio Lottery statistics">
+          {statistics.map(([icon, value, label]) => (
+            <li key={label}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{value}</strong>{label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

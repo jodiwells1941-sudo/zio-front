@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/header/Header";
 import HeroSectionThree from "@/components/layout/banner/HeroSectionThree";
 import LotteryTypes from "@/components/containers/lottery/LotteryTypes";
-import AboutSection from "@/components/containers/about/AboutSection";
+import HomeAboutSection from "@/components/containers/about/HomeAboutSection";
 import SelectLottery from "@/components/containers/lottery/SelectLottery";
 import FooterTwo from "@/components/layout/footer/FooterTwo";
 import Discover from "@/components/containers/discover/Discover";
@@ -59,10 +59,12 @@ const page = () => {
 	return (
 		<div className={`page-wrapper a-cursor ${styles.homePage}`}>
 			<Header showTopGames={false} />
-			<HeroSectionThree />
-			<Sponsors />
+			<div className={styles.showcase}>
+				<HeroSectionThree />
+				<Sponsors />
+			</div>
 			<LotteryTypes />
-			<AboutSection />
+			<HomeAboutSection />
 			<RecentChampions />
 			<Discover />
 			<CounterSection />
