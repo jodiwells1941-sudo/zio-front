@@ -161,9 +161,19 @@ export default function InvestmentPage() {
     return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); };
   }, [load]);
   useEffect(() => {
-    if (loading || initialPlanApplied.current || plans.length === 0) return;
+    if (loading || initialPlanApplied.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tab') === 'calculator') {
+      initialPlanApplied.current = true;
+      setTab('calculator');
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById('create-investment')?.scrollIntoView({ block: 'start' });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    if (plans.length === 0) return;
     initialPlanApplied.current = true;
-    const requestedId = Number(new URLSearchParams(window.location.search).get('plan'));
+    const requestedId = Number(params.get('plan'));
     const requestedPlan = plans.find(plan => plan.id === requestedId);
     if (!requestedPlan) return;
     setSelectedId(requestedPlan.id);

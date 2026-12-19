@@ -1,0 +1,239 @@
+.section {
+    isolation: isolate;
+    background: #101023;
+}
+
+.section::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/pick-lottery-background.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 34px, #000 calc(100% - 30px), transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.top {
+    color: #f9f2ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.statsRow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: clamp(16px, 2vw, 25px);
+}
+
+.stats {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin: 0;
+    border: 1px solid #c37bf8;
+    border-radius: 32px;
+    padding: 8px 4px;
+    background: linear-gradient(160deg, #321354, #140b28 70%);
+    box-shadow: inset 0 0 12px #b348fa65, 0 0 12px #a838eb57;
+    list-style: none;
+}
+
+.stats li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1vw, 13px);
+    padding-inline: 4px;
+}
+
+.stats li + li { border-inline-start: 1px solid #ead3ff75; }
+.stats i { color: #ffd36d; font-size: clamp(17px, 2.7vw, 36px); }
+
+.stats li > span {
+    display: grid;
+    font-size: clamp(10px, .9vw, 14px);
+    line-height: 1.2;
+}
+
+.stats strong { font-size: clamp(14px, 1.7vw, 23px); }
+
+.banner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, .7fr);
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 30px);
+    margin-bottom: clamp(16px, 2vw, 26px);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #a952e2a0;
+    border-radius: 999px;
+    padding-inline-end: 12px;
+    background: #211033;
+    color: #fff4ff;
+    font-size: clamp(13px, 1.15vw, 17px);
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.badge strong {
+    border-radius: 999px 0 0 999px;
+    padding: 4px 9px;
+    background: linear-gradient(#ffe391, #efaa23);
+    color: #251406;
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    gap: clamp(7px, 1vw, 14px);
+    margin-top: 7px;
+}
+
+.heading > svg { width: clamp(17px, 2.3vw, 30px) !important; height: auto !important; }
+
+.top .heading h2 {
+    margin: 0;
+    color: #f9f3ff;
+    font: 800 clamp(27px, 3.4vw, 52px) / 1.02 Arial, Helvetica, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.heading em { color: #ffd36b; text-shadow: 0 0 13px #ffbe534a; }
+
+.description {
+    border-inline-start: 1px solid #dfb4fa69;
+    padding-inline-start: clamp(12px, 1.8vw, 25px);
+}
+
+.top .description p {
+    margin: 0 0 10px;
+    color: #e9dff3;
+    font-size: clamp(13px, 1.1vw, 16px);
+    line-height: 1.45;
+}
+
+.cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #ffd36e;
+    border-radius: 999px;
+    padding: 6px 16px;
+    background: #251423;
+    box-shadow: 0 0 10px #f9b33f85, inset 0 0 8px #efaa4b58;
+    color: #fff5ee;
+    font-size: clamp(13px, 1.1vw, 17px);
+    font-weight: 700;
+}
+
+.cta i { color: #ffcd64; }
+.cta:hover { color: #ffda82; }
+.cta:focus-visible { outline: 2px solid #ffe4a3; outline-offset: 3px; }
+
+.artwork { display: block; width: 100%; height: auto; }
+
+@media (max-width: 991px) {
+    .banner { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+    .artwork { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+    .description { border: 0; padding: 0; }
+}
+
+@media (max-width: 575px) {
+    .statsRow > svg { display: none; }
+    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 0; }
+    .stats li:nth-child(4) { border: 0; }
+    .banner { grid-template-columns: minmax(0, 1fr); }
+    .artwork { grid-column: auto; grid-row: auto; max-width: 235px; justify-self: center; }
+}
+
+.section .carousel :global(.lottery__type-wrapper) {
+    --slide-pad-start: 9px;
+    --slide-pad-end: 24px;
+    padding-inline: clamp(32px, 4vw, 60px);
+}
+
+.section .carousel :global(.lottery__type-slider > .swiper) {
+    padding-block: var(--slide-pad-start) var(--slide-pad-end);
+}
+
+.section .carousel :global(.lottery__type-wrapper .lottery__type) {
+    justify-content: center;
+    gap: 2px;
+    min-height: clamp(138px, 12vw, 168px);
+    border: 1px solid transparent;
+    border-radius: 18px;
+    padding: 6px 8px 8px;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(155deg, color-mix(in srgb, var(--pick-card-color) 17%, #15101c), #0b0a13 57%, color-mix(in srgb, var(--pick-card-color) 19%, #100b15)) padding-box,
+        linear-gradient(165deg, color-mix(in srgb, var(--pick-card-color) 77%, #d5bfdf), color-mix(in srgb, var(--pick-card-color) 52%, #251b32), var(--pick-card-color)) border-box;
+}
+
+.section .carousel :global(.lottery__type-wrapper .lottery__type)::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-radius: inherit;
+    background:
+        linear-gradient(180deg, transparent 3%, #0b081c75 48%, transparent 83%),
+        color-mix(in srgb, var(--pick-card-color) 78%, #be9fc2) url("/images/lottery/pick-card-cyan.webp") center / 100% 100% no-repeat;
+    background-blend-mode: normal, luminosity;
+    opacity: .62;
+    content: "";
+    pointer-events: none;
+}
+
+.section .carousel :global(.lottery__type-wrapper .lottery__type)::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 17px color-mix(in srgb, var(--pick-card-accent) 46%, transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.section .carousel :global(.lottery__type-wrapper .swiper-slide-active .lottery__type) { border-color: transparent; }
+.section .carousel :global(.lottery__type-wrapper .lottery__type .thumb) { height: clamp(44px, 4.2vw, 61px); }
+.section .carousel :global(.lottery__type-wrapper .lottery__type .title) { font-size: clamp(13px, 1.25vw, 18px) !important; }
+.section .carousel :global(.lottery__type-wrapper .lottery__type .content > .mt-16) { margin-top: 2px !important; }
+.section .carousel :global(.lottery__type-wrapper .lottery__type .text-xl) { font-size: 13px; line-height: 1.2; }
+.section .carousel :global(.lottery__type-wrapper .lottery__type h4),
+.section .carousel :global(.lottery__type-wrapper .lottery__type h2) {
+    margin: 0;
+    color: #ffd66d;
+    font-size: clamp(23px, 2.4vw, 34px);
+    line-height: 1.05;
+    text-shadow: 0 0 10px #ffb24370;
+}
+
+.section .carousel :global(.swiper-pagination) {
+    --swiper-pagination-bottom: 0;
+    --swiper-pagination-bullet-width: 15px;
+    --swiper-pagination-bullet-height: 5px;
+    --swiper-pagination-bullet-border-radius: 999px;
+    --swiper-pagination-color: #ffcb5e;
+    --swiper-pagination-bullet-inactive-color: #bb5af0;
+    --swiper-pagination-bullet-inactive-opacity: .6;
+}
+
+.section .carousel :global(.swiper-button-prev),
+.section .carousel :global(.swiper-button-next) {
+    --swiper-navigation-size: 14px;
+    --swiper-navigation-sides-offset: 0px;
+    top: calc((100% + var(--slide-pad-start) - var(--slide-pad-end)) / 2);
+    width: clamp(25px, 3vw, 43px);
+    height: clamp(25px, 3vw, 43px);
+    margin-top: 0;
+    transform: translateY(-50%);
+    border: 1px solid #eab5ff;
+    border-radius: 50%;
+    background: radial-gradient(#45116a, #1d0d36 72%);
+    color: #fff4ff;
+    box-shadow: 0 0 10px #b646f7a0, inset 0 0 7px #df78ff70;
+}

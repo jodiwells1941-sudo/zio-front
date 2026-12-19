@@ -1,10 +1,15 @@
 "use client";
 import Link from "next/link";
+import { useId, type CSSProperties } from "react";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Autoplay, FreeMode } from "swiper/modules";
+import { Navigation, Autoplay, FreeMode, Pagination, A11y } from "swiper/modules";
 import "swiper/swiper-bundle.css";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
+
+import { lotteryCardAccent } from "./lotteryCardBackground";
+import { lotteryThemeColor } from "./lotteryThemeOpacity";
+import { Laurels } from "./WinnerShield";
 
 type Winner = WinnerTheme & {
 	id: number;
@@ -26,7 +31,33 @@ function firstPrizeAmount(winner: Winner): string {
 	return Number.isFinite(amount) ? amount.toLocaleString("en-US") : "0";
 }
 
-const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
+function winnerSlideTheme(winner: Winner, champions: boolean, pick: boolean): CSSProperties {
+	const lottery = winner.lottery ?? winner;
+	const theme = winnerCardThemeStyle(lottery, winner);
+	const configuredColors = [
+		winner.theme_color,
+		winner.theme_colors?.primary,
+		lottery.theme_color,
+		lottery.theme_colors?.primary,
+	];
+	const savedColor = configuredColors.find((color) => color && /^#[0-9a-f]{6}$/i.test(color));
+	const paletteAccent = lotteryCardAccent(savedColor ?? "#a855f7", winner.name);
+
+	if (pick) {
+		const accent = savedColor ?? paletteAccent;
+		return {
+			...theme,
+			"--pick-card-color": accent,
+			"--pick-card-accent": lotteryThemeColor(accent, winner.theme_opacity ?? lottery.theme_opacity),
+		} as CSSProperties;
+	}
+
+	return champions ? { ...theme, "--champion-accent": paletteAccent } as CSSProperties : theme;
+}
+
+const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winners: Winner[]; champions?: boolean; pick?: boolean }) => {
+	const navigationId = useId();
+	const themed = champions || pick;
 
 	return (
 		<div className="row">
@@ -34,20 +65,25 @@ const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
 				<div className="lottery__type-wrapper mb-25">
 					<div className="lottery__type-slider swiper">
 						<Swiper
-							modules={[Navigation, Autoplay, FreeMode]}
-							loop={true}
+							modules={themed ? [Navigation, Pagination, A11y] : [Navigation, Autoplay, FreeMode]}
+							loop={!themed}
+							rewind={themed}
 							speed={1000}
 							slidesPerView={1}
 							slidesPerGroup={1}
-							spaceBetween={24}
-							freeMode={true}
-							centeredSlides={true}
-							autoplay={{
+							spaceBetween={themed ? 14 : 24}
+							freeMode={!themed}
+							centeredSlides={!themed}
+							autoplay={themed ? false : {
 								delay: 2000,
 								disableOnInteraction: false,
 								pauseOnMouseEnter: true,
 							}}
-							navigation={{
+							pagination={themed ? { clickable: true } : false}
+							navigation={themed ? {
+								prevEl: `[data-champion-prev="${navigationId}"]`,
+								nextEl: `[data-champion-next="${navigationId}"]`,
+							} : {
 								nextEl: ".next-lottery",
 								prevEl: ".prev-lottery",
 							}}
@@ -62,7 +98,7 @@ const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
 						>
 							{winners?.map((winner) => (
 								<SwiperSlide key={winner.id}>
-									<div className="lottery__type lt-type-two text-center" style={winnerCardThemeStyle(winner.lottery ?? winner, winner)}>
+									<div className="lottery__type lt-type-two text-center" style={winnerSlideTheme(winner, champions, pick)}>
 										<div className="thumb text-center w-100">
 											<Image
 												width={150}
@@ -92,19 +128,33 @@ const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
 												</span>
 											</div>
 
+											{champions ? (
+												<div className="champion-prize">
+													<Laurels />
+													<strong>${firstPrizeAmount(winner)}</strong>
+													<Laurels right />
+												</div>
+											) : <>
 											<h4 className="pl-3 d-none d-md-block">
 													<b>${firstPrizeAmount(winner)}</b>
 											</h4>
 											<h2 className="pl-3 d-md-none">
 													<b>${firstPrizeAmount(winner)}</b>
 											</h2>
+											</>}
 										</div>
 									</div>
 								</SwiperSlide>
 							))}
 						</Swiper>
 					</div>
-					<div className="slider-navigation">
+					{themed && (
+						<>
+							<button type="button" data-champion-prev={navigationId} className="swiper-button-prev" aria-label="Previous winners" />
+							<button type="button" data-champion-next={navigationId} className="swiper-button-next" aria-label="Next winners" />
+						</>
+					)}
+					{!themed && <div className="slider-navigation">
 						<button
 							type="button"
 							aria-label="prev slide"
@@ -121,7 +171,7 @@ const LotteryTypeSlider = ({ winners }: { winners: Winner[] }) => {
 						>
 							<i className="fa-solid fa-angle-right"></i>
 						</button>
-					</div>
+					</div>}
 				</div>
 			</div>
 		</div>

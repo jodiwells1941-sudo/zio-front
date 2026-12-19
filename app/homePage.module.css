@@ -560,3 +560,9 @@
   .showcase :global(.featured-lotteries__logo img) { height: 62px; }
   .showcase :global(.featured-lotteries__arrow) { width: 27px; height: 27px; }
 }
+
+.winnersShowcase {
+  background:
+    radial-gradient(ellipse at 50% 57%, #1d123f, transparent 68%),
+    #101023;
+}

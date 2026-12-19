@@ -1,86 +1,102 @@
 "use client";
 
 import Image from "next/image";
-import one from "@/public/images/chart.png";
-import two from "@/public/images/btc-two.png";
-import three from "@/public/images/rocket.png";
-import four from "@/public/images/left-th.png";
+import Link from "next/link";
+import { useEffect, useState, type ComponentProps } from "react";
+import { getLotteryLatestRounds, getLotteryWinners } from "@/app/api/lottery";
+import trophy from "@/public/images/banner/recent-champions-trophy.webp";
 import BettingWinners from "../lottery/BettingWinners";
 import LotteryTypeSlider from "../lottery/LotteryTypeSlider";
-import { useEffect, useState } from "react";
-import { getLotteryLatestRounds, getLotteryWinners } from "@/app/api/lottery";
-import LotterySkeleton from "@/components/dashboard/LotterySkeleton";
+import { Laurels } from "../lottery/WinnerShield";
+import styles from "./RecentChampions.module.css";
 
-const RecentChampions = () => {
+const stats = [
+    ["ti-users", "20M+", "Total Winners"],
+    ["ti-ticket", "25M+", "Tickets Sold"],
+    ["ti-coins", "5K+", "Total Payouts"],
+    ["ti-shield-check", "100%", "Fair & Transparent"],
+];
 
-	const [winners, setWinners] = useState<any[]>([]);
-	const [latestWinners, setLatestWinners] = useState<any[]>([]);
-	const [loading, setLoading] = useState(false);	
+type LatestRounds = ComponentProps<typeof LotteryTypeSlider>["winners"];
 
-	const getWinners = async () => {
-		setLoading(true);
-		const res = await getLotteryWinners();		
-		setWinners(res?.data || []);
-		setLoading(false);
-	};
+type WinnerResults = NonNullable<ComponentProps<typeof BettingWinners>["winners"]>;
+type WinnerLottery = Extract<WinnerResults, unknown[]>[number];
 
-	const getLatestWinners = async () => {
-		setLoading(true);
-		const res = await getLotteryLatestRounds();		
-		setLatestWinners(res?.data?.data || []);
-		setLoading(false);
-	};
+export default function RecentChampions() {
+    const [rounds, setRounds] = useState<LatestRounds | null>(null);
 
-	useEffect(() => {
-		getWinners();
-		getLatestWinners();
-	}, []);
+    const [winners, setWinners] = useState<WinnerLottery[] | null>(null);
+    const [resultsFailed, setResultsFailed] = useState(false);
 
-	if (loading) return <LotterySkeleton />;
+    useEffect(() => {
+        let active = true;
+        void getLotteryLatestRounds()
+            .then((response) => {
+                if (active) {
+                    const latest = response?.data?.data;
+                    setRounds(Array.isArray(latest) ? latest : []);
+                }
+            })
+            .catch(() => {
+                if (active) setRounds([]);
+            });
+        void getLotteryWinners()
+            .then((response) => {
+                if (!active) return;
+                const data = response?.data;
+                const lotteries: WinnerLottery[] = Array.isArray(data) ? data : data ? [data] : [];
+                setWinners(lotteries.filter((lottery) => lottery?.lottery_rounds?.length));
+            })
+            .catch(() => {
+                if (active) setResultsFailed(true);
+            });
+        return () => { active = false; };
+    }, []);
 
-	return (
-		<section
-			className="ch-list ch-list-alternate ch-fcq home-compact-section"
-			style={{ backgroundImage: "url(images/game-bg.png)" }}
-		>
-			<div className="container">
-				<div className="row justify-content-center">
-					<div className="col-12 col-xl-10">
-						<div
-							className="section__header text-center mb-55"
-							data-aos="fade-up"
-							data-aos-duration="600"
-						>
-							<span className="fw-6 secondary-text text-xl">
-								<strong>Latest,</strong> Betting Winners
-							</span>
-							<h2 className="title-animation fw-6 mt-25">
-								Recent Champions in Action
-							</h2>
-							<p className="mt-25">
-								We celebrate every win, no matter how big or small. Our platform is full of excitement as participants win jackpots and receive amazing lottery prizes every day.
-							</p>
-						</div>
-					</div>
-				</div>
-				<LotteryTypeSlider winners={latestWinners} />
-				<BettingWinners winners={winners} compact />
-			</div>
-
-			<div className="chart">
-				<Image src={one} alt="Chart" />
-			</div>
-			<div className="btc">
-				<Image src={two} alt="BTC" />
-			</div>
-			<div className="rocket">
-				<Image src={three} alt="Rocket" />
-			</div>
-			<div className="left-thumb">
-				<Image src={four} alt="Thumb" />
-			</div>
-		</section>
-	);
-};
-
-export default RecentChampions;
+    return (
+        <section className={styles.section} aria-labelledby="recent-champions-title">
+            <div className={`container ${styles.content}`}>
+                <header className={styles.header}>
+                    <div className={styles.badgeRow}>
+                        <Laurels />
+                        <span className={styles.badge}><i className="ti ti-trophy" aria-hidden="true" /> Latest, Betting Winners</span>
+                        <Laurels right />
+                    </div>
+                    <h2 id="recent-champions-title">Recent <em>Champions</em> in Action</h2>
+                    <p>We celebrate every win, no matter how big or small. Our platform is full of excitement as participants win jackpots and receive amazing lottery prizes every day.</p>
+                    <Image className={styles.trophy} src={trophy} alt="" sizes="(max-width: 991px) 1px, 330px" />
+                </header>
+                <ul className={styles.stats}>
+                    {stats.map(([icon, value, label]) => (
+                        <li key={label}>
+                            <i className={`ti ${icon}`} aria-hidden="true" />
+                            <span><strong>{value}</strong>{label}</span>
+                        </li>
+                    ))}
+                </ul>
+                {rounds?.length ? (
+                    <div className={styles.carousel}>
+                        <LotteryTypeSlider winners={rounds} champions />
+                    </div>
+                ) : (
+                    <p className={styles.empty} role="status">
+                        {rounds ? "Recent winning rounds are currently unavailable." : "Loading recent winners…"}
+                    </p>
+                )}
+                <div className={styles.results} aria-label="Lottery results">
+                    {winners?.length ? (
+                        <BettingWinners winners={winners} compact />
+                    ) : (
+                        <p className={styles.resultsStatus} role="status">
+                            {resultsFailed ? "Lottery results could not be loaded."
+                                : winners ? "No lottery results are available yet." : "Loading lottery results…"}
+                        </p>
+                    )}
+                </div>
+                <Link className={styles.resultsLink} href="/lottery-winner">
+                    View all results <i className="ti ti-arrow-right" aria-hidden="true" />
+                </Link>
+            </div>
+        </section>
+    );
+}

@@ -1,0 +1,238 @@
+.section {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(30px, 4vw, 64px);
+    background: #101023;
+    color: #f7f1ff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.section::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/lottery-how-it-works-background.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 30px), transparent);
+    content: "";
+    pointer-events: none;
+}
+
+.content { width: min(97%, 1500px); max-width: none; }
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(9px, 1.2vw, 20px);
+    margin: 0 auto clamp(24px, 3vw, 42px);
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.statistics li {
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    min-height: clamp(105px, 11.2vw, 170px);
+    border: 1px solid #dda2fc;
+    border-radius: clamp(14px, 2.3vw, 34px);
+    padding: 8px 4px;
+    background: radial-gradient(ellipse at top, #6314a2c9, transparent 69%), #190d30;
+    box-shadow: inset 0 0 17px #cb4afa99, 0 0 13px #a938e866;
+    line-height: 1.17;
+}
+
+.statistics i {
+    color: #ffd466;
+    font-size: clamp(24px, 3.3vw, 50px);
+    filter: drop-shadow(0 0 6px #e1a94766);
+}
+
+.statistics strong { font-size: clamp(21px, 3vw, 43px); }
+.statistics span { font-size: clamp(12px, 1.5vw, 22px); }
+
+.header { text-align: center; }
+
+.heading svg { width: clamp(24px, 3.1vw, 42px) !important; height: auto !important; }
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #ffd378;
+    border-radius: 999px;
+    padding: 4px 16px 4px 5px;
+    background: #241329;
+    box-shadow: 0 0 12px #ffbf5266;
+    color: #fff5e6;
+    font-size: clamp(14px, 1.4vw, 20px);
+    font-weight: 700;
+}
+
+.badge i,
+.artwork span {
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(#fff095, #f4aa1f);
+    color: #1d100b;
+}
+
+.badge i { width: 32px; height: 32px; font-size: 20px; }
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 1.6vw, 24px);
+    margin-top: 8px;
+}
+
+.section .heading h2 {
+    margin: 0;
+    color: #f8f0ff;
+    font: italic 800 clamp(37px, 5vw, 70px) / 1.1 Arial, Helvetica, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.heading em { color: #ffd36b; }
+
+.section .header p {
+    margin: 5px 0 0;
+    color: #eee3f8;
+    font-size: clamp(15px, 1.55vw, 22px);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 4vw, 64px);
+    margin: 15px 0 0;
+    padding: 0;
+    list-style: none;
+    text-align: center;
+}
+
+.steps li { position: relative; }
+
+.artwork {
+    position: relative;
+    width: min(88%, 270px);
+    aspect-ratio: 1.28;
+    margin-inline: auto;
+    background: url("/images/banner/lottery-how-it-works-steps.webp") left center / 300% 100% no-repeat;
+}
+
+.steps li:nth-child(2) .artwork { background-position: center; }
+.steps li:nth-child(3) .artwork { background-position: right center; }
+
+.artwork span {
+    position: absolute;
+    inset: 0 4% auto auto;
+    width: clamp(31px, 3vw, 46px);
+    aspect-ratio: 1;
+    box-shadow: 0 0 11px #ffbe5680;
+    font-size: clamp(17px, 2vw, 27px);
+    font-weight: 800;
+}
+
+.steps h3,
+.footer {
+    border: 1px solid #db9bff;
+    border-radius: 999px;
+    background: radial-gradient(ellipse at 50% -30%, #7325b3, transparent 72%), #180b30;
+    box-shadow: inset 0 0 14px #c94dff9c, 0 0 13px #b448f057;
+}
+
+.section .steps h3 {
+    width: min(86%, 335px);
+    margin: 2px auto 0;
+    padding: 9px 8px;
+    color: #fff7ff;
+    font: 800 clamp(17px, 2vw, 27px) / 1.2 Arial, Helvetica, sans-serif;
+}
+
+.section .steps p {
+    margin: 9px 0 0;
+    color: #f0e7f8;
+    font-size: clamp(14px, 1.33vw, 18px);
+    line-height: 1.4;
+}
+
+.footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px clamp(14px, 2vw, 30px);
+    margin-top: clamp(18px, 2.4vw, 32px);
+    padding: 11px 16px;
+    font-weight: 700;
+}
+
+.footer a,
+.footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer a { color: #ffe192; }
+.footer a:hover { color: #fff3c9; }
+.footer i { color: #ffcc54; font-size: 24px; }
+.footer > span i { color: #8fe14d; }
+
+.networks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 22px;
+    margin: 0;
+    border-inline: 1px solid #cba1ec66;
+    padding: 0 clamp(12px, 3vw, 45px);
+    list-style: none;
+}
+
+.networks li { display: flex; align-items: center; gap: 6px; }
+.networks small { color: #e0cbf3; }
+.networks i {
+    display: grid;
+    width: 30px;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: #078767;
+    color: #fff;
+    font-size: 20px;
+}
+
+.networks li + li i { background: #3655ab; }
+
+@media (min-width: 768px) {
+    .steps li:not(:last-child)::after {
+        position: absolute;
+        inset: 30% -23% auto auto;
+        width: 34%;
+        border-top: 3px dashed #dc8aff;
+        border-radius: 50%;
+        padding-top: 12px;
+        font-size: 22px;
+        filter: drop-shadow(0 0 4px #de6dff);
+        color: #ffd375;
+        text-align: end;
+        line-height: 0;
+        transform: rotate(10deg);
+        content: "➜";
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 767px) {
+    .statistics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .section::before { opacity: .64; }
+    .networks { order: 1; flex-basis: 100%; border: 0; }
+}
+
+@media (max-width: 575px) {
+    .steps { grid-template-columns: minmax(0, 1fr); max-width: 330px; margin-inline: auto; }
+    .artwork { width: min(75vw, 185px); }
+}
