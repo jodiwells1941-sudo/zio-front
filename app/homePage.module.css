@@ -1,3 +1,7 @@
+.homePage {
+  --lottery-section-seam: #0c0b2f;
+}
+
 .homePage :global(.featured-lotteries) {
   padding: 72px 0 78px;
   background:
@@ -8,16 +12,6 @@
 .homePage :global(.featured-lotteries__header) {
   margin: 0 auto 34px;
   text-align: center;
-}
-
-.homePage :global(.featured-lotteries__eyebrow) {
-  display: inline-block;
-  margin-bottom: 8px;
-  color: #ffc444;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-transform: uppercase;
 }
 
 .homePage :global(.featured-lotteries__header h2) {
@@ -35,58 +29,82 @@
 
 .homePage :global(.featured-lotteries__grid) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 240px));
-  justify-content: center;
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  margin-inline: auto;
 }
 
 .homePage :global(.featured-lotteries__item) {
-  display: flex;
-  flex-direction: column;
+  --ticket-edge: color-mix(in srgb, var(--lottery-primary, #a855f7) 55%, #606777);
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: center;
-  gap: 16px;
-  min-height: 172px;
-  padding: 22px 18px;
-  border: 1px solid color-mix(in srgb, var(--lottery-primary, #a855f7) 50%, #4b4b58);
-  border-radius: 20px;
-  background:
-    radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--lottery-primary, #a855f7) 25%, transparent), transparent 72%),
-    #1b1d26;
-  box-shadow: 0 12px 28px #08090f55, inset 0 1px 0 #ffffff18;
+  gap: 12px;
+  min-height: 108px;
+  padding-inline-end: 12px;
+  border: 1px solid var(--ticket-edge);
+  border-radius: 14px;
+  background: linear-gradient(123deg,
+    color-mix(in srgb, var(--lottery-primary, #a855f7) 43%, #242731),
+    color-mix(in srgb, var(--lottery-primary, #a855f7) 22%, #181c25));
+  box-shadow: 0 8px 18px #08090f50;
   color: #f2f2f8;
-  font-size: 16px;
-  font-weight: 700;
-  text-align: center;
+  text-decoration: none;
+  text-align: start;
 }
 
 .homePage :global(.featured-lotteries__logo) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 82px;
+  position: relative;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 9px;
+  border-inline-end: 1px dashed var(--ticket-edge);
+  border-radius: 13px 0 0 13px;
+  background: radial-gradient(ellipse at center, #ffffff13, transparent 72%);
 }
 
-.homePage :global(.featured-lotteries__logo img) {
-  width: auto;
-  max-width: 100%;
-  height: 100%;
-  object-fit: contain;
+.homePage :global(.featured-lotteries__logo)::before,
+.homePage :global(.featured-lotteries__logo)::after {
+  position: absolute;
+  inset-inline-end: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #21232b;
+  content: "";
 }
+.homePage :global(.featured-lotteries__logo)::before { top: -5px; }
+.homePage :global(.featured-lotteries__logo)::after { bottom: -5px; }
+
+.homePage :global(.featured-lotteries__logo img) { width: 64px; height: 68px; object-fit: contain; }
+.homePage :global(.featured-lotteries__draw) { display: grid; min-width: 0; gap: 4px; line-height: 1.2; }
+.homePage :global(.featured-lotteries__draw strong) { font-size: 16px; overflow-wrap: anywhere; }
+.homePage :global(.featured-lotteries__round) {
+  color: color-mix(in srgb, var(--lottery-primary, #a855f7) 48%, #f1f4ff);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.homePage :global(.featured-lotteries__draw time) { color: #d4d9e3; font-size: 11px; }
+.homePage :global(.featured-lotteries__arrow) {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid var(--ticket-edge);
+  border-radius: 50%;
+  color: #f2f2f8;
+}
+.homePage :global(.featured-lotteries__item:focus-visible) { outline: 2px solid #bfe9ff; outline-offset: 3px; }
 
 @media (max-width: 575px) {
-  .homePage :global(.featured-lotteries) { padding: 54px 0 60px; }
-  .homePage :global(.featured-lotteries__grid) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  .homePage :global(.featured-lotteries__item) {
-    min-height: 146px;
-    padding: 16px 10px;
-    font-size: 13px;
-  }
-  .homePage :global(.featured-lotteries__logo) { height: 68px; }
+  .homePage :global(.featured-lotteries) { padding: 36px 0; }
+  .homePage :global(.featured-lotteries__header) { margin-bottom: 21px; }
+  .homePage :global(.featured-lotteries__grid) { gap: 9px; }
+  .homePage :global(.featured-lotteries__item) { min-height: 88px; }
+  .homePage :global(.featured-lotteries__logo img) { height: 57px; }
 }
 
 .homePage :global(.lottery__type-wrapper .swiper-wrapper) {
@@ -229,4 +247,316 @@
 
 .homePage :global(.home-compact-section .mb-55) {
   margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+@property --featured-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.homePage :global(.featured-lotteries__item) {
+  position: relative;
+}
+
+@media (hover: hover) {
+  .homePage :global(.featured-lotteries__item)::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--featured-rim-angle),
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 76%, #536477),
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 60%, #a4def0) 27%,
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 40%, #fff0cb) 53%,
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 60%, #cbb7eb) 77%,
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 76%, #536477)
+    );
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease;
+  }
+
+  .homePage :global(.featured-lotteries__item:hover)::after {
+    opacity: 1;
+    animation: featuredRimRotate 2.6s linear infinite;
+  }
+}
+
+@keyframes featuredRimRotate {
+  to { --featured-rim-angle: 1turn; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .homePage :global(.featured-lotteries__item:hover)::after {
+    animation: none;
+    transition: none;
+  }
+}
+
+.homePage :global(.featured-lotteries) {
+  background:
+    radial-gradient(ellipse at 20% 100%, #32415052, transparent 45%),
+    radial-gradient(ellipse at 83% 85%, #38314d53, transparent 48%),
+    #21232b;
+}
+
+.homePage :global(.featured-lotteries__item) {
+  grid-template-columns: 94px minmax(0, 1fr) auto;
+  gap: 14px;
+  min-height: 110px;
+  background:
+    linear-gradient(115deg, #ffffff09, transparent 60%),
+    linear-gradient(145deg,
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 38%, #272c39),
+      color-mix(in srgb, var(--lottery-primary, #a855f7) 20%, #171c28));
+}
+
+.homePage :global(.featured-lotteries__logo) {
+  background:
+    radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--lottery-primary, #a855f7) 30%, transparent), transparent 72%),
+    repeating-linear-gradient(140deg, transparent 0 6px, #fff07e0a 6px 7px);
+}
+
+.homePage :global(.featured-lotteries__logo img) {
+  width: 72px;
+  height: 76px;
+  filter: drop-shadow(0 4px 5px #0008);
+}
+
+.homePage :global(.featured-lotteries__draw) { gap: 6px; padding-block: 8px; }
+.homePage :global(.featured-lotteries__draw strong) { font-size: clamp(16px, 1.45vw, 19px); }
+.homePage :global(.featured-lotteries__round) {
+  width: fit-content;
+  padding: 2px 6px;
+  border: 1px solid var(--ticket-edge);
+  border-radius: 4px;
+  background: #0b132151;
+  color: #e1e9f9;
+}
+.homePage :global(.featured-lotteries__draw time) { font-size: 12px; }
+.homePage :global(.featured-lotteries__arrow) {
+  width: 31px;
+  height: 31px;
+  background: color-mix(in srgb, var(--lottery-primary, #a855f7) 24%, #273445);
+}
+
+@media (max-width: 575px) {
+  .homePage :global(.featured-lotteries__item) {
+    grid-template-columns: 76px minmax(0, 1fr) auto;
+    gap: 11px;
+    min-height: 86px;
+  }
+  .homePage :global(.featured-lotteries__logo img) { width: 58px; height: 60px; }
+}
+
+.showcase {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(#101023, var(--lottery-section-seam));
+}
+.showcase::before {
+  position: absolute;
+  z-index: -1;
+  inset: 100px 0 0;
+  background: url('/images/banner/showcase-reference-waves.webp') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(#000 calc(100% - 80px), transparent);
+  content: "";
+  pointer-events: none;
+}
+.showcase :global(.featured-lotteries) {
+  padding-block: 18px 39px;
+  background: transparent;
+}
+.showcase :global(.featured-lotteries__header) { margin-bottom: 14px; }
+.showcase :global(.featured-lotteries__header h2) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(25px, 3.3vw, 41px);
+  font-weight: 750;
+}
+.showcase :global(.featured-lotteries__header h2 em) { color: #ffd978; font-style: normal; }
+.showcase :global(.featured-lotteries__header p) { margin-top: 4px; }
+.showcase :global(.featured-lotteries__item) {
+  --ticket-edge: color-mix(in srgb, var(--featured-accent) 72%, #7b7589);
+  isolation: isolate;
+  min-height: 107px;
+  background:
+    radial-gradient(ellipse at 0 55%, color-mix(in srgb, var(--featured-accent) 32%, transparent), transparent 69%),
+    linear-gradient(130deg, #191729, color-mix(in srgb, var(--featured-accent) 19%, #121522));
+  box-shadow: 0 4px 13px color-mix(in srgb, var(--featured-accent) 19%, transparent);
+}
+.showcase :global(.featured-lotteries__item)::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--featured-waves) right center / 100% 100% no-repeat;
+  opacity: .58;
+  content: "";
+  pointer-events: none;
+}
+.showcase :global(.featured-lotteries__logo) { border: 0; background: none; }
+.showcase :global(.featured-lotteries__logo)::before,
+.showcase :global(.featured-lotteries__logo)::after { content: none; }
+.showcase :global(.featured-lotteries__round) {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--featured-accent) 24%, #171927);
+}
+.showcase :global(.featured-lotteries__draw time i) { color: var(--ticket-highlight, var(--featured-accent)); }
+.showcase :global(.featured-lotteries__arrow) {
+  background: linear-gradient(color-mix(in srgb, var(--featured-accent) 62%, white), color-mix(in srgb, var(--featured-accent) 54%, #13162b));
+  color: #fff;
+}
+.homePage :global(#how-it-works) { scroll-margin-top: 100px; }
+
+@media (max-width: 575px) {
+  .showcase :global(.featured-lotteries) { padding-bottom: 24px; }
+  .showcase :global(.featured-lotteries__item) { min-height: 86px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .showcase :global(.featured-lotteries__item) { animation: featuredTicketReveal .45s ease-out both; }
+  .showcase :global(.featured-lotteries__item:nth-child(2)) { animation-delay: .07s; }
+  .showcase :global(.featured-lotteries__item:nth-child(3)) { animation-delay: .14s; }
+}
+
+@keyframes featuredTicketReveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .showcase::before {
+    inset-block-start: 72px;
+    background-size: cover;
+    opacity: .65;
+  }
+}
+
+.showcase :global(.featured-lotteries__grid) {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 28px) / 3);
+  justify-content: start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: inline mandatory;
+  scroll-padding-inline: 4px;
+  scrollbar-width: none;
+  padding: 4px 4px 9px;
+}
+.showcase :global(.featured-lotteries__item) {
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  min-height: 116px;
+  gap: 9px;
+  scroll-snap-align: start;
+  border-color: color-mix(in srgb, var(--featured-accent) 79%, #bdb1aa);
+  box-shadow:
+    inset 0 1px 3px color-mix(in srgb, var(--featured-accent) 50%, transparent),
+    inset 0 -1px 3px color-mix(in srgb, var(--featured-accent) 43%, transparent),
+    0 0 10px color-mix(in srgb, var(--featured-accent) 29%, transparent);
+}
+.showcase :global(.featured-lotteries__item)::before {
+  background: color-mix(in srgb, var(--featured-accent) 78%, #ffeabd);
+  mask: url('/images/banner/featured-ticket-corners.svg') center / 100% 100% no-repeat;
+  opacity: .85;
+}
+.showcase :global(.featured-lotteries__logo img) { position: relative; z-index: 1; width: 69px; height: 68px; }
+.showcase :global(.featured-lotteries__round) { padding-inline: 8px; color: #f3efff; }
+.showcase :global(.featured-lotteries__arrow) {
+  width: 29px;
+  height: 29px;
+  box-shadow: inset 0 1px 3px #ffffff80;
+}
+.showcase :global(.featured-lotteries__pagination) { display: flex; justify-content: center; gap: 2px; }
+.showcase :global(.featured-lotteries__pagination button) {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.showcase :global(.featured-lotteries__pagination button)::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #73718b;
+  content: "";
+}
+.showcase :global(.featured-lotteries__pagination button[aria-current="true"])::after { background: #ffc763; box-shadow: 0 0 5px #ffc76775; }
+.showcase :global(.featured-lotteries__pagination button:focus-visible) { outline: 2px solid #ffdd8c; }
+@media (max-width: 991px) {
+  .showcase :global(.featured-lotteries__grid) { grid-auto-columns: calc((100% - 14px) / 2); }
+}
+@media (max-width: 575px) {
+  .showcase :global(.featured-lotteries__grid) { grid-auto-columns: 100%; }
+  .showcase :global(.featured-lotteries__item) { grid-template-columns: 84px minmax(0, 1fr) auto; min-height: 98px; }
+  .showcase :global(.featured-lotteries__logo img) { width: 56px; height: 56px; }
+}
+
+.showcase :global(.featured-lotteries__item) {
+  --ticket-highlight: color-mix(in srgb, var(--featured-accent) 73%, #ffe9ba);
+  grid-template-columns: 34% minmax(0, 1fr) auto;
+  min-height: clamp(111px, 10vw, 148px);
+  gap: 9px;
+  padding-inline-end: 13px;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 18% 0%,
+      color-mix(in srgb, var(--featured-accent) 40%, transparent), transparent 43%) padding-box,
+    radial-gradient(ellipse at 19% 100%,
+      color-mix(in srgb, var(--featured-accent) 38%, transparent), transparent 42%) padding-box,
+    linear-gradient(124deg,
+      color-mix(in srgb, var(--featured-accent) 27%, #111226),
+      #13142a 51%,
+      color-mix(in srgb, var(--featured-accent) 19%, #111226)) padding-box,
+    radial-gradient(ellipse at 19% 100%, #fff0ff, transparent 22%) border-box,
+    radial-gradient(ellipse at 86% 0%, #fff0ff, transparent 18%) border-box,
+    linear-gradient(145deg, var(--ticket-highlight), var(--featured-accent) 53%,
+      color-mix(in srgb, var(--featured-accent) 65%, #363553)) border-box;
+  box-shadow:
+    inset 0 0 6px color-mix(in srgb, var(--featured-accent) 40%, transparent),
+    0 4px 15px #080911a1;
+}
+.showcase :global(.featured-lotteries__item)::before {
+  opacity: 1;
+  background: linear-gradient(146deg, var(--featured-accent), var(--ticket-highlight) 82%);
+}
+.showcase :global(.featured-lotteries__logo) { padding: 9px 2px 9px 8px; }
+.showcase :global(.featured-lotteries__logo img) { width: 100%; max-width: 90px; height: clamp(64px, 6.6vw, 94px); }
+.showcase :global(.featured-lotteries__draw) { gap: 6px; font-family: Arial, Helvetica, sans-serif; }
+.showcase :global(.featured-lotteries__draw strong) { font-size: clamp(15px, 1.65vw, 23px); }
+.showcase :global(.featured-lotteries__round) {
+  padding: 3px 9px;
+  border-color: color-mix(in srgb, var(--featured-accent) 46%, #685351);
+  background: color-mix(in srgb, var(--featured-accent) 28%, #241a16);
+  color: color-mix(in srgb, var(--featured-accent) 39%, #fff4d1);
+  font-size: clamp(9px, .9vw, 12px);
+  letter-spacing: 0;
+}
+.showcase :global(.featured-lotteries__draw time) { color: #f0eaf2; font-size: clamp(11px, 1.05vw, 14px); }
+.showcase :global(.featured-lotteries__draw time i) { margin-inline-end: 3px; }
+.showcase :global(.featured-lotteries__arrow) {
+  width: 32px;
+  height: 32px;
+  border-color: var(--ticket-highlight);
+  background: radial-gradient(circle at 35% 20%, var(--ticket-highlight), var(--featured-accent) 67%, #352329);
+  color: #1b1723;
+  box-shadow: inset 0 1px 3px #fff9;
+}
+
+@media (max-width: 575px) {
+  .showcase :global(.featured-lotteries__item) { min-height: 100px; }
+  .showcase :global(.featured-lotteries__logo img) { height: 62px; }
+  .showcase :global(.featured-lotteries__arrow) { width: 27px; height: 27px; }
 }

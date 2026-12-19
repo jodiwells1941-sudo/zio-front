@@ -1,0 +1,180 @@
+.section {
+    --trending-navy: var(--lottery-section-seam, #0c0b2f);
+    --trending-gold: #ffd774;
+    --trending-white: #f5f3ff;
+    --trending-muted: #d9d2ec;
+
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(32px, 5vw, 64px);
+    background:
+        linear-gradient(var(--trending-navy), transparent 112px),
+        radial-gradient(ellipse at 50% 35%, #271a4e 0, transparent 66%),
+        linear-gradient(var(--trending-navy), #101023);
+}
+
+.section::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/trending-lottery-ribbons.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 8%, #000 calc(100% - 28px), transparent);
+    opacity: .93;
+    content: "";
+    pointer-events: none;
+}
+
+.banner {
+    position: relative;
+    isolation: isolate;
+    color: var(--trending-white);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.banner::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/trending-lottery-background.webp") center / 100% 100% no-repeat;
+    mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 48px), transparent);
+    opacity: .38;
+    content: "";
+    pointer-events: none;
+}
+
+.bannerContent {
+    display: grid;
+    grid-template-columns: 1.08fr 1.04fr .78fr;
+    align-items: center;
+    gap: clamp(18px, 2vw, 30px);
+    padding-block: 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #ffcb6566;
+    border-radius: 999px;
+    padding-inline-end: 14px;
+    background: #1a1728;
+    color: var(--trending-gold);
+    box-shadow: 0 0 12px #ffcb6526;
+    font-size: clamp(13px, 1.2vw, 18px);
+    font-weight: 700;
+}
+
+.badge strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: inherit;
+    padding: 4px 12px;
+    background: linear-gradient(#ffe397, #f9b442);
+    color: #251400;
+}
+
+.badge i { color: #9b3814; }
+
+.banner .title {
+    margin: 8px 0 0;
+    color: var(--trending-white);
+    font: italic 800 clamp(26px, 2.65vw, 40px) / 1.06 Arial, Helvetica, sans-serif;
+    letter-spacing: -.035em;
+}
+
+.payout {
+    display: flex;
+    align-items: flex-end;
+    gap: .21em;
+    font-size: 1.16em;
+}
+
+.payout em {
+    color: var(--trending-gold);
+    background: linear-gradient(#ffe397, #ffd774 55%, #f9b442);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.payout::after {
+    content: "";
+    flex: 1;
+    min-width: 18px;
+    height: .46em;
+    border-top: 2px solid var(--trending-gold);
+    border-radius: 50%;
+    filter: drop-shadow(0 -1px 4px #ffc34b80);
+    transform: rotate(-4deg);
+}
+
+.description {
+    border-inline-start: 1px solid #a696d359;
+    padding-inline-start: clamp(16px, 2.5vw, 42px);
+}
+
+.banner .description p {
+    margin: 0 0 14px;
+    color: var(--trending-muted);
+    font-size: clamp(14px, 1.18vw, 19px);
+    line-height: 1.35;
+}
+
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.highlights li {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--trending-white);
+    font-size: clamp(11px, .9vw, 15px);
+    line-height: 1.15;
+}
+
+.highlights i {
+    color: var(--trending-gold);
+    font-size: clamp(16px, 1.8vw, 30px);
+}
+
+.artwork {
+    display: block;
+    width: 100%;
+    height: clamp(138px, 12vw, 195px);
+    object-fit: contain;
+    filter: drop-shadow(0 5px 14px #9258df4d);
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-block: 12px;
+}
+
+.explore {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--trending-gold);
+}
+
+.explore:hover { color: #fff4ce; }
+
+@media (max-width: 991px) {
+    .bannerContent { grid-template-columns: minmax(0, 1fr) minmax(0, .52fr); }
+    .artwork { grid-column: 2; grid-row: 1 / span 2; height: auto; }
+    .description { border: 0; padding: 0; }
+    .bannerContent { gap: 14px; padding-block: 20px; }
+}
+
+@media (max-width: 575px) {
+    .bannerContent { grid-template-columns: minmax(0, 1fr); }
+    .artwork { grid-column: auto; grid-row: auto; width: min(100%, 240px); justify-self: center; }
+    .highlights { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+}
