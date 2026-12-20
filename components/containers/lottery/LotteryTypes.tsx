@@ -51,7 +51,7 @@ const LotteryTypesServer = () => {
                         Explore All <i className="ti ti-arrow-narrow-right" aria-hidden="true" />
                     </Link>
                 </div>
-                <LotterySection roundShow={4} />
+                <LotterySection roundShow={4} embedded />
             </div>
         </section>
     );

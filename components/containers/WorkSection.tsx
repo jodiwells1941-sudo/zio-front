@@ -1,114 +1,67 @@
-"use client";
+import Link from "next/link";
+import { Laurels } from "./lottery/WinnerShield";
+import styles from "./WorkSection.module.css";
 
-import Image from "next/image";
-import one from "@/public/images/left-arrow.png";
-import two from "@/public/images/right-arrow.png";
-import three from "@/public/images/spring.png";
-import four from "@/public/images/left-th.png";
-import five from "@/public/images/line.png";
+const steps = [
+    { title: "Choose Lottery", description: "Pick your preferred game." },
+    { title: "Buy Tickets", description: "Select numbers & purchase" },
+    { title: "Win & Get Paid", description: "Check results & receive payout" },
+];
 
-const WorkSection = () => {
-	return (
-		<section id="how-it-works" className="work work-alter pt-120 pb-120">
-			<div className="container">
-				<div className="row justify-content-center">
-					<div className="col-12 col-xl-9">
-						<div
-							className="section__header text-center mb-55"
-							data-aos="fade-up"
-							data-aos-duration="600"
-						>
-							<span className="fw-6 secondary-text text-xl">
-								<strong>Step,</strong> by Step Process
-							</span>
-							<h2 className="title-animation fw-6 mt-25">How It`s Works</h2>
-							<p className="mt-16">
-								We&apos;ve made it easier than ever to join the world of online lottery. With just a few clicks, you can easily purchase your lottery tickets online and participate in exciting lottery draws anytime.
-							</p>
-						</div>
-					</div>
-				</div>
-				<div className="row gutter-60">
-					<div className="col-12 col-md-6 col-xl-4">
-						<div
-							className="work__single text-center"
-							data-aos="fade-up"
-							data-aos-duration="600"
-						>
-							<div className="thumb">
-								<i className="ti ti-user"></i>
-								<span>01</span>
-								<Image
-									src={one}
-									alt="Image"
-									className="lg-arrow d-none d-xl-block"
-								/>
-							</div>
-							<div className="content mt-25">
-								<h6 className="fw-6">Sign Up Instantly</h6>
-								<p className="text-sm mt-12">
-									Create your Zio Lottery account in just a few minutes. Simply
-									register with your email or connect. No long forms or complex
-									verifications
-								</p>
-							</div>
-						</div>
-					</div>
-					<div className="col-12 col-md-6 col-xl-4">
-						<div
-							className="work__single work__single-alt text-center"
-							data-aos="fade-up"
-							data-aos-duration="600"
-							data-aos-delay="200"
-						>
-							<div className="thumb">
-								<i className="ti ti-pig"></i>
-								<span>02</span>
-								<Image
-									src={two}
-									alt="Image"
-									className="lg-arrow lg-r-arrow d-none d-xl-block"
-								/>
-							</div>
-							<div className="content mt-25">
-								<h6 className="fw-6">Deposit Securely</h6>
-								<p className="text-sm mt-12">
-									Add funds to your account easily and securely. Our platform ensures fast and reliable transactions so you can quickly purchase lottery tickets and participate in lottery draws without any hassle.
-								</p>
-							</div>
-						</div>
-					</div>
-					<div className="col-12 col-md-6 col-xl-4">
-						<div
-							className="work__single  text-center"
-							data-aos="fade-up"
-							data-aos-duration="600"
-							data-aos-delay="400"
-						>
-							<div className="thumb">
-								<i className="ti ti-trophy"></i>
-								<span>03</span>
-							</div>
-							<div className="content mt-25">
-								<h6 className="fw-6">Buy Tickets & Win Real Prizes</h6>
-								<p className="text-sm mt-12">
-Choose your lucky tickets and participate in exciting lottery draws. With fast transactions and a trusted system, you can enjoy the thrill of playing and winning real rewards.								</p>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div className="left-thumb">
-				<Image src={three} alt="Image" />
-			</div>
-			<div className="right-thumb">
-				<Image src={four} alt="Image" />
-			</div>
-			<div className="line">
-				<Image src={five} alt="Image" />
-			</div>
-		</section>
-	);
-};
+const statistics = [
+    ["ti-users", "15M+", "Total Players"],
+    ["ti-trophy", "20M+", "Total Winners"],
+    ["ti-coins", "5K+", "Total Payouts"],
+    ["ti-ticket", "25M+", "Tickets Sold"],
+    ["ti-calendar", "Live", "Lottery Rounds"],
+];
 
-export default WorkSection;
+export default function WorkSection() {
+    return (
+        <section id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
+            <div className={`container ${styles.content}`}>
+                <ul className={styles.statistics} aria-label="Lottery statistics">
+                    {statistics.map(([icon, value, label]) => (
+                        <li key={label}>
+                            <i className={`ti ${icon}`} aria-hidden="true" />
+                            <strong>{value}</strong>
+                            <span>{label}</span>
+                        </li>
+                    ))}
+                </ul>
+                <header className={styles.header}>
+                    <span className={styles.badge}>
+                        <i className="ti ti-stack-2" aria-hidden="true" /> Step by Step Process
+                    </span>
+                    <div className={styles.heading}>
+                        <Laurels />
+                        <h2 id="how-it-works-title">How It <em>Works</em></h2>
+                        <Laurels right />
+                    </div>
+                    <p>Play your favorite lottery in 3 simple steps.</p>
+                </header>
+                <ol className={styles.steps}>
+                    {steps.map(({ title, description }, index) => (
+                        <li key={title}>
+                            <div className={styles.artwork} aria-hidden="true">
+                                <span>{index + 1}</span>
+                            </div>
+                            <h3>{title}</h3>
+                            <p>{description}</p>
+                        </li>
+                    ))}
+                </ol>
+                <div className={styles.footer}>
+                    <Link href="/dashboard/wallet">
+                        <i className="ti ti-wallet" aria-hidden="true" /> Multiple Payment Methods
+                    </Link>
+                    <ul className={styles.networks} aria-label="Available wallet networks">
+                        <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>TRC20</small></li>
+                        <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>ERC20</small></li>
+                    </ul>
+                    <span><i className="ti ti-shield-check" aria-hidden="true" /> Play Responsibly</span>
+                </div>
+            </div>
+        </section>
+    );
+}

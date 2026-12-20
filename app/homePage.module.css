@@ -560,3 +560,134 @@
   .showcase :global(.featured-lotteries__logo img) { height: 62px; }
   .showcase :global(.featured-lotteries__arrow) { width: 27px; height: 27px; }
 }
+
+.winnersShowcase {
+  background:
+    radial-gradient(ellipse at 50% 57%, #1d123f, transparent 68%),
+    #101023;
+}
+
+.homePage :global(header.header) {
+  background:
+    radial-gradient(ellipse at 50% 0%, #35145066, transparent 72%),
+    linear-gradient(110deg, #160a29, #0f0a22 50%, #1d0b35);
+  border-block-end-color: #a35bd66b;
+  box-shadow: 0 3px 18px #11061d80, inset 0 -1px #cb72f629;
+}
+
+.homePage :global(header.header.sticky-header) {
+  background: linear-gradient(105deg, #190b30, #110a24 55%, #220d3c);
+}
+
+.homePage :global(.header .navbar__intro-games > button),
+.homePage :global(.header .search-box > button),
+.homePage :global(.header .language-box > button) {
+  border-color: #9e68c191;
+  background: linear-gradient(155deg, #361657, #1a102f 75%);
+  color: #f8efff;
+  box-shadow: inset 0 0 9px #9649b731;
+}
+
+.homePage :global(.header .navbar__intro-games > button i:first-child),
+.homePage :global(.header .search-box > button i),
+.homePage :global(.header .language-box > button i) {
+  color: #ffd575;
+}
+
+.homePage :global(.header .navbar__intro-games > button:hover),
+.homePage :global(.header .search-box > button:hover),
+.homePage :global(.header .language-box > button:hover) {
+  border-color: #ffce76;
+  background: #3c205c;
+}
+
+.homePage :global(.header .navbar__sub-menu),
+.homePage :global(.header .navbar__intro-games > .sub-menu),
+.homePage :global(.header .language-box ul) {
+  border: 1px solid #a35bd66b;
+  background: #211137;
+}
+
+.homePage :global(.header .navbar__item a:hover),
+.homePage :global(.header .navbar__item--has-children:hover > .navbar__dropdown-label) {
+  color: #ffd575;
+}
+
+.homePage :global(.header .navbar__cta .btn--primary) {
+  border-color: #ffe09a;
+  background: linear-gradient(#ffedaa, #ffca56 55%, #e99e29);
+  color: #241407;
+  box-shadow: 0 0 13px #ffbf5359;
+}
+
+.homePage :global(.header .navbar__cta .btn--primary)::before,
+.homePage :global(.header .navbar__cta .btn--primary)::after {
+  content: none;
+}
+
+.homePage :global(.header .navbar__cta .btn--primary:hover) {
+  border-color: #ffe9ab;
+  background: #ffe291;
+  color: #241407;
+}
+
+.homePage :global(.header .open-offcanvas-nav span) { background-color: #ffd575; }
+
+.homePage {
+  --home-content-width: 1296px;
+  --home-gutter: clamp(16px, 2.5vw, 28px);
+}
+
+.homePage .pageSections :global(.container),
+.homePage :global(header.header > .container) {
+  width: 100%;
+  max-width: calc(var(--home-content-width) + 2 * var(--home-gutter));
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+}
+
+.homePage :global(.header .navbar__intro) { gap: clamp(12px, 1.5vw, 22px); }
+.homePage :global(.header .navbar__list > .navbar__item > a) { padding-inline: clamp(8px, .8vw, 13px); }
+.homePage :global(.header .navbar__intro-games > button) { padding-inline: clamp(14px, 1.4vw, 23px); }
+
+@media (max-width: 767px) {
+  .homePage :global(header.header) { padding-block: 10px; }
+  .homePage :global(.header .navbar) { gap: 8px; }
+  .homePage :global(.header .navbar-logo img) { width: clamp(92px, 28vw, 128px); height: auto; }
+  .homePage :global(.header .navbar__mobile-icons) { gap: 7px; }
+  .homePage :global(.header .search-box > button),
+  .homePage :global(.header .language-box > button) { width: 38px; min-width: 38px; height: 38px; }
+
+  .homePage .pageSections :global(.home-compact-section) { padding-block: 30px; }
+}
+
+.homePage :global(.header .navbar) { flex-wrap: nowrap; }
+.homePage :global(.header .navbar__intro),
+.homePage :global(.header .navbar__options) { flex: 0 0 auto; }
+.homePage :global(.header .navbar__menu) { min-width: 0; margin-inline-start: 0; }
+
+@media (min-width: 1200px) {
+  .homePage :global(.header .navbar) { gap: 12px; }
+  .homePage :global(.header .navbar__options),
+  .homePage :global(.header .navbar__mobile-options),
+  .homePage :global(.header .navbar__cta) { gap: 12px; }
+  .homePage :global(.header .navbar__list > .navbar__item > a) { white-space: nowrap; }
+}
+
+.homePage :global(.header .navbar__cta .btn--secondary) {
+  border-color: #b579da;
+  background: #231137;
+  color: #f6eaff;
+}
+
+.homePage :global(.header .navbar__cta .btn--secondary)::before,
+.homePage :global(.header .navbar__cta .btn--secondary)::after { content: none; }
+
+.homePage :global(.header .navbar__cta .btn--secondary:hover) {
+  border-color: #ffd575;
+  color: #ffd575;
+}
+
+@media (max-width: 767px) {
+  .homePage :global(.mouseCursor) { display: none; }
+}
