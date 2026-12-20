@@ -58,7 +58,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
 
   return <section className={home ? `${styles.section} ${styles.home}` : styles.section}>
     {bannerSrc && <Image src={bannerSrc} alt="" width={1400} height={520} className={styles.banner} />}
-    <div className={home ? `${wrapperClassName} ${styles.homeContent}` : wrapperClassName}>
+    <div className={home ? `container ${wrapperClassName}` : wrapperClassName}>
       <div className={styles.heading}>
         {home && (
           <>

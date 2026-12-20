@@ -48,29 +48,31 @@ const page = () => {
 	return (
 		<div className={`page-wrapper a-cursor ${styles.homePage}`}>
 			<Header showTopGames={false} />
-			<div className={styles.showcase}>
-				<HeroSectionThree />
-				<Sponsors />
-			</div>
-			<LotteryTypes />
-			<div className={styles.winnersShowcase}>
-				<HomeAboutSection />
-				<RecentChampions />
-			</div>
-			<Discover />
-			<WorkSection />
-			<SelectLottery /> 
-			<AboutTwoSection />
+			<div className={styles.pageSections}>
+				<div className={styles.showcase}>
+					<HeroSectionThree />
+					<Sponsors />
+				</div>
+				<LotteryTypes />
+				<div className={styles.winnersShowcase}>
+					<HomeAboutSection />
+					<RecentChampions />
+				</div>
+				<Discover />
+				<WorkSection />
+				<SelectLottery />
+				<AboutTwoSection />
 
-			<InvestmentSection
-				home
-				title={<>Secure <em>Investment Platform</em></>}
-				description="Compare the available plans by duration, payout schedule, and investment amount."
-				wrapperClassName="investment-history-area investment-area"
-			/>
+				<InvestmentSection
+					home
+					title={<>Secure <em>Investment Platform</em></>}
+					description="Compare the available plans by duration, payout schedule, and investment amount."
+					wrapperClassName="investment-history-area investment-area"
+				/>
 
-			<HomeCommunity />
-			<HomeClosing />
+				<HomeCommunity />
+				<HomeClosing />
+			</div>
 			<ClientWrapper />
 		</div>
 	);

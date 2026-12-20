@@ -144,7 +144,9 @@
 
 @media (max-width: 575px) {
     .statsRow > svg { display: none; }
-    .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 0; }
+    .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px 0; }
+    .stats li { grid-column: span 2; }
+    .stats li:nth-child(n + 4) { grid-column: span 3; }
     .stats li:nth-child(4) { border: 0; }
     .banner { grid-template-columns: minmax(0, 1fr); }
     .artwork { grid-column: auto; grid-row: auto; max-width: 235px; justify-self: center; }
@@ -236,4 +238,10 @@
     background: radial-gradient(#45116a, #1d0d36 72%);
     color: #fff4ff;
     box-shadow: 0 0 10px #b646f7a0, inset 0 0 7px #df78ff70;
+}
+
+@media (max-width: 575px) {
+    .section .carousel :global(.lottery__type-wrapper) { padding-inline: 38px; }
+    .section .carousel :global(.swiper-button-prev),
+    .section .carousel :global(.swiper-button-next) { width: 32px; height: 32px; }
 }

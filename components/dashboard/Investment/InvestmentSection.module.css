@@ -98,21 +98,8 @@
   box-shadow: inset 0 -3px 12px #bc3afa77, 0 0 14px #a43aeb4d;
 }
 
-@container (min-width: 1460px) {
-  .homePlans {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 195px;
-    align-items: center;
-    gap: 18px;
-  }
-}
-
-@container (max-width: 1459px) {
-  .planGuide { margin-top: 15px; }
-  .planGuide ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 135px), 1fr)); }
-}
-
-.homeContent { width: min(96%, 1536px); margin-inline: auto; }
+.planGuide { margin-top: 15px; }
+.planGuide ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 
 .home .heading { position: relative; }
 

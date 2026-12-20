@@ -213,9 +213,9 @@
 
 @media (max-width: 575px) {
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; margin-inline: 0; border-radius: 22px; }
-    .section .carousel :global(.lottery__type-wrapper) { padding-inline: 30px; }
+    .section .carousel :global(.lottery__type-wrapper) { padding-inline: 38px; }
     .section .carousel :global(.swiper-button-prev),
-    .section .carousel :global(.swiper-button-next) { width: 26px; height: 26px; }
+    .section .carousel :global(.swiper-button-next) { width: 32px; height: 32px; }
     .stats li:nth-child(odd) { border: 0; }
     .stats li { justify-content: flex-start; padding-inline-start: 10px; }
 }

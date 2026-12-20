@@ -407,9 +407,11 @@ const LotteryCard = ({
 // ── section ──────────────────────────────────────────────────────────────────
 type LotterySectionProps = {
   roundShow?: number;
+  embedded?: boolean;
 };
 
-const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
+const LotterySection = ({ roundShow = 0, embedded = false }: LotterySectionProps) => {
+  const containerClass = embedded ? undefined : "container px-2 px-md-0";
   const [allRounds, setAllRounds] = useState<Round[]>([]);
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -461,7 +463,7 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
 
   if (status === "loading") {
     return (
-      <div className="container px-2 px-md-0">
+      <div className={containerClass}>
         <LotteryCardsLoading label="Loading active lotteries…" kind="tickets" gridClassName="row gutter-24" itemClassName="col-12 col-md-6 col-xl-4" />
       </div>
     );
@@ -473,7 +475,7 @@ const LotterySection = ({ roundShow = 0 }: LotterySectionProps) => {
   }
 
   return (
-    <div className="container px-2 px-md-0">
+    <div className={containerClass}>
       <div className="row gutter-24">
         {allRounds.map((round, idx) => (
           <div

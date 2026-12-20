@@ -225,7 +225,8 @@
 }
 
 @media (max-width: 767px) {
-  .copy h1 { max-width: 16ch; font-size: clamp(29px, 7.5vw, 46px); }
+  .copy h1 { max-width: 24ch; text-wrap: balance; }
+  .actions a { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

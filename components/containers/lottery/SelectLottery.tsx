@@ -24,20 +24,24 @@ const stats = [
 const SelectLottery = () => {
 
 	const [winners, setWinners] = useState<ComponentProps<typeof LotteryTypeSlider>["winners"]>([]);
-	const [loading, setLoading] = useState(false);
+	const [loading, setLoading] = useState(true);
 
-	const getWinners = async () => {
-		setLoading(true);
-		const res = await getLotteryLatestRounds();		
-		setWinners(res?.data?.data || []);
-		setLoading(false);
-	};
 	useEffect(() => {
-		getWinners();
+		let active = true;
+		void getLotteryLatestRounds()
+			.then((response) => {
+				if (!active) return;
+				const latest = response?.data?.data;
+				setWinners(Array.isArray(latest) ? latest : []);
+			})
+			.catch(() => {
+				if (active) setWinners([]);
+			})
+			.finally(() => {
+				if (active) setLoading(false);
+			});
+		return () => { active = false; };
 	}, []);
-
-	if (loading) return <LotterySkeleton />;
-
 
 	return (
 		<section
@@ -77,7 +81,7 @@ const SelectLottery = () => {
 					</div>
 				</header>
 				<div className={styles.carousel}>
-					<LotteryTypeSlider winners={winners} pick />
+					{loading ? <LotterySkeleton /> : winners.length > 0 ? <LotteryTypeSlider winners={winners} pick /> : null}
 				</div>
 				<LotteryWinnerCards compact />
 			</div>
