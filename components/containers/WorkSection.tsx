@@ -53,13 +53,13 @@ export default function WorkSection() {
                 </ol>
                 <div className={styles.footer}>
                     <Link href="/dashboard/wallet">
-                        <i className="ti ti-wallet" aria-hidden="true" /> Multiple Payment Methods
+                        <i className="fa-solid fa-wallet" aria-hidden="true" /> Multiple Payment Methods
                     </Link>
                     <ul className={styles.networks} aria-label="Available wallet networks">
                         <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>TRC20</small></li>
                         <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>ERC20</small></li>
                     </ul>
-                    <span><i className="ti ti-shield-check" aria-hidden="true" /> Play Responsibly</span>
+                    <span className={styles.responsibility}><i className="fa-solid fa-shield" aria-hidden="true" /> Play Responsibly <strong className={styles.ageBadge}>18+</strong></span>
                 </div>
             </div>
         </section>

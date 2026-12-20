@@ -8,6 +8,7 @@ const OffCanvasMenu = dynamic(() => import("./OffCanvasMenu"), { ssr: false });
 
 interface Props {
 	children: ReactNode;
+	homeHref?: string;
 }
 
 interface HeaderContextProps {
@@ -18,7 +19,7 @@ interface HeaderContextProps {
 
 export const HeaderContext = createContext<HeaderContextProps | null>(null);
 
-const HeaderClient = ({ children }: Props) => {
+const HeaderClient = ({ children, homeHref }: Props) => {
 	const [isOffcanvasOpen, setIsOffcanvasOpen] = useState(false);
 	const [isSearchOpen, setIsSearchOpen] = useState(false);
 	const [scrolled, setScrolled] = useState(false);
@@ -64,7 +65,7 @@ const HeaderClient = ({ children }: Props) => {
 		>
 			{children}
 			<SearchPopup onClose={closeSearch} />
-			<OffCanvasMenu isOpen={isOffcanvasOpen} onClose={closeOffcanvas} />
+			<OffCanvasMenu homeHref={homeHref} isOpen={isOffcanvasOpen} onClose={closeOffcanvas} />
 		</HeaderContext.Provider>
 	);
 };

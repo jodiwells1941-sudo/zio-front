@@ -32,7 +32,7 @@ export default function Discover() {
             <div className="container">
                 <div className={styles.layout}>
                     <Image
-                        className={styles.artwork}
+                        className={styles.artwork} data-home-float
                         src={artwork}
                         alt=""
                         sizes="(max-width: 767px) 86vw, (max-width: 1399px) 45vw, 620px"

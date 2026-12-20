@@ -64,7 +64,7 @@ export default function RecentChampions() {
                     </div>
                     <h2 id="recent-champions-title">Recent <em>Champions</em> in Action</h2>
                     <p>We celebrate every win, no matter how big or small. Our platform is full of excitement as participants win jackpots and receive amazing lottery prizes every day.</p>
-                    <Image className={styles.trophy} src={trophy} alt="" sizes="(max-width: 991px) 1px, 330px" />
+                    <Image className={styles.trophy} data-home-float src={trophy} alt="" sizes="(max-width: 991px) 1px, 330px" />
                 </header>
                 <ul className={styles.stats}>
                     {stats.map(([icon, value, label]) => (

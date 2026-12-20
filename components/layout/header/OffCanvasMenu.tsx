@@ -6,11 +6,12 @@ import NavbarData from "@/public/data/navbar-data";
 import logo from "@/public/images/logo.png";
 
 interface OffCanvasMenuProps {
+  homeHref?: string;
   isOpen: boolean;
   onClose: () => void;
 }
 
-const OffCanvasMenu = ({ isOpen, onClose }: OffCanvasMenuProps) => {
+const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) => {
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
 
   const handleDropdownToggle = (index: number) => {
@@ -47,7 +48,7 @@ const OffCanvasMenu = ({ isOpen, onClose }: OffCanvasMenuProps) => {
           {/* Header */}
           <div className="mobile-menu__header nav-fade">
             <div className="logo">
-              <Link href="/" aria-label="home page" title="logo">
+              <Link href={homeHref} aria-label="home page" title="logo">
                 <Image src={logo} alt="Logo" />
               </Link>
             </div>
@@ -119,7 +120,7 @@ const OffCanvasMenu = ({ isOpen, onClose }: OffCanvasMenuProps) => {
 
                 return (
                   <li key={index} className="navbar__item nav-fade">
-                    <Link href={getMenuHref(item.path)} onClick={onClose}>
+                    <Link href={item.path === "/" ? homeHref : getMenuHref(item.path)} onClick={onClose}>
                       {item.title}
                     </Link>
                   </li>

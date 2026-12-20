@@ -40,7 +40,7 @@ const LotteryTypesServer = () => {
                     <Image
                         src={lotteryArtwork}
                         alt=""
-                        className={styles.artwork}
+                        className={styles.artwork} data-home-float
                         sizes="(max-width: 575px) 240px, (max-width: 991px) 30vw, 26vw"
                     />
                 </div>

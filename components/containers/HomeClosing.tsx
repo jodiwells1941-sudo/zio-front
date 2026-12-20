@@ -12,17 +12,17 @@ import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeClosing.module.css";
 
 const metrics = [
-    ["fa-trophy", "15M+", "Lottery Tickets Purchased"],
-    ["fa-users", "350K+", "Players Worldwide"],
-    ["fa-gamepad", "900K+", "Games Played Daily"],
-    ["fa-gift", "10M+", "Rewards Distributed"],
+    ["trophy", "15M+", "Lottery Tickets Purchased"],
+    ["players", "350K+", "Happy Players Worldwide"],
+    ["gamepad", "900K+", "Games Played Daily"],
+    ["gift", "10M+", "Rewards Distributed"],
 ];
 
 const benefits = [
-    ["fa-shield-halved", "Account Security", "Manage your tickets and wallet in your account."],
-    ["fa-bolt", "Published Results", "Check winning numbers after a draw."],
-    ["fa-coins", "Lottery Rewards", "Explore the prize details for each lottery."],
-    ["fa-headset", "Dedicated Support", "Reach our team for help with your account."],
+    ["shield", "Secure & Reliable", "Manage your tickets and wallet from your account."],
+    ["lightning", "Fast & Fair", "Check published winning numbers after each draw."],
+    ["coins", "Exciting Rewards", "Explore the prizes available for each lottery."],
+    ["headset", "Dedicated Support", "Reach our team for help with your account."],
 ];
 
 const footerGroups = [
@@ -52,27 +52,27 @@ const heroLinks = [
     ["Referral Rewards", "#home-referral-title"],
 ];
 
-export default function HomeClosing() {
+export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
     const [storyIndex, setStoryIndex] = useState(0);
     const story = featuredStories[storyIndex];
     const moveStory = (direction: number) => setStoryIndex((index) => (index + direction + featuredStories.length) % featuredStories.length);
 
     return (
-        <div className={styles.closing}>
+        <div className={styles.closing} data-home-closing>
             <section className={`container ${styles.heroSection}`} aria-labelledby="closing-lottery-title">
                 <div className={`${styles.panel} ${styles.heroPanel}`}>
-                    <Image className={styles.heroArt} src={winnerArt} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 43vw, 625px" />
+                    <Image className={styles.heroArt} data-home-float src={winnerArt} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 43vw, 625px" />
                     <div className={styles.heroCopy}>
-                        <span className={styles.badge}><i className="ti ti-shield-check" aria-hidden="true" /> Trusted by Lottery Players</span>
+                        <span className={styles.badge}><span className={styles.heroShield} aria-hidden="true"><i className="ti ti-check" /></span> Trusted by Lottery Players</span>
                         <div className={styles.headline}>
                             <Laurels />
-                            <h2 id="closing-lottery-title"><span>Your Trusted</span> Online <em>Lottery Platform</em></h2>
+                            <h2 id="closing-lottery-title"><span>Your Trusted</span> <span>Online <em>Lottery Platform</em></span></h2>
                             <Laurels right />
                         </div>
                         <p>Explore lottery games, review published results, and find help with your account in one place.</p>
                         <ul className={styles.heroReviews} aria-label="Featured testimonial ratings">
-                            <li><i className="ti ti-users" aria-hidden="true" /><span><strong>{featuredStories.length}</strong><small>Featured Player Stories</small></span></li>
-                            <li><span aria-hidden="true" className={styles.ratingStars}>★★★★★</span><span><strong>{featuredRating}<small>/5</small></strong><small>Featured Rating</small></span></li>
+                            <li><span className={styles.goldIcon} data-icon="players" aria-hidden="true" /><span className={styles.reviewValue}><strong>{featuredStories.length}</strong><small>Featured Player Stories</small></span></li>
+                            <li><span aria-hidden="true" className={styles.ratingStars}>★★★★★</span><span className={styles.reviewValue}><strong>{featuredRating}<small>/5</small></strong><small>Featured Rating</small></span></li>
                         </ul>
                         <ul className={styles.heroLinks}>
                             {heroLinks.map(([label, href]) => (
@@ -80,30 +80,41 @@ export default function HomeClosing() {
                             ))}
                         </ul>
                         <div className={styles.actions}>
-                            <Link href="/lottery"><i className="ti ti-player-play" aria-hidden="true" /> Play Now <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
-                            <Link href="#trending-lotteries-title"><i className="ti ti-device-gamepad-2" aria-hidden="true" /> Explore Games</Link>
+                            <Link href="/lottery"><i className={`ti ti-player-play-filled ${styles.playIcon}`} aria-hidden="true" /> Play Now <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
+                            <Link href="#trending-lotteries-title"><span className={styles.goldIcon} data-icon="gamepad" aria-hidden="true" /> Explore Games</Link>
                         </div>
                     </div>
                 </div>
-                <ul className={styles.metrics} aria-label="Lottery platform figures">
-                    {metrics.map(([icon, value, label]) => (
-                        <li key={label}><i className={`fa-solid ${icon}`} aria-hidden="true" /><strong>{value}</strong><span>{label}</span></li>
-                    ))}
-                </ul>
             </section>
 
-            <section className={`container ${styles.why}`} aria-labelledby="closing-benefits-title">
-                <div className={styles.whyHeading}>
-                    <h2 id="closing-benefits-title" className={styles.badge}><i className="fa-solid fa-gem" aria-hidden="true" /> Why Choose Zio Lottery?</h2>
+            <div className={styles.proofBand}>
+                <div className="container">
+                    <ul className={styles.metrics} aria-label="Lottery platform figures">
+                        {metrics.map(([icon, value, label]) => (
+                            <li key={label}>
+                                <span className={styles.statIconTile}><span className={styles.goldIcon} data-icon={icon} aria-hidden="true" /></span>
+                                <strong>{value}</strong><span>{label}</span>
+                            </li>
+                        ))}
+                    </ul>
                 </div>
-                <ul className={styles.benefits}>
-                    {benefits.map(([icon, title, detail]) => (
-                        <li key={title}><i className={`fa-solid ${icon}`} aria-hidden="true" /><strong>{title}</strong><span>{detail}</span></li>
-                    ))}
-                </ul>
-            </section>
 
-            <div className={styles.storyBand}>
+                <section className={`container ${styles.why}`} aria-labelledby="closing-benefits-title">
+                    <div className={styles.whyHeading}>
+                        <h2 id="closing-benefits-title" className={styles.badge}><span className={styles.goldIcon} data-icon="diamond" aria-hidden="true" /> Why Choose Zio Lottery?</h2>
+                    </div>
+                    <ul className={styles.benefits}>
+                        {benefits.map(([icon, title, detail]) => (
+                            <li key={title}>
+                                <span className={styles.goldIcon} data-icon={icon} aria-hidden="true" />
+                                <strong>{title}</strong><span>{detail}</span>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
+            </div>
+
+            <div className={styles.storyBand} data-home-story-band>
                 <section className={`container ${styles.stories}`} aria-labelledby="closing-stories-title">
                     <div className={styles.panel}>
                         <div>
@@ -128,7 +139,7 @@ export default function HomeClosing() {
                             </nav>
                         </div>
                         <div className={styles.storyVisual}>
-                            <Image className={styles.storiesArt} src={storiesArt} alt="" sizes="(max-width: 767px) 90vw, 46vw" />
+                            <Image className={styles.storiesArt} data-home-float src={storiesArt} alt="" sizes="(max-width: 767px) 90vw, 46vw" />
                             <div className={styles.storySeal}>
                                 <Laurels />
                                 <span><strong>{featuredRating}<small>/5</small></strong> Featured Rating</span>
@@ -164,7 +175,7 @@ export default function HomeClosing() {
                 <div className="container">
                     <div className={styles.footerGrid}>
                         <div className={styles.brand}>
-                            <Link href="/" className={styles.wordmark}>
+                            <Link href={homeHref} className={styles.wordmark}>
                                 <Image src={logo} width={192} alt="Zio Lottery home" />
                             </Link>
                             <p>A trusted and secure online lottery platform offering exciting games, fair draws, and real rewards for players worldwide.</p>
@@ -180,7 +191,7 @@ export default function HomeClosing() {
                         {footerGroups.map(([label, links]) => (
                             <nav key={label} aria-label={label}>
                                 <h2>{label}</h2>
-                                <ul>{links.map(([text, href]) => <li key={text}>{href ? <Link href={href}>{text}</Link> : text}</li>)}</ul>
+                                <ul>{links.map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href}>{text}</Link> : text}</li>)}</ul>
                             </nav>
                         ))}
                         <div className={styles.contact}>
@@ -194,12 +205,16 @@ export default function HomeClosing() {
                         </div>
                     </div>
                     <div className={styles.legal}>
-                        <span><i className="fa-solid fa-shield-halved" aria-hidden="true" /> SSL Secured</span>
-                        <span><i className="fa-solid fa-award" aria-hidden="true" /> Licensed Platform</span>
-                        <span><strong className={styles.ageBadge}>18+</strong> Play Responsibly</span>
-                        <Link href="/terms-conditions">Terms &amp; Conditions</Link>
-                        <Link href="/privacy-policy">Privacy Policy</Link>
-                        <span>Eligibility Policy</span>
+                        <ul className={styles.trustBadges} aria-label="Platform information">
+                            <li><i className="fa-solid fa-shield-halved" aria-hidden="true" /> <span>SSL Secured</span></li>
+                            <li><i className="fa-solid fa-award" aria-hidden="true" /> <span>Licensed Platform</span></li>
+                            <li><strong className={styles.ageBadge}>18+</strong> <span>Play Responsibly</span></li>
+                        </ul>
+                        <nav className={styles.policyLinks} aria-label="Policies">
+                            <Link href="/terms-conditions">Terms &amp; Conditions</Link>
+                            <Link href="/privacy-policy">Privacy Policy</Link>
+                            <span>Eligibility Policy</span>
+                        </nav>
                     </div>
                     <p className={styles.copyright}>© 2025 Zio Lottery. All Rights Reserved.</p>
                 </div>

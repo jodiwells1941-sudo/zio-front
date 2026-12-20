@@ -9,7 +9,9 @@ import InvestmentPlanCard, { type InvestmentPlan } from './InvestmentPlanCard';
 import planStyles from '@/app/dashboard/investment/investment.module.css';
 import styles from './InvestmentSection.module.css';
 import InvestmentBenefits from './InvestmentBenefits';
-import { Laurels } from '@/components/containers/lottery/WinnerShield';
+import firstPortrait from '@/public/images/avatar/three.png';
+import secondPortrait from '@/public/images/avatar/one.png';
+import thirdPortrait from '@/public/images/avatar/two.png';
 
 const calculatorPath = '/dashboard/investment/?tab=calculator#create-investment';
 
@@ -68,7 +70,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
         )}
         <span className={styles.eyebrow}><i className="fa-solid fa-crown" aria-hidden="true" /> INVESTMENT PLANS</span>
         {home ? (
-          <div className={styles.headline}><Laurels /><h2>{title}</h2><Laurels right /></div>
+          <div className={styles.headline}><h2>{title}</h2></div>
         ) : <h2>{title}</h2>}
         <p>{description}</p>
       </div>
@@ -76,23 +78,17 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
         <>
           {home ? (
             <>
-              <div className={styles.homePlans}>
-                {renderCards ? renderCards(cards) : cards}
-                <aside className={styles.planGuide} aria-label="Investment plan comparison guide">
-                  <h3><i className="fa-solid fa-list-check" aria-hidden="true" /> Compare Plans</h3>
-                  <ul>
-                    {["Plan duration", "Payout schedule", "Minimum and maximum amounts", "Terms at maturity"].map((item) => (
-                      <li key={item}><i className="ti ti-check" aria-hidden="true" /> {item}</li>
-                    ))}
-                  </ul>
-                </aside>
-              </div>
+              {renderCards ? renderCards(cards) : cards}
               <div className={styles.homeBenefits}><InvestmentBenefits /></div>
               <div className={styles.summaryBar}>
                 <ul aria-label="Investment plan overview">
-                  <li><i className="fa-solid fa-layer-group" aria-hidden="true" /><span><strong>{plans.length}</strong><small>Active Plans</small></span></li>
-                  <li><i className="fa-solid fa-coins" aria-hidden="true" /><span><strong>{payoutOptions}</strong><small>Payout Schedules</small></span></li>
-                  <li><i className="fa-solid fa-calendar-days" aria-hidden="true" /><span><strong>Plan Terms</strong><small>Review Before Investing</small></span></li>
+                  <li><span className={styles.planBadges} aria-hidden="true">
+                    {[firstPortrait, secondPortrait, thirdPortrait].map((portrait) => (
+                      <Image key={portrait.src} src={portrait} alt="" width={46} height={46} />
+                    ))}
+                  </span><span><strong>{plans.length}</strong><small>Active Plans</small></span></li>
+                  <li><i className="fa-solid fa-users" aria-hidden="true" /><span><strong>{payoutOptions}</strong><small>Payout Schedules</small></span></li>
+                  <li><i className="fa-solid fa-award" aria-hidden="true" /><span><strong>Plan Terms</strong><small>Review Before Investing</small></span></li>
                   <li><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Customer</strong><small>Support</small></span></li>
                 </ul>
                 <Link className={styles.calculatorLink} href={calculatorHref}>
