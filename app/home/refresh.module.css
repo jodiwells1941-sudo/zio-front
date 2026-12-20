@@ -203,6 +203,13 @@
     .refresh [data-home-floating] { animation-play-state: running; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .refresh [data-home-tilt] { transition: filter 280ms ease; }
+    .refresh [data-home-tilting] {
+        filter: drop-shadow(0 16px 17px #070213b3) drop-shadow(0 0 16px #ac46ed66);
+    }
+}
+
 @keyframes sideArtworkFloat {
     0%, 100% { translate: 0 0; }
     50% { translate: 0 -8px; }

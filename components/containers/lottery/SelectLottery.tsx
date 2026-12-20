@@ -79,7 +79,7 @@ const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
 								Explore All Games <i className="ti ti-arrow-right" aria-hidden="true" />
 							</Link>
 						</div>
-						<Image className={styles.artwork} data-home-float src={crown} alt="" sizes="(max-width: 575px) 235px, (max-width: 991px) 36vw, 24vw" />
+						<Image className={styles.artwork} data-home-float data-home-tilt src={crown} alt="" sizes="(max-width: 575px) 235px, (max-width: 991px) 36vw, 24vw" />
 					</div>
 				</header>
 				<div className={styles.carousel}>

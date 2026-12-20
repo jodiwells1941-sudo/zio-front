@@ -90,7 +90,7 @@ export default function HomeCommunity() {
                                 <Link href="#home-referral-steps"><i className="fa-solid fa-circle-play" aria-hidden="true" /> How It Works</Link>
                             </div>
                         </div>
-                        <Image className={styles.artwork} data-home-float src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 48vw, 580px" />
+                        <Image className={styles.artwork} data-home-float data-home-tilt src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 48vw, 580px" />
                     </div>
                     <div className={styles.steps} id="home-referral-steps">
                         <h3><i className="fa-solid fa-gear" aria-hidden="true" /> How It Works?</h3>

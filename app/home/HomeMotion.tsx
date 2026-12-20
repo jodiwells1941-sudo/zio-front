@@ -49,6 +49,54 @@ export default function HomeMotion() {
             };
         });
 
+        motion.add("(prefers-reduced-motion: no-preference)", () => {
+            const cleanups = Array.from(page.querySelectorAll<HTMLElement>("[data-home-tilt]"), (artwork) => {
+                const tiltX = gsap.quickTo(artwork, "rotationX", { duration: 0.45, ease: "power2.out" });
+                const tiltY = gsap.quickTo(artwork, "rotationY", { duration: 0.45, ease: "power2.out" });
+                const lift = gsap.quickTo(artwork, "z", { duration: 0.45, ease: "power2.out" });
+                let bounds: DOMRect | undefined;
+
+                const move = (event: PointerEvent) => {
+                    if (event.pointerType !== "mouse") return;
+                    if (!bounds) {
+                        bounds = artwork.getBoundingClientRect();
+                        gsap.set(artwork, { transformPerspective: 700 });
+                        artwork.setAttribute("data-home-tilting", "");
+                        lift(34);
+                    }
+                    const x = gsap.utils.clamp(-1, 1, 2 * (event.clientX - bounds.left) / bounds.width - 1);
+                    const y = gsap.utils.clamp(-1, 1, 2 * (event.clientY - bounds.top) / bounds.height - 1);
+                    tiltX(-y * 13);
+                    tiltY(x * 17);
+                };
+
+                const reset = () => {
+                    if (!bounds) return;
+                    bounds = undefined;
+                    tiltX(0);
+                    tiltY(0);
+                    lift(0);
+                    artwork.removeAttribute("data-home-tilting");
+                };
+
+                artwork.addEventListener("pointermove", move, { passive: true });
+                artwork.addEventListener("pointerleave", reset);
+                artwork.addEventListener("pointercancel", reset);
+                return () => {
+                    artwork.removeEventListener("pointermove", move);
+                    artwork.removeEventListener("pointerleave", reset);
+                    artwork.removeEventListener("pointercancel", reset);
+                    tiltX.tween.kill();
+                    tiltY.tween.kill();
+                    lift.tween.kill();
+                    artwork.removeAttribute("data-home-tilting");
+                    gsap.set(artwork, { clearProps: "transform" });
+                };
+            });
+
+            return () => cleanups.forEach((cleanup) => cleanup());
+        });
+
         return () => motion.revert();
     }, []);
 

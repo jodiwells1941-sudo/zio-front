@@ -22,7 +22,7 @@ export default function AboutTwoSection() {
     return (
         <section className={styles.section} aria-labelledby="secure-lottery-title">
             <div className={`container ${styles.layout}`}>
-                <Image className={styles.artwork} data-home-float src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 46vw, 740px" />
+                <Image className={styles.artwork} data-home-float data-home-tilt src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 46vw, 740px" />
                 <div className={styles.copy}>
                     <span className={styles.badge}><strong>Join</strong> Smart. Win Amazing Prizes.</span>
                     <div className={styles.heading}>
