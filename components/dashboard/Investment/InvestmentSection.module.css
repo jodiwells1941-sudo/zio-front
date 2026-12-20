@@ -10,7 +10,7 @@
 .home {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(34px, 4vw, 66px) clamp(42px, 5vw, 76px);
+  padding-block: clamp(27px, 3.2vw, 49px) clamp(42px, 5vw, 76px);
   background: #101023;
 }
 
@@ -25,106 +25,142 @@
 }
 
 .home .heading {
-  margin-bottom: clamp(18px, 2.4vw, 32px);
+  margin-bottom: clamp(16px, 1.9vw, 26px);
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .home .eyebrow {
-  border: 1px solid #ffd36b;
+  position: relative;
+  margin-bottom: 10px;
+  border: 1px solid transparent;
   border-radius: 999px;
-  padding: 5px 16px;
-  background: #241224;
-  box-shadow: 0 0 11px #f9b74664, inset 0 0 6px #f4ad4b48;
-  color: #ffe28b;
-  font-size: clamp(12px, 1.2vw, 17px);
-  letter-spacing: .04em;
+  padding: 5px clamp(12px, 1.25vw, 18px);
+  background:
+    radial-gradient(ellipse at 8% 50%, #71321a88, transparent 52%) padding-box,
+    linear-gradient(155deg, #290d23, #0d051a 72%) padding-box,
+    linear-gradient(110deg, #ffeab5, #c87c2a 27%, #ffbdc6 54%, #f4be57) border-box;
+  box-shadow: 0 0 9px #ffa54e42, inset 0 0 6px #f4ad4b38;
+  color: #ffdf57;
+  font-size: clamp(11px, 1.05vw, 16px);
+  letter-spacing: .09em;
 }
+
+.home .eyebrow i {
+  font-size: 1.18em;
+  background: linear-gradient(#fff4a2, #ffcb36 55%, #e39015);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 3px #e4963463);
+}
+
+.home .eyebrow::before,
+.home .eyebrow::after {
+  position: absolute;
+  top: 50%;
+  width: clamp(16px, 4vw, 56px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffce6e);
+  box-shadow: 0 0 4px #ffb86170;
+  content: "";
+}
+.home .eyebrow::before { right: calc(100% + 10px); }
+.home .eyebrow::after { left: calc(100% + 10px); transform: scaleX(-1); }
 
 .headline {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(7px, 1.4vw, 22px);
+  gap: clamp(8px, 1.3vw, 18px);
 }
 
 .home .headline h2 {
   color: #fcf6ff;
   font: italic 800 clamp(29px, 3.2vw, 52px) / 1.08 Arial, Helvetica, sans-serif;
   letter-spacing: -.035em;
+  text-wrap: balance;
 }
 
-.headline em { color: #ffd36b; }
-.headline svg { width: clamp(17px, 2vw, 30px) !important; height: auto !important; }
+.headline em {
+  color: #ffd36b;
+  background: linear-gradient(#fff3aa, #ffc32c 80%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.headline::before,
+.headline::after {
+  flex: 0 0 clamp(20px, 2.65vw, 38px);
+  aspect-ratio: 2 / 3;
+  background: url("/images/lottery/laurel-prize.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px #9b580c80);
+  content: "";
+}
+
+.headline::after { transform: scaleX(-1); }
 
 .home .heading p {
-  max-width: 725px;
-  color: #e6dcf1;
+  max-width: 72ch;
+  margin-top: 9px;
+  color: #f0e6f6;
+  text-wrap: balance;
   font-size: clamp(14px, 1.2vw, 18px);
 }
 
-.homePlans { min-width: 0; }
-.planGuide {
-  display: grid;
-  align-content: center;
-  border: 1px solid #b55beb;
-  border-radius: 20px;
-  padding: 16px;
-  background: linear-gradient(150deg, #3a145e, #160c2d 68%);
-  color: #f8eeff;
-  box-shadow: inset 0 -3px 15px #b92ef29c, 0 0 15px #9d31e047;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-.planGuide h3 { margin: 0 0 12px; color: #fff5ff; font-size: 19px; }
-.planGuide h3 i { margin-inline-end: 5px; color: #ffd36b; }
-
-.planGuide ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-
-.planGuide li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border-top: 1px solid #ddb7ee32;
-  padding-top: 7px;
-  font-size: 13px;
-  line-height: 1.3;
-}
-
-.planGuide li i { color: #a9ec76; }
-
 .homeBenefits > ul {
-  border-color: #b95af7;
-  background: linear-gradient(150deg, #321349, #130a26 72%);
-  box-shadow: inset 0 -3px 12px #bc3afa77, 0 0 14px #a43aeb4d;
+  padding-block: 10px;
+  border-color: transparent;
+  background:
+    radial-gradient(ellipse at 50% 110%, #70196380, transparent 59%) padding-box,
+    linear-gradient(155deg, #230a3d, #10051e 72%) padding-box,
+    linear-gradient(105deg, #d998ff, #9d44d6 24%, #ffacb1 51%, #e383ff 78%, #9e42d0) border-box;
+  box-shadow: inset 0 0 12px #c246ec70, 0 0 14px #a43aeb4d;
 }
 
-.planGuide { margin-top: 15px; }
-.planGuide ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.homeBenefits li + li { border-inline-start-color: #be72e360; }
+
+.homeBenefits i,
+.summaryBar li i {
+  background: linear-gradient(#fff49b, #ffce36 50%, #efa308);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 3px #f8a22d66);
+  text-shadow: none;
+}
+
+.homeBenefits i { font-size: clamp(22px, 2.35vw, 32px); }
 
 .home .heading { position: relative; }
 
 .headerBadge {
   display: none;
   position: absolute;
-  inset: 23% auto auto 0;
+  inset: 50% auto auto 0;
+  transform: translateY(-50%);
   align-items: center;
   gap: 8px;
-  min-width: 114px;
-  border: 1px solid #be78ef70;
+  width: 144px;
+  min-height: 55px;
+  border: 1px solid #9760bf92;
   border-radius: 14px;
   padding: 7px 10px;
-  background: linear-gradient(145deg, #36184afa, #110a24);
+  background: linear-gradient(145deg, #27113eea, #120821f5);
+  text-align: start;
   color: #fff7fc;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.15;
-  box-shadow: inset 0 0 8px #be58ee47;
+  box-shadow: inset 0 0 9px #be58ee33, 0 0 10px #a93cdb22;
 }
 
 .headerBadgeEnd { inset-inline: auto 0; }
 .headerBadge i,
 .summaryBar i { color: #ffd46a; }
-.headerBadge i { font-size: 26px; }
+.headerBadge i {
+  font-size: 32px;
+  background: linear-gradient(#fff49b, #ffc532 65%, #df8413);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px #ffae3b77);
+}
 
 .summaryBar {
   display: flex;
@@ -132,11 +168,10 @@
   justify-content: space-between;
   gap: clamp(10px, 2vw, 26px);
   margin-top: 16px;
-  border: 1px solid #a948e846;
-  border-radius: 22px;
-  padding: 10px clamp(10px, 2vw, 23px);
-  background: radial-gradient(ellipse at 50% 122%, #7126a675, transparent 66%), #150b2c;
-  box-shadow: inset 0 0 11px #ac4be739, 0 0 16px #8d3ccb44;
+  border-top: 1px solid #b472e651;
+  padding: 10px 0 8px;
+  background:
+    radial-gradient(ellipse at 50% 0, #1b072ce8, transparent 78%);
   color: #fcf3ff;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -144,7 +179,7 @@
 .summaryBar ul {
   display: grid;
   flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.22fr) repeat(3, minmax(0, 1fr));
   padding: 0;
   margin: 0;
   list-style: none;
@@ -159,7 +194,20 @@
 }
 
 .summaryBar li + li { border-inline-start: 1px solid #c3a0df66; }
-.summaryBar li i { font-size: clamp(19px, 2.2vw, 32px); }
+.summaryBar li i { font-size: clamp(22px, 2.55vw, 37px); }
+.summaryBar li:first-child strong { color: #ffe065; }
+.summaryBar .planBadges { display: flex; flex-shrink: 0; }
+.planBadges img {
+  display: block;
+  width: clamp(24px, 3.2vw, 46px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 2px solid #ffda72;
+  border-radius: 50%;
+  background: #2e1742;
+}
+.planBadges img + img { margin-inline-start: -7px; }
 .summaryBar span { display: grid; gap: 2px; line-height: 1.1; }
 .summaryBar strong { font-size: clamp(13px, 1.4vw, 20px); }
 .summaryBar small { font-size: clamp(10px, 1vw, 13px); color: #e8d9f2; }
@@ -170,9 +218,9 @@
   gap: 9px;
   border: 1px solid #ffca65;
   border-radius: 999px;
-  padding: 7px 14px;
-  background: #28152b;
-  box-shadow: 0 0 12px #ffa83b80, inset 0 0 7px #ffbc5366;
+  padding: 9px clamp(12px, 1.8vw, 25px);
+  background: linear-gradient(150deg, #341925, #14071f 62%);
+  box-shadow: 0 0 14px #ffa83b86, inset 0 0 8px #ffbc5380;
   color: #fff6f0;
   font-size: clamp(13px, 1.14vw, 16px);
   font-weight: 700;
@@ -184,15 +232,16 @@
 
 @container (min-width: 1180px) {
   .headerBadge { display: inline-flex; }
-  .home .heading { padding-inline: 128px; }
+  .home .heading { padding-inline: 158px; }
 }
 
 @container (max-width: 760px) {
   .summaryBar { flex-wrap: wrap; justify-content: center; }
-  .summaryBar ul { flex-basis: 100%; }
+  .summaryBar ul { flex-basis: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
+  .summaryBar li:nth-child(3) { border: 0; }
+  .homeBenefits li + li { border-inline-start-color: transparent; }
 }
 
 @container (max-width: 420px) {
-  .summaryBar ul { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
-  .summaryBar li:nth-child(3) { border: 0; }
+  .summaryBar li { flex-wrap: wrap; text-align: center; }
 }

@@ -64,7 +64,7 @@ export default function HomeAboutSection() {
                         </Link>
                     </div>
                 </div>
-                <Image className={styles.artwork} src={artwork} alt="" sizes="(max-width: 767px) 92vw, (max-width: 1399px) 48vw, 680px" />
+                <Image className={styles.artwork} data-home-float src={artwork} alt="" sizes="(max-width: 767px) 92vw, (max-width: 1399px) 48vw, 680px" />
             </div>
         </section>
     );

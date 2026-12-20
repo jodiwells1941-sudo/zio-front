@@ -14,14 +14,14 @@ import styles from "./SelectLottery.module.css";
 const LotteryTypeSlider = dynamic(() => import("./LotteryTypeSlider"));
 
 const stats = [
-	["ti-users", "15M+", "Total Players"],
-	["ti-trophy", "20M+", "Total Winners"],
-	["ti-coins", "5K+", "Total Payouts"],
-	["ti-ticket", "25M+", "Tickets Sold"],
-	["ti-calendar", "Live", "Lottery Rounds"],
+	["fa-users", "15M+", "Total Players"],
+	["fa-trophy", "20M+", "Total Winners"],
+	["fa-coins", "5K+", "Total Payouts"],
+	["fa-ticket", "25M+", "Tickets Sold"],
+	["fa-calendar-days", "Live", "Lottery Rounds"],
 ];
 
-const SelectLottery = () => {
+const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
 
 	const [winners, setWinners] = useState<ComponentProps<typeof LotteryTypeSlider>["winners"]>([]);
 	const [loading, setLoading] = useState(true);
@@ -50,24 +50,26 @@ const SelectLottery = () => {
 		>
 			<div className="container">
 				<header className={styles.top}>
-					<div className={styles.statsRow}>
-						<Laurels />
-						<ul className={styles.stats} aria-label="Lottery statistics">
-							{stats.map(([icon, value, label]) => (
-								<li key={label}>
-									<i className={`ti ${icon}`} aria-hidden="true" />
-									<span><strong>{value}</strong>{label}</span>
-								</li>
-							))}
-						</ul>
-						<Laurels right />
-					</div>
+					{showStats && (
+						<div className={styles.statsRow}>
+							<Laurels />
+							<ul className={styles.stats} aria-label="Lottery statistics">
+								{stats.map(([icon, value, label]) => (
+									<li key={label}>
+										<i className={`fa-solid ${icon}`} aria-hidden="true" />
+										<span><strong>{value}</strong>{label}</span>
+									</li>
+								))}
+							</ul>
+							<Laurels right />
+						</div>
+					)}
 					<div className={styles.banner}>
 						<div>
 							<span className={styles.badge}><strong>Pick,</strong> Lucky Numbers</span>
 							<div className={styles.heading}>
 								<Laurels />
-								<h2 id="pick-lottery-title">Pick Your <em>Winning</em> Numbers</h2>
+								<h2 id="pick-lottery-title">Pick Your <em>Winning</em> <span>Numbers</span></h2>
 								<Laurels right />
 							</div>
 						</div>
@@ -77,7 +79,7 @@ const SelectLottery = () => {
 								Explore All Games <i className="ti ti-arrow-right" aria-hidden="true" />
 							</Link>
 						</div>
-						<Image className={styles.artwork} src={crown} alt="" sizes="(max-width: 575px) 235px, (max-width: 991px) 36vw, 24vw" />
+						<Image className={styles.artwork} data-home-float data-home-tilt src={crown} alt="" sizes="(max-width: 575px) 235px, (max-width: 991px) 36vw, 24vw" />
 					</div>
 				</header>
 				<div className={styles.carousel}>

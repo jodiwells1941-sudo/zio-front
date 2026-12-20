@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryData from "@/public/data/story-data";
-import artwork from "@/public/images/banner/home-referral-artwork.webp";
+import artwork from "@/public/images/banner/home-referral-hero.webp";
 import { useAuth } from "@/hooks/useAuth";
 import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeCommunity.module.css";
@@ -14,9 +14,9 @@ const pageCount = Math.ceil(StoryData.length / pageSize);
 const reviewerCount = new Set(StoryData.map((review) => review.authorName)).size;
 const average = StoryData.reduce((sum, review) => sum + review.stars, 0) / StoryData.length;
 const referralSteps = [
-    ["ti-link", "Invite Friends", "Share your referral link."],
-    ["ti-users", "They Join & Play", "Friends register and play."],
-    ["ti-gift", "Get Rewarded", "Track eligible rewards in your dashboard."],
+    ["fa-ticket", "Invite Friends", "Share your referral link."],
+    ["fa-users", "They Join & Play", "Friends register and play."],
+    ["fa-gift", "Get Rewarded", "Track eligible rewards in your dashboard."],
 ];
 
 export default function HomeCommunity() {
@@ -27,23 +27,23 @@ export default function HomeCommunity() {
     const reviews = StoryData.slice(page * pageSize, (page + 1) * pageSize);
 
     return (
-        <div className={styles.community}>
+        <div className={styles.community} data-home-community>
             <section className={styles.testimonials} aria-labelledby="home-testimonials-title">
                 <div className="container">
                     <header className={styles.header}>
-                        <span className={styles.badge}><i className="ti ti-message-circle" aria-hidden="true" /> Player Testimonials</span>
+                        <div className={styles.testimonialBadge}><span className={styles.badge}><i className="fa-solid fa-comment-dots" aria-hidden="true" /> Player Testimonials</span></div>
                         <div className={styles.heading}>
                             <Laurels />
                             <h2 id="home-testimonials-title">What Our <em>Players</em> Say</h2>
                             <Laurels right />
                         </div>
-                        <p>Read about the experiences featured by the Zio Lottery community.</p>
+                        <p>Hear from our community and explore featured experiences from Zio Lottery players.</p>
                     </header>
                     <ul className={styles.stats} aria-label="Testimonial highlights">
-                        <li><i className="ti ti-users" aria-hidden="true" /><span><strong>{reviewerCount}</strong> Featured Players</span></li>
-                        <li><i className="ti ti-star" aria-hidden="true" /><span><strong>{average.toFixed(1)}/5</strong> Featured Rating</span></li>
-                        <li><Link href="/lottery"><i className="ti ti-ticket" aria-hidden="true" /><span><strong>Lottery</strong> Browse Draws</span></Link></li>
-                        <li><Link href="/contact-us"><i className="ti ti-headset" aria-hidden="true" /><span><strong>Support</strong> Contact Us</span></Link></li>
+                        <li><i className="fa-solid fa-users" aria-hidden="true" /><span><strong>{reviewerCount}</strong> Featured Players</span></li>
+                        <li><i className="fa-solid fa-star" aria-hidden="true" /><span><strong>{average.toFixed(1)}/5</strong> Featured Rating</span></li>
+                        <li><Link href="/lottery"><i className="fa-solid fa-ticket" aria-hidden="true" /><span><strong>Lottery</strong> Browse Draws</span></Link></li>
+                        <li><Link href="/contact-us"><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Support</strong> Contact Us</span></Link></li>
                     </ul>
                     <div className={styles.reviews} id="home-testimonial-reviews">
                         {reviews.map((review) => (
@@ -53,7 +53,7 @@ export default function HomeCommunity() {
                                 </div>
                                 <blockquote>{review.quote}</blockquote>
                                 <figcaption>
-                                    <Image src={review.image} width={46} height={46} alt="" />
+                                    <Image src={review.image} width={64} height={64} alt="" />
                                     <span><strong>{review.authorName}</strong><small>{review.authorRole}</small></span>
                                 </figcaption>
                             </figure>
@@ -77,27 +77,28 @@ export default function HomeCommunity() {
                 <div className="container">
                     <div className={styles.referralLayout}>
                         <div>
-                            <span className={styles.badge}><i className="ti ti-user-plus" aria-hidden="true" /> Refer &amp; Earn</span>
-                            <h2 id="home-referral-title">Invite Friends &amp; <em>Earn Rewards</em></h2>
-                            <p>Invite friends to join Zio Lottery and track eligible referral rewards in your account.</p>
+                            <span className={styles.badge}><i className="fa-solid fa-user-plus" aria-hidden="true" /> Refer &amp; Earn</span>
+                            <h2 id="home-referral-title">Invite Friends &amp; <span>Earn <em>Rewards</em></span></h2>
+                            <p>Invite your friends to join and play on Zio Lottery, and track your eligible rewards in your account.</p>
                             <ul className={styles.perks}>
-                                <li><i className="ti ti-share" aria-hidden="true" /><strong>Personal Referral Link</strong></li>
-                                <li><i className="ti ti-user-plus" aria-hidden="true" /><strong>Invite More Friends</strong></li>
-                                <li><i className="ti ti-gift" aria-hidden="true" /><strong>Track Your Rewards</strong></li>
+                                <li><i className="fa-solid fa-users" aria-hidden="true" /><strong>Invite More Friends</strong><small>Share your personal referral link with friends.</small></li>
+                                <li><i className="fa-solid fa-bolt" aria-hidden="true" /><strong>Earn Referral Rewards</strong><small>Earn rewards when your referrals qualify.</small></li>
+                                <li><i className="fa-solid fa-gift" aria-hidden="true" /><strong>Track Your Rewards</strong><small>See eligible rewards in your dashboard.</small></li>
                             </ul>
                             <div className={styles.actions}>
-                                <Link href={inviteUrl}>Invite &amp; Earn Now <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
-                                <Link href="#home-referral-steps"><i className="ti ti-player-play" aria-hidden="true" /> How It Works</Link>
+                                <Link href={inviteUrl}><i className="fa-solid fa-users" aria-hidden="true" /> Invite &amp; Earn Now <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
+                                <Link href="#home-referral-steps"><i className="fa-solid fa-circle-play" aria-hidden="true" /> How It Works</Link>
                             </div>
                         </div>
-                        <Image className={styles.artwork} src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 48vw, 580px" />
+                        <Image className={styles.artwork} data-home-float data-home-tilt src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 48vw, 580px" />
                     </div>
                     <div className={styles.steps} id="home-referral-steps">
-                        <h3>How It Works</h3>
+                        <h3><i className="fa-solid fa-gear" aria-hidden="true" /> How It Works?</h3>
                         <ol>
-                            {referralSteps.map(([icon, title, description]) => (
+                            {referralSteps.map(([icon, title, description], index) => (
                                 <li key={title}>
-                                    <i className={`ti ${icon}`} aria-hidden="true" />
+                                    <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                                    <b className={styles.stepNumber} aria-hidden="true">{index + 1}</b>
                                     <span><strong>{title}</strong><small>{description}</small></span>
                                 </li>
                             ))}

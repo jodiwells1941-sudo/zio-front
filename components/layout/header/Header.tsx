@@ -15,13 +15,14 @@ const LanguageSelector = dynamic(
 );
 interface HeaderProps {
 	showTopGames?: boolean;
+	homeHref?: string;
 }
 
-const Header = ({ showTopGames = true }: HeaderProps) => {
-	const {isLoggedIn, user} = useAuth();
+const Header = ({ homeHref = "/" }: HeaderProps) => {
+	const {isLoggedIn} = useAuth();
 
 	return (
-		<HeaderClient>
+		<HeaderClient homeHref={homeHref}>
 			<header className="header">
 				<div className="container">
 					<div className="row">
@@ -30,7 +31,7 @@ const Header = ({ showTopGames = true }: HeaderProps) => {
 								<nav className="navbar p-0">
 									<div className="navbar__intro">
 										<div className="navbar-logo">
-											<Link href="/">
+											<Link href={homeHref}>
 												<Image src={logo} alt="Image" />
 											</Link>
 										</div>
@@ -61,7 +62,7 @@ const Header = ({ showTopGames = true }: HeaderProps) => {
 													</li>
 												) : (
 													<li className="navbar__item nav-fade" key={index}>
-														<Link href={item.path?.startsWith('/') ? item.path : `/${item.path}`}>
+														<Link href={item.path === '/' ? homeHref : item.path?.startsWith('/') ? item.path : `/${item.path}`}>
 															{item.title}
 														</Link>
 													</li>

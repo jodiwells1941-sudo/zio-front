@@ -1,0 +1,216 @@
+.refresh {
+    --home-night: #0e0a22;
+    --home-indigo: #151132;
+    --home-violet: #21103c;
+    --home-gold: #ffd670;
+    --home-fade-size: clamp(62px, 7vw, 128px);
+    --home-edge-fade: linear-gradient(
+        var(--home-night),
+        transparent var(--home-fade-size),
+        transparent calc(100% - var(--home-fade-size)),
+        var(--home-night)
+    );
+    --home-art-fade: linear-gradient(
+        transparent,
+        #000 var(--home-fade-size),
+        #000 calc(100% - var(--home-fade-size)),
+        transparent
+    );
+    --lottery-section-seam: var(--home-night);
+    background: var(--home-night);
+}
+
+.refresh :global([id]) { scroll-margin-top: 110px; }
+
+.sectionNav {
+    position: relative;
+    z-index: 2;
+    padding-block: 3px 21px;
+    background: linear-gradient(var(--home-night), #110b28 55%, var(--home-night));
+}
+
+.sectionNav ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+    margin: 0;
+    border: 1px solid #9e77cd55;
+    border-radius: 19px;
+    padding: 6px;
+    background: linear-gradient(135deg, #261641, #18102e 65%, #211337);
+    box-shadow: inset 0 1px #f3d5ff20, 0 8px 20px #07041350;
+    list-style: none;
+}
+
+.sectionNav a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: 1px solid transparent;
+    border-radius: 13px;
+    padding: 6px 7px;
+    color: #f8efff;
+    font-size: clamp(12px, 1.15vw, 16px);
+    font-weight: 700;
+    line-height: 1.23;
+    text-align: center;
+}
+
+.sectionNav a:hover,
+.sectionNav a:focus-visible {
+    border-color: #ba8cdb;
+    background: #3b2257;
+    color: #ffe4a0;
+}
+
+.sectionNav a:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 1px; }
+.sectionNav i { color: var(--home-gold); font-size: 21px; }
+
+.refresh .showcaseBand {
+    background: var(--home-edge-fade), radial-gradient(ellipse at 50% 40%, #1d1740, var(--home-night) 76%);
+}
+
+.refresh .showcaseBand::before {
+    mask-image: linear-gradient(#000 0, #000 calc(100% - var(--home-fade-size)), transparent);
+}
+
+.refresh .winnersBand { background: var(--home-night); }
+
+.refresh :global(section[aria-labelledby="trending-lotteries-title"]),
+.refresh :global(section[aria-labelledby="pick-lottery-title"]),
+.refresh :global(section[aria-labelledby="recent-champions-title"]) {
+    background: var(--home-edge-fade), radial-gradient(ellipse at 54% 44%, #24153f, var(--home-night) 76%);
+}
+
+.refresh :global(section[aria-labelledby="home-top-rated-title"]),
+.refresh :global(section[aria-labelledby="discover-title"]),
+.refresh :global(section[aria-labelledby="secure-lottery-title"]) {
+    background: var(--home-edge-fade), linear-gradient(var(--home-night), var(--home-indigo) 37%, #1a0e33 66%, var(--home-night));
+}
+
+.refresh :global(section[aria-labelledby="how-it-works-title"]),
+.refresh :global(#home-investment-plans > section) {
+    background: var(--home-edge-fade), radial-gradient(ellipse at 50% 54%, var(--home-violet), var(--home-night) 78%);
+}
+
+.refresh :global([data-home-community]),
+.refresh :global([data-home-closing]) {
+    background: var(--home-edge-fade), linear-gradient(var(--home-night), #17102e 36%, #1c1036 72%, var(--home-night));
+}
+
+.refresh :global([data-home-community] section[aria-labelledby="home-referral-title"]) {
+    border-top-color: transparent;
+    box-shadow: none;
+}
+
+.refresh :global([data-home-closing])::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/home-community-background.webp") center / 100% 100% no-repeat;
+    content: "";
+    pointer-events: none;
+}
+
+.refresh :global(section[aria-labelledby="trending-lotteries-title"])::before,
+.refresh :global(section[aria-labelledby="home-top-rated-title"])::before,
+.refresh :global(section[aria-labelledby="recent-champions-title"])::before,
+.refresh :global(section[aria-labelledby="discover-title"])::before,
+.refresh :global(section[aria-labelledby="how-it-works-title"])::before,
+.refresh :global(section[aria-labelledby="pick-lottery-title"])::before,
+.refresh :global(section[aria-labelledby="secure-lottery-title"])::before,
+.refresh :global(#home-investment-plans > section)::before,
+.refresh :global([data-home-community])::before,
+.refresh :global([data-home-closing])::before,
+.refresh :global([data-home-story-band])::before {
+    mask-image: var(--home-art-fade);
+    opacity: .59;
+}
+
+.refresh :global([data-home-closing] footer) {
+    border-top-color: transparent;
+    background: linear-gradient(transparent, var(--home-night) 70px, #170c2a 70%);
+    box-shadow: none;
+}
+
+.refresh :global([data-home-closing] footer)::before {
+    opacity: .28;
+    mask-image: linear-gradient(transparent, #000 38%, transparent);
+}
+
+.refresh :global(#secure-lottery-title) {
+    font-size: clamp(30px, 3.05vw, 49px);
+    text-wrap: balance;
+}
+
+.refresh :global(#closing-lottery-title),
+.refresh :global(#discover-title),
+.refresh :global(#home-referral-title) {
+    text-wrap: balance;
+}
+
+@media (max-width: 575px) {
+    .refresh :global([id]) { scroll-margin-top: 78px; }
+    .sectionNav { padding-block-end: 12px; }
+    .sectionNav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sectionNav a { justify-content: flex-start; padding-inline: 10px; }
+    .sectionNav i { font-size: 18px; }
+}
+
+.refresh :is(a[href], button, input, select, textarea):focus-visible {
+    outline: 2px solid #ffd575;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .refresh a[href]:hover { text-decoration-color: #ffd575; }
+
+    .refresh :is(button:not(:disabled), a[href]):not([aria-disabled="true"]):hover {
+        filter: brightness(1.13);
+    }
+
+    .refresh :is(:global(.lotteries-card-items), [data-dashboard-card-track="investment"] > *, figure):hover {
+        border-color: #da96ff;
+        filter: brightness(1.06);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .refresh :is(a[href], button:not(:disabled), :global(.lotteries-card-items), [data-dashboard-card-track="investment"] > *, figure) {
+        transition: filter 180ms ease, border-color 180ms ease, translate 180ms ease;
+    }
+
+    .refresh :is(button:not(:disabled), :global(.lotteries-card-items), [data-dashboard-card-track="investment"] > *, figure):not([aria-disabled="true"]):hover {
+        translate: 0 -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .refresh :global([data-aos]) {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .refresh [data-home-float] {
+        animation: sideArtworkFloat 5.8s ease-in-out infinite paused;
+    }
+
+    .refresh [data-home-floating] { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .refresh [data-home-tilt] { transition: filter 280ms ease; }
+    .refresh [data-home-tilting] {
+        filter: drop-shadow(0 16px 17px #070213b3) drop-shadow(0 0 16px #ac46ed66);
+    }
+}
+
+@keyframes sideArtworkFloat {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
