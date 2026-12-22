@@ -1,5 +1,6 @@
 "use client";
 
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -22,6 +23,7 @@ type FeaturedLottery = WinnerTheme & {
 
 export default function Sponsors() {
   const [lotteries, setLotteries] = useState<FeaturedLottery[]>([]);
+  const sectionRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const [activePage, setActivePage] = useState(0);
   const [pageCount, setPageCount] = useState(1);
@@ -61,6 +63,8 @@ export default function Sponsors() {
     });
   }
 
+  useHomeAutoplay(sectionRef, () => showPage((activePage + 1) % pageCount), pageCount > 1);
+
   useEffect(() => {
     let active = true;
     getAllActiveRounds().then((response) => {
@@ -80,7 +84,7 @@ export default function Sponsors() {
   }, []);
 
   return (
-    <section className="sponsor featured-lotteries tertiary-bg" aria-labelledby="featured-lotteries-title">
+    <section ref={sectionRef} className="sponsor featured-lotteries tertiary-bg" aria-labelledby="featured-lotteries-title">
       <div className="container">
         <div className="featured-lotteries__header">
           <h2 id="featured-lotteries-title"><Laurels /> <span>Featured <em>Lotteries</em></span> <Laurels right /></h2>

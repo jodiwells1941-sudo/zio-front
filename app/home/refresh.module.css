@@ -3,6 +3,8 @@
     --home-indigo: #151132;
     --home-violet: #21103c;
     --home-gold: #ffd670;
+    --home-background-art-opacity: .25;
+    --home-section-padding: clamp(28px, 4.25vw, 66px);
     --home-fade-size: clamp(62px, 7vw, 128px);
     --home-edge-fade: linear-gradient(
         var(--home-night),
@@ -22,58 +24,13 @@
 
 .refresh :global([id]) { scroll-margin-top: 110px; }
 
-.sectionNav {
-    position: relative;
-    z-index: 2;
-    padding-block: 3px 21px;
-    background: linear-gradient(var(--home-night), #110b28 55%, var(--home-night));
-}
-
-.sectionNav ul {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 7px;
-    margin: 0;
-    border: 1px solid #9e77cd55;
-    border-radius: 19px;
-    padding: 6px;
-    background: linear-gradient(135deg, #261641, #18102e 65%, #211337);
-    box-shadow: inset 0 1px #f3d5ff20, 0 8px 20px #07041350;
-    list-style: none;
-}
-
-.sectionNav a {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    border: 1px solid transparent;
-    border-radius: 13px;
-    padding: 6px 7px;
-    color: #f8efff;
-    font-size: clamp(12px, 1.15vw, 16px);
-    font-weight: 700;
-    line-height: 1.23;
-    text-align: center;
-}
-
-.sectionNav a:hover,
-.sectionNav a:focus-visible {
-    border-color: #ba8cdb;
-    background: #3b2257;
-    color: #ffe4a0;
-}
-
-.sectionNav a:focus-visible { outline: 2px solid var(--home-gold); outline-offset: 1px; }
-.sectionNav i { color: var(--home-gold); font-size: 21px; }
-
 .refresh .showcaseBand {
     background: var(--home-edge-fade), radial-gradient(ellipse at 50% 40%, #1d1740, var(--home-night) 76%);
 }
 
 .refresh .showcaseBand::before {
     mask-image: linear-gradient(#000 0, #000 calc(100% - var(--home-fade-size)), transparent);
+    opacity: .48;
 }
 
 .refresh .winnersBand { background: var(--home-night); }
@@ -126,8 +83,10 @@
 .refresh :global([data-home-closing])::before,
 .refresh :global([data-home-story-band])::before {
     mask-image: var(--home-art-fade);
-    opacity: .59;
+    opacity: var(--home-background-art-opacity);
 }
+
+.refresh :global(section[aria-labelledby="how-it-works-title"])::before { opacity: .34; }
 
 .refresh :global([data-home-closing] footer) {
     border-top-color: transparent;
@@ -136,8 +95,38 @@
 }
 
 .refresh :global([data-home-closing] footer)::before {
-    opacity: .28;
+    opacity: .12;
     mask-image: linear-gradient(transparent, #000 38%, transparent);
+}
+
+.refresh .sectionSpacing :global(section:is(
+    [aria-labelledby="featured-lotteries-title"],
+    [aria-labelledby="trending-lotteries-title"],
+    [aria-labelledby="home-top-rated-title"],
+    [aria-labelledby="recent-champions-title"],
+    [aria-labelledby="discover-title"],
+    [aria-labelledby="how-it-works-title"],
+    [aria-labelledby="pick-lottery-title"],
+    [aria-labelledby="secure-lottery-title"],
+    [aria-labelledby="home-testimonials-title"],
+    [aria-labelledby="home-referral-title"]
+)),
+.refresh .sectionSpacing :global(#home-investment-plans > section) {
+    margin-block: 0;
+    padding-block: var(--home-section-padding);
+}
+
+.refresh .sectionSpacing :global(section[aria-labelledby="pick-lottery-title"]) {
+    padding-block-start: clamp(24px, 2.5vw, 40px);
+}
+
+.refresh .sectionSpacing :global([data-home-closing]) {
+    padding-top: var(--home-section-padding);
+}
+
+.refresh .sectionSpacing :global([data-home-story-band]) {
+    margin-top: 0;
+    padding-block: var(--home-section-padding);
 }
 
 .refresh :global(#secure-lottery-title) {
@@ -152,11 +141,7 @@
 }
 
 @media (max-width: 575px) {
-    .refresh :global([id]) { scroll-margin-top: 78px; }
-    .sectionNav { padding-block-end: 12px; }
-    .sectionNav ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .sectionNav a { justify-content: flex-start; padding-inline: 10px; }
-    .sectionNav i { font-size: 18px; }
+    .refresh :global([id]) { scroll-margin-top: 90px; }
 }
 
 .refresh :is(a[href], button, input, select, textarea):focus-visible {

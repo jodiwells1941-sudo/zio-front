@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Laurels } from "./lottery/WinnerShield";
 import styles from "./WorkSection.module.css";
 
 const steps = [
@@ -9,11 +8,11 @@ const steps = [
 ];
 
 const statistics = [
-    ["ti-users", "15M+", "Total Players"],
-    ["ti-trophy", "20M+", "Total Winners"],
-    ["ti-coins", "5K+", "Total Payouts"],
-    ["ti-ticket", "25M+", "Tickets Sold"],
-    ["ti-calendar", "Live", "Lottery Rounds"],
+    ["fa-users", "15M+", "Total Players"],
+    ["fa-trophy", "20M+", "Total Winners"],
+    ["fa-coins", "5K+", "Total Payouts"],
+    ["fa-ticket", "25M+", "Tickets Sold"],
+    ["fa-calendar-days", "Live", "Lottery Rounds"],
 ];
 
 export default function WorkSection() {
@@ -23,7 +22,7 @@ export default function WorkSection() {
                 <ul className={styles.statistics} aria-label="Lottery statistics">
                     {statistics.map(([icon, value, label]) => (
                         <li key={label}>
-                            <i className={`ti ${icon}`} aria-hidden="true" />
+                            <i className={`fa-solid ${icon}`} aria-hidden="true" />
                             <strong>{value}</strong>
                             <span>{label}</span>
                         </li>
@@ -31,12 +30,10 @@ export default function WorkSection() {
                 </ul>
                 <header className={styles.header}>
                     <span className={styles.badge}>
-                        <i className="ti ti-stack-2" aria-hidden="true" /> Step by Step Process
+                        <i className="fa-solid fa-layer-group" aria-hidden="true" /> Step by Step Process
                     </span>
                     <div className={styles.heading}>
-                        <Laurels />
                         <h2 id="how-it-works-title">How It <em>Works</em></h2>
-                        <Laurels right />
                     </div>
                     <p>Play your favorite lottery in 3 simple steps.</p>
                 </header>

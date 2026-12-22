@@ -1,5 +1,4 @@
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import Header from "@/components/layout/header/Header";
 import HeroSectionThree from "@/components/layout/banner/HeroSectionThree";
 import LotteryTypes from "@/components/containers/lottery/LotteryTypes";
@@ -23,36 +22,17 @@ const ClientWrapper = dynamic(
 );
 
 
-const sections = [
-	["ti-ticket", "Live Draws", "#trending-lotteries-title"],
-	["ti-trophy", "Latest Winners", "#recent-champions-title"],
-	["ti-list-details", "How It Works", "#how-it-works"],
-	["ti-coins", "Investment Plans", "#home-investment-plans"],
-];
-
-export default function HomePage({ refreshed = false }: { refreshed?: boolean }) {
-	const homeHref = refreshed ? "/home/" : "/";
+export default function HomePage() {
 	return (
-		<div id={refreshed ? "refreshed-home" : undefined} className={`page-wrapper a-cursor ${styles.homePage}${refreshed ? ` ${refreshStyles.refresh}` : ""}`}>
-			<Header showTopGames={false} homeHref={homeHref} />
-			<div className={styles.pageSections}>
-				<div className={`${styles.showcase}${refreshed ? ` ${refreshStyles.showcaseBand}` : ""}`}>
+		<div id="refreshed-home" className={`page-wrapper a-cursor ${styles.homePage} ${refreshStyles.refresh}`}>
+			<Header showTopGames={false} />
+			<div className={`${styles.pageSections} ${refreshStyles.sectionSpacing}`}>
+				<div className={`${styles.showcase} ${refreshStyles.showcaseBand}`}>
 					<HeroSectionThree />
 					<Sponsors />
 				</div>
-				{refreshed && (
-					<nav data-home-reveal className={refreshStyles.sectionNav} aria-label="Explore the homepage">
-						<div className="container">
-							<ul>
-								{sections.map(([icon, label, href]) => (
-									<li key={href}><Link href={href}><i className={`ti ${icon}`} aria-hidden="true" />{label}</Link></li>
-								))}
-							</ul>
-						</div>
-					</nav>
-				)}
 				<LotteryTypes />
-				<div className={`${styles.winnersShowcase}${refreshed ? ` ${refreshStyles.winnersBand}` : ""}`}>
+				<div className={`${styles.winnersShowcase} ${refreshStyles.winnersBand}`}>
 					<HomeAboutSection />
 					<RecentChampions />
 				</div>
@@ -61,7 +41,7 @@ export default function HomePage({ refreshed = false }: { refreshed?: boolean })
 				<SelectLottery />
 				<AboutTwoSection />
 
-				<div id={refreshed ? "home-investment-plans" : undefined}>
+				<div id="home-investment-plans">
 					<InvestmentSection
 						home
 						title={<>Secure <em>Investment Platform</em></>}
@@ -71,9 +51,9 @@ export default function HomePage({ refreshed = false }: { refreshed?: boolean })
 				</div>
 
 				<HomeCommunity />
-				<HomeClosing homeHref={homeHref} />
+				<HomeClosing />
 			</div>
-			{refreshed && <HomeMotion />}
+			<HomeMotion />
 			<ClientWrapper />
 		</div>
 	);

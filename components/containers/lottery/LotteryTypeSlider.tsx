@@ -1,7 +1,9 @@
 "use client";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
 import Link from "next/link";
-import { useId, type CSSProperties } from "react";
+import { useId, useRef, type CSSProperties } from "react";
 import Image from "next/image";
+import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, FreeMode, Pagination, A11y } from "swiper/modules";
 import "swiper/swiper-bundle.css";
@@ -58,13 +60,20 @@ function winnerSlideTheme(winner: Winner, champions: boolean, pick: boolean): CS
 const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winners: Winner[]; champions?: boolean; pick?: boolean }) => {
 	const navigationId = useId();
 	const themed = champions || pick;
+	const carouselRef = useRef<HTMLDivElement>(null);
+	const swiperRef = useRef<SwiperInstance | null>(null);
+	useHomeAutoplay(carouselRef, () => {
+		const swiper = swiperRef.current;
+		if (swiper && !swiper.destroyed && !swiper.isLocked && !swiper.animating) swiper.slideNext();
+	}, themed && winners.length > 1);
 
 	return (
 		<div className="row">
 			<div className="col-12">
-				<div className="lottery__type-wrapper mb-25">
+				<div ref={carouselRef} className="lottery__type-wrapper mb-25">
 					<div className="lottery__type-slider swiper">
 						<Swiper
+							onSwiper={(instance) => { swiperRef.current = instance; }}
 							modules={themed ? [Navigation, Pagination, A11y] : [Navigation, Autoplay, FreeMode]}
 							loop={!themed}
 							rewind={themed}

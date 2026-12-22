@@ -74,7 +74,7 @@
     aspect-ratio: 2 / 3;
     align-self: end;
     margin-bottom: 17px;
-    background: url("/images/lottery/laurel-prize.svg") center / contain no-repeat;
+    background: url("/images/lottery/laurel-reference-gold.webp") center / contain no-repeat;
     content: "";
 }
 .heading::after { transform: scaleX(-1); }

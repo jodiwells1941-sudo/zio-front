@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryData from "@/public/data/story-data";
@@ -20,7 +21,9 @@ const referralSteps = [
 ];
 
 export default function HomeCommunity() {
+    const reviewsRef = useRef<HTMLElement>(null);
     const [page, setPage] = useState(0);
+    useHomeAutoplay(reviewsRef, () => setPage((index) => (index + 1) % pageCount), pageCount > 1, 9000);
     const { isLoggedIn } = useAuth();
     const affiliatePath = "/dashboard/affiliate/";
     const inviteUrl = isLoggedIn ? affiliatePath : `/sign-in?redirect=${encodeURIComponent(affiliatePath)}`;
@@ -28,7 +31,7 @@ export default function HomeCommunity() {
 
     return (
         <div className={styles.community} data-home-community>
-            <section className={styles.testimonials} aria-labelledby="home-testimonials-title">
+            <section ref={reviewsRef} className={styles.testimonials} aria-labelledby="home-testimonials-title">
                 <div className="container">
                     <header className={styles.header}>
                         <div className={styles.testimonialBadge}><span className={styles.badge}><i className="fa-solid fa-comment-dots" aria-hidden="true" /> Player Testimonials</span></div>
