@@ -21,7 +21,7 @@ export default function HeroSectionThree() {
       <div className="container">
         <div className={styles.stage}>
           <div className={styles.copy}>
-            <p className={styles.kicker}><i className="ti ti-shield-check" aria-hidden="true" /> Secure, trusted, and fast lottery experience.</p>
+            <p className={styles.kicker}><span className={styles.kickerShield} aria-hidden="true"><i className="ti ti-check" /></span> Secure, Trusted, And Fast Lottery Experience.</p>
             <h1 id="home-hero-title">
               <span className={styles.titleLine}>Join Zio Lottery And Be</span>{" "}
               <span className={styles.titleLine}>Among Millions <em className={styles.winning}>Winning
@@ -46,8 +46,13 @@ export default function HeroSectionThree() {
             </ul>
           </div>
           <div className={styles.artwork} aria-hidden="true">
-            <Image src="/images/banner/zio-gold-winner-hero.webp" alt="" width={1200} height={800}
-              sizes="(max-width: 767px) 100vw, 58vw" priority />
+            <div className={styles.scene}>
+              <Image src="/images/banner/zio-hero-reference-no-balls.webp" alt="" width={1440} height={960}
+                sizes="(max-width: 767px) 95vw, (max-width: 1199px) 59vw, 900px" priority />
+              <span className={`${styles.ball} ${styles.ballEight}`} />
+              <span className={`${styles.ball} ${styles.ballThree}`} />
+              <span className={`${styles.ball} ${styles.ballTwentySeven}`} />
+            </div>
           </div>
         </div>
         <ul className={styles.statistics} aria-label="Zio Lottery statistics">

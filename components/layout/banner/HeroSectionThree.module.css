@@ -1,9 +1,22 @@
 .hero {
   position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, #110d26 0%, #100d26 72%, transparent 100%);
   min-height: 100svh;
   display: flex;
   padding: calc(96px + clamp(24px, 3.7vw, 66px)) 0 clamp(10px, 1.1vw, 18px);
   color: #f5f3ff;
+}
+
+.hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/images/banner/zio-hero-reference-background.webp") center / cover no-repeat;
+  opacity: .32;
+  mask-image: linear-gradient(180deg, #000a 0%, #000 12% 68%, #0005 88%, transparent 100%);
+  pointer-events: none;
+  content: "";
 }
 
 .stage {
@@ -14,21 +27,37 @@
   margin: 0 auto;
 }
 
-.copy { position: relative; z-index: 1; padding-block: 10px 21px; }
+.copy { position: relative; z-index: 1; align-self: start; padding-block: 10px 21px; }
 .kicker {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  margin: 0 0 13px;
-  padding: 4px 11px;
-  border: 1px solid #c69f5980;
+  gap: clamp(8px, .9vw, 14px);
+  margin: 0 0 clamp(16px, 1.5vw, 23px);
+  padding: 5px clamp(11px, 1.2vw, 18px);
+  border: 1px solid transparent;
   border-radius: 999px;
-  color: #ffe194;
-  background: #1a1728;
-  font-size: clamp(10px, 1.15vw, 13px);
+  background:
+    linear-gradient(#15162c, #0b0d21) padding-box,
+    linear-gradient(110deg, #818090, #d1a14d 22%, #706478 52%, #ac854f) border-box;
+  color: #ffe49b;
+  font-size: clamp(11px, .98vw, 14px);
+  font-weight: 700;
   line-height: 1.25;
 }
-.kicker i { color: #ffcb65; font-size: 17px; }
+
+.kickerShield {
+  display: grid;
+  flex: none;
+  width: clamp(18px, 1.55vw, 25px);
+  aspect-ratio: .88;
+  place-items: center;
+  clip-path: polygon(50% 1%, 72% 13%, 97% 18%, 94% 54%, 80% 77%, 65% 90%, 50% 99%, 35% 90%, 20% 77%, 6% 54%, 3% 18%, 28% 13%);
+  background: linear-gradient(145deg, #fff3ac 8%, #ffd064 42%, #bc7518 88%);
+  color: #271605;
+}
+
+.kickerShield i { font-size: clamp(14px, 1.2vw, 19px); font-weight: 900; }
+
 .copy h1 {
   margin: 0;
   max-width: 16ch;
@@ -71,13 +100,47 @@
 .highlights li { display: flex; align-items: center; gap: 4px; color: #e3deef; font-size: 11px; }
 .highlights i { color: #ffd369; font-size: 19px; }
 .artwork {
-  margin-inline-start: -42px;
+  margin-inline-start: -24px;
+  mix-blend-mode: lighten;
   mask-image:
-    linear-gradient(90deg, transparent, #000 15% 87%, transparent),
-    linear-gradient(180deg, transparent, #000 9% 90%, transparent);
+    linear-gradient(90deg, transparent, #000 8% 91%, transparent),
+    linear-gradient(180deg, transparent, #000 6% 91%, transparent);
   mask-composite: intersect;
 }
-.artwork img { display: block; width: 100%; height: auto; }
+
+.scene { position: relative; }
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(ellipse 24% 13% at 89% 88%, transparent 66%, #000 100%);
+}
+
+.ball {
+  position: absolute;
+  aspect-ratio: 1;
+  background: center / contain no-repeat;
+  pointer-events: none;
+}
+
+.ballEight {
+  inset: 54% auto auto 12%;
+  width: 11.5%;
+  background-image: url("/images/banner/zio-hero-ball-8.webp");
+}
+
+.ballThree {
+  inset: 65.5% auto auto 19%;
+  width: 13.5%;
+  background-image: url("/images/banner/zio-hero-ball-3.webp");
+}
+
+.ballTwentySeven {
+  inset: 64% 5% auto auto;
+  width: 12%;
+  background-image: url("/images/banner/zio-hero-ball-27.webp");
+}
+
 .statistics {
   display: grid;
   position: relative;
@@ -110,7 +173,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .copy { animation: heroReveal .55s ease-out both; }
-  .artwork img { animation: heroReveal .7s .1s ease-out both; }
+  .scene { animation: heroReveal .7s .1s ease-out both; }
   .statistics { animation: heroReveal .55s .22s ease-out both; }
 }
 
@@ -119,27 +182,10 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.kicker {
-  gap: 9px;
-  margin-bottom: clamp(16px, 1.5vw, 23px);
-  padding: 6px 13px;
-  border-color: #cfb27b80;
-  background: linear-gradient(180deg, #211c32, #151425);
-  box-shadow: inset 0 -1px #f5ae4344;
-  font-weight: 700;
-}
-.kicker i {
-  padding: 2px 3px;
-  border-radius: 5px;
-  background: linear-gradient(#ffe4a0, #eaaa36);
-  color: #332007;
-  font-size: 18px;
-}
-
 .copy h1 {
   max-width: none;
   font-size: clamp(34px, 3.55vw, 61px);
-  line-height: 1.12;
+  line-height: 1.20;
   letter-spacing: -.035em;
   text-shadow: 0 2px 4px #09091c88;
 }
@@ -215,25 +261,30 @@
 
 @media (min-width: 992px) {
   .hero {
-    background: radial-gradient(ellipse 31% 42% at 73% 47%, #0a091c 12%, #0a091c9e 48%, transparent 100%);
-    padding-block: calc(96px + clamp(20px, 4svh, 42px)) clamp(20px, 3svh, 34px);
+    padding-block: calc(120px + clamp(48px, 4vw, 76px)) clamp(24px, 2.5vw, 40px);
   }
 
   .hero > :global(.container) {
+    position: relative;
     display: grid;
-    grid-template-rows: minmax(min-content, 1fr) auto;
-    row-gap: clamp(12px, 2svh, 24px);
+    grid-template-rows: auto auto;
+    row-gap: clamp(10px, 1vw, 16px);
   }
 
   .stage { width: 100%; margin: 0; column-gap: clamp(20px, 2.6vw, 48px); }
   .copy { padding-block: 0; }
+  .kicker { margin-bottom: clamp(12px, 1vw, 18px); }
+  .description { margin-top: clamp(28px, 2.2vw, 40px); }
+  .actions { margin-top: clamp(29px, 2.35vw, 42px); }
+  .highlights { margin-top: clamp(24px, 2vw, 36px); }
   .artwork { margin-inline: 0; }
   .artwork {
     justify-self: end;
-    width: 108%;
-    translate: 0 clamp(5px, 2svh, 20px);
+    width: 129%;
+    margin-inline-end: -2%;
+
   }
-  .artwork img { max-height: clamp(310px, 68svh, 710px); object-fit: contain; object-position: right center; }
+
 }
 
 @media (min-width: 1200px) {
@@ -244,7 +295,7 @@
 
   .copy h1 {
     font-size: clamp(39px, min(4.34cqi, 8svh), 62px);
-    line-height: 1.08;
+    line-height: 1.20;
   }
 
   .description { font-size: clamp(16px, 1.05vw, 19px); }
@@ -292,15 +343,20 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .artwork img {
-    animation: heroReveal .7s .1s ease-out both,
-      heroArtworkFloat 4.8s .8s ease-in-out infinite;
-  }
+  .scene img { animation: heroImageFloat 6.5s ease-in-out infinite; }
+  .ball { animation: heroBallFloat 4.8s ease-in-out infinite; }
+  .ballThree { animation-duration: 5.4s; animation-delay: -1.7s; }
+  .ballTwentySeven { animation-duration: 5.9s; animation-delay: -2.9s; }
 }
 
-@keyframes heroArtworkFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+@keyframes heroImageFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+
+@keyframes heroBallFloat {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9%; }
 }
 
 @media (min-width: 768px) {
@@ -313,7 +369,11 @@
 }
 
 @media (min-width: 992px) {
-  .statistics { margin-top: 0; }
+  .statistics {
+    margin-top: 0;
+    border-color: #9a68ce;
+    box-shadow: inset 0 1px #ffffff2c, 0 0 14px #9763ff40;
+  }
 }
 
 @media (max-width: 575px) {
