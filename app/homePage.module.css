@@ -569,8 +569,8 @@
     font: 800 clamp(41px, 3.4vw, 58px) / 1.08 Arial, Helvetica, sans-serif;
   }
   .showcase :global(.featured-lotteries__header h2 svg) {
-    width: 30px !important;
-    height: 48px !important;
+    width: 34px !important;
+    height: 51px !important;
   }
   .showcase :global(.featured-lotteries__header p) { margin-top: 9px; font-size: clamp(16px, 1.28vw, 21px); }
   .showcase :global(.featured-lotteries__grid) {

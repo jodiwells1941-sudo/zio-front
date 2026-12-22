@@ -12,7 +12,10 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: url("/images/banner/zio-hero-reference-background.webp") center / cover no-repeat;
+  background:
+    linear-gradient(180deg, #030216e8, #06041b90 19%, transparent 46%),
+    radial-gradient(ellipse at 50% 52%, #050825e6, #070b2a85 42%, transparent 75%),
+    url("/images/banner/zio-hero-reference-background.webp") center / cover no-repeat;
   opacity: .32;
   mask-image: linear-gradient(180deg, #000a 0%, #000 12% 68%, #0005 88%, transparent 100%);
   pointer-events: none;
@@ -29,12 +32,14 @@
 
 .copy { position: relative; z-index: 1; align-self: start; padding-block: 10px 21px; }
 .kicker {
+  translate: 0 15px;
   display: inline-flex;
   align-items: center;
   gap: clamp(8px, .9vw, 14px);
   margin: 0 0 clamp(16px, 1.5vw, 23px);
   padding: 5px clamp(11px, 1.2vw, 18px);
-  border: 1px solid transparent;
+  border: 1px solid #ffda88;
+  box-shadow: 0 4px 10px #eaa33765, 0 0 12px #ffbb4a48;
   border-radius: 999px;
   background:
     linear-gradient(#15162c, #0b0d21) padding-box,
@@ -261,6 +266,7 @@
 
 @media (min-width: 992px) {
   .hero {
+    min-height: auto;
     padding-block: calc(120px + clamp(48px, 4vw, 76px)) clamp(24px, 2.5vw, 40px);
   }
 
@@ -268,6 +274,7 @@
     position: relative;
     display: grid;
     grid-template-rows: auto auto;
+    align-content: start;
     row-gap: clamp(10px, 1vw, 16px);
   }
 
@@ -288,9 +295,19 @@
 }
 
 @media (min-width: 1200px) {
+  .hero { padding-block-start: calc(96px + clamp(29px, 2.8vw, 48px)); }
+  .kicker { margin-bottom: clamp(12px, 1.1vw, 18px); }
+
   .stage {
     grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr);
     container-type: inline-size;
+  }
+
+  .artwork {
+    align-self: start;
+    width: 147%;
+    margin-inline-end: calc(-1 * clamp(0px, (100vw - 1364px) / 2, 74px));
+    padding-block-start: clamp(8px, .85vw, 16px);
   }
 
   .copy h1 {
@@ -370,7 +387,9 @@
 
 @media (min-width: 992px) {
   .statistics {
+    align-self: start;
     margin-top: 0;
+    padding-block: 10px;
     border-color: #9a68ce;
     box-shadow: inset 0 1px #ffffff2c, 0 0 14px #9763ff40;
   }
