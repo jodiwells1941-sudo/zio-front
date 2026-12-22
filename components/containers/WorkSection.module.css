@@ -30,39 +30,78 @@
 }
 
 .statistics li {
+    position: relative;
     display: grid;
     align-content: center;
-    gap: 3px;
-    min-height: clamp(105px, 11.2vw, 170px);
-    border: 1px solid #dda2fc;
-    border-radius: clamp(14px, 2.3vw, 34px);
-    padding: 8px 4px;
-    background: radial-gradient(ellipse at top, #6314a2c9, transparent 69%), #190d30;
-    box-shadow: inset 0 0 17px #cb4afa99, 0 0 13px #a938e866;
-    line-height: 1.17;
+    justify-items: center;
+    gap: 5px;
+    min-height: clamp(108px, 11vw, 158px);
+    border: 1px solid transparent;
+    border-radius: clamp(16px, 2.1vw, 29px);
+    padding: 9px 8px;
+    background:
+        radial-gradient(ellipse at 42% 0%, #9b20d59c, transparent 55%) padding-box,
+        radial-gradient(ellipse at 21% 108%, #a42ae0ba, transparent 50%) padding-box,
+        linear-gradient(153deg, #260a46, #110323 62%, #21063b) padding-box,
+        radial-gradient(ellipse at 57% 0%, #fff3ff, transparent 37%) border-box,
+        radial-gradient(ellipse at 25% 100%, #ffdbff, transparent 34%) border-box,
+        linear-gradient(155deg, #d885ff, #69309b 54%, #be57e7) border-box;
+    box-shadow: inset 0 0 12px #a447f06e, 0 0 12px #b63bf359;
+    line-height: 1.12;
 }
 
 .statistics i {
     color: #ffd466;
-    font-size: clamp(24px, 3.3vw, 50px);
-    filter: drop-shadow(0 0 6px #e1a94766);
+    background: linear-gradient(#fff1a0 10%, #ffce3d 45%, #e08a11 88%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: clamp(25px, 3.3vw, 49px);
+    filter: drop-shadow(0 2px 3px #d78d2894);
 }
 
-.statistics strong { font-size: clamp(21px, 3vw, 43px); }
-.statistics span { font-size: clamp(12px, 1.5vw, 22px); }
+.statistics strong { font-size: clamp(21px, 2.85vw, 38px); }
+.statistics span { font-size: clamp(12px, 1.42vw, 20px); }
+
+@media (min-width: 992px) {
+    .statistics li:first-child { border-start-start-radius: 42px; border-end-start-radius: 34px; }
+    .statistics li:last-child { border-start-end-radius: 42px; border-end-end-radius: 34px; }
+
+    .statistics li:first-child::before,
+    .statistics li:last-child::before {
+        position: absolute;
+        inset: auto auto 10% 3%;
+        width: clamp(23px, 3vw, 38px);
+        aspect-ratio: 2 / 3;
+        background: url("/images/lottery/laurel-reference-gold.webp") center / contain no-repeat;
+        pointer-events: none;
+        content: "";
+    }
+
+    .statistics li:last-child::before { inset-inline: auto 3%; transform: scaleX(-1); }
+}
 
 .header { text-align: center; }
 
-.heading svg { width: clamp(24px, 3.1vw, 42px) !important; height: auto !important; }
+.heading::before,
+.heading::after {
+    flex: 0 0 clamp(23px, 4.1vw, 60px);
+    aspect-ratio: 2 / 3;
+    background: url("/images/lottery/laurel-reference-gold.webp") center / contain no-repeat;
+    filter: drop-shadow(0 2px 4px #f49d4866);
+    content: "";
+}
+
+.heading::after { transform: scaleX(-1); }
 
 .badge {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 9px;
     border: 1px solid #ffd378;
     border-radius: 999px;
-    padding: 4px 16px 4px 5px;
-    background: #241329;
+    padding: 5px clamp(14px, 1.8vw, 25px) 5px clamp(39px, 4.4vw, 66px);
+    background: linear-gradient(125deg, #472217, #15081e 72%);
     box-shadow: 0 0 12px #ffbf5266;
     color: #fff5e6;
     font-size: clamp(14px, 1.4vw, 20px);
@@ -78,27 +117,52 @@
     color: #1d100b;
 }
 
-.badge i { width: 32px; height: 32px; font-size: 20px; }
+.badge i {
+    position: absolute;
+    inset-inline-start: -4px;
+    width: clamp(36px, 4.1vw, 58px);
+    aspect-ratio: 1;
+    font-size: clamp(17px, 2vw, 28px);
+    box-shadow: inset 0 1px 4px #fff7b7, 0 0 10px #ffb94270;
+}
+
+@media (min-width: 576px) {
+    .badge::before, .badge::after {
+        position: absolute;
+        top: 50%;
+        width: clamp(24px, 4.2vw, 64px);
+        height: 1px;
+        background: linear-gradient(90deg, #bfaebd48, #f7e8c5bb);
+        content: "";
+    }
+    .badge::before { right: calc(100% + 16px); }
+    .badge::after { left: calc(100% + 16px); transform: scaleX(-1); }
+}
 
 .heading {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: clamp(8px, 1.6vw, 24px);
-    margin-top: 8px;
+    margin-top: 4px;
 }
 
 .section .heading h2 {
     margin: 0;
     color: #f8f0ff;
-    font: italic 800 clamp(37px, 5vw, 70px) / 1.1 Arial, Helvetica, sans-serif;
+    font: italic 800 clamp(35px, 5.3vw, 74px) / 1.1 Arial, Helvetica, sans-serif;
     letter-spacing: -.035em;
 }
 
-.heading em { color: #ffd36b; }
+.heading em {
+    color: #ffd36b;
+    background: linear-gradient(#fff0a7, #ffc52d 78%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
 .section .header p {
-    margin: 5px 0 0;
+    margin: 0;
     color: #eee3f8;
     font-size: clamp(15px, 1.55vw, 22px);
 }
@@ -117,10 +181,10 @@
 
 .artwork {
     position: relative;
-    width: min(88%, 270px);
-    aspect-ratio: 1.28;
+    width: min(86%, 262px);
+    aspect-ratio: 480 / 431;
     margin-inline: auto;
-    background: url("/images/banner/lottery-how-it-works-steps.webp") left center / 300% 100% no-repeat;
+    background: url("/images/banner/how-it-works-neon-platforms.webp") left center / 300% 100% no-repeat;
 }
 
 .steps li:nth-child(2) .artwork { background-position: center; }
@@ -128,11 +192,11 @@
 
 .artwork span {
     position: absolute;
-    inset: 0 4% auto auto;
-    width: clamp(31px, 3vw, 46px);
+    inset: 5% 6% auto auto;
+    width: clamp(30px, 3vw, 48px);
     aspect-ratio: 1;
-    box-shadow: 0 0 11px #ffbe5680;
-    font-size: clamp(17px, 2vw, 27px);
+    box-shadow: 0 0 11px #ffbe563d;
+    font-size: clamp(16px, 1.9vw, 25px);
     font-weight: 800;
 }
 
@@ -146,8 +210,10 @@
 
 .section .steps h3 {
     width: min(86%, 335px);
-    margin: 2px auto 0;
-    padding: 9px 8px;
+    margin: 6px auto 0;
+    padding: 12px 8px;
+    background: linear-gradient(#290d4c, #130525 58%, #270a45);
+    box-shadow: inset 0 0 12px #b950f659, 0 0 11px #a63de938;
     color: #fff7ff;
     font: 800 clamp(17px, 2vw, 27px) / 1.2 Arial, Helvetica, sans-serif;
 }
@@ -163,14 +229,16 @@
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: clamp(12px, 2vw, 24px);
+    gap: clamp(12px, 1.8vw, 25px);
     margin-top: clamp(18px, 2.4vw, 32px);
     border: 1px solid transparent;
-    padding: 9px clamp(14px, 2.5vw, 30px);
+    padding: clamp(8px, .85vw, 12px) clamp(12px, 2vw, 28px);
     background:
-        linear-gradient(180deg, #241044, #0d051d 58%, #20073b) padding-box,
-        linear-gradient(105deg, #cd82ff, #f29cff 40%, #ffb4d9 58%, #cd59fb 82%, #f5b5ff) border-box;
-    box-shadow: inset 0 0 13px #9f20f58e, 0 0 15px #c23eff70;
+        linear-gradient(180deg, #210941, #0d051e 48%, #1b0633) padding-box,
+        radial-gradient(ellipse at 54% 100%, #ffcbec, transparent 54%) border-box,
+        linear-gradient(105deg, #d682ff, #f29cff 38%, #bd43ed 74%, #f5b5ff) border-box;
+    box-shadow: inset 0 0 13px #9f20f58e, 0 0 15px #c23eff80, 0 2px 12px #d340fa52;
+    font-size: clamp(13px, 1.2vw, 17px);
     font-weight: 700;
 }
 
@@ -179,16 +247,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: clamp(8px, 1.05vw, 14px);
 }
 
 .footer a { color: #ffe26e; }
 .footer a:hover { color: #fff3c9; }
-.footer a i { color: #ffcc45; font-size: clamp(23px, 2.6vw, 32px); text-shadow: 0 2px 6px #ffa63270; }
+.footer a i { color: #ffcc45; font-size: clamp(21px, 2.35vw, 34px); text-shadow: 0 2px 6px #ffa63270; }
 .responsibility i {
     position: relative;
     color: #8be346;
-    font-size: clamp(24px, 2.6vw, 32px);
+    font-size: clamp(21px, 2.35vw, 34px);
 }
 .responsibility i::after {
     position: absolute;
@@ -203,7 +271,7 @@
 }
 .ageBadge {
     display: grid;
-    width: clamp(32px, 3.2vw, 40px);
+    width: clamp(32px, 3.1vw, 43px);
     aspect-ratio: 1;
     place-items: center;
     border: 2px solid #ffdc56;
@@ -226,34 +294,33 @@
 .networks small { color: #e0cbf3; }
 .networks i {
     display: grid;
-    width: 31px;
+    width: clamp(28px, 2.65vw, 36px);
     aspect-ratio: 1;
     place-items: center;
     border-radius: 50%;
     background: linear-gradient(150deg, #24d1ab, #057762);
     box-shadow: inset 0 1px 2px #ffffff70;
     color: #fff;
-    font-size: 20px;
+    font-size: 18px;
 }
 
 .networks li + li i { background: linear-gradient(150deg, #419bff, #2349ae); }
 
-@media (min-width: 768px) {
+@media (min-width: 992px) {
+    .networks { justify-content: space-evenly; }
+}
+
+@media (min-width: 992px) {
     .steps li:not(:last-child)::after {
         position: absolute;
-        inset: 30% -23% auto auto;
-        width: 34%;
-        border-top: 3px dashed #dc8aff;
-        border-radius: 50%;
-        padding-top: 12px;
-        font-size: 22px;
-        filter: drop-shadow(0 0 4px #de6dff);
-        color: #ffd375;
-        text-align: end;
-        line-height: 0;
-        transform: rotate(10deg);
-        content: "➜";
+        inset: clamp(48px, 6.4vw, 94px) auto auto calc(100% + clamp(10px, 2vw, 32px));
+        transform: translateX(-50%);
+        width: clamp(72px, 10.7vw, 164px);
+        aspect-ratio: 180 / 58;
+        background: url("/images/banner/how-it-works-connector.svg") center / contain no-repeat;
+        filter: drop-shadow(0 0 4px #d45aff9c);
         pointer-events: none;
+        content: "";
     }
 }
 
@@ -268,5 +335,5 @@
 
 @media (max-width: 575px) {
     .steps { grid-template-columns: minmax(0, 1fr); max-width: 330px; margin-inline: auto; }
-    .artwork { width: min(75vw, 185px); }
+    .artwork { width: min(62vw, 190px); }
 }

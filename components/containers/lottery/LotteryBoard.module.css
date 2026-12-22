@@ -648,7 +648,7 @@
 .firstPrize::after {
   width: 31px;
   height: 45px;
-  background: url('/images/lottery/laurel-prize.svg') center / contain no-repeat;
+  background: url('/images/lottery/laurel-reference-gold.webp') center / contain no-repeat;
   content: "";
 }
 .firstPrize::before { left: 10%; transform: translateY(-50%); }
@@ -892,7 +892,7 @@
   bottom: 14px;
   width: 25px;
   height: 53px;
-  background: url('/images/lottery/laurel-gold.svg') center / contain no-repeat;
+  background: url('/images/lottery/laurel-reference-gold.webp') center / contain no-repeat;
   content: '';
 }
 .brandLogo::before { left: -5px; }

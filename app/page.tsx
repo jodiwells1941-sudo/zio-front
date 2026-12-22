@@ -21,6 +21,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 		],
 		type: "website",
 	},
+	alternates: { canonical: "https://ziolottery.com/" },
 	twitter: { card: "summary_large_image" },
 });
 

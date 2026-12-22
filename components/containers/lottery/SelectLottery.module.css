@@ -22,7 +22,7 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    margin: 0 auto clamp(13px, 1.3vw, 21px);
+    margin: 0 auto clamp(16px, 1.65vw, 26px);
     max-width: 1490px;
 }
 
@@ -161,12 +161,10 @@
 }
 
 @media (min-width: 992px) {
-    .top { padding-inline: clamp(32px, 4vw, 60px); }
     .banner {
-        grid-template-columns: minmax(0, 1.27fr) minmax(0, 1fr) minmax(0, .64fr);
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, .65fr);
         gap: clamp(15px, 1.9vw, 27px);
     }
-    .statsRow { margin-bottom: clamp(10px, 1.2vw, 18px); }
     .heading { justify-content: flex-start; }
     .artwork { max-width: 270px; justify-self: end; }
 }

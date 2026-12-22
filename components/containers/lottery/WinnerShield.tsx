@@ -1,6 +1,13 @@
 import { useId } from "react";
 
-export function Laurels({right=false}:{right?:boolean}) { return <svg aria-hidden="true" viewBox="0 0 22 50" style={{width:22,height:38,flexShrink:0,transform:right?'scaleX(-1)':undefined}} fill="#efc84d"><path d="M19 47Q0 30 12 5" fill="none" stroke="#efc84d"/>{[0,1,2,3,4,5].map(n=><g key={n} transform={`translate(${n<3?9-n*2:3+(n-3)*2} ${8+n*6})`}><ellipse rx="2.3" ry="5" transform="rotate(-35)"/><ellipse cx="6" cy="1" rx="2" ry="4.5" transform="rotate(40 6 1)"/></g>)}</svg> }
+export function Laurels({ right = false }: { right?: boolean }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 28 42" style={{ width: 22, height: 38, flexShrink: 0, transform: right ? "scaleX(-1)" : undefined }}>
+      <image href="/images/lottery/laurel-reference-gold.webp" width="28" height="42" />
+    </svg>
+  );
+}
+
 export default function WinnerShield({ rank }: { rank: number }) {
   const id = useId();
   const leaves = [

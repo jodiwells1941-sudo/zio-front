@@ -90,7 +90,7 @@
 .headline::after {
   flex: 0 0 clamp(20px, 2.65vw, 38px);
   aspect-ratio: 2 / 3;
-  background: url("/images/lottery/laurel-prize.svg") center / contain no-repeat;
+  background: url("/images/lottery/laurel-reference-gold.webp") center / contain no-repeat;
   filter: drop-shadow(0 2px 3px #9b580c80);
   content: "";
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { handleNewsletterSubscribe } from "@/actions/subscribe-email";
@@ -53,9 +54,12 @@ const heroLinks = [
 ];
 
 export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
+    const storiesRef = useRef<HTMLElement>(null);
     const [storyIndex, setStoryIndex] = useState(0);
     const story = featuredStories[storyIndex];
     const moveStory = (direction: number) => setStoryIndex((index) => (index + direction + featuredStories.length) % featuredStories.length);
+
+    useHomeAutoplay(storiesRef, () => moveStory(1), featuredStories.length > 1, 8500);
 
     return (
         <div className={styles.closing} data-home-closing>
@@ -115,7 +119,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
             </div>
 
             <div className={styles.storyBand} data-home-story-band>
-                <section className={`container ${styles.stories}`} aria-labelledby="closing-stories-title">
+                <section ref={storiesRef} className={`container ${styles.stories}`} aria-labelledby="closing-stories-title">
                     <div className={styles.panel}>
                         <div>
                             <span className={styles.badge}><i className="ti ti-message-circle" aria-hidden="true" /> Player Success Stories</span>
