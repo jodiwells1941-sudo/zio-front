@@ -29,8 +29,8 @@
 }
 
 .refresh .showcaseBand::before {
-    mask-image: linear-gradient(#000 0, #000 calc(100% - var(--home-fade-size)), transparent);
-    opacity: .48;
+    mask-image: linear-gradient(#000 0, #000 calc(100% - var(--home-fade-size) * .7), transparent);
+    opacity: .92;
 }
 
 .refresh .winnersBand { background: var(--home-night); }
@@ -86,6 +86,7 @@
     opacity: var(--home-background-art-opacity);
 }
 
+.refresh :global(section[aria-labelledby="trending-lotteries-title"])::before { opacity: .43; }
 .refresh :global(section[aria-labelledby="how-it-works-title"])::before { opacity: .34; }
 
 .refresh :global([data-home-closing] footer) {

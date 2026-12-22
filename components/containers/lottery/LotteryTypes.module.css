@@ -17,7 +17,7 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("/images/banner/trending-lottery-ribbons.webp") center / 100% 100% no-repeat;
+    background: url("/images/banner/big-payout-bg.png") center / 100% 100% no-repeat;
     mask-image: linear-gradient(transparent, #000 8%, #000 calc(100% - 28px), transparent);
     opacity: .93;
     content: "";
@@ -29,17 +29,6 @@
     isolation: isolate;
     color: var(--trending-white);
     font-family: Arial, Helvetica, sans-serif;
-}
-
-.banner::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background: url("/images/banner/trending-lottery-background.webp") center / 100% 100% no-repeat;
-    mask-image: linear-gradient(transparent, #000 32px, #000 calc(100% - 48px), transparent);
-    opacity: .16;
-    content: "";
-    pointer-events: none;
 }
 
 .bannerContent {
