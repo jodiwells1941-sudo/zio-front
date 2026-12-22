@@ -116,6 +116,10 @@
     padding-block: var(--home-section-padding);
 }
 
+.refresh .sectionSpacing :global(section[aria-labelledby="featured-lotteries-title"]) {
+    padding-block-start: clamp(18px, 1.9vw, 32px);
+}
+
 .refresh .sectionSpacing :global(section[aria-labelledby="pick-lottery-title"]) {
     padding-block-start: clamp(24px, 2.5vw, 40px);
 }
