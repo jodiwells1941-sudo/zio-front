@@ -1,7 +1,13 @@
 .hero {
   position: relative;
   isolation: isolate;
-  background: linear-gradient(180deg, #110d26 0%, #100d26 72%, transparent 100%);
+  background: linear-gradient(
+    180deg,
+    #110d26 0%,
+    #100d26 72%,
+    var(--home-night, #0e0a22) calc(100% - 28px),
+    transparent 100%
+  );
   min-height: 100svh;
   display: flex;
   padding: calc(96px + clamp(24px, 3.7vw, 66px)) 0 clamp(10px, 1.1vw, 18px);
@@ -16,7 +22,7 @@
     linear-gradient(180deg, #030216e8, #06041b90 19%, transparent 46%),
     radial-gradient(ellipse at 50% 52%, #050825e6, #070b2a85 42%, transparent 75%),
     url("/images/banner/zio-hero-reference-background.webp") center / cover no-repeat;
-  opacity: .32;
+  opacity: .38;
   mask-image: linear-gradient(180deg, #000a 0%, #000 12% 68%, #0005 88%, transparent 100%);
   pointer-events: none;
   content: "";

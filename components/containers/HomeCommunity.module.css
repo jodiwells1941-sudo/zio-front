@@ -16,6 +16,23 @@
     pointer-events: none;
 }
 
+.testimonials {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(var(--home-night, #100b23) calc(100% - clamp(48px, 7vw, 120px)), transparent);
+}
+
+.testimonials::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: url("/images/banner/home-community-background.webp") center / 100% 100% no-repeat;
+    mask-image: var(--home-art-fade, linear-gradient(transparent, #000 12% 88%, transparent));
+    opacity: .5;
+    pointer-events: none;
+    content: "";
+}
+
 .testimonials, .referral { padding-block: clamp(29px, 4vw, 56px); }
 
 .header { text-align: center; }
