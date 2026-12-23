@@ -19,6 +19,7 @@ export default function HomeMotion() {
                         opacity: 1,
                         y: 0,
                         duration: 0.55,
+                        delay: Number(target.getAttribute("data-home-reveal")) || 0,
                         ease: "power2.out",
                         clearProps: "opacity,transform",
                         onComplete: () => { active.delete(target); },

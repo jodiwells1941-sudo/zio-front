@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import artwork from "@/public/images/banner/home-top-rated-artwork.webp";
 import styles from "./HomeAboutSection.module.css";
 
 const benefits = [
@@ -23,25 +22,36 @@ const checklist = [
     "Supply Chain Optimization",
 ];
 
+const artworkPieces = [
+    ["halo", styles.halo],
+    ["platform", styles.platform],
+    ["red-ticket-white-grid", styles.rearTicket],
+    ["purple-ticket-white-grid", styles.frontTicket],
+    ["ball-8", styles.purpleBall],
+    ["ball-3", styles.goldBall],
+    ["ball-5", styles.redBall],
+    ["glass-lottery-coins", styles.drumCoins],
+] as const;
+
 export default function HomeAboutSection() {
     return (
         <section className={styles.section} aria-labelledby="home-top-rated-title">
             <div className={`container ${styles.layout}`}>
                 <div className={styles.copy}>
-                    <p className={styles.badge}>
+                    <p className={styles.badge} data-home-reveal>
                         <i className="ti ti-shield-check" aria-hidden="true" />
                         <strong>Trusted,</strong> by Thousands of Winners
                     </p>
-                    <h2 className={styles.title} id="home-top-rated-title">
+                    <h2 className={styles.title} id="home-top-rated-title" data-home-reveal="0.08">
                         Join the Top-rated Lottery, <em>Play Here</em>
                     </h2>
-                    <p className={styles.intro}>
+                    <p className={styles.intro} data-home-reveal="0.16">
                         We go beyond simply offering lottery games. We provide a trusted, secure
                         environment where millions of players come to enjoy.
                     </p>
                     <ul className={styles.benefits}>
-                        {benefits.map(({ icon, title, description }) => (
-                            <li key={title}>
+                        {benefits.map(({ icon, title, description }, index) => (
+                            <li key={title} data-home-reveal={0.24 + index * 0.08}>
                                 <span className={styles.icon}><i className={`ti ${icon}`} aria-hidden="true" /></span>
                                 <div>
                                     <h3>{title}</h3>
@@ -51,11 +61,11 @@ export default function HomeAboutSection() {
                         ))}
                     </ul>
                     <ul className={styles.checklist}>
-                        {checklist.map((item) => (
-                            <li key={item}><i className="ti ti-check" aria-hidden="true" />{item}</li>
+                        {checklist.map((item, index) => (
+                            <li key={item} data-home-reveal={0.36 + index * 0.04}><i className="ti ti-check" aria-hidden="true" />{item}</li>
                         ))}
                     </ul>
-                    <div className={styles.actions}>
+                    <div className={styles.actions} data-home-reveal="0.52">
                         <Link href="/lottery" className={styles.primary}>
                             Play Lottery <i className="ti ti-arrow-right" aria-hidden="true" />
                         </Link>
@@ -64,7 +74,60 @@ export default function HomeAboutSection() {
                         </Link>
                     </div>
                 </div>
-                <Image className={styles.artwork} data-home-float src={artwork} alt="" sizes="(max-width: 767px) 92vw, (max-width: 1399px) 48vw, 680px" />
+                <div className={styles.artworkScene} data-home-float aria-hidden="true">
+                    <div className={styles.glassDrum}>
+                        <div className={styles.machine}>
+                            <svg viewBox="0 0 499 670" className={styles.machineDrawing} aria-hidden="true">
+                                <defs>
+                                    <radialGradient id="drum-glass" cx="48%" cy="42%" r="60%">
+                                        <stop stopColor="#100621" stopOpacity=".96" />
+                                        <stop offset=".8" stopColor="#35104e" stopOpacity=".8" />
+                                        <stop offset="1" stopColor="#ff9552" stopOpacity=".5" />
+                                    </radialGradient>
+                                    <radialGradient id="drum-shine" cx="35%" cy="20%" r="82%">
+                                        <stop stopColor="white" stopOpacity=".95" />
+                                        <stop offset=".23" stopColor="white" stopOpacity=".12" />
+                                        <stop offset=".46" stopOpacity="0" />
+                                        <stop offset="1" stopColor="#19052d" stopOpacity=".78" />
+                                    </radialGradient>
+                                    <clipPath id="drum-interior">
+                                        <circle cx="250" cy="234" r="218" />
+                                    </clipPath>
+                                </defs>
+                                <circle cx="250" cy="234" r="220" fill="url(#drum-glass)" />
+                                <g clipPath="url(#drum-interior)">
+                                    {[
+                                        { number: 7, x: 203, y: 262, color: "#ffc000" },
+                                        { number: 4, x: 365, y: 367, color: "#983ce8" },
+                                        { number: 6, x: 166, y: 359, color: "#69c51a" },
+                                        { number: 3, x: 283, y: 252, color: "#ff0062" },
+                                        { number: 18, x: 204, y: 292, color: "#ff3916" },
+                                        { number: 8, x: 363, y: 283, color: "#244aff" },
+                                        { number: 9, x: 282, y: 362, color: "#ffb300" },
+                                    ].map(({ number, x, y, color }) => (
+                                        <g key={number} className={styles.drumBall}>
+                                            <circle cx={x} cy={y} r="54" fill={color} />
+                                            <circle cx={x} cy={y} r="29" fill="#fff7ef" />
+                                            <text x={x} y={y + 13} textAnchor="middle" fontSize="38" fontWeight="900" fill="#180828">{number}</text>
+                                            <circle cx={x} cy={y} r="54" fill="url(#drum-shine)" />
+                                        </g>
+                                    ))}
+                                </g>
+                                <image href="/images/banner/top-rated-pieces/glass-lottery-machine-empty.webp" width="499" height="670" />
+                            </svg>
+                        </div>
+                    </div>
+                    {artworkPieces.map(([name, position]) => (
+                        <span key={position} className={`${styles.artworkPiece} ${position}`}>
+                            <Image
+                                src={`/images/banner/top-rated-pieces/${name}.webp`}
+                                alt=""
+                                fill
+                                sizes={name === "halo" || name === "platform" ? "(max-width: 767px) 90vw, 540px" : "(max-width: 767px) 55vw, 360px"}
+                            />
+                        </span>
+                    ))}
+                </div>
             </div>
         </section>
     );

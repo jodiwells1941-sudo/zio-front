@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import lotteryArtwork from "@/public/images/banner/trending-lottery-artwork.webp";
 import LotterySection from "./LotterySection";
 import styles from "./LotteryTypes.module.css";
@@ -46,12 +45,7 @@ const LotteryTypesServer = () => {
                 </div>
             </header>
             <div className="container">
-                <div className={styles.actions}>
-                    <Link href="/lottery" className={styles.explore}>
-                        Explore All <i className="ti ti-arrow-narrow-right" aria-hidden="true" />
-                    </Link>
-                </div>
-                <LotterySection roundShow={4} embedded />
+                <LotterySection roundShow={4} embedded showFilters />
             </div>
         </section>
     );

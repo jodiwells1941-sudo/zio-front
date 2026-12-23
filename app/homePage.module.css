@@ -369,7 +369,7 @@
   pointer-events: none;
 }
 .showcase :global(.featured-lotteries) {
-  padding-block: 18px 39px;
+  padding-block: 0 39px;
   background: transparent;
 }
 .showcase :global(.featured-lotteries__header) { margin-bottom: 14px; }
@@ -443,8 +443,11 @@
 .showcase :global(.featured-lotteries__grid) {
   grid-template-columns: none;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 28px) / 3);
-  justify-content: start;
+  --featured-columns: 3;
+  --featured-gap: clamp(12px, 1.25vw, 22px);
+  gap: var(--featured-gap);
+  grid-auto-columns: calc((100% + var(--featured-gap)) / var(--featured-columns) - var(--featured-gap));
+  justify-content: safe center;
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: inline mandatory;
@@ -495,10 +498,10 @@
 .showcase :global(.featured-lotteries__pagination button[aria-current="true"])::after { background: #ffc763; box-shadow: 0 0 5px #ffc76775; }
 .showcase :global(.featured-lotteries__pagination button:focus-visible) { outline: 2px solid #ffdd8c; }
 @media (max-width: 991px) {
-  .showcase :global(.featured-lotteries__grid) { grid-auto-columns: calc((100% - 14px) / 2); }
+  .showcase :global(.featured-lotteries__grid) { --featured-columns: 2; }
 }
 @media (max-width: 575px) {
-  .showcase :global(.featured-lotteries__grid) { grid-auto-columns: 100%; }
+  .showcase :global(.featured-lotteries__grid) { --featured-columns: 1; }
   .showcase :global(.featured-lotteries__item) { grid-template-columns: 84px minmax(0, 1fr) auto; min-height: 98px; }
   .showcase :global(.featured-lotteries__logo img) { width: 56px; height: 56px; }
 }
@@ -563,7 +566,6 @@
 }
 
 @media (min-width: 1200px) {
-  .homePage .pageSections :global(.featured-lotteries > .container) { --home-content-width: 1480px; }
   .showcase :global(.featured-lotteries__header) { margin-bottom: 24px; }
   .showcase :global(.featured-lotteries__header h2) {
     font: 800 clamp(41px, 3.4vw, 58px) / 1.08 Arial, Helvetica, sans-serif;
@@ -574,8 +576,6 @@
   }
   .showcase :global(.featured-lotteries__header p) { margin-top: 9px; font-size: clamp(16px, 1.28vw, 21px); }
   .showcase :global(.featured-lotteries__grid) {
-    gap: 22px;
-    grid-auto-columns: calc((100% - 44px) / 3);
     padding-bottom: 13px;
   }
   .showcase :global(.featured-lotteries__draw strong) { font-size: clamp(20px, 1.64vw, 28px); }
