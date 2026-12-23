@@ -125,8 +125,6 @@
 }
 
 .refresh .sectionSpacing :global(section:is(
-    [aria-labelledby="featured-lotteries-title"],
-    [aria-labelledby="trending-lotteries-title"],
     [aria-labelledby="home-top-rated-title"],
     [aria-labelledby="recent-champions-title"],
     [aria-labelledby="discover-title"],
@@ -142,7 +140,13 @@
 }
 
 .refresh .sectionSpacing :global(section[aria-labelledby="featured-lotteries-title"]) {
-    padding-block-start: clamp(18px, 1.9vw, 32px);
+    margin-block: 0;
+    padding-block: 68px 0;
+}
+
+.refresh .sectionSpacing :global(section[aria-labelledby="trending-lotteries-title"]) {
+    margin-block: 0;
+    padding-block: 58px var(--home-section-padding);
 }
 
 .refresh .sectionSpacing :global(section[aria-labelledby="pick-lottery-title"]) {

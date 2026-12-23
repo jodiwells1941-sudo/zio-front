@@ -18,6 +18,7 @@ import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import boardStyles from "./LotteryBoard.module.css";
+import trendingStyles from "./LotteryTypes.module.css";
 import LotteryBrandLogo from "./LotteryBrandLogo";
 import TicketStackIcon from "./TicketStackIcon";
 import TicketPriceIcon from "./TicketPriceIcon";
@@ -405,14 +406,45 @@ const LotteryCard = ({
 };
 
 // ── section ──────────────────────────────────────────────────────────────────
+const lotteryViews = [
+  { value: "all", label: "All Lotteries", icon: "ti-layout-grid" },
+  { value: "trending", label: "Trending", icon: "ti-flame" },
+  { value: "payout", label: "Highest Payout", icon: "ti-trophy" },
+  { value: "played", label: "Most Played", icon: "ti-chart-bar" },
+  { value: "newest", label: "New Launch", icon: "ti-rocket" },
+] as const;
+
+type LotteryView = (typeof lotteryViews)[number]["value"];
+
+function roundRanking(round: Round, view: LotteryView, now: number) {
+  const sold = Number(round.total_tickets_sold) || 0;
+  const start = Date.parse(round.start_time);
+  switch (view) {
+    case "trending": return Number.isFinite(start) ? sold / Math.max(3600000, now - start) : 0;
+    case "payout": return Math.max(0, ...(round.prizes ?? []).map((prize) => Number(prize.computed_amount) || 0));
+    case "played": return sold;
+    case "newest": return start || 0;
+    default: return 0;
+  }
+}
+
 type LotterySectionProps = {
   roundShow?: number;
   embedded?: boolean;
+  showFilters?: boolean;
 };
 
-const LotterySection = ({ roundShow = 0, embedded = false }: LotterySectionProps) => {
+const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }: LotterySectionProps) => {
   const containerClass = embedded ? undefined : "container px-2 px-md-0";
   const [allRounds, setAllRounds] = useState<Round[]>([]);
+  const [view, setView] = useState<LotteryView>("trending");
+  const [sort, setSort] = useState<LotteryView | "default">("default");
+  const displayedRounds = useMemo(() => {
+    const order = sort === "default" ? view : sort;
+    if (!showFilters || order === "all") return allRounds;
+    const now = Date.now();
+    return [...allRounds].sort((a, b) => roundRanking(b, order, now) - roundRanking(a, order, now));
+  }, [allRounds, showFilters, sort, view]);
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -476,8 +508,38 @@ const LotterySection = ({ roundShow = 0, embedded = false }: LotterySectionProps
 
   return (
     <div className={containerClass}>
+      {showFilters && (
+        <div className={trendingStyles.filters}>
+          <div className={trendingStyles.filterButtons} role="group" aria-label="Lottery categories">
+            {lotteryViews.map(({ value, label, icon }) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={view === value}
+                onClick={() => {
+                  setView(value);
+                  setSort("default");
+                }}
+              >
+                <i className={`ti ${icon}`} aria-hidden="true" />
+                {label}
+              </button>
+            ))}
+          </div>
+          <select
+            aria-label="Sort lotteries"
+            value={sort}
+            onChange={(event) => setSort(event.target.value as LotteryView | "default")}
+          >
+            <option value="default">Sort By: {view === "trending" ? "Popular" : "Category"}</option>
+            <option value="played">Sort By: Tickets Sold</option>
+            <option value="payout">Sort By: Highest Payout</option>
+            <option value="newest">Sort By: Newest</option>
+          </select>
+        </div>
+      )}
       <div className="row gutter-24">
-        {allRounds.map((round, idx) => (
+        {displayedRounds.map((round, idx) => (
           <div
             suppressHydrationWarning
             key={round.id}

@@ -13,6 +13,7 @@ const statistics = [
   ["ti-trophy", "20M+", "Total winners"],
   ["ti-coins", "5K+", "Total payouts"],
   ["ti-ticket", "25M+", "Tickets sold"],
+  ["ti-calendar", "Live", "Lottery Rounds"],
 ];
 
 export default function HeroSectionThree() {
