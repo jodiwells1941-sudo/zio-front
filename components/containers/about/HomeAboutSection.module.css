@@ -11,7 +11,7 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("/images/banner/home-top-rated-background.webp") center / cover no-repeat;
+    background: url("/images/banner/top-rated-lottery-bg.png") center / 100% 100% no-repeat;
     mask-image: linear-gradient(transparent, #000 58px, #000 calc(100% - clamp(90px, 9vw, 155px)), transparent);
     content: "";
     pointer-events: none;

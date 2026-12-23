@@ -33,6 +33,10 @@
     opacity: .92;
 }
 
+.refresh .showcaseBand :global(.featured-lotteries) {
+    background: linear-gradient(180deg, #0e0a2233, #0e0a2266);
+}
+
 .refresh .winnersBand { background: var(--home-night); }
 
 .refresh :global(section[aria-labelledby="trending-lotteries-title"]),
@@ -47,6 +51,11 @@
     background: var(--home-edge-fade), linear-gradient(var(--home-night), var(--home-indigo) 37%, #1a0e33 66%, var(--home-night));
 }
 
+.refresh :global(section[aria-labelledby="home-top-rated-title"]) {
+    --home-background-art-opacity: .28;
+    background: var(--home-edge-fade), radial-gradient(ellipse at 55% 48%, #201432, #130e25 72%, var(--home-night));
+}
+
 .refresh :global(section[aria-labelledby="how-it-works-title"]),
 .refresh :global(#home-investment-plans > section) {
     background: var(--home-edge-fade), radial-gradient(ellipse at 50% 54%, var(--home-violet), var(--home-night) 78%);
@@ -58,8 +67,23 @@
 }
 
 .refresh :global([data-home-community] section[aria-labelledby="home-referral-title"]) {
+    position: relative;
     border-top-color: transparent;
     box-shadow: none;
+}
+
+.refresh :global([data-home-community] section[aria-labelledby="home-referral-title"])::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: clamp(90px, 10vw, 160px);
+    transform: translateY(-64%);
+    background:
+        radial-gradient(ellipse 18% 9% at 56% 64%, #ffd09465, transparent 100%),
+        radial-gradient(ellipse 31% 22% at 52% 63%, #d34afa75, #8324da35 58%, transparent 100%),
+        radial-gradient(ellipse 23% 43% at 52% 52%, #a331e64d, #6416aa25 62%, transparent 100%);
+    filter: blur(5px);
+    pointer-events: none;
+    content: "";
 }
 
 .refresh :global([data-home-closing])::before {

@@ -11,7 +11,7 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    background: url("/images/banner/lottery-how-it-works-background.webp") center / 100% 100% no-repeat;
+    background: url("/images/banner/how-it-works-reference-background.webp") center 54% / cover no-repeat;
     mask-image: linear-gradient(transparent, #000 36px, #000 calc(100% - 30px), transparent);
     content: "";
     pointer-events: none;
@@ -23,7 +23,7 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: clamp(9px, 1.2vw, 20px);
-    margin: 0 auto clamp(24px, 3vw, 42px);
+    margin: 0 auto clamp(32px, 3.6vw, 56px);
     padding: 0;
     list-style: none;
     text-align: center;
@@ -144,7 +144,7 @@
     align-items: center;
     justify-content: center;
     gap: clamp(8px, 1.6vw, 24px);
-    margin-top: 4px;
+    margin-top: clamp(9px, 1vw, 16px);
 }
 
 .section .heading h2 {
@@ -171,7 +171,7 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(20px, 4vw, 64px);
-    margin: 15px 0 0;
+    margin: clamp(22px, 2.15vw, 34px) 0 0;
     padding: 0;
     list-style: none;
     text-align: center;
@@ -181,18 +181,59 @@
 
 .artwork {
     position: relative;
-    width: min(86%, 262px);
+    isolation: isolate;
+    width: min(86%, 274px);
     aspect-ratio: 480 / 431;
     margin-inline: auto;
-    background: url("/images/banner/how-it-works-neon-platforms.webp") left center / 300% 100% no-repeat;
 }
 
-.steps li:nth-child(2) .artwork { background-position: center; }
-.steps li:nth-child(3) .artwork { background-position: right center; }
+.artwork::before,
+.artwork::after {
+    position: absolute;
+    pointer-events: none;
+    content: "";
+}
+
+.artwork::before {
+    inset: 9% 0 0;
+    background:
+        radial-gradient(ellipse 34% 34% at 50% 49%, #ad37e86b, #7527b826 68%, transparent),
+        radial-gradient(ellipse 39% 30% at 50% 39%, #ffbf6345, transparent),
+        radial-gradient(ellipse at 50% 87%, #ffbd5066, transparent 35%);
+}
+
+.artwork::after {
+    inset: 0;
+    background: var(--step-artwork) center bottom / var(--step-artwork-width, 100%) auto no-repeat;
+    transform: translateY(var(--step-artwork-offset, 0));
+}
+
+.steps li:nth-child(3) .artwork::before {
+    inset: 13% -7% -2%;
+    background:
+        radial-gradient(ellipse 22% 8% at 50% 95%, #ffbc5f8c, #ff873832 60%, transparent 100%),
+        radial-gradient(ellipse 46% 16% at 50% 83%, #ea6cff95, #aa2eed4d 60%, transparent 100%),
+        radial-gradient(ellipse 36% 43% at 50% 59%, #ad48df61, #6924ae30 62%, transparent 100%);
+    filter: blur(5px);
+}
+
+.steps li:nth-child(2) .artwork::before { content: none; }
+
+.steps li:first-child .artwork { --step-artwork: url("/images/banner/how-it-works-ticket-reference.webp"); }
+.steps li:nth-child(2) .artwork {
+    --step-artwork: url("/images/banner/how-it-works-cart-closeup.webp");
+    --step-artwork-width: 112.5%;
+}
+.steps li:nth-child(3) .artwork {
+    --step-artwork: url("/images/banner/how-it-works-trophy-closeup.webp");
+    --step-artwork-width: 115.5%;
+    --step-artwork-offset: 6%;
+}
 
 .artwork span {
     position: absolute;
-    inset: 5% 6% auto auto;
+    z-index: 1;
+    inset: 7% 8% auto auto;
     width: clamp(30px, 3vw, 48px);
     aspect-ratio: 1;
     box-shadow: 0 0 11px #ffbe563d;
@@ -210,7 +251,7 @@
 
 .section .steps h3 {
     width: min(86%, 335px);
-    margin: 6px auto 0;
+    margin: clamp(10px, 1vw, 16px) auto 0;
     padding: 12px 8px;
     background: linear-gradient(#290d4c, #130525 58%, #270a45);
     box-shadow: inset 0 0 12px #b950f659, 0 0 11px #a63de938;
@@ -230,7 +271,7 @@
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: clamp(12px, 1.8vw, 25px);
-    margin-top: clamp(18px, 2.4vw, 32px);
+    margin-top: clamp(25px, 3vw, 46px);
     border: 1px solid transparent;
     padding: clamp(8px, .85vw, 12px) clamp(12px, 2vw, 28px);
     background:
@@ -318,7 +359,7 @@
         width: clamp(72px, 10.7vw, 164px);
         aspect-ratio: 180 / 58;
         background: url("/images/banner/how-it-works-connector.svg") center / contain no-repeat;
-        filter: drop-shadow(0 0 4px #d45aff9c);
+        filter: drop-shadow(0 0 5px #d45affb3);
         pointer-events: none;
         content: "";
     }
@@ -328,7 +369,11 @@
     .statistics { grid-template-columns: repeat(6, minmax(0, 1fr)); }
     .statistics li { grid-column: span 2; }
     .statistics li:nth-child(n + 4) { grid-column: span 3; }
-    .section::before { opacity: .64; }
+    .section::before {
+        background-position: center 20%;
+        background-size: max(100%, 580px) auto;
+        opacity: .64;
+    }
     .footer { grid-template-columns: minmax(0, 1fr); border-radius: 24px; }
     .networks { border: 0; }
 }
