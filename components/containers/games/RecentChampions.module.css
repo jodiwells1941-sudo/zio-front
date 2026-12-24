@@ -1,7 +1,7 @@
 .section {
     position: relative;
     isolation: isolate;
-    padding-block: clamp(18px, 2vw, 30px) 40px;
+    padding-block: clamp(92px, 9.8vw, 142px) 64px;
     color: #f7f2ff;
     font-family: Arial, Helvetica, sans-serif;
 }
@@ -51,16 +51,34 @@
 }
 
 .section .header h2 {
+    position: relative;
     margin: 6px 0 10px;
     color: #f7f2ff;
     font: italic 800 clamp(29px, 3.4vw, 52px) / 1.09 Arial, Helvetica, sans-serif;
     letter-spacing: -.035em;
 }
 
+.headingAccent {
+    position: absolute;
+    z-index: 0;
+    inset: 50% auto auto -18px;
+    width: clamp(200px, 22vw, 300px);
+    aspect-ratio: 250 / 170;
+    filter: drop-shadow(0 0 7px #97602650)
+        drop-shadow(0 0 16px #742b3038)
+        drop-shadow(0 10px 14px #230c2080);
+    pointer-events: none;
+    transform: translateY(-30%);
+}
+
+.headingAccent img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+.headingText { position: relative; z-index: 1; }
+
 .header h2 em { color: #ffcf76; }
 
 .section .header p {
-    max-width: 640px;
+    max-width: 650px;
     margin: 0 auto;
     color: #e7dff2;
     font-size: clamp(14px, 1.15vw, 17px);
@@ -69,8 +87,8 @@
 
 .trophy {
     position: absolute;
-    inset: auto 0 0 auto;
-    width: clamp(170px, 19vw, 310px);
+    inset: auto 0 -4px auto;
+    width: clamp(170px, 17vw, 270px);
     height: auto;
     pointer-events: none;
 }
@@ -79,7 +97,7 @@
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     margin: 0 39px 6px;
-    padding: 10px 13px;
+    padding: 11px 17px;
     border: 1px solid transparent;
     border-radius: 36px;
     background:
@@ -204,14 +222,20 @@
 .resultsLink:hover { color: #fff2c4; }
 
 @media (max-width: 1199px) {
-    .trophy { width: 155px; }
+    .trophy { width: 190px; }
 }
 
 @media (max-width: 991px) {
     .trophy { display: none; }
+    .headingAccent { display: none; }
 }
 
 @media (max-width: 575px) {
+    .section { padding-block: 54px 42px; }
+    .section .header { padding-block-end: 8px; }
+    .badge { padding: 6px 12px; }
+    .section .header h2 { margin-block: 9px; font-size: clamp(28px, 8vw, 38px); }
+    .section .header p { max-width: 39ch; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; margin-inline: 0; border-radius: 22px; }
     .section .carousel :global(.lottery__type-wrapper) { padding-inline: 38px; }
     .section .carousel :global(.swiper-button-prev),

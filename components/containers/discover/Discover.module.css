@@ -178,11 +178,13 @@
 .benefits {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     margin: clamp(20px, 3vw, 42px) auto 0;
-    border: 1px solid #cc8cf3;
+    border: 1px solid transparent;
     border-radius: 28px;
     padding: 12px 6px;
-    background: linear-gradient(155deg, #2d154ce8, #130d2a 75%);
-    box-shadow: 0 0 16px #b643f55c, inset 0 0 15px #a13ee456;
+    background:
+        linear-gradient(#282044, #191831) padding-box,
+        linear-gradient(90deg, #ffcf69, #e9a653 19%, #b666ef 50%, #e9a653 81%, #ffcf69) border-box;
+    box-shadow: 0 0 13px #e3a25375, inset 0 0 13px #f1a65461;
 }
 
 .benefits li {

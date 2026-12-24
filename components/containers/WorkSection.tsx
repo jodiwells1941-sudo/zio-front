@@ -7,27 +7,10 @@ const steps = [
     { title: "Win & Get Paid", description: "Check results & receive payout" },
 ];
 
-const statistics = [
-    ["fa-users", "15M+", "Total Players"],
-    ["fa-trophy", "20M+", "Total Winners"],
-    ["fa-coins", "5K+", "Total Payouts"],
-    ["fa-ticket", "25M+", "Tickets Sold"],
-    ["fa-calendar-days", "Live", "Lottery Rounds"],
-];
-
 export default function WorkSection() {
     return (
         <section id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
             <div className={`container ${styles.content}`}>
-                <ul className={styles.statistics} aria-label="Lottery statistics">
-                    {statistics.map(([icon, value, label]) => (
-                        <li key={label}>
-                            <i className={`fa-solid ${icon}`} aria-hidden="true" />
-                            <strong>{value}</strong>
-                            <span>{label}</span>
-                        </li>
-                    ))}
-                </ul>
                 <header className={styles.header}>
                     <span className={styles.badge}>
                         <i className="fa-solid fa-layer-group" aria-hidden="true" /> Step by Step Process

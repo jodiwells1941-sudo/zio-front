@@ -1,7 +1,8 @@
 "use client";
 
 import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getLotteryLatestRounds } from "@/app/api/lottery";
 import Image from "next/image";
 import Link from "next/link";
 import { handleNewsletterSubscribe } from "@/actions/subscribe-email";
@@ -12,13 +13,6 @@ import StoryData from "@/public/data/story-data";
 import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeClosing.module.css";
 
-const metrics = [
-    ["trophy", "15M+", "Lottery Tickets Purchased"],
-    ["players", "350K+", "Happy Players Worldwide"],
-    ["gamepad", "900K+", "Games Played Daily"],
-    ["gift", "10M+", "Rewards Distributed"],
-];
-
 const benefits = [
     ["shield", "Secure & Reliable", "Manage your tickets and wallet from your account."],
     ["lightning", "Fast & Fair", "Check published winning numbers after each draw."],
@@ -28,7 +22,7 @@ const benefits = [
 
 const footerGroups = [
     ["Quick Links", [["Home", "/"], ["Play Now", "/lottery"], ["Results", "/lottery-result"], ["Winners", "/lottery-winner"], ["Promotions", null]]],
-    ["Games", [["Daily Lotto", null], ["Jackpot", null], ["Scratch & Win", null], ["Lucky Draw", null], ["More Games", "/lottery"]]],
+    ["Lottery", []],
     ["Support", [["Help Center", "/dashboard/support"], ["Contact Us", "/contact-us"], ["FAQ", null], ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"]]],
 ] as const;
 
@@ -54,6 +48,25 @@ const heroLinks = [
 ];
 
 export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
+    const [recentGames, setRecentGames] = useState<[string, string][]>([]);
+    useEffect(() => {
+        let active = true;
+        void getLotteryLatestRounds().then((response) => {
+            const rounds = response?.data?.data;
+            if (!active || !Array.isArray(rounds)) return;
+            const games = new Map<string, string>();
+            for (const round of rounds) {
+                const name = typeof round.lottery?.name === "string" ? round.lottery.name
+                    : typeof round.name === "string" ? round.name.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "") : "";
+                if (name && typeof round.slug === "string" && !games.has(name)) {
+                    games.set(name, `/lottery-details/${encodeURIComponent(round.slug)}`);
+                }
+                if (games.size === 5) break;
+            }
+            setRecentGames([...games]);
+        }).catch(() => { if (active) setRecentGames([]); });
+        return () => { active = false; };
+    }, []);
     const storiesRef = useRef<HTMLElement>(null);
     const [storyIndex, setStoryIndex] = useState(0);
     const story = featuredStories[storyIndex];
@@ -92,17 +105,6 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
             </section>
 
             <div className={styles.proofBand}>
-                <div className="container">
-                    <ul className={styles.metrics} aria-label="Lottery platform figures">
-                        {metrics.map(([icon, value, label]) => (
-                            <li key={label}>
-                                <span className={styles.statIconTile}><span className={styles.goldIcon} data-icon={icon} aria-hidden="true" /></span>
-                                <strong>{value}</strong><span>{label}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-
                 <section className={`container ${styles.why}`} aria-labelledby="closing-benefits-title">
                     <div className={styles.whyHeading}>
                         <h2 id="closing-benefits-title" className={styles.badge}><span className={styles.goldIcon} data-icon="diamond" aria-hidden="true" /> Why Choose Zio Lottery?</h2>
@@ -195,7 +197,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                         {footerGroups.map(([label, links]) => (
                             <nav key={label} aria-label={label}>
                                 <h2>{label}</h2>
-                                <ul>{links.map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href}>{text}</Link> : text}</li>)}</ul>
+                                <ul>{(label === "Lottery" ? (recentGames.length ? recentGames : [["Explore All Games", "/lottery"]]) : links).map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href}>{text}</Link> : text}</li>)}</ul>
                             </nav>
                         ))}
                         <div className={styles.contact}>

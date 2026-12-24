@@ -38,7 +38,7 @@ export default function HomePage() {
 				</div>
 				<Discover />
 				<WorkSection />
-				<SelectLottery />
+				<SelectLottery showStats={false} />
 				<AboutTwoSection />
 
 				<div id="home-investment-plans">
