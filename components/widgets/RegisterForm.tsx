@@ -125,12 +125,14 @@ const RegisterForm = () => {
     const name     = (formData.get("name")     as string) ?? "";
     const email    = (formData.get("email")    as string) ?? "";
     const password = (formData.get("password") as string) ?? "";
+    const agreed = formData.get("agreed") === "on";
     // const countryValue = country?.label ?? "";
     const ref = partnerCode.trim() || undefined;
 
     // ── Client-side validation ────────────────────────────────────────────
     // const fieldErrors = validateFields({ name, country: countryValue, email, password, ref});
     const fieldErrors = validateFields({ name, email, password, ref});
+    if (!agreed) fieldErrors.agreed = "Please agree to the Terms & Conditions.";
 
     if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors);
@@ -236,7 +238,8 @@ const RegisterForm = () => {
             type="email"
             name="email"
             id="authEmail"
-            placeholder="Enter Email"
+            placeholder="Enter Email Address"
+            autoComplete="email"
             onChange={() => clearError("email")}
           />
           <i className="fa-solid fa-envelope" />
@@ -252,23 +255,27 @@ const RegisterForm = () => {
             type={showPassword ? "text" : "password"}
             name="password"
             id="authPassword"
-            placeholder="Enter password"
+            placeholder="Enter Password"
+            autoComplete="new-password"
             onChange={() => clearError("password")}
           />
-          <i
+          <button
+            type="button"
             className={`ti ${showPassword ? "ti-eye" : "ti-eye-off"} show-pass`}
             onClick={togglePasswordVisibility}
-            style={{ cursor: "pointer" }}
-            aria-label="Toggle password visibility"
+            aria-label={showPassword ? "Hide password" : "Show password"}
           />
         </div>
         <FieldError message={errors.password} />
-        <ul className="ps-3 pt-2" style={{ listStyleType: "disc" }}>
-          <li>Between 8-15 characters</li>
-          <li>At least one upper and one lower case letter</li>
-          <li>At least one number</li>
-          <li>At least one special character</li>
-        </ul>
+        <div className="auth-password-rules">
+          <i className="ti ti-shield-check" aria-hidden="true" />
+          <ul>
+            <li>Between 8–15 Characters</li>
+            <li>At Least One Uppercase And One Lowercase Letter</li>
+            <li>At Least One Number</li>
+            <li>At Least One Special Character (e.g. ! @ # $ %)</li>
+          </ul>
+        </div>
       </div>
 
       {/* ── Referral code (optional) ── */}
@@ -280,7 +287,7 @@ const RegisterForm = () => {
           aria-expanded={open}
           aria-controls="partnerCodeBox"
         >
-          <span className="fw-6">Referral code (optional)</span>
+          <span className="fw-6"><i className="fa-solid fa-ticket" aria-hidden="true" /> Referral Code (Optional)</span>
           <i className={`fa-solid ${open ? "fa-chevron-up" : "fa-chevron-down"}`} />
         </button>
         {open && (
@@ -301,11 +308,12 @@ const RegisterForm = () => {
       {/* ── Terms ── */}
       <div className="input-wrapper mt-30">
         <div className="d-flex align-items-center gap-2">
-          <input className="check_box" type="checkbox" id="agreed" name="agreed" required />
-          <label htmlFor="agreed" className="mb-0 pt-2">
-            I agree to the Terms &amp; Conditions
+          <input className="check_box" type="checkbox" id="agreed" name="agreed" required onChange={() => clearError("agreed")} />
+          <label htmlFor="agreed" className="mb-0">
+            I Agree To The <Link href="/terms-conditions">Terms &amp; Conditions</Link>
           </label>
         </div>
+        <FieldError message={errors.agreed} />
       </div>
 
       {/* ── Submit ── */}
@@ -318,7 +326,7 @@ const RegisterForm = () => {
         >
           {isLoading
             ? <><i className="fa-solid fa-spinner fa-spin" style={{ marginRight: 8 }} />Signing Up…</>
-            : <>Sign Up <i className="ti ti-arrow-narrow-right" /></>
+            : <><i className="ti ti-user-plus" aria-hidden="true" /> Sign Up <i className="ti ti-arrow-narrow-right" aria-hidden="true" /></>
           }
         </button>
       </div>
@@ -327,6 +335,7 @@ const RegisterForm = () => {
         Have an account? <Link href="/sign-in">Sign In</Link>
       </p>
 
+      <div className="auth-divider"><span>OR</span></div>
       <button
         type="button"
         className="btn--secondary w-100 d-flex justify-content-center align-items-center gap-2 mt-20"

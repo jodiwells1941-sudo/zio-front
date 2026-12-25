@@ -1,48 +1,30 @@
-import dynamic from "next/dynamic";
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import Header from "@/components/layout/header/Header";
-import Breadcrumb from "@/components/layout/banner/Breadcrumb";
 import ContactSection from "@/components/containers/ContactSection";
 import ContactMap from "@/components/containers/ContactMap";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
-const ClientWrapper = dynamic(
-	() => import("@/components/widgets/ClientWrapper")
-);
+import ContactFooter from "@/components/layout/footer/ContactFooter";
+import ClientWrapper from "@/components/widgets/ClientWrapper";
+import styles from "./contactPage.module.css";
 
-export const generateMetadata = async (): Promise<Metadata> => ({
-	title: "Contact Us | Zio Lottery – Online Lottery Platform",
-	description:
-		"Welcome to Zio Lottery – the ultimate online lottery experience.",
-	keywords: ["crypto gaming", "lottery", "lotto", "zio", "jio", "gio", "ziolottery", "jiolottery", "giolottery", "Zio Lottery", "casino", "blockchain"],
-	openGraph: {
-		title: "Official Zio Lottery – Secure Online Lottery Platform",
-		description: "Experience seamless blockchain - based gaming and lotteries.",
-		url: "https://ziolottery.com/",
-		siteName: "Zio Lottery",
-		images: [
-			{
-				url: "/images/og-image.png",
-				width: 1200,
-				height: 630,
-				alt: "Lottery img",
-			},
-		],
-		type: "website",
-	},
-	twitter: { card: "summary_large_image" },
-});
-
-const page = () => {
-	return (
-		<div className="page-wrapper a-cursor">
-			<Header />
-			<Breadcrumb title="Contact Us" />
-			<ContactSection />
-			<ContactMap />
-			<FooterTwo layout="two" showNewsletter={false} />
-			<ClientWrapper />
-		</div>
-	);
+export const metadata: Metadata = {
+  title: "Contact Us | Zio Lottery",
+  description: "Contact Zio Lottery support for account help, questions, or feedback.",
 };
 
-export default page;
+export default function ContactPage() {
+  return <div className={`page-wrapper ${styles.page}`}>
+    <Header />
+    <section className={styles.hero}>
+      <div className={styles.heroInner}>
+        <div><h1><i className="ti ti-mail" aria-hidden="true" /> Contact <em>Us</em></h1><nav aria-label="Breadcrumb"><Link href="/">⌂ Home</Link><span>›</span><span>Contact Us</span></nav></div>
+        <Image src="/images/authentication/contact-hero-art.png" width={1536} height={1024} alt="Lottery drawing globe and tickets" priority sizes="(max-width: 767px) 70vw, 42vw" />
+      </div>
+    </section>
+    <ContactSection />
+    <ContactMap />
+    <ContactFooter />
+    <ClientWrapper />
+  </div>;
+}

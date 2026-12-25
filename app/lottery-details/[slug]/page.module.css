@@ -1,5 +1,41 @@
-.detailsContent { padding-bottom: 64px; }
-
+.page { min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; background: #090216 url('/images/lottery-details-page-background.png') center top / 100% 100% no-repeat; color: #fff; }
+.hero { position: relative; z-index: 1; min-height: 255px; overflow: hidden; }
+.heroInner { position: relative; width: min(84%, 1340px); min-height: 255px; margin: 0 auto; }
+.logo { position: relative; z-index: 2; display: inline-flex; align-items: center; width: 170px; height: 73px; }
+.logo img { display: block; width: 100%; height: auto; }
+.heroCopy { position: relative; z-index: 2; width: max-content; max-width: 53%; margin: 12px 0 0 20px; }
+.heroCopy h1 { display: flex; align-items: center; gap: 20px; margin: 0 0 12px; color: #fff; font: italic 800 clamp(34px, 3.3vw, 52px)/1.12 Arial, Helvetica, sans-serif; white-space: nowrap; }
+.heroCopy h1 i { color: #ffd028; font-size: 56px; font-style: normal; filter: drop-shadow(0 0 6px #ffaf17aa); }
+.heroCopy h1 em { margin-left: -11px; color: #ffda29; font-style: inherit; }
+.heroCopy nav { display: flex; align-items: center; gap: 16px; margin-left: 20px; color: #ffde41; font-size: 18px; font-weight: 700; }
+.heroCopy nav a { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; }
+.heroCopy nav a i { color: #d66aff; font-size: 24px; }
+.heroCopy nav > span:nth-child(2) { color: #fff; font-size: 26px; font-weight: 400; }
+.heroArt { position: absolute; z-index: 1; top: -80px; right: -105px; width: min(60vw, 760px); height: 390px; object-fit: contain; object-position: center top; pointer-events: none; }
+.detailsContent { position: relative; z-index: 1; flex: 1; padding: 35px 0 80px; }
+.page :global(.footer-two) { position: relative; z-index: 1; background: #0b031b !important; }
+.page :global(.footer-two .footer__copyright) { background: transparent; }
+@media (max-width: 991px) {
+  .hero, .heroInner { min-height: 225px; }
+  .heroInner { width: 90%; }
+  .logo { width: 145px; height: 63px; }
+  .heroCopy { margin-left: 0; }
+  .heroCopy h1 { gap: 10px; font-size: clamp(29px, 4vw, 42px); }
+  .heroCopy h1 i { font-size: 42px; }
+  .heroCopy nav { margin-left: 10px; font-size: 15px; }
+  .heroArt { top: -25px; right: -105px; width: 56vw; height: 275px; }
+}
 @media (max-width: 600px) {
-  .detailsContent { padding-bottom: 40px; }
+  .page { background-size: auto 100%; }
+  .hero, .heroInner { min-height: 190px; }
+  .heroInner { width: calc(100% - 34px); }
+  .logo { width: 120px; height: 54px; }
+  .heroCopy { max-width: 70%; margin-top: 9px; }
+  .heroCopy h1 { flex-wrap: wrap; gap: 5px; margin-bottom: 8px; font-size: clamp(24px, 6vw, 32px); white-space: normal; }
+  .heroCopy h1 i { font-size: 31px; }
+  .heroCopy h1 em { margin-left: 0; }
+  .heroCopy nav { gap: 8px; margin-left: 0; font-size: 12px; }
+  .heroCopy nav a i { font-size: 17px; }
+  .heroArt { top: 15px; right: -120px; width: 75vw; height: 185px; opacity: .85; }
+  .detailsContent { padding: 22px 0 50px; }
 }
