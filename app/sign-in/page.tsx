@@ -36,7 +36,7 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 const page = () => {	
 
 	return (
-		<div className={`page-wrapper ${styles.page}`}>
+		<div className={`page-wrapper ${styles.page} ${styles.signInPage}`}>
 			<header className={styles.authHeader}>
                 <div className="container">
                     <Link href="/" className={styles.referenceLogo} aria-label="Zio Lottery home"><Image src={logo} alt="Zio Lottery" width={150} style={{ height: "auto" }} priority /></Link>

@@ -38,7 +38,7 @@
 .primary:disabled { opacity: .62; cursor: not-allowed; }
 .primary i { font-size: 28px; }
 .resendRow { display: flex; justify-content: center; align-items: center; gap: 27px; margin: 14px 0 10px; color: #fff; font-size: 17px; }
-.timer { display: grid; place-items: center; flex: 0 0 74px; height: 74px; border: 4px solid #ffcf24; border-left-color: #b447ed; border-radius: 50%; color: #ffe053; font-weight: 800; }
+.timer { display: grid; place-items: center; flex: 0 0 74px; height: 74px; border-radius: 50%; background: radial-gradient(farthest-side, #241132 calc(100% - 4px), transparent calc(100% - 3px)), conic-gradient(from -90deg, #ffcf24 0 var(--timer-progress), #b447ed var(--timer-progress) 100%); color: #ffe053; font-weight: 800; }
 .resendRow > span + span { border-left: 1px solid #9b4db0; padding-left: 28px; }
 .resendRow button { border: 0; padding: 0; background: none; color: #ffe049; font-weight: 700; text-decoration: underline; cursor: pointer; }
 .resendRow button:disabled { opacity: .6; cursor: not-allowed; }
@@ -55,12 +55,14 @@
 .passwordField input::placeholder { color: #d5c3df; }
 .passwordField button { border: 0; background: transparent; color: #f6e5ff; font-size: 22px; cursor: pointer; }
 .passwordField:focus-within { border-color: #ffe28b; }
-.rules { display: flex; align-items: center; gap: 28px; min-height: 133px; margin: 17px 0 23px; border: 1px solid #9f4ab7; border-radius: 18px; padding: 13px 25px; background: #200d31cc; }
-.rules > i { display: grid; place-items: center; flex: 0 0 105px; height: 90px; border-right: 1px solid #8c3ca7; padding-right: 20px; color: #c648fa; font-size: 68px; }
+.rules { display: flex; align-items: center; gap: 24px; min-height: 133px; margin: 17px 0 23px; border: 2px solid #a42ed0; border-radius: 19px; padding: 12px 19px; background: #1b092dcc; box-shadow: inset 0 0 10px #ae34df1f; }
+.rulesShield { display: grid; place-items: center; flex: 0 0 100px; height: 95px; border-right: 1px solid #714087; padding-right: 18px; }
+.rulesShield img { display: block; width: 76px; height: 86px; object-fit: contain; }
 .rules ul { margin: 0; padding: 0; list-style: none; }
-.rules li { position: relative; padding-left: 28px; color: #f7eff9; font-size: 15px; line-height: 1.6; }
-.rules li::before { content: '✓'; position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #66726b; color: #fff; font-size: 12px; }
-.rules li.ruleMet::before { background: #20d741; }
+.rules li { position: relative; padding-left: 29px; color: #f7eff9; font-size: 15px; line-height: 1.55; }
+.rules li::before { content: '•'; position: absolute; left: 0; top: 3px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #665677; color: #fff; font-size: 14px; font-weight: 900; }
+.rules li.ruleMet::before { content: '✓'; background: #22e547; color: #06230a; box-shadow: 0 0 7px #22e54788; }
+.rules li.ruleUnmet::before { content: '×'; background: #e54456; color: #fff; box-shadow: 0 0 7px #e5445688; }
 .passwordForm .primary { border-color: #fff0a6; background: linear-gradient(#fff48c, #ffd73d 35%, #ffbb05 75%); box-shadow: inset 0 2px 4px #fff8be, 0 0 14px #ffc13677; color: #120c00 !important; }
 .passwordForm .primary { margin-top: 25px; }
 .readyList { margin: 28px 0 23px; border: 1px solid #ae4bc8; border-radius: 19px; padding: 10px 29px; background: #210a33cc; }
@@ -75,8 +77,8 @@
 .error, .notice { margin: 12px 0 0; border-radius: 9px; padding: 10px 14px; font-size: 14px; }
 .error { border: 1px solid #fb6c7a; background: #421424; color: #ffe8ea; }
 .notice { border: 1px solid #42d896; background: #0d352a; color: #eafff0; }
-.art { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; }
-.art img { display: block; width: min(100%, 620px); max-width: 100%; height: auto; margin: 0; object-fit: contain; }
+.art { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; transform: translateY(14px); }
+.art img { display: block; width: min(100%, 620px); max-width: 100%; height: auto; margin: 0; object-fit: contain; transform: scale(1.15); }
 .steps { display: flex; align-items: center; justify-content: center; gap: 18px; min-height: 80px; margin: 25px auto 0; border: 2px solid #d544ff; border-radius: 999px; padding: 10px 24px; box-shadow: 0 0 16px #e03dff99, inset 0 0 12px #a22ed044; background: #160824bf; color: #d5c9db; }
 .steps span { display: flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 17px; font-weight: 700; }
 .steps span i { color: #aaa; font-size: 38px; }
@@ -90,3 +92,4 @@
 @media (max-width: 575px) { .page { background-size: auto 100%; background-position: left center; } .container { width: calc(100% - 30px); } .main { padding-top: 10px; } .introIcon { height: 82px; font-size: 68px; } .intro h1 { font-size: clamp(28px, 7vw, 36px); white-space: normal; } .intro p { font-size: 14px; } .emailBar { gap: 7px; padding-inline: 11px; font-size: 11px; } .emailBar > i { font-size: 19px; } .emailBar button { gap: 3px; padding-left: 8px; font-size: 11px; } .emailBar button i { font-size: 17px; } .verifyForm > label { font-size: 17px; } .otpBoxes { gap: 9px; } .otpBoxes input { width: 60px; height: 62px; font-size: 25px; } .security { margin-inline: 0; padding-inline: 8px; font-size: 12px; } .primary { min-height: 52px; font-size: 18px; } .primary i { font-size: 23px; } .resendRow { gap: 10px; font-size: 12px; } .resendRow > span + span { padding-left: 10px; } .timer { flex-basis: 58px; height: 58px; } .help, .signIn { font-size: 14px; } .rules { gap: 10px; padding-inline: 10px; } .rules > i { flex-basis: 57px; padding-right: 8px; font-size: 40px; } .rules li { font-size: 11px; padding-left: 21px; } .steps { flex-wrap: wrap; border-radius: 20px; } .steps b { max-width: 30px; } }
 @media (max-width: 575px) { .emailBar a { padding-left: 8px; font-size: 11px; } }
 @media (max-width: 575px) { .introIcon { width: 148px; height: 123px; margin-bottom: -16px; } .introIcon img { width: 148px; height: 123px; } .otpBoxes { gap: 8px; } .otpBoxes input { width: 48px; height: 49px; border-radius: 11px; font-size: 23px; } }
+@media (max-width: 575px) { .rules { gap: 12px; padding: 10px; } .rulesShield { flex-basis: 67px; height: 76px; padding-right: 10px; } .rulesShield img { width: 54px; height: 65px; } .rules li { padding-left: 25px; font-size: 11px; } .rules li::before { width: 17px; height: 17px; top: 1px; font-size: 12px; } }
