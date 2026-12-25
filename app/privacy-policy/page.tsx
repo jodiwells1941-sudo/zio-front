@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Header from "@/components/layout/header/Header";
 import Breadcrumb from "@/components/layout/banner/Breadcrumb";
 import PrivacySection from "@/components/containers/PrivacySection";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 const ClientWrapper = dynamic(
 	() => import("@/components/widgets/ClientWrapper")
 );
@@ -37,7 +37,7 @@ const page = () => {
 			<Header />
 			<Breadcrumb title="Privacy Policy" />
 			<PrivacySection />
-			<FooterTwo />
+			<SiteFooter />
 			<ClientWrapper />
 		</div>
 	);

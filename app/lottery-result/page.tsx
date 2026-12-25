@@ -2,7 +2,7 @@ import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import Header from "@/components/layout/header/Header";
 import Breadcrumb from "@/components/layout/banner/Breadcrumb";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 import Testimonial from "@/components/containers/testimonial/Testimonial";
 import LotteryWinnerCards from "@/components/containers/lottery/LotteryWinnerCards";
 import LotteryWinner from "@/components/containers/lottery-winners/LotteryWinner";
@@ -50,7 +50,7 @@ const page = () => {
 			<Testimonial />
 			<ReferSection />
 
-			<FooterTwo />
+			<SiteFooter />
 			<ClientWrapper />
 		</div>
 	);

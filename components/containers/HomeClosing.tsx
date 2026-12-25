@@ -8,10 +8,10 @@ import Link from "next/link";
 import { handleNewsletterSubscribe } from "@/actions/subscribe-email";
 import winnerArt from "@/public/images/banner/home-closing-winner.webp";
 import storiesArt from "@/public/images/banner/home-closing-stories.webp";
-import logo from "@/public/images/logo.png";
 import StoryData from "@/public/data/story-data";
 import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeClosing.module.css";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 
 const benefits = [
     ["shield", "Secure & Reliable", "Manage your tickets and wallet from your account."],
@@ -19,21 +19,6 @@ const benefits = [
     ["coins", "Exciting Rewards", "Explore the prizes available for each lottery."],
     ["headset", "Dedicated Support", "Reach our team for help with your account."],
 ];
-
-const footerGroups = [
-    ["Quick Links", [["Home", "/"], ["Play Now", "/lottery"], ["Results", "/lottery-result"], ["Winners", "/lottery-winner"], ["Promotions", null]]],
-    ["Lottery", []],
-    ["Support", [["Help Center", "/dashboard/support"], ["Contact Us", "/contact-us"], ["FAQ", null], ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"]]],
-] as const;
-
-const publicSite = encodeURIComponent("https://ziolottery.com/");
-const shareLinks = [
-    ["fa-brands fa-facebook-f", "Share on Facebook", `https://www.facebook.com/sharer/sharer.php?u=${publicSite}`],
-    ["fa-brands fa-x-twitter", "Share on X", `https://x.com/intent/tweet?url=${publicSite}`],
-    ["fa-brands fa-telegram", "Share on Telegram", `https://t.me/share/url?url=${publicSite}`],
-    ["fa-brands fa-youtube", "YouTube", null],
-    ["fa-brands fa-instagram", "Instagram", null],
-] as const;
 
 const featuredStories = StoryData.slice(0, 4);
 const featuredRating = (featuredStories.reduce((sum, story) => sum + story.stars, 0) / featuredStories.length).toFixed(1);
@@ -177,54 +162,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                 </div>
             </div>
 
-            <footer className={styles.footer}>
-                <div className="container">
-                    <div className={styles.footerGrid}>
-                        <div className={styles.brand}>
-                            <Link href={homeHref} className={styles.wordmark}>
-                                <Image src={logo} width={192} alt="Zio Lottery home" />
-                            </Link>
-                            <p>A trusted and secure online lottery platform offering exciting games, fair draws, and real rewards for players worldwide.</p>
-                            <ul className={styles.socials} aria-label="Share Zio Lottery">
-                                {shareLinks.map(([icon, label, href]) => (
-                                    <li key={label}>
-                                        {href ? <a href={href} aria-label={label}><i className={icon} aria-hidden="true" /></a>
-                                            : <span role="img" aria-label={label}><i className={icon} aria-hidden="true" /></span>}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
-                        {footerGroups.map(([label, links]) => (
-                            <nav key={label} aria-label={label}>
-                                <h2>{label}</h2>
-                                <ul>{(label === "Lottery" ? (recentGames.length ? recentGames : [["Explore All Games", "/lottery"]]) : links).map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href}>{text}</Link> : text}</li>)}</ul>
-                            </nav>
-                        ))}
-                        <div className={styles.contact}>
-                            <h2>Get In Touch</h2>
-                            <ul>
-                                <li><span><i className="fa-solid fa-phone" aria-hidden="true" /> +880 1234 567 890</span></li>
-                                <li><span><i className="fa-solid fa-envelope" aria-hidden="true" /> support@ziolottery.com</span></li>
-                                <li><Link href="/"><i className="fa-solid fa-globe" aria-hidden="true" /> www.ziolottery.com</Link></li>
-                                <li><Link href="/dashboard/support"><i className="fa-solid fa-headset" aria-hidden="true" /> 24/7 Customer Support</Link></li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div className={styles.legal}>
-                        <ul className={styles.trustBadges} aria-label="Platform information">
-                            <li><i className="fa-solid fa-shield-halved" aria-hidden="true" /> <span>SSL Secured</span></li>
-                            <li><i className="fa-solid fa-award" aria-hidden="true" /> <span>Licensed Platform</span></li>
-                            <li><strong className={styles.ageBadge}>18+</strong> <span>Play Responsibly</span></li>
-                        </ul>
-                        <nav className={styles.policyLinks} aria-label="Policies">
-                            <Link href="/terms-conditions">Terms &amp; Conditions</Link>
-                            <Link href="/privacy-policy">Privacy Policy</Link>
-                            <span>Eligibility Policy</span>
-                        </nav>
-                    </div>
-                    <p className={styles.copyright}>© 2025 Zio Lottery. All Rights Reserved.</p>
-                </div>
-            </footer>
+            <SiteFooter homeHref={homeHref} recentGames={recentGames} />
         </div>
     );
 }

@@ -4,6 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "@/public/icons/css/all.min.css";
 import "@/public/icons/css/tabler-icons.min.css";
 import "@/public/scss/app.scss";
+import "./site-width.css";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Script from "next/script";

@@ -1,9 +1,10 @@
 .page { min-height: 100svh; background-image: url('/images/authentication/account-background-no-border.png'); background-size: 100% 100%; }
-.page.page { background-image: linear-gradient(rgba(28, 14, 47, .82), rgba(28, 14, 47, .82)), url('/images/authentication/account-background-no-border.png'); }
-.page > header { padding-block: 13px; }
-.page > header :global(.container), .page :global(.footer__copyright .container) { width: 80%; max-width: none; }
-.main { flex: 1; padding: 16px 0 25px; }
-.container { width: 75%; max-width: 1400px; margin: 0 auto; }
+.page.page { background-image: linear-gradient(rgba(22, 10, 38, .86), rgba(22, 10, 38, .86)), url('/images/authentication/account-background-no-border.png'); }
+.page > header { padding-block: 21px; }
+@media (max-width: 767px) { .page > header { padding-block: 12px; } }
+.page :global(.footer__copyright .container) { width: 80%; max-width: none; }
+.main { display: flex; flex: 1; align-items: safe center; justify-content: center; padding: 25px 0; }
+.container { width: 92%; max-width: var(--site-content-width); margin: 0 auto; }
 .columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: 36px; }
 .panel { width: 100%; max-width: 610px; min-width: 0; margin: 0; }
 .intro { text-align: center; }
@@ -90,7 +91,14 @@
 .steps .done + b { background: #fbd01c; }
 @media (max-width: 1199px) { .container { width: 88%; } .columns { gap: 20px; } .art img { width: min(100%, 540px); } .emailBar { font-size: 14px; } }
 @media (max-width: 991px) { .container { width: min(90%, 640px); } .columns { display: block; } .panel { max-width: none; } .art { display: none; } .steps { gap: 8px; padding-inline: 14px; } .steps span { font-size: 12px; } .steps span i { font-size: 26px; } }
-@media (max-width: 575px) { .page { background-size: auto 100%; background-position: left center; } .container { width: calc(100% - 30px); } .main { padding-top: 10px; } .introIcon { height: 82px; font-size: 68px; } .intro h1 { font-size: clamp(28px, 7vw, 36px); white-space: normal; } .intro p { font-size: 14px; } .emailBar { gap: 7px; padding-inline: 11px; font-size: 11px; } .emailBar > i { font-size: 19px; } .emailBar button { gap: 3px; padding-left: 8px; font-size: 11px; } .emailBar button i { font-size: 17px; } .verifyForm > label { font-size: 17px; } .otpBoxes { gap: 9px; } .otpBoxes input { width: 60px; height: 62px; font-size: 25px; } .security { margin-inline: 0; padding-inline: 8px; font-size: 12px; } .primary { min-height: 52px; font-size: 18px; } .primary i { font-size: 23px; } .resendRow { gap: 10px; font-size: 12px; } .resendRow > span + span { padding-left: 10px; } .timer { flex-basis: 58px; height: 58px; } .help, .signIn { font-size: 14px; } .rules { gap: 10px; padding-inline: 10px; } .rules > i { flex-basis: 57px; padding-right: 8px; font-size: 40px; } .rules li { font-size: 11px; padding-left: 21px; } .steps { flex-wrap: wrap; border-radius: 20px; } .steps b { max-width: 30px; } }
+@media (max-width: 575px) { .page { background-size: auto 100%; background-position: left center; } .container { width: calc(100% - 30px); } .main { padding-block: 20px; } .introIcon { height: 82px; font-size: 68px; } .intro h1 { font-size: clamp(28px, 7vw, 36px); white-space: normal; } .intro p { font-size: 14px; } .emailBar { gap: 7px; padding-inline: 11px; font-size: 11px; } .emailBar button { gap: 3px; padding-left: 8px; font-size: 11px; } .emailBar button i { font-size: 17px; } .verifyForm > label { font-size: 17px; } .otpBoxes { gap: 9px; } .otpBoxes input { width: 60px; height: 62px; font-size: 25px; } .security { margin-inline: 0; padding-inline: 8px; font-size: 12px; } .primary { min-height: 52px; font-size: 18px; } .primary i { font-size: 23px; } .resendRow { gap: 10px; font-size: 12px; } .resendRow > span + span { padding-left: 10px; } .timer { flex-basis: 58px; height: 58px; } .help, .signIn { font-size: 14px; } .rules { gap: 10px; padding-inline: 10px; } .rules > i { flex-basis: 57px; padding-right: 8px; font-size: 40px; } .rules li { font-size: 11px; padding-left: 21px; } .steps { flex-wrap: wrap; border-radius: 20px; } .steps b { max-width: 30px; } }
 @media (max-width: 575px) { .emailBar a { padding-left: 8px; font-size: 11px; } }
 @media (max-width: 575px) { .introIcon { width: 148px; height: 123px; margin-bottom: -16px; } .introIcon img { width: 148px; height: 123px; } .otpBoxes { gap: 8px; } .otpBoxes input { width: 44px; height: 46px; border-radius: 10px; font-size: 21px; } }
 @media (max-width: 575px) { .rules { gap: 12px; padding: 10px; } .rulesShield { flex-basis: 67px; height: 76px; padding-right: 10px; } .rulesShield img { width: 54px; height: 65px; } .rules li { padding-left: 25px; font-size: 11px; } .rules li::before { width: 17px; height: 17px; top: 1px; font-size: 12px; } }
+@media (max-width: 767px) {
+  .intro h1 { white-space: normal; }
+  .emailBar { flex-wrap: wrap; }
+  .emailBar span { flex-basis: calc(100% - 50px); }
+  .emailBar button, .emailBar a { margin-left: auto; }
+  .changeForm button { flex: 1 1 160px; }
+}

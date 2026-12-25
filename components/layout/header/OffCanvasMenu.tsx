@@ -2,7 +2,10 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import NavbarData from "@/public/data/navbar-data";
+import { isActiveNavPath } from "./navActive";
+import activeStyles from "./HeaderActive.module.css";
 import logo from "@/public/images/logo.png";
 
 interface OffCanvasMenuProps {
@@ -13,6 +16,7 @@ interface OffCanvasMenuProps {
 
 const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) => {
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const pathname = usePathname();
 
   const handleDropdownToggle = (index: number) => {
     setOpenDropdown((prev) => (prev === index ? null : index));
@@ -65,6 +69,7 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
           <div className="mobile-menu__list">
             <ul className="navbar__list">
               {NavbarData.map((item, index) => {
+                const active = isActiveNavPath(pathname, item.path);
                 if (item.submenu) {
                   const isDropdownOpen = openDropdown === index;
                   return (
@@ -76,7 +81,7 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
                       <button
                         type="button"
                         aria-expanded={isDropdownOpen}
-                        className={`ps-4 ms-3 border-bottom border-dark-light py-3 navbar__dropdown-label dropdown-label-alter${
+                        className={`ps-4 ms-3 border-bottom border-dark-light py-3 navbar__dropdown-label dropdown-label-alter${active ? ` ${activeStyles.active}` : ""}${
                           isDropdownOpen ? " navbar__item-active" : ""
                         }`}
                         style={{
@@ -108,7 +113,7 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
                       >
                         {item.submenu.map((sub, i) => (
                           <li key={i}>
-                            <Link href={getMenuHref(sub.path)} onClick={onClose}>
+                            <Link href={getMenuHref(sub.path)} onClick={onClose} className={isActiveNavPath(pathname, sub.path) ? activeStyles.active : undefined} aria-current={isActiveNavPath(pathname, sub.path) ? "page" : undefined}>
                               {sub.title}
                             </Link>
                           </li>
@@ -120,7 +125,7 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
 
                 return (
                   <li key={index} className="navbar__item nav-fade">
-                    <Link href={item.path === "/" ? homeHref : getMenuHref(item.path)} onClick={onClose}>
+                    <Link href={item.path === "/" ? homeHref : getMenuHref(item.path)} onClick={onClose} className={active ? activeStyles.active : undefined} aria-current={active ? "page" : undefined}>
                       {item.title}
                     </Link>
                   </li>

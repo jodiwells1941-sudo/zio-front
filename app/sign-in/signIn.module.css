@@ -1,4 +1,6 @@
 .page {
+    --home-content-width: var(--site-content-width);
+    --home-gutter: var(--site-gutter);
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -31,7 +33,8 @@
         radial-gradient(ellipse 27% 6px at 27% 50%, #a91de52e, transparent 100%),
         linear-gradient(90deg, #4b0c70, #9e25cb 12%, #e17cf7 27%, #ab30d4 43%, #8720a8 70%, #66137f) center / 100% 1px no-repeat;
 }
-.page :global(.container) { max-width: 1320px; }
+.page :global(.container) { max-width: calc(var(--site-content-width) + 2 * var(--site-gutter)); }
+.page > header.authHeader :global(.container) { width: 100%; max-width: 1884px; max-width: calc(var(--home-content-width) + 2 * var(--home-gutter)); margin-inline: auto; padding-inline: var(--home-gutter); }
 .page :global(.navbar-logo img) { width: 150px; height: auto; }
 .page :global(.authentication__intro a) { background: #66f3f4; border: 1px solid #8fffff; border-radius: 999px; color: #071a24; padding: 10px 24px; font-weight: 700; }
 .page :global(.authentication__intro a)::before { display: none; }
@@ -139,7 +142,7 @@
 .page :global(.authentication .btn--primary) { font-size: 22px; }
 .page :global(.authentication__reference-art) { display: flex; align-items: center; justify-content: center; }
 @media (min-width: 1200px) {
-    .page :global(.authentication > .container) { max-width: 1320px; }
+    .page :global(.authentication > .container) { max-width: calc(var(--site-content-width) + 2 * var(--site-gutter)); }
     .page :global(.authentication__inner) { max-width: 590px; }
 }
 @media (max-width: 991px) { .page :global(.authentication__reference-art) { display: none; } }
@@ -186,18 +189,19 @@
     .page :global(.auth-benefits) { margin-top: 24px; }
 }
 @media (max-width: 575px) { .page :global(.auth-options) { font-size: 13px; } .page :global(.auth-remember) { font-size: 13px; } }
-.authHeader { padding: 10px 0; border: 0; }
+.authHeader { padding: 21px 0; border: 0; }
 .authHeader > div { display: flex; align-items: center; justify-content: space-between; }
 .referenceLogo { display: inline-flex; align-items: center; gap: 10px; color: #fff; font-size: 37px; line-height: .95; font-weight: 800; text-decoration: none; }
+.referenceLogo img { display: block; width: 140px; max-width: 100%; height: auto; object-fit: contain; }
 .referenceLogo:hover { color: #fff; }
 .referenceLogo strong { display: block; font-size: 22px; line-height: 1.15; color: #ffdf22; }
 .logoEmblem { width: 60px; height: 67px; background: url('/images/logo.png') left top / 166px auto no-repeat; }
 .backHome { display: inline-flex; align-items: center; gap: 10px; padding: 10px 25px; border-radius: 999px; background: linear-gradient(#7cfafa,#31e5ee); color: #062028; font-size: 17px; font-weight: 750; }
 .backHome:hover { background: #a2ffff; color: #062028; }
 .page { background-image: url('/images/authentication/account-background-no-border.png'); background-size: 100% 100%; }
-.page.signInPage { position: relative; isolation: isolate; }
-.page.signInPage::before { content: ''; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(32, 17, 52, .82), rgba(55, 31, 77, .72) 50%, rgba(32, 17, 52, .82)); pointer-events: none; }
-.page.signInPage > header, .page.signInPage > main, .page.signInPage > section, .page.signInPage > footer { position: relative; z-index: 1; }
+.page.authDarkPage { position: relative; isolation: isolate; }
+.page.authDarkPage::before { content: ''; position: absolute; inset: 0; z-index: 0; background: rgba(22, 10, 38, .86); pointer-events: none; }
+.page.authDarkPage > header, .page.authDarkPage > main, .page.authDarkPage > section, .page.authDarkPage > footer { position: relative; z-index: 1; }
 @media (min-width: 1200px) {
     .page :global(.authentication > .container) { width: 78%; max-width: 1390px; }
     .page :global(.authentication > .container > .row) { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 36px; }
@@ -207,6 +211,7 @@
     .page :global(.authentication__content p) { font-size: 17px; }
 }
 @media (max-width: 575px) { .referenceLogo { font-size: 28px; gap: 5px; } .referenceLogo strong { font-size: 17px; } .logoEmblem { width: 47px; height: 53px; background-size: 131px auto; } .backHome { font-size: 12px; padding: 9px 13px; } }
+@media (max-width: 767px) { .authHeader { padding-block: 12px; } .referenceLogo img { width: 120px; } }
 @media (max-width: 575px) { .page :global(.authentication) { padding-top: 36px !important; } }
 
 /* Full Sign Up composition: form and artwork share the desktop row. */
@@ -263,3 +268,19 @@
   .page :global(.authentication[data-auth-tab="signup"] .authentication__reference-art) { height: min(620px, 55vw); }
 }
 
+@media (max-width: 767px) {
+  .page :global(.authentication > .container) { width: calc(100% - 32px); }
+  .page :global(.authentication__content h4) { font-size: clamp(30px, 8vw, 42px); }
+  .page :global(.authentication[data-auth-tab="signup"] .authentication__content h4) { font-size: clamp(29px, 7.5vw, 42px); }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules) { min-width: 0; padding: 12px; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules ul) { min-width: 0; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules li) { overflow-wrap: anywhere; }
+}
+
+.page :global(.header) {
+  position: relative !important;
+  inset: auto !important;
+  background: #0b041b;
+  border-bottom: 1px solid #71309a;
+}
+.page :global(.header .container) { max-width: var(--home-content-width, 1500px); }

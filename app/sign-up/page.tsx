@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import logo from "@/public/images/logo.png";
 import AuthenticationSection from "@/components/containers/AuthenticationSection";
-import FooterFour from "@/components/layout/footer/FooterFour";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
+import Header from "@/components/layout/header/Header";
 import ClientWrapper from "@/components/widgets/ClientWrapper";
 import styles from "@/app/sign-in/signIn.module.css";
 
@@ -14,15 +12,10 @@ export const metadata: Metadata = {
 
 export default function SignUpPage() {
   return (
-    <div className={`page-wrapper ${styles.page}`}>
-      <header className={styles.authHeader}>
-        <div className="container">
-          <Link href="/" className={styles.referenceLogo} aria-label="Zio Lottery home"><Image src={logo} alt="Zio Lottery" width={150} style={{ height: "auto" }} priority /></Link>
-          <Link href="/" className={styles.backHome}>← <span>Back To Home</span></Link>
-        </div>
-      </header>
+    <div className={`page-wrapper ${styles.page} ${styles.authDarkPage}`}>
+      <Header />
       <AuthenticationSection initialTab="signup" />
-      <FooterFour />
+      <SiteFooter />
       <ClientWrapper />
     </div>
   );

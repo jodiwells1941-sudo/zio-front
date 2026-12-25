@@ -71,6 +71,7 @@ const ContactSection = () => {
 										</p>
 									</div>
 								</div>
+								<i className="ti ti-building contact-card-watermark" aria-hidden="true" />
 							</div>
 							<div
 								className="contact__content-single mt-20"
@@ -96,6 +97,7 @@ const ContactSection = () => {
 										</p>
 									</div>
 								</div>
+								<i className="ti ti-mail contact-card-watermark" aria-hidden="true" />
 							</div>
 							<div
 								className="contact__content-single mt-20"
@@ -117,6 +119,7 @@ const ContactSection = () => {
 										</p>
 									</div>
 								</div>
+								<i className="ti ti-phone contact-card-watermark" aria-hidden="true" />
 							</div>
 						</div>
 					</div>
@@ -129,7 +132,7 @@ const ContactSection = () => {
 						>
 							<div className="contact__form-intro">
 								<h5 className="title-animation neutral-top fw-6">
-								<i className="ti ti-message" /> {supportMode ? "Get Support" : "Get In Touch"}
+								<i className="ti ti-message" /> {supportMode ? <>Get <em>Support</em></> : <>Get In <em>Touch</em></>}
 								</h5>
 							</div>
 							<hr className="divider mt-30 mb-40" />
