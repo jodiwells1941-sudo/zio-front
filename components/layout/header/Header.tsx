@@ -3,7 +3,10 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import NavbarData from "@/public/data/navbar-data";
+import { isActiveNavPath } from "./navActive";
+import activeStyles from "./HeaderActive.module.css";
 import logo from "@/public/images/logo.png";
 import TopGames from "./TopGames";
 import { useAuth } from "@/hooks/useAuth";
@@ -20,6 +23,7 @@ interface HeaderProps {
 
 const Header = ({ homeHref = "/" }: HeaderProps) => {
 	const {isLoggedIn} = useAuth();
+	const pathname = usePathname();
 
 	return (
 		<HeaderClient homeHref={homeHref}>
@@ -40,14 +44,15 @@ const Header = ({ homeHref = "/" }: HeaderProps) => {
 
 									<div className="navbar__menu d-none d-xl-block">
 										<ul className="navbar__list">
-											{NavbarData.map((item, index) =>
-												item.submenu ? (
+											{NavbarData.map((item, index) => {
+												const active = isActiveNavPath(pathname, item.path);
+												return item.submenu ? (
 													<li
 														className="navbar__item navbar__item--has-children nav-fade"
 														key={index}
 													>
 														<a
-															className="navbar__dropdown-label dropdown-label-alter"
+																	className={`navbar__dropdown-label dropdown-label-alter${active ? ` ${activeStyles.active}` : ""}`}
 															aria-label="dropdown menu"
 														>
 															{item.title}
@@ -55,19 +60,21 @@ const Header = ({ homeHref = "/" }: HeaderProps) => {
 														<ul className="navbar__sub-menu">
 															{item.submenu.map((sub, i) => (
 																<li key={i}>
-																	<Link href={`/${sub.path}`}>{sub.title}</Link>
+																	<Link href={`/${sub.path}`} className={isActiveNavPath(pathname, sub.path) ? activeStyles.active : undefined} aria-current={isActiveNavPath(pathname, sub.path) ? "page" : undefined}>
+																		{sub.title}
+																	</Link>
 																</li>
 															))}
 														</ul>
 													</li>
 												) : (
 													<li className="navbar__item nav-fade" key={index}>
-														<Link href={item.path === '/' ? homeHref : item.path?.startsWith('/') ? item.path : `/${item.path}`}>
+														<Link href={item.path === '/' ? homeHref : item.path?.startsWith('/') ? item.path : `/${item.path}`} className={active ? activeStyles.active : undefined} aria-current={active ? "page" : undefined}>
 															{item.title}
 														</Link>
 													</li>
-												)
-											)}
+												);
+											})}
 										</ul>
 									</div>
 

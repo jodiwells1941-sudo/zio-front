@@ -654,8 +654,8 @@
 .homePage :global(.header .open-offcanvas-nav span) { background-color: #ffd575; }
 
 .homePage {
-  --home-content-width: 1344px;
-  --home-gutter: clamp(16px, 2.5vw, 28px);
+  --home-content-width: var(--site-content-width);
+  --home-gutter: var(--site-gutter);
 }
 
 .homePage .pageSections :global(.container),

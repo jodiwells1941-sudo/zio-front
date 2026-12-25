@@ -255,3 +255,204 @@
 }
 .themeShell .historyColumn :global(.winner-table-item tbody tr td:first-child) { border-left-color: color-mix(in srgb, var(--lottery-primary) 30%, #5d5663); }
 .themeShell .historyColumn :global(.winner-table-item tbody tr td:last-child) { border-right-color: color-mix(in srgb, var(--lottery-primary) 30%, #5d5663); }
+
+/* Give the public page room to read the results before using three columns. */
+.publicThreeColumn :global(.lottery-details-wrap) {
+  padding: 0 !important;
+  border: 0;
+  background: none;
+}
+
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .publicThreeColumn { display: block !important; width: min(calc(100% - 32px), 1160px); }
+  .publicThreeColumn > :global(.container),
+  .publicThreeColumn :global(.lottery-details-wrap) { display: block !important; width: 100%; max-width: none; }
+  .publicThreeColumn .referenceCard { width: min(100%, 600px); margin: 0 auto 24px; }
+  .publicThreeColumn .contentGrid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .publicThreeColumn .historyColumn,
+  .publicThreeColumn .ticketHistoryColumn { grid-column: auto; grid-row: auto; min-width: 0; }
+}
+
+@media (max-width: 900px) {
+  .publicThreeColumn .contentGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .publicThreeColumn { width: calc(100% - 24px); }
+  .publicThreeColumn .referenceCard { margin-bottom: 18px; }
+  .publicThreeColumn .contentGrid { gap: 16px !important; }
+  .publicThreeColumn .historyColumn,
+  .publicThreeColumn .ticketHistoryColumn { min-width: 0; }
+  .publicThreeColumn .historyColumn > :global(.lotteries-card-items),
+  .publicThreeColumn .ticketHistoryColumn > :global(.lotteries-card-items) { padding: 16px 12px !important; }
+  .publicThreeColumn .historyColumn :global(.winner-table-container) { max-width: 100%; overflow-x: auto; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item) { width: 100% !important; min-width: 0 !important; table-layout: fixed; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th),
+  .publicThreeColumn .historyColumn :global(.winner-table-item td) { padding-inline: 2px; font-size: 10px; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th) { font-size: 9px; line-height: 1.2; text-align: center; white-space: normal; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th + th) { border-left: 1px solid #62506a; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th:nth-child(1)) { width: 16%; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th:nth-child(2)) { width: 18%; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th:nth-child(3)) { width: 22%; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th:nth-child(4)) { width: 26%; }
+  .publicThreeColumn .historyColumn :global(.winner-table-item th:nth-child(5)) { width: 18%; }
+}
+
+/* Public winning numbers card */
+.rankMedal { display: none !important; }
+.publicThreeColumn .historyColumn .winnerCard {
+  overflow: hidden;
+  isolation: isolate;
+  padding: 84px 20px 26px !important;
+  border: 2px solid #a23dcc;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, #100318b8 0%, #10031842 25%, #10031842 74%, #100318c2 100%),
+    linear-gradient(#0c031947, #0c031947),
+    url('/images/lottery/winners-card-background.png') center / 100% 100% no-repeat,
+    #10051e;
+  box-shadow: 0 0 0 1px #a72bdc24, 0 0 15px #9c25d046, inset 0 0 20px #9d25c520;
+}
+.publicThreeColumn .winnerCard :global(.content),
+.publicThreeColumn .winnerCard .winnerHeading,
+.publicThreeColumn .winnerCard :global(.winner-table-container),
+.publicThreeColumn .winnerCard :global(.lotterie-btn) { position: relative; z-index: 1; }
+.publicThreeColumn .winnerCard :global(.serial),
+.publicThreeColumn .winnerCard :global(.price) {
+  z-index: 2;
+  top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 94px;
+  min-height: 34px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+}
+.publicThreeColumn .winnerCard :global(.serial) {
+  left: 20px;
+  border-color: #b847d8;
+  background: linear-gradient(180deg, #2d0942, #13091d);
+  color: #fff;
+  box-shadow: inset 0 0 7px #a72bdc46;
+}
+.publicThreeColumn .winnerCard :global(.serial i) { display: none; }
+.publicThreeColumn .winnerCard :global(.price) {
+  right: 20px;
+  border-color: #bf47e9;
+  background: #280a3f;
+  color: #fff;
+  box-shadow: inset 0 0 8px #b336e954;
+}
+.publicThreeColumn .winnerCard :global(.thumb) { display: none !important; }
+.publicThreeColumn .winnerCard :global(.content) {
+  margin: 0 !important;
+  padding: 0 0 14px !important;
+  border-bottom: 1px solid #8d3aa1;
+}
+.publicThreeColumn .winnerCard :global(.content h5) {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: clamp(17px, 1.5vw, 23px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.publicThreeColumn .winnerCard .winnerDate {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  color: #f1e8f6 !important;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.winnerDate i { color: #f4cd6a; }
+.publicThreeColumn .winnerCard .winnerHeading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0 17px;
+  color: #ffd643 !important;
+  font-size: clamp(14px, 1.2vw, 18px);
+  font-weight: 800;
+  line-height: 1.25;
+}
+.publicThreeColumn .winnerHeading::before,
+.publicThreeColumn .winnerHeading::after {
+  content: '';
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 34px;
+  background: url('/images/lottery/laurel-gold.svg') center / contain no-repeat;
+}
+.publicThreeColumn .winnerHeading::after { transform: scaleX(-1); }
+.publicThreeColumn .winnerCard :global(.winner-table-item) { border-spacing: 0 5px; }
+.publicThreeColumn .winnerCard :global(.winner-table-item th) {
+  padding: 3px 7px 8px;
+  color: #e7d4ef !important;
+  font-size: 12px;
+  font-weight: 700;
+}
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr) { background: #251331 !important; }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:nth-child(even)) { background: #160b22 !important; }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:first-child) { background: linear-gradient(90deg, #79420d, #4c2712) !important; }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr td) {
+  height: 39px;
+  padding: 5px 7px;
+  border-color: #3e2252;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:first-child td) { border-color: #e6a93e; }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:first-child .rank-badge) { color: #ffdf69; }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:nth-child(3) .rank-badge) { color: #ffcc72; }
+.publicThreeColumn .winnerCard :global(.rank-badge) { display: inline-flex; align-items: center; gap: 5px; margin: 0; white-space: nowrap; }
+.publicThreeColumn .winnerCard .rankMedal {
+  display: inline-grid !important;
+  flex: 0 0 22px;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  color: #ffd431;
+  font-size: 17px !important;
+  filter: drop-shadow(0 0 3px #f8ba25);
+}
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:nth-child(2)) .rankMedal { color: #d8dce5; filter: drop-shadow(0 0 3px #d0d6e6); }
+.publicThreeColumn .winnerCard :global(.winner-table-item tbody tr:nth-child(3)) .rankMedal { color: #e88c39; filter: drop-shadow(0 0 3px #ec9451); }
+.publicThreeColumn .winnerCard :global(.lotterie-btn) { gap: 16px; margin: 18px 0 0; }
+.publicThreeColumn .winnerCard :global(.lotterie-btn .btns) {
+  min-width: 96px;
+  padding: 7px 14px;
+  border: 1px solid #8130a9;
+  background: linear-gradient(180deg, #280a3e, #160820);
+  box-shadow: inset 0 0 7px #8b27b74d;
+  color: #fff;
+  font-weight: 700;
+}
+.publicThreeColumn .winnerCard .olderButton { border-color: #dfa132 !important; box-shadow: 0 0 8px #d994273b, inset 0 0 7px #d994273e !important; }
+.publicThreeColumn .winnerCard .olderButton i { color: #ffd447; }
+.publicThreeColumn .winnerCard .newerButton { border-color: #b94ceb !important; background: linear-gradient(180deg, #7523aa, #340750) !important; box-shadow: 0 0 10px #b94ceb65, inset 0 1px #ea9fff6b !important; }
+.publicThreeColumn .winnerCard :global(.lotterie-btn .btns:hover) { filter: brightness(1.2); }
+
+@media (max-width: 600px) {
+  .publicThreeColumn .historyColumn .winnerCard { padding: 78px 12px 20px !important; }
+  .publicThreeColumn .winnerCard :global(.serial),
+  .publicThreeColumn .winnerCard :global(.price) { top: 14px; min-width: 68px; min-height: 30px; padding: 4px 9px; font-size: 12px; }
+  .publicThreeColumn .winnerCard :global(.serial) { left: 12px; }
+  .publicThreeColumn .winnerCard :global(.price) { right: 12px; }
+  .publicThreeColumn .winnerCard :global(.content h5) { font-size: 18px; }
+  .publicThreeColumn .winnerCard .winnerDate { font-size: 11px; }
+  .publicThreeColumn .winnerCard .winnerHeading { gap: 5px; font-size: 14px; }
+  .publicThreeColumn .winnerHeading::before,
+  .publicThreeColumn .winnerHeading::after { font-size: 17px; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th) { padding-inline: 2px; font-size: 9px; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item tbody tr td) { height: 35px; padding-inline: 2px; font-size: 10px; }
+  .publicThreeColumn .winnerCard .rankMedal { flex-basis: 17px; width: 17px; height: 17px; font-size: 9px !important; }
+}

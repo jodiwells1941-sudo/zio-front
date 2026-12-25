@@ -622,8 +622,8 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
           <div className={`row g-4 ${themeStyles.contentGrid}`}>
             {/* ── Winners Table ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 ${themeStyles.historyColumn}`}>
-              <div className="lotteries-card-items style-lottery style-padding-30">
-                <span className="serial">#1</span>
+              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.winnerCard}`}>
+                <span className="serial"><i className="fa-solid fa-crown" aria-hidden="true" /> #1</span>
                 <span className="price">R-{topWinners?.id}</span>
                 <div className="thumb py-3 d-md-none">
                   <Image width={100} height={100} src="/images/winnig_img.svg" alt="Image" />
@@ -631,14 +631,15 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                 <div className="content mt-4 pt-3">
                   {/*  Fixed: was broken JSX expression */}
                   <h5>{topWinners?.name}</h5>
-                  <p className="text-white">
+                  <p className={`text-white ${themeStyles.winnerDate}`}>
+                    <i className="fa-solid fa-calendar-days" aria-hidden="true" />
                     Draw at {topWinners?.created_at
                       ? moment(topWinners.created_at).format("MMMM Do YYYY, h:mmA")
                       : "—"}
                   </p>
                 </div>
 
-                <h6>Top 10 Winning Numbers</h6>
+                <h6 className={themeStyles.winnerHeading}>Top 10 Winning Numbers</h6>
 
                 <div className="winner-table-container">
                   <table className="winner-table-item w-100">
@@ -656,11 +657,12 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                         <tr key={`w-${idx}`}>
                           <td>
                             <span className="rank-badge">
+                              {idx < 3 && <span className={themeStyles.rankMedal}><i className="fa-solid fa-trophy" aria-hidden="true" /></span>}
                               {/*  Fixed: w.showAwardIcon doesn't exist, use idx < 3 */}
                               <Image
                                 width={20}
                                 height={20}
-                                className={idx < 3 ? "d-none d-md-block" : "opacity-0 d-none d-md-block"}
+                                className={idx < 3 && !publicMode ? "d-none d-md-block" : "opacity-0 d-none d-md-block"}
                                 src="/images/new/award.png"
                                 alt=""
                               />
@@ -695,10 +697,10 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
 
                 <div className="lotterie-btn style-3 mt-3">
                   {/*  Fixed: both buttons now pass event correctly */}
-                  <button className="btns" onClick={setOlder}>
+                  <button className={`btns ${themeStyles.olderButton}`} onClick={setOlder}>
                     <i className="ti ti-chevron-left"></i> Older
                   </button>
-                  <button className="btns" onClick={setNewer}>
+                  <button className={`btns ${themeStyles.newerButton}`} onClick={setNewer}>
                     Newer <i className="ti ti-chevron-right"></i>
                   </button>
                 </div>

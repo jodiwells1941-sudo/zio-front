@@ -117,7 +117,7 @@ export default function ResetCodeFlow({ initialEmail }: { initialEmail: string }
     finally { setBusy(false); }
   }
 
-  return <main className={`${styles.main} ${stage === "done" ? resetStyles.successMain : ""}`}><div className={styles.container}><div className={styles.columns}>
+  return <main className={`${styles.main} ${resetStyles.resetMain} ${stage === "done" ? resetStyles.successMain : ""}`}><div className={styles.container}><div className={styles.columns}>
     <section className={`${styles.panel} ${stage === "done" ? resetStyles.successPanel : ""}`} aria-label="Reset password verification">
       {stage === "done" ? <div className={resetStyles.successIntro}>
         <Image className={resetStyles.successIcon} src="/images/authentication/reset-success-icon.png" width={1920} height={819} alt="" sizes="340px" />

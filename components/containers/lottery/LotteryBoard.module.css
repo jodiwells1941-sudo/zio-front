@@ -2210,6 +2210,17 @@
 .boardCard.compactCard .ticketCounter { min-height: 31px; }
 .boardCard.compactCard .payButton { min-height: 30px; }
 
+@container (max-width: 340px) {
+  .boardCard:not(.compactCard) .ticketCounter {
+    grid-template-columns: 44% 19% minmax(0, 1fr) 28px 28px;
+    column-gap: 4px;
+    padding-inline: 6px;
+  }
+  .boardCard:not(.compactCard) .ticketCounter > span { gap: 4px; font-size: 10px; }
+  .boardCard:not(.compactCard) .ticketCounter > span svg { flex-basis: 17px; width: 17px; height: 17px; }
+  .boardCard:not(.compactCard) .ticketControls button { width: 28px; }
+}
+
 .boardCard.compactCard .boardHeading a { min-height: 25px; }
 .boardCard.compactCard .prizeSection { gap: 5px; }
 .boardCard.compactCard .timeLeft { padding-block: 2px; }

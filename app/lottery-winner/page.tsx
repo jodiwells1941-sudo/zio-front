@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Header from "@/components/layout/header/Header";
 import Breadcrumb from "@/components/layout/banner/Breadcrumb";
-import FooterTwo from "@/components/layout/footer/FooterTwo";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 import LotteryWinner from "@/components/containers/lottery-winners/LotteryWinner";
 import Testimonial from "@/components/containers/testimonial/Testimonial";
 import LotteryCardsLoading from "@/components/containers/lottery/LotteryCardsLoading";
@@ -55,7 +55,7 @@ export default function LotteryWinnersPage() {
 			<AboutSection />
 			<Testimonial />
 			<ReferSection />
-			<FooterTwo />
+			<SiteFooter />
 			<ClientWrapper />
 		</div>
 	);

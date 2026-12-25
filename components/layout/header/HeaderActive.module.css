@@ -1,0 +1,4 @@
+.active { color: #ffd575 !important; font-weight: 700 !important; }
+:global(.header .navbar__item) > .active { text-decoration: underline; text-decoration-color: #ffd575; text-decoration-thickness: 2px; text-underline-offset: 9px; }
+:global(.header .navbar__sub-menu) .active { text-decoration: underline; text-underline-offset: 4px; }
+:global(.mobile-menu) .active { color: #ffd575 !important; }

@@ -264,8 +264,11 @@
 .newsletter button { min-height: 34px; padding-inline: 13px; cursor: pointer; }
 
 .footer {
+    --gold: #ffd464;
     position: relative;
     isolation: isolate;
+    color: #f7efff;
+    font-family: Arial, Helvetica, sans-serif;
     border-top: 1px solid transparent;
     border-image: linear-gradient(90deg, #9d51df35, #df9cf294 25%, #a75cd878 75%, #9d51df35) 1;
     padding: clamp(26px, 3vw, 45px) 0 clamp(23px, 2.5vw, 38px);
@@ -394,6 +397,11 @@
 
 @media (max-width: 480px) {
     .trustBadges li { flex-direction: column; gap: 5px; padding-block: 7px; }
+    .footerGrid { gap: 26px 18px; }
+    .footerGrid .contact { grid-column: 1 / -1; }
+    .footerGrid .contact li :is(a, span) { overflow-wrap: anywhere; word-break: break-word; }
+    .footer .wordmark img { width: 136px; max-width: 100%; }
+    .footer .brand p { margin-top: 10px; }
 }
 
 @media (min-width: 992px) {

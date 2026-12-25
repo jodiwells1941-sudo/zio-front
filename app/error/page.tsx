@@ -1,6 +1,8 @@
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import ErrorSection from "@/components/containers/ErrorSection";
+import Header from "@/components/layout/header/Header";
+import SiteFooter from "@/components/layout/footer/SiteFooter";
 const ClientWrapper = dynamic(
 	() => import("@/components/widgets/ClientWrapper")
 );
@@ -31,7 +33,9 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 const page = () => {
 	return (
 		<div className="page-wrapper a-cursor">
+			<Header />
 			<ErrorSection />
+			<SiteFooter />
 			<ClientWrapper />
 		</div>
 	);

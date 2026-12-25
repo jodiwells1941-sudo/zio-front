@@ -1,0 +1,10 @@
+.page { padding-top: 88px; }
+@media (max-width: 767px) { .page { padding-top: 66px; } }
+.heroInner,
+.page :global(.container),
+.page :global(.container-fluid) {
+  width: 100%;
+  max-width: calc(var(--home-content-width) + 2 * var(--home-gutter));
+  margin-inline: auto;
+  padding-inline: var(--home-gutter);
+}
