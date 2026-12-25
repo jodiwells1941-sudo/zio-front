@@ -2,9 +2,11 @@
 
 import { submitContactFormApi } from "@/app/api/common";
 import Link from "next/link";
+import { useState } from "react";
 import { toast } from "react-toastify";
 
 const ContactSection = () => {
+	const [supportMode, setSupportMode] = useState(false);
 
 	const submitContactForm = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
@@ -38,10 +40,8 @@ const ContactSection = () => {
 							data-aos="fade-up"
 							data-aos-duration="600"
 						>
-							<span className="fw-6 secondary-text text-xl">
-								<strong>Contact,</strong> Us With Support
-							</span>
-							<h2 className="title-animation fw-6 mt-25">Let Us Help You</h2>
+							<div className="contact-mode-tabs"><button type="button" className={!supportMode ? "active" : ""} onClick={() => setSupportMode(false)}><i className="ti ti-mail" /> Contact</button><button type="button" className={supportMode ? "active" : ""} onClick={() => setSupportMode(true)}><i className="ti ti-headset" /> Get Support</button></div>
+							<h2 className="title-animation fw-6 mt-25">Let Us Help <em>You</em></h2>
 							<p className="mt-25">
 								Get in touch with us for questions, feedback, or support.
 								We&apos;re here to assist with your account or any service
@@ -65,8 +65,8 @@ const ContactSection = () => {
 									<h6 className="fw-6 mb-5">Main Office</h6>
 									<div className="content-group">
 										<p>
-											<Link href="https://www.google.com/maps/place/Kentucky,+USA/@37.8172108,-87.087054,8z/data=!3m1!4b1!4m6!3m5!1s0x8842734c8b1953c9:0x771f6f4ec5ccdffc!8m2!3d37.8393332!4d-84.2700179!16zL20vMDQ5OHk?entry=ttu">
-												2972 Westheimer Rd. Santa Ana, Illinois 85486{" "}
+											<Link href="https://maps.google.com/?q=2912+Westheimer+Rd,+Santa+Ana,+Illinois+85486">
+												2912 Westheimer Rd, Santa Ana, Illinois 85486{" "}
 											</Link>
 										</p>
 									</div>
@@ -85,13 +85,13 @@ const ContactSection = () => {
 									<h6 className="fw-6 mb-5">Email Address</h6>
 									<div className="content-group">
 										<p>
-											<Link href="mailto:example@ziolotto.com">
-												ziolotto@gmail.com
+											<Link href="mailto:support@ziolottery.com">
+												support@ziolottery.com
 											</Link>
 										</p>
 										<p className="mt-4">
-											<Link href="mailto:contact@ziolotto.com">
-												ziolottodemo@gmail.com
+											<Link href="mailto:contact@ziolottery.com">
+												contact@ziolottery.com
 											</Link>
 										</p>
 									</div>
@@ -110,10 +110,10 @@ const ContactSection = () => {
 									<h6 className="fw-6 mb-5">Phone Number</h6>
 									<div className="content-group">
 										<p>
-											<Link href="tel:1-368-567-89-54">+1 (368) 567 89 54</Link>
+												<Link href="tel:+15865678954">+1 (586) 567 89 54</Link>
 										</p>
 										<p className="mt-4">
-											<Link href="tel:1-468-568-79-34">+1 (468) 568 79 34</Link>
+												<Link href="tel:+14845847934">+1 (484) 584 79 34</Link>
 										</p>
 									</div>
 								</div>
@@ -129,13 +129,13 @@ const ContactSection = () => {
 						>
 							<div className="contact__form-intro">
 								<h5 className="title-animation neutral-top fw-6">
-									Get In Touch
+								<i className="ti ti-message" /> {supportMode ? "Get Support" : "Get In Touch"}
 								</h5>
 							</div>
 							<hr className="divider mt-30 mb-40" />
 							<form onSubmit={submitContactForm}>
 								<div className="input-wrapper">
-									<label htmlFor="fullName">Your Name</label>
+									<label htmlFor="fullName">Your Name <span>*</span></label>
 									<div className="input-single">
 										<input
 											type="text"
@@ -149,7 +149,7 @@ const ContactSection = () => {
 								</div>
 
 								<div className="input-wrapper mt-30">
-									<label htmlFor="cEmail">Your Email</label>
+									<label htmlFor="cEmail">Your Email <span>*</span></label>
 									<div className="input-single">
 										<input
 											type="email"
@@ -166,23 +166,24 @@ const ContactSection = () => {
 									<label htmlFor="phoneNumber">Your Number</label>
 									<div className="input-single">
 										<input
-											type="text"
+											type="tel"
 											name="phone-number"
 											id="phoneNumber"
 											placeholder="Phone Number"
-											required
+											autoComplete="tel"
 										/>
 										<i className="fa-solid fa-phone"></i>
 									</div>
 								</div>
 
 								<div className="input-wrapper mt-30">
-									<label htmlFor="contactMessage">Your Message</label>
+									<label htmlFor="contactMessage">Your Message <span>*</span></label>
 									<div className="input-single alter-input">
 										<textarea
 											name="contact-message"
 											id="contactMessage"
-											placeholder="Your Message..."
+											placeholder="Type your message..."
+											required
 										></textarea>
 										<i className="fa-solid fa-comments"></i>
 									</div>
@@ -195,13 +196,14 @@ const ContactSection = () => {
 										title="submit message"
 										className="btn--primary"
 									>
-										Submit Message <i className="ti ti-arrow-narrow-right"></i>
+										<i className="ti ti-send" /> Submit Message <i className="ti ti-arrow-narrow-right"></i>
 									</button>
 								</div>
 							</form>
 						</div>
 					</div>
 				</div>
+				<div className="contact-benefits"><div><i className="ti ti-headset" /><span><strong>24/7 Support</strong>We’re always here</span></div><div><i className="ti ti-shield-check" /><span><strong>Quick Response</strong>Get a reply shortly</span></div><div><i className="ti ti-lock" /><span><strong>Secure &amp; Private</strong>Your data is safe with us</span></div><div><i className="ti ti-rosette" /><span><strong>Reliable Service</strong>Trusted by thousands</span></div></div>
 			</div>
 		</section>
 	);

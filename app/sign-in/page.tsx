@@ -1,9 +1,11 @@
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
-import HeaderThree from "@/components/layout/header/HeaderThree";
+import Link from "next/link";
+import Image from "next/image";
+import logo from "@/public/images/logo.png";
 import AuthenticationSection from "@/components/containers/AuthenticationSection";
 import FooterFour from "@/components/layout/footer/FooterFour";
-import { all } from "axios";
+import styles from "./signIn.module.css";
 const ClientWrapper = dynamic(
 	() => import("@/components/widgets/ClientWrapper")
 );
@@ -34,8 +36,13 @@ export const generateMetadata = async (): Promise<Metadata> => ({
 const page = () => {	
 
 	return (
-		<div className="page-wrapper a-cursor authentication-bg" style={{ backgroundImage: "url(images/error-bg.jpg)" }}>
-			<HeaderThree />
+		<div className={`page-wrapper ${styles.page}`}>
+			<header className={styles.authHeader}>
+                <div className="container">
+                    <Link href="/" className={styles.referenceLogo} aria-label="Zio Lottery home"><Image src={logo} alt="Zio Lottery" width={150} style={{ height: "auto" }} priority /></Link>
+                    <Link href="/" className={styles.backHome}>← <span>Back To Home</span></Link>
+                </div>
+            </header>
 			<AuthenticationSection />
 			<FooterFour />
 			<ClientWrapper />

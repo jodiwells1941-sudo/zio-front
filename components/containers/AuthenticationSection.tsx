@@ -2,9 +2,9 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import circle from "@/public/images/authentication/circle.png";
-import thumb from "@/public/images/authentication/thumb.png";
-import numbers from "@/public/images/authentication/numbers.png";
+
+
+
 import RegisterForm from "../widgets/RegisterForm";
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
@@ -16,12 +16,12 @@ const AuthenticationForm = dynamic(
 
 type TabKey = "signin" | "signup";
 
-const AuthenticationSection = () => {
+const AuthenticationSection = ({ initialTab = "signin" }: { initialTab?: TabKey }) => {
 
-	const [tab, setTab] = useState<TabKey>("signin");
-  	const isSignIn = useMemo(() => tab === "signin", [tab]);
+	const [tab, setTab] = useState<TabKey>(initialTab);
+	const isSignIn = useMemo(() => tab === "signin", [tab]);
 	const searchParams = useSearchParams();
-	
+
 	useEffect(() => {
 		if (searchParams.get("verified") === "1") {
 		toast.success("Email verified successfully! You can now sign in.");
@@ -29,7 +29,7 @@ const AuthenticationSection = () => {
 	}, []);
 
 	return (
-		<section className="authentication py-4 pt-md-120 pb-md-120">
+		<section className="authentication py-4 pt-md-120 pb-md-120" data-auth-tab={tab}>
 			<div className="container">
 				<div className="row align-items-center">
 
@@ -37,10 +37,11 @@ const AuthenticationSection = () => {
 						<div className="col-12 col-lg-6 col-xl-6 mx-auto">
 								<div className="authentication__inner" data-aos="fade-right" data-aos-duration="600">
 									<div className="authentication__content mt-md-5 mt-0 text-center">
-										<h4 className="title-animation neutral-top fw-6 mb-md-10">
-											Let&apos;s Get Started!
+										{isSignIn && <div className="auth-welcome-icon" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><defs><linearGradient id="welcome-user" x2="0" y2="1"><stop stopColor="#ffe5ff"/><stop offset="1" stopColor="#b42cf0"/></linearGradient></defs><circle cx="48" cy="32" r="16" fill="url(#welcome-user)"/><path d="M18 78v-6a30 24 0 0 1 60 0v6Z" fill="url(#welcome-user)"/></svg><span><svg viewBox="0 0 40 50" focusable="false"><path d="M10 22V13a10 10 0 0 1 20 0v9" fill="none" stroke="#ffe76d" strokeWidth="5"/><rect x="3" y="20" width="34" height="28" rx="5" fill="#ffcc28"/><path d="M20 30v9" stroke="#5f3200" strokeWidth="4" strokeLinecap="round"/></svg></span></div>}
+                                        <h4 className="title-animation neutral-top fw-6 mb-md-10">
+											{isSignIn ? <>Welcome <em>Back!</em></> : <>Create Your <em>Account</em></>}
 										</h4>
-										<p>{isSignIn ? 'Sign in' : 'Sign up'} to your account and join us</p>
+										<p>{isSignIn ? "Sign In To Your Account And Continue Your Lottery Journey." : "Join Zio Lottery and Explore a World of Possibilities"}</p>
 									</div>
 
 									{/* tab button */}
@@ -78,35 +79,22 @@ const AuthenticationSection = () => {
 										)}
 									</div>
 								</div>
-							
+
 						</div>
 
 					<div className="col-12 col-lg-6 col-xl-5 offset-xl-1">
-						<div
-							className="authentication__thumb text-center d-none d-lg-block"
-							style={{
-								backgroundImage: "url(images/authentication/thumb-sm.png)",
-							}}
-						>
-							<div className="circle-img">
-								<Image src={circle} alt="Image" />
-							</div>
-							<div className="thumb">
-								<Image
-									src={thumb}
-									alt="Image"
-									data-aos="zoom-in"
-									data-aos-duration="600"
-								/>
-							</div>
-							<div className="number-img">
-								<Image src={numbers} alt="Image" />
-							</div>
-						</div>
+                        <div className="authentication__reference-art" aria-hidden="true">
+                            <Image src={isSignIn ? "/images/authentication/signin-art.png" : "/images/authentication/account-art.png"} width={1024} height={1024} alt="" sizes="(max-width: 991px) 90vw, 50vw" priority />
+                        </div>
 					</div>
 				</div>
-			</div>
-		</section>
+                {isSignIn && <div className="auth-benefits">
+                    <div><i className="ti ti-shield-check" /><span><strong>Secure &amp; Safe</strong>Access your account securely</span></div>
+                    <div><i className="ti ti-bolt" /><span><strong>Fast Access</strong>Login and play in seconds</span></div>
+                    <div><i className="ti ti-headset" /><span><strong>24/7 Support</strong>We’re always here for you</span></div>
+                </div>}
+            </div>
+        </section>
 	);
 };
 

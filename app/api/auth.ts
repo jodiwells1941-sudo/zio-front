@@ -15,6 +15,21 @@ export const registerAPI = async (data: unknown) => {
   return response.data;
 };
 
+export const requestPasswordResetLink = async (email: string) => {
+  const response = await apiClient.post('/forgot-password', { email });
+  return response.data;
+};
+
+export const completePasswordReset = async (data: {
+  token: string;
+  email: string;
+  password: string;
+  password_confirmation: string;
+}) => {
+  const response = await apiClient.post('/reset-password', data);
+  return response.data;
+};
+
 export const updateUserInfo = async (userData: unknown) => {
   const response = await apiClient.post('/auth/user', userData);
   return response.data;
@@ -86,6 +101,20 @@ export const getResendStatus = async () => {
 
 export const verifyOtp = async (otp: string) => {
   const response = await apiClient.post("/email/verify-otp", { otp });
+  return response.data;
+};
+
+export const setVerifiedPassword = async (password: string, setupToken: string) => {
+  const response = await apiClient.post('/auth/set-verified-password', {
+    password,
+    password_confirmation: password,
+    setup_token: setupToken,
+  });
+  return response.data;
+};
+
+export const changeVerificationEmail = async (email: string) => {
+  const response = await apiClient.post('/email/change', { email });
   return response.data;
 };
 

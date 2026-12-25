@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { loginAPI } from "@/app/api/auth";
 import { login } from "@/utils/auth";
@@ -17,8 +17,16 @@ type LoginResponse = {
 
 const AuthenticationForm = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberEmail, setRememberEmail] = useState(false);
+  const [emailValue, setEmailValue] = useState("");
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem("zio-remembered-email");
+      if (saved) { setEmailValue(saved); setRememberEmail(true); }
+    } catch { /* Storage may be disabled. */ }
+  }, []);
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect");  
+  const redirect = searchParams.get("redirect");
 
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
@@ -57,6 +65,10 @@ const AuthenticationForm = () => {
 
         await login(responseData.access_token, responseData.user);
 
+        try {
+          if (rememberEmail) localStorage.setItem("zio-remembered-email", email);
+          else localStorage.removeItem("zio-remembered-email");
+        } catch { /* Login remains available without browser storage. */ }
         toast.success("Login successful...");
         const destination = redirect?.trim().replace(/^\/+/, '') || 'dashboard';
         const nextUrl = new URL(`/${destination}`, window.location.origin);
@@ -99,13 +111,16 @@ const AuthenticationForm = () => {
   return (
     <form onSubmit={handleLogin}>
       <div className="input-wrapper mt-30">
-        <label htmlFor="authEmail">Your Email</label>
+        <label htmlFor="authEmail">Your Email <span className="text-danger">*</span></label>
         <div className="input-single">
           <input
             type="email"
             name="auth-email"
             id="authEmail"
-            placeholder="Enter Email"
+            value={emailValue}
+            onChange={(event) => setEmailValue(event.target.value)}
+            autoComplete="username"
+            placeholder="Enter Email Address"
             required
           />
           <i className="fa-solid fa-envelope"></i>
@@ -113,7 +128,7 @@ const AuthenticationForm = () => {
       </div>
 
       <div className="input-wrapper mt-30 password-group">
-        <label htmlFor="authPassword">Your Password</label>
+        <label htmlFor="authPassword">Your Password <span className="text-danger">*</span></label>
         <div className="input-single">
           <input
             type={showPassword ? "text" : "password"}
@@ -131,6 +146,8 @@ const AuthenticationForm = () => {
         </div>
       </div>
 
+      <div className="auth-options"><label className="auth-remember"><input type="checkbox" checked={rememberEmail} onChange={(event) => setRememberEmail(event.target.checked)} /> Remember Email</label><Link href="/forgot-password">Forgot Password ?</Link></div>
+
       <div className="mt-20">
         <button
           type="submit"
@@ -139,17 +156,12 @@ const AuthenticationForm = () => {
           className="btn--primary w-100 d-flex justify-content-center"
           disabled={isLoading}
         >
-          {isLoading ? "Signing In..." : <>Sign In <i className="ti ti-arrow-narrow-right"></i></>}
+          {isLoading ? "Signing In..." : <><i className="ti ti-login" aria-hidden="true" /> Sign In <i className="ti ti-arrow-narrow-right"></i></>}
         </button>
       </div>
       {error && <p className="text-danger mt-3" role="alert">{error}</p>}
 
-      <p className="text-end mt-16 forget-pass text-center">
-        <Link href="/verify-email">Forget Password ?</Link>
-      </p>
-      <p className="create-msg mt-20 text-center">
-        Don&apos;t have an account? <Link href="/sign-up">Sign Up</Link>
-      </p>
+      <div className="auth-divider"><span>OR</span></div>
 
       <button
         type="button"
