@@ -18,12 +18,6 @@ function messageFrom(error: unknown) {
   return error instanceof Error ? error.message : "Please try again.";
 }
 
-function maskEmail(email: string) {
-  const [name, domain] = email.split("@");
-  if (!name || !domain) return email || "your email";
-  return `${name.slice(0, Math.min(2, name.length))}${"*".repeat(Math.max(4, name.length - 2))}@${domain}`;
-}
-
 export default function VerifyEmailFlow({ initialEmail }: { initialEmail: string }) {
   const router = useRouter();
   const [email, setEmail] = useState(initialEmail);
@@ -34,6 +28,7 @@ export default function VerifyEmailFlow({ initialEmail }: { initialEmail: string
   const [timerDuration, setTimerDuration] = useState(60);
   const [statusReady, setStatusReady] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [sendingCode, setSendingCode] = useState(false);
   const inputs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
@@ -115,16 +110,19 @@ export default function VerifyEmailFlow({ initialEmail }: { initialEmail: string
       return;
     }
     setBusy(true);
+    setSendingCode(true);
     try {
       const response = await changeVerificationEmail(newEmail.trim());
       setEmail(newEmail.trim());
       setChangingEmail(false);
       setDigits(["", "", "", ""]);
-      setSecondsLeft(Number(response?.retry_after || 60));
+      const remaining = Math.max(0, Number(response?.retry_after || 60));
+      setTimerDuration(Math.max(60, remaining));
+      setSecondsLeft(remaining);
       toast.success(response?.message || "A code was sent to your new email.");
       window.history.replaceState(null, "", `/verify-email?email=${encodeURIComponent(newEmail.trim())}`);
     } catch (caught) { toast.error(messageFrom(caught)); }
-    finally { setBusy(false); }
+    finally { setSendingCode(false); setBusy(false); }
   }
 
   return <main className={styles.main}>
@@ -135,8 +133,8 @@ export default function VerifyEmailFlow({ initialEmail }: { initialEmail: string
             <div className={styles.introIcon} aria-hidden="true"><Image src="/images/authentication/verify-email-icon.png" width={1024} height={1024} alt="" sizes="128px" /></div>
             <h1>Verify Your <em>Email</em></h1><p>Enter the 4-digit verification code sent to your email address.</p>
           </div>
-          <div className={styles.emailBar}><i className="ti ti-mail" aria-hidden="true" /><span>Code sent to: <strong>{maskEmail(email)}</strong></span><button type="button" onClick={() => setChangingEmail(value => !value)}><i className="ti ti-pencil" aria-hidden="true" /> Change Email</button></div>
-          {changingEmail && <form className={styles.changeForm} onSubmit={changeEmail} noValidate><label htmlFor="new-verification-email">New email address</label><input id="new-verification-email" type="email" value={newEmail} onChange={event => setNewEmail(event.target.value)} required placeholder="Enter your new email" /><button type="submit" disabled={busy}>Save &amp; Send Code</button></form>}
+          <div className={styles.emailBar}><i className="ti ti-mail" aria-hidden="true" /><span>Code sent to: <strong>{email || "your email"}</strong></span><button type="button" onClick={() => setChangingEmail(value => !value)} disabled={busy}><i className="ti ti-pencil" aria-hidden="true" /> Change Email</button></div>
+          {changingEmail && <form className={styles.changeForm} onSubmit={changeEmail} noValidate><label htmlFor="new-verification-email">New email address</label><input id="new-verification-email" type="email" value={newEmail} onChange={event => setNewEmail(event.target.value)} required disabled={sendingCode} placeholder="Enter your new email" /><button type="submit" disabled={busy} aria-busy={sendingCode}>{sendingCode ? <><i className="fa-solid fa-spinner fa-spin" aria-hidden="true" /> Sending Code…</> : "Save & Send Code"}</button></form>}
           <form onSubmit={verify} className={styles.verifyForm}><label>Enter Verification Code</label><div className={styles.otpBoxes}>{digits.map((digit, index) => <input key={index} ref={element => { inputs.current[index] = element; }} value={digit} onChange={event => updateDigit(index, event.target.value)} onKeyDown={event => onDigitKey(index, event)} onPaste={onPaste} type="text" inputMode="numeric" autoComplete={index === 0 ? "one-time-code" : "off"} maxLength={1} aria-label={`Verification digit ${index + 1}`} />)}</div>
             <p className={styles.security}><Image src="/images/authentication/verification-security-shield.svg" width={28} height={32} alt="" /> Never share your verification code with anyone.</p>
             <button className={styles.primary} type="submit" disabled={busy || digits.some(digit => !digit)}><Image src="/images/authentication/verification-action-shield.svg" width={34} height={38} alt="" /> {busy ? "Verifying…" : "Verify Email"} <i className="ti ti-arrow-narrow-right" aria-hidden="true" /></button>

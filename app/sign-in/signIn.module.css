@@ -110,8 +110,6 @@
 @media (min-width: 992px) {
 }
 .page :global(.authentication__content p) { text-transform: none; font-size: 17px; }
-.page :global(.auth-welcome-icon) { display: grid; place-items: center; width: 122px; height: 92px; margin: 0 auto 12px; }
-.page :global(.auth-welcome-icon img) { display: block; width: 100%; height: 100%; object-fit: contain; }
 .page :global(.auth-options) { display: flex; justify-content: flex-end; margin: 18px 0 22px; }
 .page :global(.auth-options a) { color: #41e9eb; font-weight: 700; }
 .page :global(.auth-divider) { display: flex; align-items: center; gap: 8px; margin: 18px 0 14px; }
@@ -128,7 +126,7 @@
 .page :global(.auth-benefits .secure-safe-icon) { display: block; flex: none; width: 32px; height: 32px; background: url('/images/authentication/signin-secure-icon.png') center / 360% 360% no-repeat; }
 .page :global(.auth-benefits span) { min-width: 0; font-size: 11px; line-height: 1.35; }
 .page :global(.auth-benefits strong) { display: block; margin-bottom: 2px; font-size: 13px; white-space: nowrap; }
-.page :global(.authentication) { padding-top: 22px !important; padding-bottom: 25px !important; }
+.page :global(.authentication) { display: flex; align-items: center; justify-content: center; padding-top: 54px !important; padding-bottom: 25px !important; }
 .page :global(.authentication__inner > .d-flex) { padding-bottom: 8px !important; }
 @media (max-width: 575px) { .page :global(.auth-benefits) { grid-template-columns: 1fr; } .page :global(.auth-benefits > div) { padding-inline: 16px; } .page :global(.auth-benefits > div + div)::before { display: none; } }
 .page :global(.authentication__content h4) { text-transform: none; font-size: clamp(34px,3.2vw,50px); }
@@ -160,11 +158,11 @@
     .page :global(.authentication > .container > .row > div) {
         width: 100%; max-width: 100%; min-width: 0; padding: 0; margin: 0 !important;
     }
+    .page :global(.authentication > .container > .row > div:first-child) { align-self: start; }
     .page :global(.authentication__reference-art) { height: 690px; }
     .page :global(.authentication__reference-art img) { height: 100%; }
     .page :global(.authentication__inner) { width: 100%; max-width: 590px; }
     .page :global(.authentication__content h4) { margin-bottom: 8px; }
-    .page :global(.auth-welcome-icon) { margin-bottom: 8px; }
     .page :global(.auth-benefits) { margin-top: 24px; }
 }
 .page { background-color: #0a0316; }
@@ -209,6 +207,7 @@
     .page :global(.authentication__content p) { font-size: 17px; }
 }
 @media (max-width: 575px) { .referenceLogo { font-size: 28px; gap: 5px; } .referenceLogo strong { font-size: 17px; } .logoEmblem { width: 47px; height: 53px; background-size: 131px auto; } .backHome { font-size: 12px; padding: 9px 13px; } }
+@media (max-width: 575px) { .page :global(.authentication) { padding-top: 36px !important; } }
 
 /* Full Sign Up composition: form and artwork share the desktop row. */
 .page :global(.authentication[data-auth-tab="signup"] .authentication__content h4) { font-size: clamp(36px, 3vw, 48px); margin-bottom: 7px; }
