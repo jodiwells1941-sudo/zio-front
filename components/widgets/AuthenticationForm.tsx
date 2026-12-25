@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { loginAPI } from "@/app/api/auth";
-import { login } from "@/utils/auth";
+import { login, PENDING_VERIFICATION_TOKEN_KEY } from "@/utils/auth";
 import { useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 
@@ -84,7 +84,7 @@ const AuthenticationForm = () => {
       let message = err instanceof Error ? err.message : "Login failed. Please try again.";
 
       if (err && typeof err === "object" && "response" in err) {
-        const axiosErr = err as { response?: { status?: number; data?: { message?: string } } };
+        const axiosErr = err as { response?: { status?: number; data?: { message?: string; data?: { verification_token?: string } } } };
         const backendMessage = axiosErr.response?.data?.message;
         const status = axiosErr.response?.status;
 
@@ -94,6 +94,8 @@ const AuthenticationForm = () => {
 
         // ✅ Redirect to verify page if email not verified
         if (status === 403) {
+          const verificationToken = axiosErr.response?.data?.data?.verification_token;
+          if (verificationToken) sessionStorage.setItem(PENDING_VERIFICATION_TOKEN_KEY, verificationToken);
           toast.error(message);
           setError(message);
           window.location.href = `/verify-email?email=${encodeURIComponent(email)}`;

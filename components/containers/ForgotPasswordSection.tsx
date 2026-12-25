@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { completePasswordReset, requestPasswordResetLink } from "@/app/api/auth";
 import styles from "@/app/forgot-password/forgotPassword.module.css";
 
@@ -17,7 +18,10 @@ function errorMessage(error: unknown): string {
 }
 
 export default function ForgotPasswordSection({ token, initialEmail = "" }: Props) {
+  const router = useRouter();
   const isReset = Boolean(token);
+  const [useCode, setUseCode] = useState(false);
+  const [code, setCode] = useState("");
   const [email, setEmail] = useState(initialEmail);
   const [password, setPassword] = useState("");
   const [confirmation, setConfirmation] = useState("");
@@ -32,16 +36,16 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
     setError("");
     setMessage("");
 
-    if (isReset && password !== confirmation) {
+    if ((isReset || useCode) && password !== confirmation) {
       setError("Passwords do not match.");
       return;
     }
 
     setLoading(true);
     try {
-      if (isReset) {
+      if (isReset || useCode) {
         const response = await completePasswordReset({
-          token: token!, email: email.trim(), password,
+          ...(isReset ? { token: token! } : { code: code.trim() }), email: email.trim(), password,
           password_confirmation: confirmation,
         }) as { message?: string };
         setMessage(response.message || "Your password has been reset. You can now sign in.");
@@ -49,7 +53,8 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
         setConfirmation("");
       } else {
         const response = await requestPasswordResetLink(email.trim()) as { message?: string };
-        setMessage(response.message || "If an account exists for this email, a password reset link has been sent.");
+        setMessage(response.message || "If an account exists for this email, a reset link and verification code have been sent.");
+        router.push(`/forgot-password/verify?email=${encodeURIComponent(email.trim())}`);
       }
     } catch (caught) {
       setError(errorMessage(caught));
@@ -79,8 +84,8 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
                   <path d="M111 74a24 24 0 0 1 37 2m0 0v-14m0 14h-14M148 91a24 24 0 0 1-38-1m0 0v14m0-14h14" fill="none" stroke="url(#reset-gold)" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
-              <h1>{isReset ? <>Reset Your <em>Password</em></> : <>Forgot <em>Password?</em></>}</h1>
-              <p>{isReset ? "Enter and confirm your new password to complete your password reset." : <>No worries! Enter your registered email address and<br className={styles.desktopBreak} /> we’ll send you a password reset link.</>}</p>
+              <h1>{isReset || useCode ? <>Reset Your <em>Password</em></> : <>Forgot <em>Password?</em></>}</h1>
+              <p>{isReset ? "Enter and confirm your new password." : useCode ? "Use the verification code from your email and choose a new password, or open the reset link." : <>Enter your registered email address and<br className={styles.desktopBreak} /> we’ll send a reset link and verification code.</>}</p>
             </div>
 
             <form className={styles.form} onSubmit={handleSubmit}>
@@ -90,7 +95,14 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
                 <input id="reset-email" type="email" name="email" value={email} onChange={event => setEmail(event.target.value)} placeholder="Enter Your Registered Email" autoComplete="email" required disabled={loading} />
               </div>
 
-              {isReset && <>
+              {useCode && !isReset && <>
+                <label htmlFor="reset-code">Verification Code <span>*</span></label>
+                <div className={styles.inputField}>
+                  <i className="ti ti-shield-check" aria-hidden="true" />
+                  <input id="reset-code" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{4}" maxLength={4} value={code} onChange={event => setCode(event.target.value.replace(/\D/g, ""))} placeholder="Enter 4-digit code" required disabled={loading} />
+                </div>
+              </>}
+              {(isReset || useCode) && <>
                 <label htmlFor="new-password">New Password <span>*</span></label>
                 <div className={styles.inputField}>
                   <i className="ti ti-lock" aria-hidden="true" />
@@ -106,15 +118,15 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
               </>}
 
               <button className={styles.submit} type="submit" disabled={loading}>
-                <i className={`ti ${isReset ? "ti-lock-check" : "ti-send"}`} aria-hidden="true" />
-                {loading ? "Please Wait…" : isReset ? "Reset Password" : "Send Reset Link"}
+                <i className={`ti ${isReset || useCode ? "ti-lock-check" : "ti-send"}`} aria-hidden="true" />
+                {loading ? "Please Wait…" : isReset || useCode ? "Reset Password" : "Send Reset Options"}
                 <i className="ti ti-arrow-narrow-right" aria-hidden="true" />
               </button>
               {error && <p className={styles.error} role="alert">{error}</p>}
               {message && <p className={styles.success} role="status">{message}</p>}
             </form>
 
-            {!isReset && <><div className={styles.divider}><span>OR</span></div><Link className={styles.support} href="/contact-us"><i className="ti ti-headset" aria-hidden="true" /> Contact Support</Link></>}
+            {!isReset && <><div className={styles.divider}><span>OR</span></div><button type="button" className={styles.support} onClick={() => { setUseCode(value => !value); setCode(""); setMessage(""); }}><i className="ti ti-mail" aria-hidden="true" /> {useCode ? "Send a New Code" : "I Have a Verification Code"}</button><Link className={styles.support} href="/contact-us"><i className="ti ti-headset" aria-hidden="true" /> Contact Support</Link></>}
             <p className={styles.signIn}>Remember Your Password? <Link href="/sign-in">Sign In</Link></p>
           </div>
 
@@ -124,7 +136,7 @@ export default function ForgotPasswordSection({ token, initialEmail = "" }: Prop
         <div className={styles.benefits}>
           <div><i className="ti ti-shield-check" aria-hidden="true" /><span><strong>Secure Process</strong>Your account is fully protected</span></div>
           <div><i className="ti ti-bolt" aria-hidden="true" /><span><strong>Quick Reset</strong>Reset in just a few steps</span></div>
-          <div><i className="ti ti-mail" aria-hidden="true" /><span><strong>Email Verification</strong>Get a secure reset link instantly</span></div>
+          <div><i className="ti ti-mail" aria-hidden="true" /><span><strong>Email Verification</strong>Choose a secure link or code</span></div>
         </div>
       </div>
     </main>

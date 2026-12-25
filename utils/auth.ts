@@ -9,6 +9,8 @@ export const AUTH_KEYS = {
   REFRESH_TOKEN: 'refresh_token'
 };
 
+export const PENDING_VERIFICATION_TOKEN_KEY = 'zio-pending-verification-token';
+
 const isBrowser = typeof window !== 'undefined';
 
 const getStorage = () => {
@@ -19,7 +21,8 @@ const getStorage = () => {
 export const isAuthenticated = () => {
   const storage = getStorage();
   const token = storage?.getItem(AUTH_KEYS.ACCESS_TOKEN);
-  return !!token;
+  const user = getUserInfo();
+  return !!token && !(Number(user?.role) === 2 && !user?.email_verified_at);
 };
 
 // Get access token from localStorage

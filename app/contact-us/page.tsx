@@ -18,8 +18,8 @@ export default function ContactPage() {
     <Header />
     <section className={styles.hero}>
       <div className={styles.heroInner}>
-        <div><h1><i className="ti ti-mail" aria-hidden="true" /> Contact <em>Us</em></h1><nav aria-label="Breadcrumb"><Link href="/">⌂ Home</Link><span>›</span><span>Contact Us</span></nav></div>
-        <Image src="/images/authentication/contact-hero-art.png" width={1536} height={1024} alt="Lottery drawing globe and tickets" priority sizes="(max-width: 767px) 70vw, 42vw" />
+        <div className={styles.heroCopy}><h1><i className="ti ti-mail" aria-hidden="true" /> Contact <em>Us</em></h1><nav aria-label="Breadcrumb"><Link href="/"><i className="ti ti-home" aria-hidden="true" /> Home</Link><span>›</span><span>Contact Us</span></nav></div>
+        <Image className={styles.heroArtwork} src="/images/lottery-details-banner-art.png" width={1536} height={1024} alt="" aria-hidden="true" priority sizes="(max-width: 767px) 75vw, 52vw" />
       </div>
     </section>
     <ContactSection />

@@ -243,3 +243,9 @@
   .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules li) { font-size: 11px; }
 }
 
+@media (min-width: 992px) {
+  .page :global(.authentication__reference-art) { height: min(620px, 55vw); }
+  .page :global(.authentication__reference-art img) { width: 88%; max-height: 100%; object-fit: contain; }
+  .page :global(.authentication[data-auth-tab="signup"] .authentication__reference-art) { height: min(620px, 55vw); }
+}
+

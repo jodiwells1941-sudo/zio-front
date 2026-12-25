@@ -5,16 +5,15 @@ import Link from "next/link";
 import Select from "react-select";
 import countryList from "react-select-country-list";
 import { registerAPI } from "@/app/api/auth";
-import { login } from "@/utils/auth";
+import { clearAuthData, PENDING_VERIFICATION_TOKEN_KEY } from "@/utils/auth";
 import { toast } from "react-toastify";
 import { useSearchParams } from "next/navigation";
 
 type Option = { label: string; value: string };
-type LoginUser = Parameters<typeof login>[1];
 type LoginResponse = {
   data?: {
     access_token?: string;
-    user?: LoginUser;
+    user?: { email?: string };
   };
 };
 
@@ -148,14 +147,10 @@ const RegisterForm = () => {
       const responseData = data?.data;
 
       if (responseData?.access_token && responseData?.user) {
-        await fetch("/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: responseData.access_token }),
-        });
-
-        await login(responseData.access_token, responseData.user);
-        toast.success("Registration successful!");
+        await clearAuthData();
+        await fetch('/api/auth/logout', { method: 'POST' });
+        sessionStorage.setItem(PENDING_VERIFICATION_TOKEN_KEY, responseData.access_token);
+        toast.success("Check your email for the verification code.");
         window.location.href = `/verify-email?email=${encodeURIComponent(email)}`;
 
         // window.location.href = redirect || "/dashboard";

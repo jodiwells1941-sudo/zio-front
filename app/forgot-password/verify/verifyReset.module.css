@@ -1,0 +1,5 @@
+.page {
+  background-image:
+    linear-gradient(rgba(42, 22, 62, 0.7), rgba(42, 22, 62, 0.7)),
+    url('/images/authentication/account-background-no-border.png');
+}
