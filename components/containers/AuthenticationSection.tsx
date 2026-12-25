@@ -37,7 +37,6 @@ const AuthenticationSection = ({ initialTab = "signin" }: { initialTab?: TabKey 
 						<div className="col-12 col-lg-6 col-xl-6 mx-auto">
 								<div className="authentication__inner" data-aos="fade-right" data-aos-duration="600">
 									<div className="authentication__content mt-md-5 mt-0 text-center">
-										{isSignIn && <div className="auth-welcome-icon" aria-hidden="true"><Image src="/images/authentication/signin-welcome-icon.png" width={1492} height={1054} alt="" sizes="122px" /></div>}
 										<h4 className="neutral-top fw-6 mb-md-10">
 											{isSignIn ? <>Welcome <em>Back!</em></> : <>Create Your <em>Account</em></>}
 										</h4>
