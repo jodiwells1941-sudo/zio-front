@@ -5,16 +5,15 @@ import Link from "next/link";
 import Select from "react-select";
 import countryList from "react-select-country-list";
 import { registerAPI } from "@/app/api/auth";
-import { login } from "@/utils/auth";
+import { clearAuthData, PENDING_VERIFICATION_TOKEN_KEY } from "@/utils/auth";
 import { toast } from "react-toastify";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 type Option = { label: string; value: string };
-type LoginUser = Parameters<typeof login>[1];
 type LoginResponse = {
   data?: {
     access_token?: string;
-    user?: LoginUser;
+    user?: { email?: string };
   };
 };
 
@@ -76,10 +75,18 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
+function ReferralTagIcon() {
+  return <svg className="auth-referral-tag" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+    <path d="M4 15.5 15.5 4H28v12.5L16.5 28 4 15.5Z" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
+    <circle cx="23" cy="9" r="2" fill="currentColor" />
+  </svg>;
+}
+
 // ─── Component ────────────────────────────────────────────────────────────────
 
 const RegisterForm = () => {
   const [showPassword, setShowPassword] = useState(false);
+  const [password, setPassword] = useState("");
   const [open, setOpen] = useState(false);
   const [country, setCountry] = useState<Option | null>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -88,6 +95,7 @@ const RegisterForm = () => {
 
   const options = useMemo(() => countryList().getData() as Option[], []);
   const searchParams = useSearchParams();
+  const router = useRouter();
   // const redirect = searchParams.get("redirect");
 
   const ref = searchParams.get('ref');
@@ -107,6 +115,8 @@ const RegisterForm = () => {
   // }, []);
 
   const togglePasswordVisibility = () => setShowPassword((prev) => !prev);
+  const passwordRuleState = (valid: boolean) =>
+    !password ? "is-pending" : valid ? "is-valid" : "is-invalid";
 
   // Clear a single field's error as the user types / changes it
   const clearError = (field: string) =>
@@ -136,6 +146,7 @@ const RegisterForm = () => {
 
     if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors);
+      toast.error(Object.values(fieldErrors)[0]);
       setIsLoading(false);
       return;
     }
@@ -148,15 +159,11 @@ const RegisterForm = () => {
       const responseData = data?.data;
 
       if (responseData?.access_token && responseData?.user) {
-        await fetch("/api/auth/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: responseData.access_token }),
-        });
-
-        await login(responseData.access_token, responseData.user);
-        toast.success("Registration successful!");
-        window.location.href = `/verify-email?email=${encodeURIComponent(email)}`;
+        await clearAuthData();
+        await fetch('/api/auth/logout', { method: 'POST' });
+        sessionStorage.setItem(PENDING_VERIFICATION_TOKEN_KEY, responseData.access_token);
+        toast.success("Check your email for the verification code.");
+        router.push(`/verify-email?email=${encodeURIComponent(email)}`);
 
         // window.location.href = redirect || "/dashboard";
       } else {
@@ -172,6 +179,7 @@ const RegisterForm = () => {
           mapped[field] = messages[0]; // show first message per field
         });
         setErrors(mapped);
+        toast.error(Object.values(mapped)[0] || "Please correct the highlighted fields.");
       } else {
         const status = axiosErr?.response?.status;
         const message = !axiosErr?.response
@@ -255,9 +263,10 @@ const RegisterForm = () => {
             type={showPassword ? "text" : "password"}
             name="password"
             id="authPassword"
+            value={password}
             placeholder="Enter Password"
             autoComplete="new-password"
-            onChange={() => clearError("password")}
+            onChange={(event) => { setPassword(event.target.value); clearError("password"); }}
           />
           <button
             type="button"
@@ -268,18 +277,23 @@ const RegisterForm = () => {
         </div>
         <FieldError message={errors.password} />
         <div className="auth-password-rules">
-          <i className="ti ti-shield-check" aria-hidden="true" />
-          <ul>
-            <li>Between 8–15 Characters</li>
-            <li>At Least One Uppercase And One Lowercase Letter</li>
-            <li>At Least One Number</li>
-            <li>At Least One Special Character (e.g. ! @ # $ %)</li>
+          <span className="auth-rules-shield" aria-hidden="true">
+            <svg viewBox="0 0 64 72" fill="none" focusable="false">
+              <path d="M32 6c-8 5-16 8-24 9v20c0 15 9 25 24 32 15-7 24-17 24-32V15C48 14 40 11 32 6Z" stroke="#C946F8" strokeWidth="5" strokeLinejoin="round" />
+              <path d="m21 36 8 8 15-17" stroke="#E889FF" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+          <ul aria-label="Password requirements">
+            <li className={passwordRuleState(password.length >= 8 && password.length <= 15)}>Between 8–15 Characters</li>
+            <li className={passwordRuleState(/[a-z]/.test(password) && /[A-Z]/.test(password))}>At Least One Uppercase And One Lowercase Letter</li>
+            <li className={passwordRuleState(/\d/.test(password))}>At Least One Number</li>
+            <li className={passwordRuleState(/[^A-Za-z\d]/.test(password))}>At Least One Special Character (e.g. ! @ # $ %)</li>
           </ul>
         </div>
       </div>
 
       {/* ── Referral code (optional) ── */}
-      <div className="input-wrapper mt-30">
+      <div className="input-wrapper mt-30 auth-referral">
         <button
           type="button"
           className="d-flex align-items-center justify-content-between w-100 bg-transparent border-0 p-0"
@@ -287,7 +301,7 @@ const RegisterForm = () => {
           aria-expanded={open}
           aria-controls="partnerCodeBox"
         >
-          <span className="fw-6"><i className="fa-solid fa-ticket" aria-hidden="true" /> Referral Code (Optional)</span>
+          <span className="fw-6"><ReferralTagIcon /> Referral Code (Optional)</span>
           <i className={`fa-solid ${open ? "fa-chevron-up" : "fa-chevron-down"}`} />
         </button>
         {open && (
@@ -300,14 +314,14 @@ const RegisterForm = () => {
               id="partnerCode"
               placeholder="Enter Code"
             />
-            <i className="fa-solid fa-ticket" />
+            <ReferralTagIcon />
           </div>
         )}
       </div>
 
       {/* ── Terms ── */}
-      <div className="input-wrapper mt-30">
-        <div className="d-flex align-items-center gap-2">
+      <div className="input-wrapper mt-30 auth-terms">
+        <div className="auth-terms-row">
           <input className="check_box" type="checkbox" id="agreed" name="agreed" required onChange={() => clearError("agreed")} />
           <label htmlFor="agreed" className="mb-0">
             I Agree To The <Link href="/terms-conditions">Terms &amp; Conditions</Link>

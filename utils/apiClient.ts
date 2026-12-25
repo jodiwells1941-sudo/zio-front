@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { logout } from './auth';
+import { logout, PENDING_VERIFICATION_TOKEN_KEY } from './auth';
 
 class CustomError extends Error {
     response?: any;
@@ -22,7 +22,10 @@ const apiClient = axios.create({
 
 apiClient.interceptors.request.use(
     config => {
-        const token = localStorage.getItem('access_token');
+        const isVerificationRequest = /^\/?email\//.test(config.url || '');
+        const token = isVerificationRequest
+            ? sessionStorage.getItem(PENDING_VERIFICATION_TOKEN_KEY) || localStorage.getItem('access_token')
+            : localStorage.getItem('access_token');
         if (token) {
             config.headers.Authorization = `Bearer ${token}`;
         }
@@ -45,7 +48,7 @@ apiClient.interceptors.response.use(
         return response;
     },
     error => {
-        if(error?.response?.status === 401) {
+        if(error?.response?.status === 401 && localStorage.getItem('access_token')) {
             logout();
         }
         

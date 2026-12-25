@@ -20,8 +20,14 @@ export const requestPasswordResetLink = async (email: string) => {
   return response.data;
 };
 
+export const verifyPasswordResetCode = async (email: string, code: string) => {
+  const response = await apiClient.post('/forgot-password/verify-code', { email, code });
+  return response.data;
+};
+
 export const completePasswordReset = async (data: {
-  token: string;
+  token?: string;
+  code?: string;
   email: string;
   password: string;
   password_confirmation: string;
@@ -101,15 +107,6 @@ export const getResendStatus = async () => {
 
 export const verifyOtp = async (otp: string) => {
   const response = await apiClient.post("/email/verify-otp", { otp });
-  return response.data;
-};
-
-export const setVerifiedPassword = async (password: string, setupToken: string) => {
-  const response = await apiClient.post('/auth/set-verified-password', {
-    password,
-    password_confirmation: password,
-    setup_token: setupToken,
-  });
   return response.data;
 };
 

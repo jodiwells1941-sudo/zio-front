@@ -2,8 +2,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { loginAPI } from "@/app/api/auth";
-import { login } from "@/utils/auth";
-import { useSearchParams } from "next/navigation";
+import { login, PENDING_VERIFICATION_TOKEN_KEY } from "@/utils/auth";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "react-toastify";
 
 type LoginUser = Parameters<typeof login>[1];
@@ -26,6 +26,7 @@ const AuthenticationForm = () => {
     } catch { /* Storage may be disabled. */ }
   }, []);
   const searchParams = useSearchParams();
+  const router = useRouter();
   const redirect = searchParams.get("redirect");
 
   const togglePasswordVisibility = () => {
@@ -33,20 +34,18 @@ const AuthenticationForm = () => {
   };
 
   const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState("");
 
   // Handle login form submission
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsLoading(true);
-    setError("");
 
     const formData = new FormData(e.currentTarget);
     const email = formData.get("auth-email");
     const password = formData.get("auth-password");
 
-    if (typeof email !== "string" || typeof password !== "string") {
-      setError("Please enter a valid email and password.");
+    if (typeof email !== "string" || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || typeof password !== "string" || !password) {
+      toast.error("Please enter a valid email and password.");
       setIsLoading(false);
       return;
     }
@@ -73,10 +72,9 @@ const AuthenticationForm = () => {
         const destination = redirect?.trim().replace(/^\/+/, '') || 'dashboard';
         const nextUrl = new URL(`/${destination}`, window.location.origin);
         const isDashboardPath = nextUrl.pathname === '/dashboard' || nextUrl.pathname.startsWith('/dashboard/');
-        window.location.href = isDashboardPath ? `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}` : '/dashboard/';
+        router.replace(isDashboardPath ? `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}` : '/dashboard/');
         return;
       } else {
-        setError("Invalid login response. Please try again.");
         toast.error("Invalid login response. Please try again.");
       }
     } catch (err: unknown) {
@@ -84,7 +82,7 @@ const AuthenticationForm = () => {
       let message = err instanceof Error ? err.message : "Login failed. Please try again.";
 
       if (err && typeof err === "object" && "response" in err) {
-        const axiosErr = err as { response?: { status?: number; data?: { message?: string } } };
+        const axiosErr = err as { response?: { status?: number; data?: { message?: string; data?: { verification_token?: string } } } };
         const backendMessage = axiosErr.response?.data?.message;
         const status = axiosErr.response?.status;
 
@@ -93,15 +91,15 @@ const AuthenticationForm = () => {
         }
 
         // ✅ Redirect to verify page if email not verified
-        if (status === 403) {
+        if (status === 403 && axiosErr.response?.data?.data?.verification_token) {
+          const verificationToken = axiosErr.response?.data?.data?.verification_token;
+          if (verificationToken) sessionStorage.setItem(PENDING_VERIFICATION_TOKEN_KEY, verificationToken);
           toast.error(message);
-          setError(message);
-          window.location.href = `/verify-email?email=${encodeURIComponent(email)}`;
+          router.push(`/verify-email?email=${encodeURIComponent(email)}`);
           return;
         }
       }
 
-      setError(message);
       toast.error(message);
     } finally {
       setIsLoading(false);
@@ -109,7 +107,7 @@ const AuthenticationForm = () => {
   };
 
   return (
-    <form onSubmit={handleLogin}>
+    <form onSubmit={handleLogin} noValidate>
       <div className="input-wrapper mt-30">
         <label htmlFor="authEmail">Your Email <span className="text-danger">*</span></label>
         <div className="input-single">
@@ -159,7 +157,6 @@ const AuthenticationForm = () => {
           {isLoading ? "Signing In..." : <><i className="ti ti-login" aria-hidden="true" /> Sign In <i className="ti ti-arrow-narrow-right"></i></>}
         </button>
       </div>
-      {error && <p className="text-danger mt-3" role="alert">{error}</p>}
 
       <div className="auth-divider"><span>OR</span></div>
 
