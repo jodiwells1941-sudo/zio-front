@@ -178,17 +178,97 @@
     filter: blur(5px);
 }
 
+.steps li:first-child .artwork::before,
 .steps li:nth-child(2) .artwork::before { content: none; }
 
-.steps li:first-child .artwork {
-    --step-artwork: url("/images/banner/how-it-works-ticket-reference.webp");
-    --step-object-mask: url("/images/banner/how-it-works-ticket-shape.svg");
+.ticketPlatform,
+.ticketObject,
+.ticketBadge {
+    position: absolute;
+    pointer-events: none;
 }
-.steps li:nth-child(2) .artwork {
-    --step-artwork: url("/images/banner/how-it-works-cart-closeup.webp");
-    --step-artwork-width: 112.5%;
-    --step-mask-width: 112.5%;
-    --step-object-mask: url("/images/banner/how-it-works-cart-shape.svg");
+
+.ticketPlatform {
+    inset: auto -4% -2%;
+    aspect-ratio: 1303 / 1207;
+    z-index: 0;
+}
+
+.ticketObject {
+    inset: 0 -5% auto;
+    height: 86%;
+    z-index: 1;
+    transform-origin: 50% 64%;
+}
+
+.ticketBadge {
+    top: 3%;
+    right: 2%;
+    width: 28%;
+    aspect-ratio: 1;
+    z-index: 2;
+}
+
+.ticketPlatform img,
+.ticketObject img,
+.ticketBadge img {
+    object-fit: contain;
+}
+
+.cartAssembly,
+.cartObject,
+.cartTicketBack,
+.cartTicketFront,
+.cartBadge {
+    position: absolute;
+    pointer-events: none;
+}
+
+.cartAssembly {
+    inset: 0;
+    z-index: 1;
+    transform-origin: 50% 64%;
+}
+
+.cartTicketBack {
+    top: 7%;
+    left: 25%;
+    width: 52%;
+    aspect-ratio: 3 / 2;
+    transform: rotate(-25deg);
+}
+
+.cartTicketFront {
+    top: 8%;
+    left: 38%;
+    width: 48%;
+    aspect-ratio: 3 / 2;
+    transform: rotate(-20deg);
+    z-index: 1;
+}
+
+.cartObject {
+    inset: 2% -15% -4%;
+    z-index: 2;
+}
+
+.cartBadge {
+    top: 2%;
+    right: 6%;
+    width: 18%;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(#fff095, #f4aa1f);
+    box-shadow: inset 0 1px 3px #fff7b7, 0 0 11px #ffbe563d;
+    color: #1d100b;
+    font: 700 clamp(14px, 1.5vw, 20px) / 1 Arial, Helvetica, sans-serif;
+    z-index: 2;
+}
+
+.cartAssembly img {
+    object-fit: contain;
 }
 .steps li:nth-child(3) .artwork {
     --step-artwork: url("/images/banner/how-it-works-trophy-closeup.webp");
@@ -210,24 +290,57 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .steps li:first-child .artworkObject { animation: stepTicketFloat 3.8s ease-in-out -.9s infinite alternate; }
-    .steps li:nth-child(2) .artworkObject { animation: stepCartFloat 4.3s ease-in-out -2.1s infinite alternate; }
-    .steps li:nth-child(3) .artworkObject { animation: stepTrophyFloat 4.9s ease-in-out -1.4s infinite alternate; }
+    .ticketObject { animation: stepTicketFloat 3.5s ease-in-out -.9s infinite alternate; }
+    .cartAssembly { animation: stepCartFloat 3.9s ease-in-out -2.1s infinite alternate; }
+    .steps li:nth-child(3) .artworkObject { animation: stepTrophyFloat 4.2s ease-in-out -1.4s infinite alternate; }
+    .steps li .artwork::before { animation: stepStageGlow 3.6s ease-in-out infinite alternate; }
+    .steps li:nth-child(2) .artworkBase { animation: stepBaseGlow 3.9s ease-in-out -1.3s infinite alternate; }
+    .steps li:nth-child(3) .artwork::before { animation-delay: -2s; }
+    .artwork > span:last-child { animation: stepNumberPop 3.5s ease-in-out infinite; }
+    .steps li:nth-child(2) .artwork > span:last-child { animation-delay: -1.1s; }
+    .steps li:nth-child(3) .artwork > span:last-child { animation-delay: -2.2s; }
+    .heading::before { animation: stepLaurelSway 4.8s ease-in-out infinite alternate; }
+    .heading::after { animation: stepLaurelSwayRight 4.8s ease-in-out infinite alternate; }
 }
 
 @keyframes stepTicketFloat {
-    from { transform: translateY(0) rotate(-.7deg); }
-    to { transform: translateY(-2.8%) rotate(1.1deg); }
+    from { transform: translateY(1%) rotate(-2deg); }
+    to { transform: translateY(-4.5%) rotate(2deg); }
 }
 
 @keyframes stepCartFloat {
-    from { transform: translateY(0); }
-    to { transform: translateY(-3%); }
+    from { transform: translateY(1%) rotate(-1deg); }
+    to { transform: translateY(-4%) rotate(1deg); }
 }
 
 @keyframes stepTrophyFloat {
-    from { transform: translateY(6%) scale(1); }
-    to { transform: translateY(3.2%) scale(1.015); }
+    from { transform: translateY(6%) scale(.99); }
+    to { transform: translateY(1.5%) scale(1.025); }
+}
+
+@keyframes stepStageGlow {
+    from { opacity: .58; transform: scale(.96); }
+    to { opacity: 1; transform: scale(1.04); }
+}
+
+@keyframes stepBaseGlow {
+    from { filter: brightness(.9); }
+    to { filter: brightness(1.14); }
+}
+
+@keyframes stepNumberPop {
+    0%, 75%, 100% { transform: scale(1); box-shadow: 0 0 11px #ffbe563d; }
+    84% { transform: scale(1.12); box-shadow: 0 0 18px #ffce70a6; }
+}
+
+@keyframes stepLaurelSway {
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(3deg); }
+}
+
+@keyframes stepLaurelSwayRight {
+    from { transform: scaleX(-1) rotate(-3deg); }
+    to { transform: scaleX(-1) rotate(3deg); }
 }
 
 .steps h3,
@@ -352,6 +465,16 @@
         pointer-events: none;
         content: "";
     }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .steps li:not(:last-child)::after { animation: stepArrowGlow 2.6s ease-in-out infinite alternate; }
+        .steps li:nth-child(2)::after { animation-delay: -1.3s; }
+    }
+}
+
+@keyframes stepArrowGlow {
+    from { opacity: .55; filter: drop-shadow(0 0 2px #d45aff70); }
+    to { opacity: 1; filter: drop-shadow(0 0 9px #f18bff); }
 }
 
 @media (max-width: 767px) {

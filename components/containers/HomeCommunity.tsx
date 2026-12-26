@@ -5,7 +5,6 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryData from "@/public/data/story-data";
-import artwork from "@/public/images/banner/home-referral-hero.webp";
 import { useAuth } from "@/hooks/useAuth";
 import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeCommunity.module.css";
@@ -93,7 +92,19 @@ export default function HomeCommunity() {
                                 <Link href="#home-referral-steps"><i className="fa-solid fa-circle-play" aria-hidden="true" /> How It Works</Link>
                             </div>
                         </div>
-                        <Image className={styles.artwork} data-home-float data-home-tilt src={artwork} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 48vw, 580px" />
+                        <div className={styles.artworkScene} aria-hidden="true">
+                            <span className={`${styles.artworkPiece} ${styles.referralOrbit}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralPlatform}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralHover}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralCharacter}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralInvite}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralTicket}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralGift}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralCoinOne}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralCoinTwo}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralCoinThree}`} />
+                            <span className={`${styles.artworkPiece} ${styles.referralCoinFour}`} />
+                        </div>
                     </div>
                     <div className={styles.steps} id="home-referral-steps">
                         <h3><i className="fa-solid fa-gear" aria-hidden="true" /> How It Works?</h3>

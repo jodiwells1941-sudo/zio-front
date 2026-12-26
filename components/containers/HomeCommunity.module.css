@@ -212,7 +212,78 @@
 }
 .referral .badge i { width: clamp(35px, 4vw, 53px); }
 
-.artwork { width: 100%; max-width: 580px; height: auto; justify-self: center; }
+.artworkScene {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 620px;
+    aspect-ratio: 945 / 1000;
+    justify-self: center;
+}
+
+.artworkPiece {
+    position: absolute;
+    display: block;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.referralOrbit { z-index: 0; inset: 15% 6% 19%; background-image: url('/images/banner/referral-orbit.webp'); opacity: .58; }
+.referralPlatform { z-index: 1; inset: 79% 0 0; background-image: url('/images/banner/referral-platform.webp'); }
+.referralHover { z-index: 4; top: 57%; left: 17%; width: 53%; height: 21%; background-image: url('/images/banner/referral-hover.webp'); }
+.referralCharacter { z-index: 5; top: 6%; left: 18%; width: 73%; height: 84%; background-image: url('/images/banner/referral-character.webp'); }
+.referralInvite { z-index: 6; top: 10%; left: 13%; width: 20%; height: 15%; background-image: url('/images/banner/referral-invite.webp'); }
+.referralTicket { z-index: 3; top: 19%; left: 76%; width: 22%; height: 17%; background-image: url('/images/banner/referral-ticket.webp'); }
+.referralGift { z-index: 7; top: 61%; left: 71%; width: 27%; height: 24%; background-image: url('/images/banner/referral-gift.webp'); }
+.referralCoinOne, .referralCoinTwo, .referralCoinThree, .referralCoinFour { z-index: 2; background-image: url('/images/banner/referral-coin.webp'); }
+.referralCoinOne { top: 5%; left: 72%; width: 17%; height: 15%; }
+.referralCoinTwo { top: 7%; left: 43%; width: 11%; height: 10%; }
+.referralCoinThree { top: 30%; left: 4%; width: 14%; height: 12%; }
+.referralCoinFour { top: 68%; left: 6%; width: 13%; height: 12%; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .referralCharacter { animation: referralRise 6s ease-in-out infinite; }
+    .referralHover { animation: referralHover 6s ease-in-out infinite; }
+    .referralInvite { animation: referralFloat 4.4s ease-in-out -1s infinite; }
+    .referralTicket { animation: referralFloat 5.2s ease-in-out -2s infinite; }
+    .referralGift { animation: referralFloat 5.7s ease-in-out -3s infinite; }
+    .referralCoinOne { animation: referralCoin 4.8s ease-in-out infinite; }
+    .referralCoinTwo { animation: referralCoin 5.4s ease-in-out -2s infinite; }
+    .referralCoinThree { animation: referralCoin 4.6s ease-in-out -1.4s infinite; }
+    .referralCoinFour { animation: referralCoin 5.9s ease-in-out -3.4s infinite; }
+    .referralOrbit { animation: referralOrbitGlow 6s ease-in-out infinite; }
+}
+
+@keyframes referralRise {
+    0%, 100% { transform: translate(0, 1%); }
+    25% { transform: translate(1.5%, -1%); }
+    50% { transform: translate(0, -2.5%); }
+    75% { transform: translate(-1.5%, -1%); }
+}
+@keyframes referralHover {
+    0%, 100% { transform: translate(0, 1%) scale(.98); }
+    25% { transform: translate(2%, -1%) scale(1); }
+    50% { transform: translate(0, -3%) scale(1.03); }
+    75% { transform: translate(-2%, -1%) scale(1); }
+}
+@keyframes referralFloat {
+    0%, 100% { transform: translate(0, 3%) rotate(-3deg); }
+    25% { transform: translate(7%, -2%) rotate(2deg); }
+    50% { transform: translate(0, -8%) rotate(4deg); }
+    75% { transform: translate(-7%, -2%) rotate(-1deg); }
+}
+@keyframes referralCoin {
+    0%, 100% { transform: translate(0, 5%) rotate(-8deg); }
+    25% { transform: translate(9%, -3%) rotate(2deg); }
+    50% { transform: translate(0, -12%) rotate(8deg); }
+    75% { transform: translate(-9%, -3%) rotate(-2deg); }
+}
+@keyframes referralOrbitGlow { 0%, 100% { opacity: .43; } 50% { opacity: .68; } }
+
+@media (prefers-reduced-motion: reduce) { .artworkPiece { animation: none; will-change: auto; } }
 .perks {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -336,7 +407,7 @@
     .stats { row-gap: 12px; border-radius: 24px; }
     .stats li:nth-child(3) { border: 0; }
     .referralLayout { grid-template-columns: 1fr; }
-    .artwork { max-width: 400px; }
+    .artworkScene { max-width: 400px; }
     .steps { display: grid; border-radius: 24px; }
 }
 

@@ -81,10 +81,12 @@ backface-visibility: hidden;
   user-select: none; }
 
 .mfp-loading.mfp-figure {
-  display: none; }
+  display: none; 
+}
 
 .mfp-hide {
-  display: none !important; }
+  display: none !important; 
+}
 
 .mfp-preloader {
   color: #CCC;

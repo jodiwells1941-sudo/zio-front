@@ -1,10 +1,10 @@
-import Link from "next/link";
+import Image from "next/image";
 import styles from "./WorkSection.module.css";
 
 const steps = [
-    { title: "Choose Lottery", description: "Pick your preferred game." },
-    { title: "Buy Tickets", description: "Select numbers & purchase" },
-    { title: "Win & Get Paid", description: "Check results & receive payout" },
+    { title: "Explore the Demo", description: "Choose a sample game." },
+    { title: "Try a Sample Ticket", description: "Select numbers for free." },
+    { title: "View Demo Results", description: "See a simulated result. No prizes." },
 ];
 
 export default function WorkSection() {
@@ -18,15 +18,49 @@ export default function WorkSection() {
                     <div className={styles.heading}>
                         <h2 id="how-it-works-title">How It <em>Works</em></h2>
                     </div>
-                    <p>Play your favorite lottery in 3 simple steps.</p>
+                    <p>Explore the free demo in 3 simple steps. No purchases or prizes.</p>
                 </header>
                 <ol className={styles.steps}>
                     {steps.map(({ title, description }, index) => (
                         <li key={title}>
                             <div className={styles.artwork} aria-hidden="true">
-                                <span className={styles.artworkBase} />
-                                <span className={styles.artworkObject} />
-                                <span>{index + 1}</span>
+                                {index === 0 ? (
+                                    <>
+                                        <div className={styles.ticketPlatform}>
+                                            <Image src="/images/step-1-platform-light-glow.png" alt="" fill sizes="296px" />
+                                        </div>
+                                        <div className={styles.ticketObject}>
+                                            <Image src="/images/step-1-ticket.png" alt="" fill sizes="274px" />
+                                        </div>
+                                        <div className={styles.ticketBadge}>
+                                            <Image src="/images/step-1-badge.png" alt="" fill sizes="80px" />
+                                        </div>
+                                    </>
+                                ) : index === 1 ? (
+                                    <>
+                                        <div className={styles.ticketPlatform}>
+                                            <Image src="/images/step-1-platform-light-glow.png" alt="" fill sizes="296px" />
+                                        </div>
+                                        <div className={styles.cartAssembly}>
+                                            <div className={styles.cartTicketBack}>
+                                                <Image src="/images/step-1-ticket.png" alt="" fill sizes="190px" />
+                                            </div>
+                                            <div className={styles.cartTicketFront}>
+                                                <Image src="/images/step-1-ticket.png" alt="" fill sizes="170px" />
+                                            </div>
+                                            <div className={styles.cartObject}>
+                                                <Image src="/images/step-2-separate-cart.png" alt="" fill sizes="356px" />
+                                            </div>
+                                        </div>
+                                        <div className={styles.cartBadge}>2</div>
+                                    </>
+                                ) : (
+                                    <>
+                                        <span className={styles.artworkBase} />
+                                        <span className={styles.artworkObject} />
+                                        <span>{index + 1}</span>
+                                    </>
+                                )}
                             </div>
                             <h3>{title}</h3>
                             <p>{description}</p>
@@ -34,14 +68,8 @@ export default function WorkSection() {
                     ))}
                 </ol>
                 <div className={styles.footer}>
-                    <Link href="/dashboard/wallet">
-                        <i className="fa-solid fa-wallet" aria-hidden="true" /> Multiple Payment Methods
-                    </Link>
-                    <ul className={styles.networks} aria-label="Available wallet networks">
-                        <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>TRC20</small></li>
-                        <li><i className="ti ti-currency-dollar" aria-hidden="true" /> USDT <small>ERC20</small></li>
-                    </ul>
-                    <span className={styles.responsibility}><i className="fa-solid fa-shield" aria-hidden="true" /> Play Responsibly <strong className={styles.ageBadge}>18+</strong></span>
+                    <span>Free interactive demo</span>
+                    <span>No payments, cash value, or prizes.</span>
                 </div>
             </div>
         </section>
