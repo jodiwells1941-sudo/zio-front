@@ -4,9 +4,9 @@ import styles from "./HomeAboutSection.module.css";
 
 const benefits = [
     {
-        icon: "ti-device-gamepad-2",
-        title: "Guaranteed Fair Play",
-        description: "We prioritize fair gameplay with verified lottery draws.",
+        icon: "ti-scale",
+        title: "Fair & Transparent",
+        description: "Committed to fair and transparent lottery draws.",
     },
     {
         icon: "ti-shield-check",
@@ -16,10 +16,10 @@ const benefits = [
 ];
 
 const checklist = [
-    "Risk Management Consulting",
-    "Customer Relationship",
-    "Leadership Development",
-    "Supply Chain Optimization",
+    { icon: "ti-eye", label: "Clear Draw Information" },
+    { icon: "ti-list-check", label: "Easy-to-Read Results" },
+    { icon: "ti-shield-check", label: "Account Security" },
+    { icon: "ti-headset", label: "Helpful Support" },
 ];
 
 const artworkPieces = [
@@ -53,7 +53,9 @@ export default function HomeAboutSection() {
                         {benefits.map(({ icon, title, description }, index) => (
                             <li key={title} data-home-reveal={0.24 + index * 0.08}>
                                 <span className={styles.icon}>
-                                    {title === "Instant Secure Payouts" ? (
+                                    {title === "Fair & Transparent" ? (
+                                        <Image src="/images/fair-transparent-balance.svg" alt="" width={42} height={42} />
+                                    ) : title === "Instant Secure Payouts" ? (
                                         <Image src="/images/discover-secure-icon.svg" alt="" width={38} height={38} />
                                     ) : (
                                         <i className={`ti ${icon}`} aria-hidden="true" />
@@ -67,8 +69,17 @@ export default function HomeAboutSection() {
                         ))}
                     </ul>
                     <ul className={styles.checklist}>
-                        {checklist.map((item, index) => (
-                            <li key={item} data-home-reveal={0.36 + index * 0.04}><i className="ti ti-check" aria-hidden="true" />{item}</li>
+                        {checklist.map(({ icon, label }, index) => (
+                            <li key={label} data-home-reveal={0.36 + index * 0.04}>
+                                <span className={styles.checklistIcon} aria-hidden="true">
+                                    {label === "Account Security" ? (
+                                        <span className={styles.gradientShield} />
+                                    ) : (
+                                        <i className={`ti ${icon}`} />
+                                    )}
+                                </span>
+                                <span>{label}</span>
+                            </li>
                         ))}
                     </ul>
                     <div className={styles.actions} data-home-reveal="0.52">

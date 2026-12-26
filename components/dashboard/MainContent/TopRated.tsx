@@ -36,9 +36,9 @@ const TopRated = () => {
                                         <i className="ti ti-device-gamepad-2"></i>
                                     </div>
                                     <div className="content">
-                                        <h6 className="fw-6">Guaranteed Fair Play</h6>
+                                        <h6 className="fw-6">Fair & Transparent</h6>
                                         <p className="text-sm mt-8">
-                                            We prioritize fair gameplay with verified lottery draws processes
+                                            Committed to fair and transparent lottery draws.
                                         </p>
                                     </div>
                                 </div>
