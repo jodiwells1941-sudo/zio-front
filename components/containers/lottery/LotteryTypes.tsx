@@ -30,7 +30,11 @@ const LotteryTypesServer = () => {
                         <ul className={styles.highlights}>
                             {highlights.map(({ icon, label, detail }) => (
                                 <li key={label}>
-                                    <i className={`ti ${icon}`} aria-hidden="true" />
+                                    {label === "Verified" ? (
+                                        <Image src="/images/discover-secure-icon.svg" alt="" width={24} height={24} />
+                                    ) : (
+                                        <i className={`ti ${icon}`} aria-hidden="true" />
+                                    )}
                                     <span>{label}<br />{detail}</span>
                                 </li>
                             ))}

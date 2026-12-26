@@ -39,7 +39,7 @@ export default function HomeAboutSection() {
             <div className={`container ${styles.layout}`}>
                 <div className={styles.copy}>
                     <p className={styles.badge} data-home-reveal>
-                        <i className="ti ti-shield-check" aria-hidden="true" />
+                        <Image src="/images/discover-secure-icon.svg" alt="" width={23} height={23} />
                         <strong>Trusted,</strong> by Thousands of Winners
                     </p>
                     <h2 className={styles.title} id="home-top-rated-title" data-home-reveal="0.08">
@@ -52,7 +52,13 @@ export default function HomeAboutSection() {
                     <ul className={styles.benefits}>
                         {benefits.map(({ icon, title, description }, index) => (
                             <li key={title} data-home-reveal={0.24 + index * 0.08}>
-                                <span className={styles.icon}><i className={`ti ${icon}`} aria-hidden="true" /></span>
+                                <span className={styles.icon}>
+                                    {title === "Instant Secure Payouts" ? (
+                                        <Image src="/images/discover-secure-icon.svg" alt="" width={38} height={38} />
+                                    ) : (
+                                        <i className={`ti ${icon}`} aria-hidden="true" />
+                                    )}
+                                </span>
                                 <div>
                                     <h3>{title}</h3>
                                     <p>{description}</p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import styles from "./Discover.module.css";
 
 const features = [
@@ -60,7 +61,13 @@ export default function Discover() {
                             {features.map(({ icon, title, description, href }) => (
                                 <li key={title}>
                                     <Link className={styles.feature} href={href}>
-                                        <span className={styles.featureIcon}><i className={`ti ${icon}`} aria-hidden="true" /></span>
+                                        <span className={styles.featureIcon}>
+                                            {title === "Secure Withdrawals" ? (
+                                                <Image src="/images/discover-secure-icon.svg" alt="" width={48} height={48} />
+                                            ) : (
+                                                <i className={`ti ${icon}`} aria-hidden="true" />
+                                            )}
+                                        </span>
                                         <span className={styles.featureCopy}>
                                             <strong>{title}</strong>
                                             <span>{description}</span>
@@ -77,7 +84,14 @@ export default function Discover() {
                 </div>
                 <ul className={styles.benefits}>
                     {benefits.map(([icon, label]) => (
-                        <li key={label}><i className={`ti ${icon}`} aria-hidden="true" /><span>{label}</span></li>
+                        <li key={label}>
+                            {label === "Safe & Secure Transactions" ? (
+                                <Image src="/images/discover-secure-icon.svg" alt="" width={36} height={36} />
+                            ) : (
+                                <i className={`ti ${icon}`} aria-hidden="true" />
+                            )}
+                            <span>{label}</span>
+                        </li>
                     ))}
                 </ul>
             </div>

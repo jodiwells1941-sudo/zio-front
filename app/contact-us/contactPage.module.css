@@ -616,6 +616,7 @@
 .page :global(.contact-benefits > div) { min-width: 0; gap: 14px; border: 0; border-radius: 0; padding: 22px 26px; background: transparent; box-shadow: none; }
 .page :global(.contact-benefits > div + div) { border-left: 1px solid #82519e77; }
 .page :global(.contact-benefits i) { flex: none; font-size: 34px; }
+.page :global(.contact-benefit-shield img) { display: block; width: 32px; height: 32px; }
 .page :global(.contact-benefits strong) { font-size: 17px; }
 .page :global(.contact-benefits span) { font-size: 14px; }
 .page :global(.contact-map) { padding: 0 0 58px; }

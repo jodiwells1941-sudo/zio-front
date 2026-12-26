@@ -77,7 +77,7 @@ export default function WorkSection() {
                 </ol>
                 <div className={styles.footer}>
                     <span className={styles.footerLead}>
-                        <Image src="/images/demo-wallet-icon.svg" alt="" width={52} height={48} /><b className=""> Multiple Payment Methods</b>
+                        <Image src="/images/demo-wallet-icon-v2.svg" alt="" width={52} height={48} /><b className="fs-5"> Payment Methods</b>
                     </span>
                     <span className={styles.footerFeatures}>
                         <span><Image src="/images/demo-green-token.svg" alt="" width={48} height={48} /> <b>USDT</b></span>

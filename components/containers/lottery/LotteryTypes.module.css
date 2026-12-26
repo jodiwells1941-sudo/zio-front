@@ -132,6 +132,8 @@
     font-size: clamp(16px, 1.8vw, 30px);
 }
 
+.highlights img { flex: 0 0 auto; width: clamp(16px, 1.8vw, 30px); height: clamp(16px, 1.8vw, 30px); }
+
 .artwork {
     display: block;
     width: 100%;
