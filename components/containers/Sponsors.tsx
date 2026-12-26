@@ -110,6 +110,7 @@ export default function Sponsors() {
                 href={lottery.slug ? `/lottery-details/${encodeURIComponent(lottery.slug)}` : "/lottery/"}
                 style={theme}
               >
+                <span className="featured-lotteries__rim" aria-hidden="true" />
                 <span className="featured-lotteries__logo">
                   <Image
                     src={lottery.img || "/images/new/lucky-day.png"}

@@ -133,13 +133,59 @@
 .checklist {
     margin-top: clamp(20px, 2.65vw, 34px);
     color: #f2eafc;
-    font-size: clamp(13px, 1.1vw, 16px);
+    font-size: clamp(14px, 1.1vw, 16px);
+    font-weight: 600;
     line-height: 1.4;
 }
 
-.checklist i {
-    color: #ffd15d;
-    font-size: 1.3em;
+.checklist li {
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+}
+
+.checklist li:nth-child(even) {
+    border-inline-start: 1px solid #b38ad94d;
+    padding-inline-start: 14px;
+}
+
+.checklistIcon {
+    display: grid;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    color: #ffd65e;
+    font-size: 32px;
+    filter: drop-shadow(0 2px 3px #0009) drop-shadow(0 0 7px #a340ea6b);
+}
+
+.gradientShield {
+    display: block;
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(145deg, #fff3a1 8%, #ffd13f 48%, #a44af1 92%);
+    -webkit-mask: url('/images/discover-secure-icon.svg') center / contain no-repeat;
+    mask: url('/images/discover-secure-icon.svg') center / contain no-repeat;
+}
+
+.checklistIcon i::before {
+    display: block;
+    background: linear-gradient(145deg, #fff3a1 5%, #ffca3c 45%, #bc54ef 80%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.checklist li:nth-child(2) .checklistIcon i::before {
+    background-image: linear-gradient(145deg, #fff0a0, #ffd247 46%, #a452ee);
+}
+
+.checklist li:nth-child(3) .checklistIcon i::before {
+    background-image: linear-gradient(145deg, #ffef8a, #e58bff 48%, #9141ef);
+}
+
+.checklist li:nth-child(4) .checklistIcon i::before {
+    background-image: linear-gradient(145deg, #fff0a0, #ffcb43 48%, #a650ec);
 }
 
 .actions {
@@ -208,6 +254,11 @@
 @media (max-width: 767px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
     .artworkScene { max-width: 540px; justify-self: center; }
+}
+
+@media (max-width: 575px) {
+    .checklist { grid-template-columns: 1fr; }
+    .checklist li:nth-child(even) { border: 0; padding-inline-start: 0; }
 }
 
 .artworkPiece {

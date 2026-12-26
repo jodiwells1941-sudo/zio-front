@@ -310,7 +310,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .ticketObject { animation: stepTicketFloat 3.5s ease-in-out -.9s infinite alternate; }
+    .ticketObject { animation: stepTicketFloat 2.4s ease-in-out -.6s infinite alternate; }
     .cartAssembly { animation: stepCartFloat 3.9s ease-in-out -2.1s infinite alternate; }
     .cartTicketBack { animation: cartTicketBackFloat 3.5s ease-in-out 0s infinite alternate; }
     .cartTicketFront { animation: cartTicketFrontFloat 3.5s ease-in-out 1.75s infinite alternate; }
@@ -326,8 +326,8 @@
 }
 
 @keyframes stepTicketFloat {
-    from { transform: translateY(1%) rotate(-2deg); }
-    to { transform: translateY(-4.5%) rotate(2deg); }
+    from { transform: translateY(2%) rotate(-3deg); }
+    to { transform: translateY(-7%) rotate(3deg); }
 }
 
 @keyframes cartTicketBackFloat {

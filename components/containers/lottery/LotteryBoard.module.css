@@ -1322,6 +1322,71 @@
     linear-gradient(90deg, color-mix(in srgb, var(--lottery-primary) 10%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--lottery-primary) 10%, transparent));
 }
 .boardCard > * { position: relative; z-index: 1; }
+
+@property --trending-rim-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.boardCard > .animatedRim {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .28s ease;
+}
+
+.animatedRim::before,
+.animatedRim::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--trending-rim-angle),
+    #fff 0deg,
+    color-mix(in srgb, var(--lottery-primary) 70%, #fff) 10deg,
+    color-mix(in srgb, var(--lottery-primary) 75%, #241235) 40deg,
+    color-mix(in srgb, var(--lottery-primary) 70%, #241235) 90deg,
+    color-mix(in srgb, var(--lottery-primary) 70%, #241235) 270deg,
+    color-mix(in srgb, var(--lottery-primary) 75%, #241235) 320deg,
+    color-mix(in srgb, var(--lottery-primary) 70%, #fff) 350deg,
+    #fff 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: drop-shadow(0 0 5px var(--lottery-primary)) drop-shadow(0 0 8px color-mix(in srgb, var(--lottery-primary) 55%, transparent));
+}
+
+.animatedRimCard:is(:hover, :focus-within) > .animatedRim {
+  opacity: 1;
+}
+
+.animatedRimCard:is(:hover, :focus-within) > .animatedRim::before {
+  animation: trendingRimRotate 3s linear -1.5s infinite;
+}
+
+.animatedRimCard:is(:hover, :focus-within) > .animatedRim::after {
+  animation: trendingRimRotate 3s linear infinite;
+}
+
+@keyframes trendingRimRotate {
+  to { --trending-rim-angle: 1turn; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animatedRimCard:is(:hover, :focus-within) > .animatedRim::before,
+  .animatedRimCard:is(:hover, :focus-within) > .animatedRim::after {
+    animation: none;
+  }
+}
+
 .boardCard .brandLogo { filter: drop-shadow(0 3px 7px #0008); }
 .boardCard:not(.compactCard) .boardHeading a { margin-inline: auto; }
 .boardCard:not(.compactCard) .firstPrize {
@@ -2233,4 +2298,136 @@
   }
   :global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop { min-height: 58px; }
   :global(.compact-lottery-board) .boardCard:not(.compactCard) .brandLogo { height: 56px; }
+}
+
+/* Let the logo straddle the top rim without being clipped in card grids or sliders. */
+.boardCard {
+  overflow: visible;
+}
+
+.boardCard:not(.compactCard) {
+  --logo-height: 136px;
+  margin-top: calc(var(--logo-height) / 2);
+}
+
+.boardCard.compactCard {
+  --logo-height: 68px;
+  margin-top: calc(var(--logo-height) / 2);
+}
+
+.boardCard > .boardTop {
+  z-index: 4;
+}
+
+.boardCard:not(.compactCard) .boardTop {
+  min-height: calc(var(--logo-height) / 2 + 20px);
+}
+
+.boardCard.compactCard .boardTop {
+  min-height: 61px;
+}
+
+.boardCard .boardTop .roundBadge,
+.boardCard .boardTop .roundCode {
+  z-index: 3;
+}
+
+.boardCard .boardTop .brandLogo {
+  top: 12px;
+  height: var(--logo-height);
+  transform: translate(-50%, -50%);
+}
+
+.boardCard:not(.compactCard) .boardTop .brandLogo {
+  width: 210px;
+}
+
+.boardCard.compactCard .boardTop .brandLogo {
+  top: 18px;
+  width: 124px;
+}
+
+:global(.compact-lottery-board) .boardCard:not(.compactCard) {
+  --logo-height: 108px;
+}
+
+:global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop .brandLogo {
+  width: 180px;
+  height: var(--logo-height);
+}
+
+:global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop {
+  min-height: calc(var(--logo-height) / 2 + 20px);
+}
+
+@media (max-width: 767px) {
+  .boardCard:not(.compactCard) {
+    --logo-height: 120px;
+  }
+
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) {
+    --logo-height: 88px;
+  }
+
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop .brandLogo {
+    width: 152px;
+  }
+}
+
+.boardCard .prizeSection {
+  margin-top: 8px;
+}
+
+.boardCard.publicCard .prizeSection {
+  margin-top: 16px;
+}
+
+.boardCard.compactCard .prizeSection {
+  margin-top: 6px;
+}
+
+/* Keep the prize pills separated like the reference layout. */
+.boardCard:not(.compactCard) .topPrizeRow {
+  column-gap: clamp(12px, 2vw, 22px);
+}
+
+.boardCard:not(.compactCard) .middlePrizeRow {
+  column-gap: clamp(8px, 1vw, 12px);
+}
+
+.boardCard:not(.compactCard) .lastPrizeRow {
+  column-gap: clamp(6px, .75vw, 9px);
+}
+
+.boardCard.compactCard .topPrizeRow {
+  column-gap: 12px;
+}
+
+.boardCard:not(.compactCard) .topPrizeRow .prizeCapsule {
+  min-height: 50px;
+  padding-block: 7px;
+}
+
+:global(.compact-lottery-board) .boardCard:not(.compactCard) .topPrizeRow .prizeCapsule {
+  min-height: 40px;
+  padding-block: 5px;
+}
+
+.boardCard.compactCard .topPrizeRow .prizeCapsule {
+  min-height: 33px;
+  padding-block: 4px;
+}
+
+.boardCard .firstPrize + .topPrizeRow {
+  margin-top: -8px;
+}
+
+.boardCard .prizeSection {
+  padding-bottom: 4px;
+}
+
+.boardCard .prizeSection + .timeLeft,
+.boardCard .playPanel .prizeSection + .timeLeft,
+:global(.compact-lottery-board) .boardCard:not(.compactCard) .prizeSection + .timeLeft {
+  margin-top: 0;
 }

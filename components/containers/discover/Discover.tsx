@@ -5,8 +5,8 @@ import styles from "./Discover.module.css";
 const features = [
     {
         icon: "ti-device-gamepad-2",
-        title: "Online Lottery Platform",
-        description: "Play online with a platform designed for fair, transparent, and reliable lottery draws.",
+        title: "Premium Lottery Platform",
+        description: "Experience a seamless lottery platform built on fairness, transparency, and reliability.",
         href: "/lottery",
     },
     {
@@ -48,7 +48,10 @@ export default function Discover() {
                     </div>
                     <div className={styles.copy}>
                         <div className={styles.kicker}>
-                            <span><i className="ti ti-star-filled" aria-hidden="true" /> Why Choose Us?</span>
+                            <span className={styles.kickerBadge}>
+                                <span className={styles.kickerStar}><i className="ti ti-star-filled" aria-hidden="true" /></span>
+                                <span className={styles.kickerText}>Why Choose <span className={styles.kickerLast}>Us?</span></span>
+                            </span>
                         </div>
                         <h2 className={styles.title} id="discover-title">
                             Discover Why to Choose <em>Zio Lottery</em> for Online Lottery
@@ -62,7 +65,9 @@ export default function Discover() {
                                 <li key={title}>
                                     <Link className={styles.feature} href={href}>
                                         <span className={styles.featureIcon}>
-                                            {title === "Secure Withdrawals" ? (
+                                            {title === "Premium Lottery Platform" ? (
+                                                <Image src="/images/discover-premium-lottery-icon.svg" alt="" width={48} height={48} />
+                                            ) : title === "Secure Withdrawals" ? (
                                                 <Image src="/images/discover-secure-icon.svg" alt="" width={48} height={48} />
                                             ) : (
                                                 <i className={`ti ${icon}`} aria-hidden="true" />

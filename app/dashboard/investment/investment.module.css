@@ -881,7 +881,9 @@
   background: radial-gradient(ellipse at 50% 92%, var(--plan-surface), #06111d 70%);
 }
 
-.plan .planSelect {
+.plan .planSelect,
+.plan .planSelect:hover {
+  width: min(100%, 155px);
   --button-light: color-mix(in srgb, var(--plan-accent) 82%, #eee);
   --button-mid: color-mix(in srgb, var(--plan-accent) 90%, #4b5665);
   --button-base: color-mix(in srgb, var(--plan-accent) 72%, #253243);
