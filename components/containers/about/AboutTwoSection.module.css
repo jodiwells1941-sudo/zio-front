@@ -70,6 +70,11 @@
     opacity: .88;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    .orbitGlow { animation: secureOrbitPulse 5.5s ease-in-out infinite; }
+    .orbitLine { animation: secureOrbitLine 5.5s ease-in-out infinite; }
+}
+
 .small29 { z-index: 2; clip-path: circle(4.2% at 46% 9.5%); animation: secureFloat 5.2s ease-in-out -.7s infinite; }
 .small7 { z-index: 2; clip-path: circle(3.8% at 60% 12.5%); animation: secureFloat 5.9s ease-in-out -2.5s infinite; }
 .small36 { z-index: 2; clip-path: circle(3.5% at 80.5% 14%); animation: secureFloat 5.5s ease-in-out -1s infinite; }
@@ -79,11 +84,30 @@
 .small8 { z-index: 2; clip-path: circle(3.8% at 90.8% 45.7%); animation: secureFloat 5.4s ease-in-out -3.8s infinite; }
 .small22 { z-index: 2; clip-path: circle(3.8% at 92.7% 53.9%); animation: secureFloat 6.5s ease-in-out -2.6s infinite; }
 
-@keyframes secureFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.25%); } }
-@keyframes secureCards { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.55%); } }
-@keyframes secureCoins { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.65%); } }
-@keyframes secureShield { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.5%); } }
-@keyframes secureTwinkle { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes secureFloat { 0%, 100% { transform: translateY(2%); } 50% { transform: translateY(-3%); } }
+@keyframes secureBallFloat {
+    0%, 100% { transform: translate3d(0, 3%, 0); }
+    50% { transform: translate3d(0, -8%, 0); }
+}
+@keyframes secureBallFloatReverse {
+    0%, 100% { transform: translate3d(0, -7%, 0); }
+    50% { transform: translate3d(0, 4%, 0); }
+}
+@keyframes secureCards {
+    0%, 100% { transform: translateY(3%); }
+    50% { transform: translateY(-7%); }
+}
+@keyframes secureCoins {
+    0%, 100% { transform: translateY(2%); filter: brightness(1); }
+    50% { transform: translateY(-6%); filter: brightness(1.2); }
+}
+@keyframes secureShield {
+    0%, 100% { transform: translateY(3%); filter: brightness(1); }
+    50% { transform: translateY(-6%); filter: brightness(1.12); }
+}
+@keyframes secureTwinkle { 0%, 100% { opacity: .5; transform: scale(.82); } 50% { opacity: 1; transform: scale(1.18); } }
+@keyframes secureOrbitPulse { 0%, 100% { opacity: .23; } 50% { opacity: .58; } }
+@keyframes secureOrbitLine { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
     .artworkScene .piece { animation: none; will-change: auto; }
@@ -203,12 +227,12 @@
 .features li {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
+    align-items: center;
     gap: clamp(10px, 1.25vw, 18px);
     min-height: 90px;
     border: 1px solid transparent;
     border-radius: 19px;
-    padding: 0 clamp(9px, 1vw, 15px) 0 0;
+    padding: 7px clamp(9px, 1vw, 15px) 7px 7px;
     background:
         radial-gradient(ellipse at 75% 116%, #891acf80, transparent 57%) padding-box,
         linear-gradient(148deg, #210741, #0f0523 62%) padding-box,
@@ -378,13 +402,13 @@
 }
 .artworkScene .goldBall {
     z-index: 3;
-    top: 0;
-    left: 8%;
-    width: 48%;
-    height: 50%;
+    top: 2%;
+    left: 10%;
+    width: 44%;
+    height: 46%;
     clip-path: none;
     background-image: url('/images/banner/secure-gold-43.webp');
-    animation: secureFloat 6.4s ease-in-out infinite;
+    animation: secureBallFloat 5.8s ease-in-out infinite;
 }
 .artworkScene .greenBall {
     z-index: 3;
@@ -394,36 +418,49 @@
     height: 27%;
     clip-path: none;
     background-image: url('/images/banner/secure-green-17.webp');
-    animation: secureFloat 5.8s ease-in-out -2s infinite;
+    animation: secureBallFloatReverse 5.1s ease-in-out -2s infinite;
 }
-.artworkScene .bingoCards {
+.artworkScene .goldTicket {
     z-index: 4;
-    top: 34%;
-    left: 32%;
-    width: 53%;
-    height: 38%;
-    background-image: url('/images/banner/secure-bingo-cards.webp');
-    animation: secureCards 7s ease-in-out -1.2s infinite;
+    top: 38%;
+    left: 34%;
+    width: 45%;
+    height: 30%;
+    rotate: -68deg;
+    background-image: url('/images/lottery-details-gold-ticket-v2.png');
+    filter: drop-shadow(0 5px 10px #ffbd3859);
+    animation: secureCards 5.6s ease-in-out -1.2s infinite;
+}
+.artworkScene .purpleTicket {
+    z-index: 5;
+    top: 45%;
+    left: 41%;
+    width: 45%;
+    height: 32%;
+    rotate: -60deg;
+    background-image: url('/images/lottery-details-front-ticket-v2.png');
+    filter: drop-shadow(0 5px 12px #c438ff82);
+    animation: secureCards 5.6s ease-in-out -1.5s infinite;
 }
 .artworkScene .redBall {
     z-index: 5;
-    top: 51%;
-    left: 19%;
-    width: 31%;
-    height: 32%;
+    top: 54%;
+    left: 22%;
+    width: 25%;
+    height: 26%;
     clip-path: none;
     background-image: url('/images/banner/secure-red-48.webp');
-    animation: secureFloat 6.8s ease-in-out -3.5s infinite;
+    animation: secureBallFloatReverse 6s ease-in-out -3.5s infinite;
 }
 .artworkScene .purpleBall {
     z-index: 5;
-    top: 58%;
-    left: 69%;
-    width: 28%;
-    height: 27%;
+    top: 61%;
+    left: 72%;
+    width: 22%;
+    height: 21%;
     clip-path: none;
     background-image: url('/images/banner/secure-purple-31.webp');
-    animation: secureFloat 6s ease-in-out -1.4s infinite;
+    animation: secureBallFloat 5.4s ease-in-out -1.4s infinite;
 }
 .artworkScene .coins {
     z-index: 6;
@@ -432,7 +469,7 @@
     width: 36%;
     height: 20%;
     background-image: url('/images/banner/secure-coins.webp');
-    animation: secureCoins 6.9s ease-in-out -2s infinite;
+    animation: secureCoins 4.6s ease-in-out -2s infinite;
 }
 .artworkScene .shield {
     z-index: 7;
@@ -442,7 +479,7 @@
     height: 26%;
     clip-path: none;
     background-image: url('/images/banner/secure-shield.webp');
-    animation: secureShield 7.4s ease-in-out infinite;
+    animation: secureShield 5.9s ease-in-out infinite;
 }
 
 .spark {
@@ -460,5 +497,5 @@
 .sparkThree { top: 41%; left: 94%; width: 2.6%; animation-delay: -3s; }
 
 @media (prefers-reduced-motion: reduce) {
-    .artworkScene .asset, .artworkScene .spark { animation: none; will-change: auto; }
+    .artworkScene .asset, .artworkScene .piece, .artworkScene .spark, .orbitGlow, .orbitLine { animation: none; will-change: auto; }
 }

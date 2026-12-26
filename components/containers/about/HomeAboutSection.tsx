@@ -25,8 +25,8 @@ const checklist = [
 const artworkPieces = [
     ["halo", styles.halo],
     ["platform", styles.platform],
-    ["red-ticket-white-grid", styles.rearTicket],
-    ["purple-ticket-white-grid", styles.frontTicket],
+    ["red-ticket-premium", styles.rearTicket],
+    ["purple-ticket-premium", styles.frontTicket],
     ["ball-8", styles.purpleBall],
     ["ball-3", styles.goldBall],
     ["ball-5", styles.redBall],

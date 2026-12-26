@@ -41,7 +41,8 @@ export default function AboutTwoSection() {
                     <span className={`${styles.asset} ${styles.platform}`} />
                     <span className={`${styles.asset} ${styles.goldBall}`} />
                     <span className={`${styles.asset} ${styles.greenBall}`} />
-                    <span className={`${styles.asset} ${styles.bingoCards}`} />
+                    <span className={`${styles.asset} ${styles.goldTicket}`} />
+                    <span className={`${styles.asset} ${styles.purpleTicket}`} />
                     <span className={`${styles.asset} ${styles.redBall}`} />
                     <span className={`${styles.asset} ${styles.purpleBall}`} />
                     <span className={`${styles.piece} ${styles.small29}`} />

@@ -6,8 +6,6 @@ import { getLotteryLatestRounds } from "@/app/api/lottery";
 import Image from "next/image";
 import Link from "next/link";
 import { handleNewsletterSubscribe } from "@/actions/subscribe-email";
-import winnerArt from "@/public/images/banner/home-closing-winner.webp";
-import storiesArt from "@/public/images/banner/home-closing-stories.webp";
 import StoryData from "@/public/data/story-data";
 import { Laurels } from "./lottery/WinnerShield";
 import styles from "./HomeClosing.module.css";
@@ -63,7 +61,24 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
         <div className={styles.closing} data-home-closing>
             <section className={`container ${styles.heroSection}`} aria-labelledby="closing-lottery-title">
                 <div className={`${styles.panel} ${styles.heroPanel}`}>
-                    <Image className={styles.heroArt} data-home-float src={winnerArt} alt="" sizes="(max-width: 767px) 90vw, (max-width: 1399px) 43vw, 625px" />
+                    <div className={styles.heroArtwork} aria-hidden="true">
+                        <span className={styles.carHalo} />
+                        <span className={styles.ballHalo} />
+                        <span className={styles.artCar}>
+                            <Image src="/images/banner/closing-pieces/car.webp" alt="" fill sizes="(max-width: 767px) 76vw, 520px" />
+                            <span className={`${styles.carWheel} ${styles.carWheelRear}`} />
+                            <span className={`${styles.carWheel} ${styles.carWheelFront}`} />
+                        </span>
+                        <span className={styles.artWinner}><Image src="/images/banner/closing-pieces/winner.webp" alt="" fill sizes="(max-width: 767px) 64vw, 430px" /></span>
+                        <span className={styles.artBallNine}><Image src="/images/banner/closing-pieces/ball-9.webp" alt="" fill sizes="(max-width: 767px) 23vw, 160px" /></span>
+                        <span className={styles.artBallFive}><Image src="/images/banner/closing-pieces/ball-5.webp" alt="" fill sizes="(max-width: 767px) 17vw, 120px" /></span>
+                        <span className={styles.artCoinStack}><Image src="/images/banner/closing-pieces/coins.webp" alt="" fill sizes="(max-width: 767px) 28vw, 190px" /></span>
+                        <span className={styles.artTicket}><Image src="/images/banner/closing-pieces/ticket.webp" alt="" fill sizes="(max-width: 767px) 19vw, 130px" /></span>
+                        <span className={styles.artCrownOne}><Image src="/images/banner/discover-crown.png" alt="" fill sizes="(max-width: 767px) 13vw, 90px" /></span>
+                        <span className={styles.artCrownTwo}><Image src="/images/banner/discover-crown.png" alt="" fill sizes="(max-width: 767px) 10vw, 70px" /></span>
+                        <span className={styles.artCrownThree}><Image src="/images/banner/discover-crown.png" alt="" fill sizes="(max-width: 767px) 8vw, 55px" /></span>
+                        <span className={styles.artRibbonOne} /><span className={styles.artRibbonTwo} /><span className={styles.artRibbonThree} />
+                    </div>
                     <div className={styles.heroCopy}>
                         <span className={styles.badge}><span className={styles.heroShield} aria-hidden="true"><i className="ti ti-check" /></span> Trusted by Lottery Players</span>
                         <div className={styles.headline}>
@@ -130,7 +145,11 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                             </nav>
                         </div>
                         <div className={styles.storyVisual}>
-                            <Image className={styles.storiesArt} data-home-float src={storiesArt} alt="" sizes="(max-width: 767px) 90vw, 46vw" />
+                            <div className={styles.storyArtwork} aria-hidden="true">
+                                <span className={`${styles.storyPortrait} ${styles.storyPortraitMain}`}><Image src="/images/banner/story-pieces/featured-woman.webp" alt="" fill sizes="(max-width: 767px) 68vw, 470px" /></span>
+                                <span className={`${styles.storyPortrait} ${styles.storyPortraitMan}`}><Image src="/images/banner/story-pieces/cheering-man.webp" alt="" fill sizes="(max-width: 767px) 25vw, 180px" /></span>
+                                <span className={`${styles.storyPortrait} ${styles.storyPortraitWoman}`}><Image src="/images/banner/story-pieces/cheering-woman.webp" alt="" fill sizes="(max-width: 767px) 27vw, 190px" /></span>
+                            </div>
                             <div className={styles.storySeal}>
                                 <Laurels />
                                 <span><strong>{featuredRating}<small>/5</small></strong> Featured Rating</span>
@@ -157,7 +176,13 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                                 <button type="submit" aria-label="Subscribe to newsletter"><i className="ti ti-arrow-right" aria-hidden="true" /></button>
                             </form>
                         </div>
-                        <span className={styles.newsletterArt} aria-hidden="true" />
+                        <div className={styles.newsletterGiftScene} aria-hidden="true">
+                            <span className={styles.newsletterGift}><Image src="/images/banner/newsletter-pieces/gift.webp" alt="" fill sizes="(max-width: 767px) 28vw, 180px" /></span>
+                            <span className={styles.newsletterTicket}><Image src="/images/banner/newsletter-pieces/ticket.webp" alt="" fill sizes="(max-width: 767px) 18vw, 140px" /><span className={styles.newsletterTicketText}>Zio Lottery</span></span>
+                            <span className={`${styles.newsletterConfetti} ${styles.newsletterConfettiOne}`} />
+                            <span className={`${styles.newsletterConfetti} ${styles.newsletterConfettiTwo}`} />
+                            <span className={`${styles.newsletterConfetti} ${styles.newsletterConfettiThree}`} />
+                        </div>
                     </section>
                 </div>
             </div>
