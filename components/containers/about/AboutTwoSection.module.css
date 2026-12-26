@@ -29,13 +29,64 @@
 
 .copy { position: relative; }
 
-.artwork {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 740px;
-    object-fit: contain;
+.artworkScene {
+    position: relative;
+    width: min(100%, 740px);
+    aspect-ratio: 1;
+    isolation: isolate;
     filter: drop-shadow(0 14px 26px #9237e360);
+}
+
+.piece {
+    position: absolute;
+    inset: 0;
+    background: url('/images/banner/secure-lottery-artwork.webp') center / 100% 100% no-repeat;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.orbit {
+    position: absolute;
+    z-index: 0;
+    top: 8%;
+    left: 0;
+    width: 100%;
+    height: 77%;
+    overflow: visible;
+    fill: none;
+    pointer-events: none;
+}
+
+.orbitGlow {
+    stroke: url(#secureOrbitGradient);
+    stroke-width: 14;
+    opacity: .45;
+    filter: url(#secureOrbitGlow);
+}
+
+.orbitLine {
+    stroke: url(#secureOrbitGradient);
+    stroke-width: 4;
+    opacity: .88;
+}
+
+.small29 { z-index: 2; clip-path: circle(4.2% at 46% 9.5%); animation: secureFloat 5.2s ease-in-out -.7s infinite; }
+.small7 { z-index: 2; clip-path: circle(3.8% at 60% 12.5%); animation: secureFloat 5.9s ease-in-out -2.5s infinite; }
+.small36 { z-index: 2; clip-path: circle(3.5% at 80.5% 14%); animation: secureFloat 5.5s ease-in-out -1s infinite; }
+.small12 { z-index: 2; clip-path: circle(4.1% at 53.3% 24.3%); animation: secureFloat 6.2s ease-in-out -3.1s infinite; }
+.small5 { z-index: 2; clip-path: circle(3.7% at 11.8% 46%); animation: secureFloat 5.7s ease-in-out -4s infinite; }
+.small24 { z-index: 2; clip-path: circle(3.7% at 9.9% 54.6%); animation: secureFloat 6.3s ease-in-out -1.8s infinite; }
+.small8 { z-index: 2; clip-path: circle(3.8% at 90.8% 45.7%); animation: secureFloat 5.4s ease-in-out -3.8s infinite; }
+.small22 { z-index: 2; clip-path: circle(3.8% at 92.7% 53.9%); animation: secureFloat 6.5s ease-in-out -2.6s infinite; }
+
+@keyframes secureFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.25%); } }
+@keyframes secureCards { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.55%); } }
+@keyframes secureCoins { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.65%); } }
+@keyframes secureShield { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.5%); } }
+@keyframes secureTwinkle { 0%, 100% { opacity: .7; } 50% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+    .artworkScene .piece { animation: none; will-change: auto; }
 }
 
 .badge {
@@ -296,9 +347,118 @@
     .layout { grid-template-columns: minmax(0, 1fr); }
     .copy { grid-row: 1; }
     .heading { margin-inline-start: 0; }
-    .artwork { max-width: 500px; justify-self: center; }
+    .artworkScene { max-width: 500px; justify-self: center; }
 }
 
 @media (max-width: 390px) {
     .features { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Each foreground object is its own transparent asset so it can move without
+   exposing a duplicate silhouette from the illustration behind it. */
+.asset {
+    position: absolute;
+    display: block;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.artworkScene .platform {
+    z-index: 1;
+    top: 74%;
+    left: 0;
+    width: 100%;
+    height: 25%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-platform.webp');
+    background-size: 100% 100%;
+}
+.artworkScene .goldBall {
+    z-index: 3;
+    top: 0;
+    left: 8%;
+    width: 48%;
+    height: 50%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-gold-43.webp');
+    animation: secureFloat 6.4s ease-in-out infinite;
+}
+.artworkScene .greenBall {
+    z-index: 3;
+    top: 19%;
+    left: 66%;
+    width: 24%;
+    height: 27%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-green-17.webp');
+    animation: secureFloat 5.8s ease-in-out -2s infinite;
+}
+.artworkScene .bingoCards {
+    z-index: 4;
+    top: 34%;
+    left: 32%;
+    width: 53%;
+    height: 38%;
+    background-image: url('/images/banner/secure-bingo-cards.webp');
+    animation: secureCards 7s ease-in-out -1.2s infinite;
+}
+.artworkScene .redBall {
+    z-index: 5;
+    top: 51%;
+    left: 19%;
+    width: 31%;
+    height: 32%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-red-48.webp');
+    animation: secureFloat 6.8s ease-in-out -3.5s infinite;
+}
+.artworkScene .purpleBall {
+    z-index: 5;
+    top: 58%;
+    left: 69%;
+    width: 28%;
+    height: 27%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-purple-31.webp');
+    animation: secureFloat 6s ease-in-out -1.4s infinite;
+}
+.artworkScene .coins {
+    z-index: 6;
+    top: 68%;
+    left: 10%;
+    width: 36%;
+    height: 20%;
+    background-image: url('/images/banner/secure-coins.webp');
+    animation: secureCoins 6.9s ease-in-out -2s infinite;
+}
+.artworkScene .shield {
+    z-index: 7;
+    top: 69%;
+    left: 38%;
+    width: 34%;
+    height: 26%;
+    clip-path: none;
+    background-image: url('/images/banner/secure-shield.webp');
+    animation: secureShield 7.4s ease-in-out infinite;
+}
+
+.spark {
+    position: absolute;
+    z-index: 2;
+    width: 3.6%;
+    aspect-ratio: 1;
+    background: radial-gradient(circle at 40% 32%, #fff9c9, #ffcf42 47%, #de791b 75%);
+    clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 36%);
+    filter: drop-shadow(0 0 8px #ffcb46);
+    animation: secureTwinkle 4.8s ease-in-out infinite;
+}
+.sparkOne { top: 7%; left: 76%; }
+.sparkTwo { top: 18%; left: 58%; width: 2.1%; animation-delay: -1.8s; }
+.sparkThree { top: 41%; left: 94%; width: 2.6%; animation-delay: -3s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .artworkScene .asset, .artworkScene .spark { animation: none; will-change: auto; }
 }

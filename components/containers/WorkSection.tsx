@@ -24,6 +24,8 @@ export default function WorkSection() {
                     {steps.map(({ title, description }, index) => (
                         <li key={title}>
                             <div className={styles.artwork} aria-hidden="true">
+                                <span className={styles.artworkBase} />
+                                <span className={styles.artworkObject} />
                                 <span>{index + 1}</span>
                             </div>
                             <h3>{title}</h3>

@@ -304,14 +304,14 @@
   overflow: hidden;
   isolation: isolate;
   padding: 84px 20px 26px !important;
-  border: 2px solid #a23dcc;
+  border: 2px solid #76299d;
   border-radius: 30px;
   background:
     linear-gradient(180deg, #100318b8 0%, #10031842 25%, #10031842 74%, #100318c2 100%),
     linear-gradient(#0c031947, #0c031947),
     url('/images/lottery/winners-card-background.png') center / 100% 100% no-repeat,
     #10051e;
-  box-shadow: 0 0 0 1px #a72bdc24, 0 0 15px #9c25d046, inset 0 0 20px #9d25c520;
+  box-shadow: 0 0 0 1px #71208e24, 0 0 12px #72208d38, inset 0 0 20px #9d25c520;
 }
 .publicThreeColumn .winnerCard :global(.content),
 .publicThreeColumn .winnerCard .winnerHeading,
@@ -388,8 +388,8 @@
   display: block;
   flex: 0 0 26px;
   width: 26px;
-  height: 34px;
-  background: url('/images/lottery/laurel-gold.svg') center / contain no-repeat;
+  height: 40px;
+  background: url('/images/lottery/laurel-reference-gold.webp') center / contain no-repeat;
 }
 .publicThreeColumn .winnerHeading::after { transform: scaleX(-1); }
 .publicThreeColumn .winnerCard :global(.winner-table-item) { border-spacing: 0 5px; }
@@ -455,4 +455,107 @@
   .publicThreeColumn .winnerCard :global(.winner-table-item th) { padding-inline: 2px; font-size: 9px; }
   .publicThreeColumn .winnerCard :global(.winner-table-item tbody tr td) { height: 35px; padding-inline: 2px; font-size: 10px; }
   .publicThreeColumn .winnerCard .rankMedal { flex-basis: 17px; width: 17px; height: 17px; font-size: 9px !important; }
+}
+
+/* Public ticket summary card */
+.publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 720px;
+  padding: 62px 26px 110px !important;
+  border: 0;
+  border-radius: 30px;
+  background:
+    linear-gradient(180deg, #15032099 0%, #0c021a80 32%, #0c021a80 75%, #11031e66 100%),
+    url('/images/lottery/ticket-stats-card-background.png') center / 100% 100% no-repeat,
+    #180522;
+  box-shadow: 0 0 16px #9e2ac359;
+}
+.publicThreeColumn .ticketStatsCard > * { position: relative; z-index: 1; }
+.publicThreeColumn .ticketStatsCard :global(.content) { margin: 0 0 21px !important; padding: 0 0 24px !important; border-bottom: 1px solid #76488499; text-align: center; }
+.publicThreeColumn .ticketStatsCard :global(.content h5) { margin-bottom: 8px; color: #fff; font-size: clamp(19px, 2vw, 24px); font-weight: 800; }
+.publicThreeColumn .ticketStatsCard :global(.content p) { margin: 0; color: #ece3ef !important; font-size: 13px; }
+.publicThreeColumn .ticketStatsCard :global(.content p i) { margin-right: 5px; color: #ffd342; }
+.publicThreeColumn .ticketStatsCard > :global(h6) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100% - 120px, 340px);
+  min-height: 50px;
+  margin: 0 auto 14px;
+  padding: 7px 12px;
+  border: 2px solid #d99c2b;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #341331, #1a0a26);
+  box-shadow: 0 0 10px #e6a52bc9, inset 0 0 8px #c57d2250;
+  color: #fff !important;
+  font-size: 18px;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+}
+.publicThreeColumn .ticketStatsCard > :global(h6)::before,
+.publicThreeColumn .ticketStatsCard > :global(h6)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 65px;
+  height: 30px;
+  background: url('/images/lottery/ticket-heading-wing.svg') center / contain no-repeat;
+  filter: drop-shadow(0 0 3px #ffba28a8);
+  transform: translateY(-50%);
+}
+.publicThreeColumn .ticketStatsCard > :global(h6)::before { right: calc(100% - 2px); }
+.publicThreeColumn .ticketStatsCard > :global(h6)::after { left: calc(100% - 2px); transform: translateY(-50%) scaleX(-1); }
+.publicThreeColumn .ticketStatsCard :global(.ticket-purchase-history-box) { padding: 0 4px; }
+.publicThreeColumn .ticketStatsCard :global(.info-row) { padding: 13px 0; color: #f6eef8; font-size: 17px; font-weight: 600; }
+.publicThreeColumn .ticketStatsCard .statLabel { color: #f6eef8; font-size: 16px; font-weight: 600; }
+.publicThreeColumn .ticketStatsCard :global(.info-row .value) { color: #ffe026; font-size: 21px; font-weight: 800; }
+.publicThreeColumn .ticketStatsCard .statLabel i { width: 23px; color: #f5b920; font-size: 18px; }
+.publicThreeColumn .ticketStatsCard .statLabel svg { flex: 0 0 23px; width: 23px; height: 23px; color: #f4edf5; filter: drop-shadow(0 0 2px #ffffff80); }
+.publicThreeColumn .ticketStatsCard :global(.divider) { height: 1px; margin: 0; background: #80548d7d; }
+.publicThreeColumn .ticketStatsCard :global(.ticket-header) { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 33px 0 24px; }
+.publicThreeColumn .ticketStatsCard :global(.ticket-header)::before,
+.publicThreeColumn .ticketStatsCard :global(.ticket-header)::after {
+  content: '';
+  flex: 0 0 25px;
+  width: 25px;
+  height: 39px;
+  background: url('/images/lottery/laurel-reference-gold.webp') center / contain no-repeat;
+  filter: drop-shadow(0 1px 3px #e7a92b99);
+}
+.publicThreeColumn .ticketStatsCard :global(.ticket-header)::after { transform: scaleX(-1); }
+.publicThreeColumn .ticketStatsCard :global(.ticket-header h3) { margin: 0; color: #fff; font-size: 23px; font-weight: 800; white-space: nowrap; }
+.publicThreeColumn .ticketStatsCard :global(.short-line) { display: none; }
+.publicThreeColumn .ticketStatsCard :global(.ticket-header h3)::after { content: ''; display: block; width: 100%; height: 2px; margin-top: 12px; background: linear-gradient(90deg, transparent, #ffb327, #ffe176, #ffb327, transparent); box-shadow: 0 0 8px #ffb327bd; }
+.publicThreeColumn .ticketStatsCard :global(.lotterie-btn) { display: flex; justify-content: center; margin: 16px 0 0 !important; }
+.publicThreeColumn .ticketStatsCard :global(.lotterie-btn .btn--primary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 222px;
+  min-height: 52px;
+  padding: 8px 18px;
+  border: 2px solid #71f5ff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #66f4ff, #00b8e3) !important;
+  box-shadow: 0 5px 14px #02d8ff75, inset 0 2px 3px #ffffffb0;
+  color: #061522;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.publicThreeColumn .ticketStatsCard :global(.lotterie-btn .btn--primary i) { font-size: 19px; transform: rotate(-30deg); }
+
+@media (max-width: 600px) {
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard { min-height: clamp(590px, 155vw, 720px); padding: 53px 18px 88px !important; }
+  .publicThreeColumn .ticketStatsCard > :global(h6) { width: min(100% - 120px, 340px); font-size: clamp(14px, 4vw, 18px); }
+  .publicThreeColumn .ticketStatsCard > :global(h6)::before,
+  .publicThreeColumn .ticketStatsCard > :global(h6)::after { width: clamp(39px, 13vw, 65px); }
+  .publicThreeColumn .ticketStatsCard :global(.ticket-header h3) { font-size: clamp(19px, 5vw, 23px); }
+  .publicThreeColumn .ticketStatsCard :global(.info-row) { font-size: 15px; }
+  .publicThreeColumn .ticketStatsCard .statLabel { font-size: clamp(13px, 3.6vw, 16px); }
+  .publicThreeColumn .ticketStatsCard :global(.lotterie-btn .btn--primary) { min-width: min(100%, 222px); }
 }

@@ -48,7 +48,7 @@
 }
 
 .badge i,
-.artwork span {
+.artwork > span:last-child {
     display: grid;
     place-items: center;
     border-radius: 50%;
@@ -126,8 +126,7 @@
     margin-inline: auto;
 }
 
-.artwork::before,
-.artwork::after {
+.artwork::before {
     position: absolute;
     pointer-events: none;
     content: "";
@@ -141,10 +140,33 @@
         radial-gradient(ellipse at 50% 87%, #ffbd5066, transparent 35%);
 }
 
-.artwork::after {
+.artworkBase,
+.artworkObject {
+    position: absolute;
     inset: 0;
-    background: var(--step-artwork) center bottom / var(--step-artwork-width, 100%) auto no-repeat;
+    display: block;
+    background-position: center bottom;
+    background-size: var(--step-artwork-width, 100%) auto;
+    background-repeat: no-repeat;
+    pointer-events: none;
+}
+
+.artworkBase {
+    background-image: var(--step-artwork);
+    mask-image: linear-gradient(#000 0 0), var(--step-object-mask);
+    mask-size: 100% 100%, var(--step-mask-width, 100%) auto;
+    mask-position: center, center bottom;
+    mask-repeat: no-repeat;
+    mask-composite: exclude;
     transform: translateY(var(--step-artwork-offset, 0));
+}
+.artworkObject {
+    background-image: var(--step-artwork);
+    mask-image: var(--step-object-mask);
+    mask-size: var(--step-mask-width, 100%) auto;
+    mask-position: center bottom;
+    mask-repeat: no-repeat;
+    transform-origin: 50% 64%;
 }
 
 .steps li:nth-child(3) .artwork::before {
@@ -158,18 +180,25 @@
 
 .steps li:nth-child(2) .artwork::before { content: none; }
 
-.steps li:first-child .artwork { --step-artwork: url("/images/banner/how-it-works-ticket-reference.webp"); }
+.steps li:first-child .artwork {
+    --step-artwork: url("/images/banner/how-it-works-ticket-reference.webp");
+    --step-object-mask: url("/images/banner/how-it-works-ticket-shape.svg");
+}
 .steps li:nth-child(2) .artwork {
     --step-artwork: url("/images/banner/how-it-works-cart-closeup.webp");
     --step-artwork-width: 112.5%;
+    --step-mask-width: 112.5%;
+    --step-object-mask: url("/images/banner/how-it-works-cart-shape.svg");
 }
 .steps li:nth-child(3) .artwork {
     --step-artwork: url("/images/banner/how-it-works-trophy-closeup.webp");
     --step-artwork-width: 115.5%;
+    --step-mask-width: 115.5%;
     --step-artwork-offset: 6%;
+    --step-object-mask: url("/images/banner/how-it-works-trophy-shape.svg");
 }
 
-.artwork span {
+.artwork > span:last-child {
     position: absolute;
     z-index: 1;
     inset: 7% 8% auto auto;
@@ -178,6 +207,27 @@
     box-shadow: 0 0 11px #ffbe563d;
     font-size: clamp(16px, 1.9vw, 25px);
     font-weight: 800;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .steps li:first-child .artworkObject { animation: stepTicketFloat 3.8s ease-in-out -.9s infinite alternate; }
+    .steps li:nth-child(2) .artworkObject { animation: stepCartFloat 4.3s ease-in-out -2.1s infinite alternate; }
+    .steps li:nth-child(3) .artworkObject { animation: stepTrophyFloat 4.9s ease-in-out -1.4s infinite alternate; }
+}
+
+@keyframes stepTicketFloat {
+    from { transform: translateY(0) rotate(-.7deg); }
+    to { transform: translateY(-2.8%) rotate(1.1deg); }
+}
+
+@keyframes stepCartFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3%); }
+}
+
+@keyframes stepTrophyFloat {
+    from { transform: translateY(6%) scale(1); }
+    to { transform: translateY(3.2%) scale(1.015); }
 }
 
 .steps h3,
