@@ -2,9 +2,9 @@ import Image from "next/image";
 import styles from "./WorkSection.module.css";
 
 const steps = [
-    { title: "Explore the Demo", description: "Choose a sample game." },
-    { title: "Try a Sample Ticket", description: "Select numbers for free." },
-    { title: "View Demo Results", description: "See a simulated result. No prizes." },
+    { title: "Choose Lottery", description: "Pick your preferred lottery." },
+    { title: "Buy Tickets", description: "Select numbers & purchase." },
+    { title: "Win & Get Paid", description: "Check results & receive payout." },
 ];
 
 export default function WorkSection() {
@@ -32,9 +32,7 @@ export default function WorkSection() {
                                         <div className={styles.ticketObject}>
                                             <Image src="/images/step-1-ticket.png" alt="" fill sizes="274px" />
                                         </div>
-                                        <div className={styles.ticketBadge}>
-                                            <Image src="/images/step-1-badge.png" alt="" fill sizes="80px" />
-                                        </div>
+                                        <div className={styles.ticketBadge}>1</div>
                                     </>
                                 ) : index === 1 ? (
                                     <>
@@ -56,9 +54,19 @@ export default function WorkSection() {
                                     </>
                                 ) : (
                                     <>
-                                        <span className={styles.artworkBase} />
-                                        <span className={styles.artworkObject} />
-                                        <span>{index + 1}</span>
+                                        <div className={styles.ticketPlatform}>
+                                            <Image src="/images/step-1-platform-light-glow.png" alt="" fill sizes="296px" />
+                                        </div>
+                                        <div className={styles.trophyLaurelLeft}>
+                                            <Image src="/images/step-3-laurel-left.png" alt="" fill sizes="100px" />
+                                        </div>
+                                        <div className={styles.trophyLaurelRight}>
+                                            <Image src="/images/step-3-laurel-right.png" alt="" fill sizes="100px" />
+                                        </div>
+                                        <div className={styles.trophyObject}>
+                                            <Image src="/images/step-3-trophy.png" alt="" fill sizes="200px" />
+                                        </div>
+                                        <div className={styles.trophyBadge}>3</div>
                                     </>
                                 )}
                             </div>
@@ -68,8 +76,19 @@ export default function WorkSection() {
                     ))}
                 </ol>
                 <div className={styles.footer}>
-                    <span>Free interactive demo</span>
-                    <span>No payments, cash value, or prizes.</span>
+                    <span className={styles.footerLead}>
+                        <Image src="/images/demo-wallet-icon.svg" alt="" width={52} height={48} /><b className=""> Multiple Payment Methods</b>
+                    </span>
+                    <span className={styles.footerFeatures}>
+                        <span><Image src="/images/demo-green-token.svg" alt="" width={48} height={48} /> <b>USDT</b></span>
+                        <span><Image src="/images/demo-blue-token.svg" alt="" width={48} height={48} /> <b>USDC</b></span>
+                        <span><Image src="/images/demo-orange-token.svg" alt="" width={48} height={48} /> <b>BTC</b></span>
+                        <span><Image src="/images/demo-red-token.svg" alt="" width={48} height={48} /> <b>TRX</b></span>
+                    </span>
+                    <span className={styles.footerEnd}>
+                        <Image src="/images/demo-yellow-shield.svg" alt="" width={40} height={45} /> <b>Play Responsibly</b>
+                        <strong className={styles.footerFree}>18+</strong>
+                    </span>
                 </div>
             </div>
         </section>

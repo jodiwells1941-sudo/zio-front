@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
+  <defs><linearGradient id="gold" x1="10" y1="4" x2="42" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#FFC34A"/><stop offset=".55" stop-color="#F8A51B"/><stop offset="1" stop-color="#EB8A08"/></linearGradient></defs>
+  <circle cx="26" cy="26" r="23.5" fill="url(#gold)" stroke="#FFD878" stroke-width="1"/>
+  <text x="26" y="37" fill="#FFF" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="35" font-weight="700" text-anchor="middle" transform="rotate(12 26 26)">₿</text>
+</svg>
