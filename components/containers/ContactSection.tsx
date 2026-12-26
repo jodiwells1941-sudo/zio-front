@@ -2,6 +2,7 @@
 
 import { submitContactFormApi } from "@/app/api/common";
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { toast } from "react-toastify";
 
@@ -206,7 +207,7 @@ const ContactSection = () => {
 						</div>
 					</div>
 				</div>
-				<div className="contact-benefits"><div><i className="ti ti-headset" /><span><strong>24/7 Support</strong>We’re always here</span></div><div><i className="ti ti-shield-check" /><span><strong>Quick Response</strong>Get a reply shortly</span></div><div><i className="ti ti-lock" /><span><strong>Secure &amp; Private</strong>Your data is safe with us</span></div><div><i className="ti ti-rosette" /><span><strong>Reliable Service</strong>Trusted by thousands</span></div></div>
+				<div className="contact-benefits"><div><i className="ti ti-headset" /><span><strong>24/7 Support</strong>We’re always here</span></div><div><i className="contact-benefit-shield"><Image src="/images/discover-secure-icon.svg" alt="" width={32} height={32} /></i><span><strong>Quick Response</strong>Get a reply shortly</span></div><div><i className="ti ti-lock" /><span><strong>Secure &amp; Private</strong>Your data is safe with us</span></div><div><i className="ti ti-rosette" /><span><strong>Reliable Service</strong>Trusted by thousands</span></div></div>
 			</div>
 		</section>
 	);

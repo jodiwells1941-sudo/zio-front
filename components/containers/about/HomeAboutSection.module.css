@@ -41,6 +41,7 @@
 }
 
 .badge i { font-size: 1.35em; }
+.badge img { flex: 0 0 auto; width: 23px; height: 23px; }
 
 .badge strong {
     padding: 2px 5px;

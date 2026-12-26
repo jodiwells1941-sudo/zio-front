@@ -42,7 +42,14 @@ export default function HeroSectionThree() {
             </div>
             <ul className={styles.highlights}>
               {highlights.map(([icon, title, label]) => (
-                <li key={title}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{title}</strong>{label}</span></li>
+                <li key={title}>
+                  {title === "100%" ? (
+                    <Image src="/images/discover-secure-icon.svg" alt="" width={23} height={23} />
+                  ) : (
+                    <i className={`ti ${icon}`} aria-hidden="true" />
+                  )}
+                  <span><strong>{title}</strong>{label}</span>
+                </li>
               ))}
             </ul>
           </div>

@@ -408,26 +408,17 @@
     align-items: center;
     gap: clamp(18px, 2vw, 32px);
     margin-top: clamp(25px, 3vw, 46px);
-    min-height: 84px;
-    border: 1px solid #b956e5;
+    min-height: 72px;
+    border: 1px solid transparent;
     border-radius: 999px;
-    padding: 9px clamp(22px, 2.7vw, 42px);
+    padding: 5px clamp(22px, 2.7vw, 42px);
     background:
-        linear-gradient(180deg, #5a1975 0%, #1b092c 28%, #10071f 68%, #450867 100%);
-    box-shadow: inset 0 2px 4px #d67cf0a8, inset 0 -3px 8px #8f1cc4a8, 0 0 12px 1px #8e20c799, 0 0 3px #bd67df;
+        radial-gradient(ellipse at 50% 0%, #8162cf35, transparent 67%) padding-box,
+        linear-gradient(#25213d, #161532) padding-box,
+        linear-gradient(90deg, #ffcf69, #e9a653 19%, #b666ef 50%, #e9a653 81%, #ffcf69) border-box;
+    box-shadow: rgba(227, 162, 83, 0.46) 0 0 13px, rgba(241, 166, 84, 0.38) 0 0 13px inset;
     font-size: clamp(13px, 1.25vw, 18px);
     font-weight: 700;
-}
-
-.footer::after {
-    position: absolute;
-    inset: auto 23% -2px;
-    height: 2px;
-    border-radius: 50%;
-    background: #eeb7e8;
-    box-shadow: 0 0 7px 2px #b83cc7;
-    content: "";
-    pointer-events: none;
 }
 
 .footerLead,

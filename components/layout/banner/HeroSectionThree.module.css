@@ -44,12 +44,13 @@
   gap: clamp(8px, .9vw, 14px);
   margin: 0 0 clamp(24px, 1.7vw, 30px);
   padding: 5px clamp(11px, 1.2vw, 18px);
-  border: 1px solid #ffda88;
-  box-shadow: none;
+  border: 1px solid transparent;
+  box-shadow: rgba(227, 162, 83, 0.46) 0 0 13px, rgba(241, 166, 84, 0.38) 0 0 13px inset;
   border-radius: 999px;
   background:
-    linear-gradient(#15162c, #0b0d21) padding-box,
-    linear-gradient(110deg, #818090, #d1a14d 22%, #706478 52%, #ac854f) border-box;
+    radial-gradient(ellipse at 50% 0%, #8162cf35, transparent 67%) padding-box,
+    linear-gradient(#25213d, #161532) padding-box,
+    linear-gradient(90deg, #ffcf69, #e9a653 19%, #b666ef 50%, #e9a653 81%, #ffcf69) border-box;
   color: #ffe49b;
   font-size: clamp(11px, .98vw, 14px);
   font-weight: 700;
@@ -110,6 +111,7 @@
 .highlights { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 16px 0 0; padding: 0; list-style: none; }
 .highlights li { display: flex; align-items: center; gap: 4px; color: #e3deef; font-size: 11px; }
 .highlights i { color: #ffd369; font-size: 19px; }
+.highlights img { flex: 0 0 auto; width: 23px; height: 23px; }
 .artwork {
   margin-inline-start: -24px;
   mix-blend-mode: lighten;

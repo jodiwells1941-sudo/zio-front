@@ -9,9 +9,9 @@ type SiteFooterProps = {
 };
 
 const groups = [
-  ["Quick Links", [["Home", "/"], ["Play Now", "/lottery"], ["Results", "/lottery-result"], ["Winners", "/lottery-winner"], ["Promotions", ""]]],
+  ["Quick Links", [["Home", "/"], ["Play Now", "/lottery"], ["Results", "/lottery-result"], ["Winners", "/lottery-winner"], ["Promotions", "/promotions"]]],
   ["Lottery", [["Explore All Games", "/lottery"]]],
-  ["Support", [["Help Center", "/dashboard/support"], ["Contact Us", "/contact-us"], ["FAQ", ""], ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"]]],
+  ["Support", [["Help Center", "/dashboard/support"], ["Contact Us", "/contact-us"], ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"]]],
 ] as const;
 
 const publicSite = encodeURIComponent("https://ziolottery.com/");
@@ -29,14 +29,14 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
       <div className={styles.footerGrid}>
         <div className={styles.brand}>
           <Link href={homeHref} className={styles.wordmark}><Image src={logo} width={192} alt="Zio Lottery home" /></Link>
-          <p>A trusted and secure online lottery platform offering exciting games, fair draws, and real rewards for players worldwide.</p>
+          <p>Explore games, draws, and results on a clear, easy-to-use platform.</p>
           <ul className={styles.socials} aria-label="Zio Lottery social links">
             {shareLinks.map(([icon, label, href]) => <li key={label}>{href ? <a href={href} aria-label={label}><i className={icon} aria-hidden="true" /></a> : <span role="img" aria-label={label}><i className={icon} aria-hidden="true" /></span>}</li>)}
           </ul>
         </div>
         {groups.map(([label, links]) => <nav key={label} aria-label={label}>
           <h2>{label}</h2>
-          <ul>{(label === "Lottery" && recentGames.length ? recentGames : links).map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href}>{text}</Link> : text}</li>)}</ul>
+          <ul>{(label === "Lottery" && recentGames.length ? recentGames : links).map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href} className={styles.footerNavLink}><i className="fa-solid fa-arrow-right" aria-hidden="true" />{text}</Link> : text}</li>)}</ul>
         </nav>)}
         <div className={styles.contact}>
           <h2>Get In Touch</h2>
@@ -57,7 +57,6 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
         <nav className={styles.policyLinks} aria-label="Policies">
           <Link href="/terms-conditions">Terms &amp; Conditions</Link>
           <Link href="/privacy-policy">Privacy Policy</Link>
-          <span>Eligibility Policy</span>
         </nav>
       </div>
       <p className={styles.copyright}>© {new Date().getFullYear()} Zio Lottery. All Rights Reserved.</p>
