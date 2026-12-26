@@ -25,11 +25,123 @@
     gap: clamp(24px, 3vw, 42px);
 }
 
-.artwork {
-    display: block;
+.artworkScene {
+    position: relative;
+    isolation: isolate;
     width: 100%;
-    height: auto;
+    aspect-ratio: 1;
     filter: drop-shadow(0 7px 22px #a639e24d);
+}
+
+.artworkLayer {
+    position: absolute;
+    inset: 0;
+    display: block;
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.mascotGroup {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+}
+
+.mascot {
+    z-index: 2;
+    background-image: url('/images/banner/discover-lottery-character-base.png');
+}
+
+.hair {
+    z-index: 1;
+    background-image: url('/images/banner/discover-lottery-hair.png');
+    transform-origin: 48% 14%;
+    transform: translateY(3%);
+}
+
+.phone {
+    position: absolute;
+    z-index: 4;
+    top: 10%;
+    left: 57%;
+    width: 23%;
+    height: 31%;
+    background: url('/images/banner/discover-lottery-phone.png') center / contain no-repeat;
+    pointer-events: none;
+    transform-origin: 50% 85%;
+}
+
+.piece {
+    position: absolute;
+    display: block;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.halo {
+    z-index: 0;
+    background: none;
+}
+
+.halo::before {
+    position: absolute;
+    inset: 8% 6% 8% 13%;
+    border: clamp(5px, .85vw, 11px) solid #ffd56f;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffca56, 0 0 24px #ffa83d9c, inset 0 0 12px #ffce54a8;
+    transform: rotate(-8deg);
+    content: '';
+}
+
+.ball28 { z-index: 3; top: 4%; left: 70%; width: 19%; aspect-ratio: 1; background-image: url('/images/banner/discover-ball-28.png'); --duration: 4.1s; --delay: -.6s; --shift-x: -7%; --lift: -13%; --tilt: -5deg; }
+.ball7 { z-index: 3; top: 31%; left: 82%; width: 18%; aspect-ratio: 1; background-image: url('/images/banner/discover-ball-7.png'); --duration: 5.3s; --delay: -2.4s; --shift-x: 6%; --lift: 14%; --tilt: 5deg; }
+.topCoin { z-index: 4; top: 3%; left: 56%; width: 20%; aspect-ratio: 1.5; background-image: url('/images/banner/discover-coin.png'); --duration: 3.5s; --delay: -1.3s; --shift-x: 18%; --lift: -20%; --tilt: 12deg; }
+.rightCoin { z-index: 4; top: 51%; left: 86%; width: 18%; aspect-ratio: 1.5; background-image: url('/images/banner/discover-coin.png'); --duration: 4.6s; --delay: -3.4s; --shift-x: -16%; --lift: -18%; --tilt: -10deg; }
+.lowerCoin { z-index: 4; top: 76%; left: 74%; width: 23%; aspect-ratio: 1.5; background-image: url('/images/banner/discover-coin.png'); --duration: 5.8s; --delay: -2.8s; --shift-x: 12%; --lift: 20%; --tilt: 8deg; }
+.leftCoin { z-index: 4; top: 75%; left: 3%; width: 22%; aspect-ratio: 1.5; background-image: url('/images/banner/discover-coin.png'); --duration: 3.9s; --delay: -.9s; --shift-x: -14%; --lift: -17%; --tilt: -9deg; }
+.crown { z-index: 3; top: 53%; left: 2%; width: 30%; aspect-ratio: 1.5; background-image: url('/images/banner/discover-crown.png'); --duration: 5.1s; --delay: -1.8s; --shift-x: -5%; --lift: -12%; --tilt: -4deg; }
+.ticket { z-index: 3; top: 62%; left: 9%; width: 34%; aspect-ratio: 1.33; background-image: url('/images/banner/discover-ticket.png'); --duration: 4.7s; --delay: -3.1s; --shift-x: 5%; --lift: 12%; --tilt: 3deg; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .artworkScene :is(.ball28, .ball7, .topCoin, .rightCoin, .lowerCoin, .leftCoin, .crown, .ticket) {
+        animation: discoverPieceFloat var(--duration) ease-in-out var(--delay) infinite alternate;
+    }
+    .artworkScene .mascotGroup { animation: discoverMascotFloat 6.7s ease-in-out -.8s infinite alternate; }
+    .artworkScene .hair { animation: discoverHairSway 4.4s ease-in-out -1.1s infinite alternate; }
+    .artworkScene .phone { animation: discoverPhoneFloat 4.9s ease-in-out -1.6s infinite alternate; }
+    .artworkScene .halo { animation: discoverHaloPulse 7.4s ease-in-out infinite; }
+}
+
+@keyframes discoverPieceFloat {
+    from { transform: translate(0, 0) rotate(0); }
+    to { transform: translate(var(--shift-x), var(--lift)) rotate(var(--tilt)); }
+}
+
+@keyframes discoverMascotFloat {
+    from { transform: translateY(0); }
+    to { transform: translateY(-1.2%); }
+}
+
+@keyframes discoverHairSway {
+    from { transform: translateY(3%) rotate(-1.5deg) translateX(-.4%); }
+    to { transform: translateY(3%) rotate(2deg) translateX(.5%); }
+}
+
+@keyframes discoverPhoneFloat {
+    from { transform: translateY(0) rotate(-1deg); }
+    to { transform: translateY(-3%) rotate(2deg); }
+}
+
+@keyframes discoverHaloPulse {
+    0%, 100% { opacity: .62; filter: brightness(.9); }
+    50% { opacity: .9; filter: brightness(1.15); }
 }
 
 .kicker {
@@ -204,7 +316,7 @@
 @media (max-width: 767px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
     .copy { grid-row: 1; }
-    .artwork { max-width: 430px; justify-self: center; }
+    .artworkScene { max-width: 430px; justify-self: center; }
     .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .benefits li { justify-content: flex-start; }
     .benefits li + li { border: 0; }

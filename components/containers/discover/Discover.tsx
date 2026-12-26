@@ -1,6 +1,4 @@
-import Image from "next/image";
 import Link from "next/link";
-import artwork from "@/public/images/banner/discover-lottery-mascot.webp";
 import styles from "./Discover.module.css";
 
 const features = [
@@ -31,12 +29,22 @@ export default function Discover() {
         <section className={styles.section} aria-labelledby="discover-title">
             <div className="container">
                 <div className={styles.layout}>
-                    <Image
-                        className={styles.artwork} data-home-float
-                        src={artwork}
-                        alt=""
-                        sizes="(max-width: 767px) 86vw, (max-width: 1399px) 45vw, 620px"
-                    />
+                    <div className={styles.artworkScene} aria-hidden="true">
+                        <span className={`${styles.artworkLayer} ${styles.halo}`} />
+                        <span className={styles.mascotGroup}>
+                            <span className={`${styles.artworkLayer} ${styles.hair}`} />
+                            <span className={`${styles.artworkLayer} ${styles.mascot}`} />
+                        </span>
+                        <span className={styles.phone} />
+                        <span className={`${styles.piece} ${styles.ball28}`} />
+                        <span className={`${styles.piece} ${styles.ball7}`} />
+                        <span className={`${styles.piece} ${styles.topCoin}`} />
+                        <span className={`${styles.piece} ${styles.rightCoin}`} />
+                        <span className={`${styles.piece} ${styles.lowerCoin}`} />
+                        <span className={`${styles.piece} ${styles.leftCoin}`} />
+                        <span className={`${styles.piece} ${styles.crown}`} />
+                        <span className={`${styles.piece} ${styles.ticket}`} />
+                    </div>
                     <div className={styles.copy}>
                         <div className={styles.kicker}>
                             <span><i className="ti ti-star-filled" aria-hidden="true" /> Why Choose Us?</span>

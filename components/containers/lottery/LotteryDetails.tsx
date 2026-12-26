@@ -13,6 +13,7 @@ import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import { toast } from "react-toastify";
 import themeStyles from "./LotteryDetailsTheme.module.css";
+import TicketPriceIcon from "./TicketPriceIcon";
 import { LotteryCard as DashboardLotteryCard, type Round as DashboardRound } from "@/components/dashboard/LotterySectionTwo";
 
 type LotteryThemeColors = {
@@ -772,17 +773,17 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
 
             {/* ── Ticket History / Stats ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 d-none d-md-block ${themeStyles.ticketHistoryColumn}`}>
-              <div className="lotteries-card-items style-lottery style-padding-30">
+              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.ticketStatsCard}`}>
                 <div className="content">
                   <h5>{drawTitle}</h5>
                   <p className="text-white">
-                    {drawAtText}
+                    <i className="fa-regular fa-calendar-days" aria-hidden="true" /> {drawAtText}
                   </p>
                 </div>
                 <h6>Recent Tickets Purchase</h6>
                 <div className="ticket-purchase-history-box">
                   <div className="info-row">
-                    <span className={themeStyles.statLabel}><i className="fa-solid fa-ticket" aria-hidden="true" />Your Ticket</span>
+                    <span className={themeStyles.statLabel}><TicketPriceIcon />Your Ticket</span>
                     {/* Shows count from current round's auth tickets if available, else falls back to round data */}
                     <span className="value">
                       {topWinners?.auth_tickets?.length ?? userTicket}
@@ -913,7 +914,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                 </div>
                 <div className="lotterie-btn style-3 mt-3">
                   <Link href={`/dashboard/ticket-history?tab=${tabKey}`} className="btn--primary">
-                    Tickets History
+                    <i className="fa-solid fa-ticket" aria-hidden="true" /> Tickets History
                   </Link>
                 </div>
               </div>
