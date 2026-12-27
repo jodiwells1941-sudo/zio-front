@@ -182,7 +182,7 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim }: { i
 
   return (
     <div className={`lotteries-card-items style-lottery ${styles.winnerCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
-      {animatedRim && <span className={`${boardStyles.animatedRim} ${styles.lotteryRim}`} aria-hidden="true" />}
+      {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.lotteryRim}`} aria-hidden="true" />}
       <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 

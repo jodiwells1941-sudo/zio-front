@@ -71,13 +71,16 @@ export default function WorkSection() {
                                     </>
                                 )}
                             </div>
-                            <h3>{title}</h3>
+                            <h3 className={boardStyles.animatedRimCard}>
+                                <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                                {title}
+                            </h3>
                             <p>{description}</p>
                         </li>
                     ))}
                 </ol>
                 <div className={`${styles.footer} ${boardStyles.animatedRimCard}`}>
-                    <span className={`${boardStyles.animatedRim} ${styles.footerRim}`} aria-hidden="true" />
+                    <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.footerRim}`} aria-hidden="true" />
                     <span className={styles.footerLead}>
                         <Image src="/images/demo-wallet-icon-v2.svg" alt="" width={52} height={48} /><b className="fs-5"> Payment Methods</b>
                     </span>

@@ -70,7 +70,7 @@ export default function HeroSectionThree() {
               <li key={label}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{value}</strong>{label}</span></li>
             ))}
           </ul>
-          <span className={`${boardStyles.animatedRim} ${styles.statsRim}`} aria-hidden="true" />
+          <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
         </div>
       </div>
     </section>
