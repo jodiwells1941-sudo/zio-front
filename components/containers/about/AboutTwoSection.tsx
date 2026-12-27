@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import seal from "@/public/images/banner/fair-transparent-seal.webp";
+import boardStyles from "@/components/containers/lottery/LotteryBoard.module.css";
 import styles from "./AboutTwoSection.module.css";
 
 const features = [
@@ -75,8 +76,8 @@ export default function AboutTwoSection() {
                     <p className={styles.intro}>Browse upcoming lottery draws, check published results, and manage your tickets in one place.</p>
                     <ul className={styles.features}>
                         {features.map(([icon, title, description]) => (
-                            <li key={title} className="home-hover-card">
-                                <span className="home-hover-rim" aria-hidden="true" />
+                            <li key={title} className={boardStyles.animatedRimCard}>
+                                <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                                 <span className={styles.icon}><i className={`fa-solid ${icon}`} aria-hidden="true" /></span>
                                 <div>
                                     <h3>{title}</h3>
@@ -85,14 +86,17 @@ export default function AboutTwoSection() {
                             </li>
                         ))}
                     </ul>
-                    <ul className={styles.highlights}>
-                        {highlights.map(([icon, title, subtitle]) => (
-                            <li key={title}>
-                                <i className={`fa-solid ${icon}`} aria-hidden="true" />
-                                <span><strong>{title}</strong><small>{subtitle}</small></span>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className={`${styles.highlightsFrame} ${boardStyles.animatedRimCard}`}>
+                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                        <ul className={styles.highlights}>
+                            {highlights.map(([icon, title, subtitle]) => (
+                                <li key={title}>
+                                    <i className={`fa-solid ${icon}`} aria-hidden="true" />
+                                    <span><strong>{title}</strong><small>{subtitle}</small></span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                     <div className={styles.actions}>
                         <Link href="/lottery" className={styles.primary}>Play Lottery <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
                         <Link href="#how-it-works" className={styles.secondary}><i className="fa-solid fa-circle-play" aria-hidden="true" /> How It Works</Link>

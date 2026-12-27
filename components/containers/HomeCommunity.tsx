@@ -55,14 +55,55 @@ export default function HomeCommunity() {
                         {reviews.map((review) => (
                             <figure key={review.id} className={`${styles.review} ${boardStyles.animatedRimCard}`}>
                                 <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
-                                <div className={styles.stars} role="img" aria-label={`${review.stars} out of 5 stars`}>
-                                    {Array.from({ length: review.stars }, (_, index) => <span key={index} aria-hidden="true">★</span>)}
+                                <svg className={styles.cornerFold} viewBox="0 0 60 70" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id={`review-corner-${review.id}`} x1="7" y1="5" x2="60" y2="67" gradientUnits="userSpaceOnUse">
+                                            <stop stopColor="#fff5a4" />
+                                            <stop offset=".42" stopColor="#ffd34e" />
+                                            <stop offset="1" stopColor="#c87813" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M0 0H32C49 0 60 12 60 29V70C54 38 36 9 0 0Z" fill={`url(#review-corner-${review.id})`} />
+                                </svg>
+                                <div className={styles.reviewTop}>
+                                    <span className={styles.quoteMark} aria-hidden="true">
+                                        <svg viewBox="0 0 58 42" fill="none">
+                                            <path d="M22 3C12 9 7 19 7 29C7 36 11 40 17 40C23 40 27 36 27 30C27 24 24 21 19 20C20 14 24 9 28 6L22 3Z" />
+                                            <path d="M50 3C40 9 35 19 35 29C35 36 39 40 45 40C51 40 55 36 55 30C55 24 52 21 47 20C48 14 52 9 56 6L50 3Z" />
+                                        </svg>
+                                    </span>
+                                    <div className={styles.stars} role="img" aria-label={`${review.stars} out of 5 stars`}>
+                                        {Array.from({ length: review.stars }, (_, index) => <span key={index} aria-hidden="true">★</span>)}
+                                    </div>
                                 </div>
                                 <blockquote>{review.quote}</blockquote>
                                 <figcaption>
                                     <Image src={review.image} width={64} height={64} alt="" />
-                                    <span><strong>{review.authorName}</strong><small>{review.authorRole}</small></span>
+                                    <span className={styles.reviewerDetails}>
+                                        <strong>{review.authorName} <i className="fa-solid fa-circle-check" aria-label="Verified reviewer" /></strong>
+                                        <small>{review.authorRole}</small>
+                                    </span>
+                                    <span className={styles.reviewTrophy} aria-hidden="true">
+                                        <Image src="/images/testimonial/purple-trophy.webp" width={190} height={127} alt="" />
+                                    </span>
                                 </figcaption>
+                                <svg className={styles.cornerLight} viewBox="0 0 120 80" preserveAspectRatio="none" fill="none" strokeLinecap="round" aria-hidden="true">
+                                    <defs>
+                                        <linearGradient id={`review-ribbon-${review.id}`} x1="45" y1="80" x2="120" y2="5" gradientUnits="userSpaceOnUse">
+                                            <stop stopColor="#6f228f" stopOpacity="0" />
+                                            <stop offset=".55" stopColor="#8f2cb6" stopOpacity=".24" />
+                                            <stop offset="1" stopColor="#b858d4" stopOpacity=".4" />
+                                        </linearGradient>
+                                        <linearGradient id={`review-ribbon-edge-${review.id}`} x1="45" y1="80" x2="120" y2="5" gradientUnits="userSpaceOnUse">
+                                            <stop stopColor="#c168df" stopOpacity="0" />
+                                            <stop offset=".45" stopColor="#d985f3" stopOpacity=".85" />
+                                            <stop offset="1" stopColor="#eab2fa" stopOpacity=".68" />
+                                        </linearGradient>
+                                    </defs>
+                                    <path d="M45 80C79 70 105 42 120 5V23C103 55 81 72 59 80Z" fill={`url(#review-ribbon-${review.id})`} />
+                                    <path d="M45 80C79 70 105 42 120 5" stroke="#a03ac6" strokeWidth="8" opacity=".16" />
+                                    <path d="M45 80C79 70 105 42 120 5" stroke={`url(#review-ribbon-edge-${review.id})`} strokeWidth="2" />
+                                </svg>
                             </figure>
                         ))}
                     </div>

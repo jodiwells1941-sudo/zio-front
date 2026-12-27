@@ -201,7 +201,7 @@ function WinnerCardStyle2({
 
   return (
     <div className={`lotteries-card-items style-2 ${styles.resultCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
-      {animatedRim && <span className={`${boardStyles.animatedRim} ${styles.lotteryRim}`} aria-hidden="true" />}
+      {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.lotteryRim}`} aria-hidden="true" />}
       <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 

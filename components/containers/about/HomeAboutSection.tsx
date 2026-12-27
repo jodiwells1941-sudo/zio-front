@@ -46,8 +46,7 @@ export default function HomeAboutSection() {
                         Join the Top-rated Lottery, <em>Play Here</em>
                     </h2>
                     <p className={styles.intro} data-home-reveal="0.16">
-                        We go beyond simply offering lottery games. We provide a trusted, secure
-                        environment where millions of players come to enjoy.
+                        Experience a world of lottery opportunities on a trusted, secure, and transparent platform designed for everyone.
                     </p>
                     <ul className={styles.benefits}>
                         {benefits.map(({ icon, title, description }, index) => (

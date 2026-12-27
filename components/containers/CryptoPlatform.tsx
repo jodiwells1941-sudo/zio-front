@@ -25,7 +25,7 @@ const CryptoPlatform = () => {
 					<div className="col-12 col-lg-7 col-xl-8 col-xxl-6">
 						<div className="section__content">
 							<span className="fw-6 secondary-text text-xl">
-								<strong>Trending,</strong> Popular Games
+								<strong>Trending,</strong> Popular Lotteries
 							</span>
 							<h2 className="title-animation fw-6 mt-25">
 								Official Zio Lottery – Secure Online Lottery Platform
@@ -40,11 +40,11 @@ const CryptoPlatform = () => {
 							<div className="mt-25">
 								<Link
 									href="games"
-									aria-label="explore all games"
-									title="explore all games"
+									aria-label="explore all lotteries"
+									title="explore all lotteries"
 									className="btn--secondary"
 								>
-									Explore All Games <i className="ti ti-arrow-narrow-right"></i>
+									Explore All Lotteries <i className="ti ti-arrow-narrow-right"></i>
 								</Link>
 							</div>
 						</div>

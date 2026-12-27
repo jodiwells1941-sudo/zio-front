@@ -230,6 +230,8 @@
 .features { gap: 12px; }
 
 .feature {
+    --animated-rim-color: #ce79f7;
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;

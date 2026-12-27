@@ -10,7 +10,7 @@ type SiteFooterProps = {
 
 const groups = [
   ["Quick Links", [["Home", "/"], ["Play Now", "/lottery"], ["Results", "/lottery-result"], ["Winners", "/lottery-winner"], ["Promotions", "/promotions"]]],
-  ["Lottery", [["Explore All Games", "/lottery"]]],
+  ["Lottery", [["Explore All Lotteries", "/lottery"]]],
   ["Support", [["Help Center", "/dashboard/support"], ["Contact Us", "/contact-us"], ["Terms & Conditions", "/terms-conditions"], ["Privacy Policy", "/privacy-policy"]]],
 ] as const;
 
@@ -29,7 +29,7 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
       <div className={styles.footerGrid}>
         <div className={styles.brand}>
           <Link href={homeHref} className={styles.wordmark}><Image src={logo} width={192} alt="Zio Lottery home" /></Link>
-          <p>Explore games, draws, and results on a clear, easy-to-use platform.</p>
+          <p>Explore lotteries, upcoming draws, and published results on a seamless, user-friendly platform.</p>
           <ul className={styles.socials} aria-label="Zio Lottery social links">
             {shareLinks.map(([icon, label, href]) => <li key={label}>{href ? <a href={href} aria-label={label}><i className={icon} aria-hidden="true" /></a> : <span role="img" aria-label={label}><i className={icon} aria-hidden="true" /></span>}</li>)}
           </ul>

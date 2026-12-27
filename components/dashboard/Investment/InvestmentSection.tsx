@@ -81,7 +81,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
             <>
               {renderCards ? renderCards(cards) : cards}
               <div className={`${styles.homeBenefits} ${boardStyles.animatedRimCard}`}>
-                <span className={boardStyles.animatedRim} aria-hidden="true" />
+                <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                 <InvestmentBenefits />
               </div>
               <div className={styles.summaryBar}>

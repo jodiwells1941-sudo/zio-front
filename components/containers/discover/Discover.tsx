@@ -64,8 +64,8 @@ export default function Discover() {
                         <ul className={styles.features}>
                             {features.map(({ icon, title, description, href }) => (
                                 <li key={title}>
-                                    <Link className={`${styles.feature} home-hover-card`} href={href}>
-                                        <span className="home-hover-rim" aria-hidden="true" />
+                                    <Link className={`${styles.feature} ${boardStyles.animatedRimCard}`} href={href}>
+                                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                                         <span className={styles.featureIcon}>
                                             {title === "Premium Lottery Platform" ? (
                                                 <Image src="/images/discover-premium-lottery-icon.svg" alt="" width={48} height={48} />
