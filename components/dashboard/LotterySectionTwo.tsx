@@ -59,6 +59,7 @@ type LotteryCardProps = {
   serial?: string;
   drawAtText?: string;
   onPurchaseSuccess?: () => Promise<void> | void;
+  animatedRim?: boolean;
 };
 
 // ── prize amount hook per position ──────────────────────────────────────────
@@ -82,6 +83,7 @@ export const LotteryCard = ({
   serial = "#1",
   drawAtText = "Pricing List",
   onPurchaseSuccess,
+  animatedRim = false,
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
   const [showHistory, setShowHistory] = useState(false);
@@ -189,7 +191,8 @@ export const LotteryCard = ({
   };
 
   return (
-    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""} ${detailsView ? boardStyles.detailsCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
+    <div className={`${boardStyles.boardCard} ${compact ? boardStyles.compactCard : ""} ${detailsView ? boardStyles.detailsCard : ""} ${animatedRim ? boardStyles.animatedRimCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
+      {animatedRim && <span className={boardStyles.animatedRim} aria-hidden="true" />}
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />

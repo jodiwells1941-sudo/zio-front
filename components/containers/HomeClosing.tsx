@@ -8,6 +8,7 @@ import Link from "next/link";
 import { handleNewsletterSubscribe } from "@/actions/subscribe-email";
 import StoryData from "@/public/data/story-data";
 import { Laurels } from "./lottery/WinnerShield";
+import boardStyles from "./lottery/LotteryBoard.module.css";
 import styles from "./HomeClosing.module.css";
 import SiteFooter from "@/components/layout/footer/SiteFooter";
 
@@ -87,10 +88,13 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                             <Laurels right />
                         </div>
                         <p>Explore lottery games, review published results, and find help with your account in one place.</p>
-                        <ul className={styles.heroReviews} aria-label="Featured testimonial ratings">
-                            <li><span className={styles.goldIcon} data-icon="players" aria-hidden="true" /><span className={styles.reviewValue}><strong>{featuredStories.length}</strong><small>Featured Player Stories</small></span></li>
-                            <li><span aria-hidden="true" className={styles.ratingStars}>★★★★★</span><span className={styles.reviewValue}><strong>{featuredRating}<small>/5</small></strong><small>Featured Rating</small></span></li>
-                        </ul>
+                        <div className={`${styles.heroReviewsFrame} ${boardStyles.animatedRimCard}`}>
+                            <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                            <ul className={styles.heroReviews} aria-label="Featured testimonial ratings">
+                                <li><span className={styles.goldIcon} data-icon="players" aria-hidden="true" /><span className={styles.reviewValue}><strong>{featuredStories.length}</strong><small>Featured Player Stories</small></span></li>
+                                <li><span aria-hidden="true" className={styles.ratingStars}>★★★★★</span><span className={styles.reviewValue}><strong>{featuredRating}<small>/5</small></strong><small>Featured Rating</small></span></li>
+                            </ul>
+                        </div>
                         <ul className={styles.heroLinks}>
                             {heroLinks.map(([label, href]) => (
                                 <li key={label}><Link href={href}><i className="ti ti-circle-check" aria-hidden="true" />{label}</Link></li>
@@ -107,16 +111,22 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
             <div className={styles.proofBand}>
                 <section className={`container ${styles.why}`} aria-labelledby="closing-benefits-title">
                     <div className={styles.whyHeading}>
-                        <h2 id="closing-benefits-title" className={styles.badge}><span className={styles.goldIcon} data-icon="diamond" aria-hidden="true" /> Why Choose Zio Lottery?</h2>
+                        <h2 id="closing-benefits-title" className={`${styles.badge} ${boardStyles.animatedRimCard}`}>
+                            <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                            <span className={styles.goldIcon} data-icon="diamond" aria-hidden="true" /> Why Choose Zio Lottery?
+                        </h2>
                     </div>
-                    <ul className={styles.benefits}>
-                        {benefits.map(([icon, title, detail]) => (
-                            <li key={title}>
-                                <span className={styles.goldIcon} data-icon={icon} aria-hidden="true" />
-                                <strong>{title}</strong><span>{detail}</span>
-                            </li>
-                        ))}
-                    </ul>
+                    <div className={`${styles.benefitsFrame} ${boardStyles.animatedRimCard}`}>
+                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                        <ul className={styles.benefits}>
+                            {benefits.map(([icon, title, detail]) => (
+                                <li key={title}>
+                                    <span className={styles.goldIcon} data-icon={icon} aria-hidden="true" />
+                                    <strong>{title}</strong><span>{detail}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </section>
             </div>
 
@@ -164,7 +174,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                 </section>
 
                 <div className="container">
-                    <section className={styles.newsletter} aria-labelledby="closing-newsletter-title">
+                    <section className={`${styles.newsletter} ${boardStyles.animatedRimCard}`} aria-labelledby="closing-newsletter-title">
                         <span className={styles.newsletterArt} aria-hidden="true" />
                         <div>
                             <h2 id="closing-newsletter-title">Stay Connected With <em>Zio Lottery</em></h2>
@@ -183,6 +193,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                             <span className={`${styles.newsletterConfetti} ${styles.newsletterConfettiTwo}`} />
                             <span className={`${styles.newsletterConfetti} ${styles.newsletterConfettiThree}`} />
                         </div>
+                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                     </section>
                 </div>
             </div>

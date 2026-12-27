@@ -593,3 +593,34 @@
   .publicThreeColumn .ticketStatsCard .statLabel { font-size: clamp(13px, 3.6vw, 16px); }
   .publicThreeColumn .ticketStatsCard :global(.lotterie-btn .btn--primary) { min-width: min(100%, 222px); }
 }
+
+/* Repeat the active lottery mark across the three details cards. */
+.publicThreeColumn .historyColumn .winnerCard,
+.publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
+  overflow: visible;
+}
+
+.publicThreeColumn :is(.winnerCard, .ticketStatsCard) > .cardBrandLogo {
+  position: absolute;
+  z-index: 4;
+  top: -41px;
+  left: calc(50% + 18px);
+  width: 132px;
+  height: 82px;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 6px #ffca5366) drop-shadow(0 3px 8px #000a);
+  pointer-events: none;
+}
+
+@media (max-width: 1279px) {
+  .publicThreeColumn .historyColumn .winnerCard,
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
+    margin-top: 44px;
+  }
+}
+
+.publicThreeColumn :is(.winnerCard, .ticketStatsCard) {
+  position: relative;
+  --animated-rim-color: #b84aff;
+}

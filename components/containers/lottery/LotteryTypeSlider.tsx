@@ -12,6 +12,7 @@ import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 import { lotteryCardAccent } from "./lotteryCardBackground";
 import { lotteryThemeColor } from "./lotteryThemeOpacity";
 import { Laurels } from "./WinnerShield";
+import boardStyles from "./LotteryBoard.module.css";
 
 type Winner = WinnerTheme & {
 	id: number;
@@ -51,10 +52,11 @@ function winnerSlideTheme(winner: Winner, champions: boolean, pick: boolean): CS
 			...theme,
 			"--pick-card-color": accent,
 			"--pick-card-accent": lotteryThemeColor(accent, winner.theme_opacity ?? lottery.theme_opacity),
+			"--animated-rim-color": accent,
 		} as CSSProperties;
 	}
 
-	return champions ? { ...theme, "--champion-accent": paletteAccent } as CSSProperties : theme;
+	return champions ? { ...theme, "--champion-accent": paletteAccent, "--animated-rim-color": paletteAccent } as CSSProperties : theme;
 }
 
 const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winners: Winner[]; champions?: boolean; pick?: boolean }) => {
@@ -107,7 +109,8 @@ const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winne
 						>
 							{winners?.map((winner) => (
 								<SwiperSlide key={winner.id}>
-									<div className="lottery__type lt-type-two text-center" style={winnerSlideTheme(winner, champions, pick)}>
+									<div className={`lottery__type lt-type-two text-center ${themed ? boardStyles.animatedRimCard : ""}`} style={winnerSlideTheme(winner, champions, pick)}>
+										{themed && <span className={boardStyles.animatedRim} aria-hidden="true" />}
 										<div className="thumb text-center w-100">
 											<Image
 												width={150}

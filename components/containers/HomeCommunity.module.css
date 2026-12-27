@@ -112,11 +112,18 @@
 
 .community .header p { max-width: 55ch; margin: 6px auto 0; }
 
+.statsFrame {
+    position: relative;
+    max-width: 1120px;
+    margin: 19px auto 23px;
+    border-radius: 42px;
+    --animated-rim-color: #ffd16c;
+}
+
 .stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    max-width: 1120px;
-    margin: 19px auto 23px;
+    margin: 0;
     border: 1px solid transparent;
     border-radius: 42px;
     padding: clamp(10px, 1.1vw, 16px) 8px;
@@ -140,6 +147,7 @@
 .reviews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
 .review {
+    --animated-rim-color: #d077f6;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -343,6 +351,8 @@
 }
 
 .steps {
+    --animated-rim-color: #ffd16c;
+    position: relative;
     display: flex;
     align-items: center;
     gap: clamp(14px, 2vw, 30px);
@@ -405,6 +415,7 @@
 @media (max-width: 767px) {
     .reviews, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .stats { row-gap: 12px; border-radius: 24px; }
+    .statsFrame { border-radius: 24px; }
     .stats li:nth-child(3) { border: 0; }
     .referralLayout { grid-template-columns: 1fr; }
     .artworkScene { max-width: 400px; }

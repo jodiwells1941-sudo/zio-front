@@ -8,6 +8,7 @@ import { getAllActiveRounds } from "@/app/api/lottery";
 import { lotteryCardAccent } from "./lottery/lotteryCardBackground";
 import { Laurels } from "./lottery/WinnerShield";
 import { winnerCardThemeStyle, type WinnerTheme } from "./lottery/winnerCardTheme";
+import boardStyles from "./lottery/LotteryBoard.module.css";
 
 type FeaturedLottery = WinnerTheme & {
   id: number;
@@ -101,16 +102,17 @@ export default function Sponsors() {
             const theme = {
               ...winnerCardThemeStyle(lottery.lottery ?? lottery, lottery),
               "--featured-accent": accent,
+              "--animated-rim-color": accent,
             } as CSSProperties;
 
             return (
               <Link
-                className="featured-lotteries__item"
+                className={`featured-lotteries__item ${boardStyles.animatedRimCard}`}
                 key={lottery.lottery_id ?? lottery.lottery?.id ?? lottery.id}
                 href={lottery.slug ? `/lottery-details/${encodeURIComponent(lottery.slug)}` : "/lottery/"}
                 style={theme}
               >
-                <span className="featured-lotteries__rim" aria-hidden="true" />
+                <span className={boardStyles.animatedRim} aria-hidden="true" />
                 <span className="featured-lotteries__logo">
                   <Image
                     src={lottery.img || "/images/new/lucky-day.png"}

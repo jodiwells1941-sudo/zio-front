@@ -7,6 +7,7 @@ import Link from "next/link";
 import StoryData from "@/public/data/story-data";
 import { useAuth } from "@/hooks/useAuth";
 import { Laurels } from "./lottery/WinnerShield";
+import boardStyles from "./lottery/LotteryBoard.module.css";
 import styles from "./HomeCommunity.module.css";
 
 const pageSize = 6;
@@ -41,15 +42,19 @@ export default function HomeCommunity() {
                         </div>
                         <p>Hear from our community and explore featured experiences from Zio Lottery players.</p>
                     </header>
-                    <ul className={styles.stats} aria-label="Testimonial highlights">
-                        <li><i className="fa-solid fa-users" aria-hidden="true" /><span><strong>{reviewerCount}</strong> Featured Players</span></li>
-                        <li><i className="fa-solid fa-star" aria-hidden="true" /><span><strong>{average.toFixed(1)}/5</strong> Featured Rating</span></li>
-                        <li><Link href="/lottery"><i className="fa-solid fa-ticket" aria-hidden="true" /><span><strong>Lottery</strong> Browse Draws</span></Link></li>
-                        <li><Link href="/contact-us"><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Support</strong> Contact Us</span></Link></li>
-                    </ul>
+                    <div className={`${styles.statsFrame} ${boardStyles.animatedRimCard}`}>
+                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                        <ul className={styles.stats} aria-label="Testimonial highlights">
+                            <li><i className="fa-solid fa-users" aria-hidden="true" /><span><strong>{reviewerCount}</strong> Featured Players</span></li>
+                            <li><i className="fa-solid fa-star" aria-hidden="true" /><span><strong>{average.toFixed(1)}/5</strong> Featured Rating</span></li>
+                            <li><Link href="/lottery"><i className="fa-solid fa-ticket" aria-hidden="true" /><span><strong>Lottery</strong> Browse Draws</span></Link></li>
+                            <li><Link href="/contact-us"><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Support</strong> Contact Us</span></Link></li>
+                        </ul>
+                    </div>
                     <div className={styles.reviews} id="home-testimonial-reviews">
                         {reviews.map((review) => (
-                            <figure key={review.id} className={styles.review}>
+                            <figure key={review.id} className={`${styles.review} ${boardStyles.animatedRimCard}`}>
+                                <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                                 <div className={styles.stars} role="img" aria-label={`${review.stars} out of 5 stars`}>
                                     {Array.from({ length: review.stars }, (_, index) => <span key={index} aria-hidden="true">★</span>)}
                                 </div>
@@ -106,7 +111,8 @@ export default function HomeCommunity() {
                             <span className={`${styles.artworkPiece} ${styles.referralCoinFour}`} />
                         </div>
                     </div>
-                    <div className={styles.steps} id="home-referral-steps">
+                    <div className={`${styles.steps} ${boardStyles.animatedRimCard}`} id="home-referral-steps">
+                        <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                         <h3><i className="fa-solid fa-gear" aria-hidden="true" /> How It Works?</h3>
                         <ol>
                             {referralSteps.map(([icon, title, description], index) => (

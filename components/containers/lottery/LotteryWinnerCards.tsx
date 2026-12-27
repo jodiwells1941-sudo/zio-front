@@ -12,6 +12,7 @@ import footerStyles from "./WinnerCardFooter.module.css";
 import LotteryCardsLoading from "./LotteryCardsLoading";
 import WinnerCardArtwork from "./WinnerCardArtwork";
 import WinnerShield, { Laurels } from "./WinnerShield";
+import boardStyles from "./LotteryBoard.module.css";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -165,11 +166,13 @@ function WinnerCardStyle2({
   rounds,
   lotteryImage,
   lottery,
+  animatedRim,
 }: {
   idx: number;
   rounds: LotteryRound[];
   lotteryImage?: string | null;
   lottery: LotteryApi;
+  animatedRim: boolean;
 }) {
   // Start at the latest round (last index) — same as BettingWinners
   const [index, setIndex] = useState(rounds.length - 1);
@@ -193,10 +196,12 @@ function WinnerCardStyle2({
       : lotteryCardAccent(themeColor, card.lotteryName),
     "--result-accent": "var(--lottery-primary)",
     "--result-art": `url('${lotteryCardBackground(themeColor, card.lotteryName)}')`,
+    "--animated-rim-color": "var(--result-accent)",
   } as CSSProperties;
 
   return (
-    <div className={`lotteries-card-items style-2 ${styles.resultCard}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+    <div className={`lotteries-card-items style-2 ${styles.resultCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+      {animatedRim && <span className={`${boardStyles.animatedRim} ${styles.lotteryRim}`} aria-hidden="true" />}
       <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 
@@ -303,6 +308,7 @@ export default function LotteryWinnerCards({ compact = false }: { compact?: bool
               rounds={rounds}
               lotteryImage={lottery.feature_img_url}
               lottery={lottery}
+              animatedRim={compact}
             />
           </div>
         );

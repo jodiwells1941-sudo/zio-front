@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./WorkSection.module.css";
+import boardStyles from "./lottery/LotteryBoard.module.css";
 
 const steps = [
     { title: "Choose Lottery", description: "Pick your preferred lottery." },
@@ -75,7 +76,8 @@ export default function WorkSection() {
                         </li>
                     ))}
                 </ol>
-                <div className={styles.footer}>
+                <div className={`${styles.footer} ${boardStyles.animatedRimCard}`}>
+                    <span className={`${boardStyles.animatedRim} ${styles.footerRim}`} aria-hidden="true" />
                     <span className={styles.footerLead}>
                         <Image src="/images/demo-wallet-icon-v2.svg" alt="" width={52} height={48} /><b className="fs-5"> Payment Methods</b>
                     </span>

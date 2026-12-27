@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import styles from "./Discover.module.css";
+import boardStyles from "@/components/containers/lottery/LotteryBoard.module.css";
 
 const features = [
     {
@@ -63,7 +64,8 @@ export default function Discover() {
                         <ul className={styles.features}>
                             {features.map(({ icon, title, description, href }) => (
                                 <li key={title}>
-                                    <Link className={styles.feature} href={href}>
+                                    <Link className={`${styles.feature} home-hover-card`} href={href}>
+                                        <span className="home-hover-rim" aria-hidden="true" />
                                         <span className={styles.featureIcon}>
                                             {title === "Premium Lottery Platform" ? (
                                                 <Image src="/images/discover-premium-lottery-icon.svg" alt="" width={48} height={48} />
@@ -87,18 +89,21 @@ export default function Discover() {
                         </Link>
                     </div>
                 </div>
-                <ul className={styles.benefits}>
-                    {benefits.map(([icon, label]) => (
-                        <li key={label}>
-                            {label === "Safe & Secure Transactions" ? (
-                                <Image src="/images/discover-secure-icon.svg" alt="" width={36} height={36} />
-                            ) : (
-                                <i className={`ti ${icon}`} aria-hidden="true" />
-                            )}
-                            <span>{label}</span>
-                        </li>
-                    ))}
-                </ul>
+                <div className={`${styles.benefitsFrame} ${boardStyles.animatedRimCard}`}>
+                    <ul className={styles.benefits}>
+                        {benefits.map(([icon, label]) => (
+                            <li key={label}>
+                                {label === "Safe & Secure Transactions" ? (
+                                    <Image src="/images/discover-secure-icon.svg" alt="" width={36} height={36} />
+                                ) : (
+                                    <i className={`ti ${icon}`} aria-hidden="true" />
+                                )}
+                                <span>{label}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <span className={boardStyles.animatedRim} aria-hidden="true" />
+                </div>
             </div>
         </section>
     );
