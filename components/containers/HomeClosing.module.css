@@ -188,6 +188,8 @@
 .whyHeading::after { transform: scaleX(-1); }
 
 .whyHeading h2.badge {
+    --animated-rim-color: #d788ff;
+    position: relative;
     min-height: clamp(34px, 3.55vw, 51px);
     gap: clamp(7px, 1.4vw, 17px);
     margin: 0;
@@ -200,9 +202,16 @@
 
 .whyHeading .goldIcon { --gold-icon-size: clamp(24px, 2.6vw, 38px); }
 
+.benefitsFrame {
+    position: relative;
+    margin: 14px auto 0;
+    border-radius: clamp(19px, 2.1vw, 31px);
+    --animated-rim-color: #ffd16c;
+}
+
 .benefits {
     align-items: stretch;
-    margin: 14px auto 0;
+    margin: 0;
     border: 1px solid transparent;
     border-radius: clamp(19px, 2.1vw, 31px);
     padding: clamp(10px, 1.25vw, 17px) 5px;
@@ -615,10 +624,17 @@
 }
 .heroCopy p { max-width: 56ch; margin-inline: auto; }
 
+.heroReviewsFrame {
+    position: relative;
+    margin: clamp(14px, 1.6vw, 23px) 0 15px;
+    border-radius: 23px;
+    --animated-rim-color: #df8af7;
+}
+
 .heroReviews {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: clamp(14px, 1.6vw, 23px) 0 15px;
+    margin: 0;
     border: 1px solid transparent;
     border-radius: 23px;
     padding: clamp(8px, 1.2vw, 16px) 3px;
@@ -775,6 +791,8 @@
 .reviewSummary progress::-moz-progress-bar { background: #7524a9; }
 
 .storyBand .newsletter {
+    --animated-rim-color: #ffd16c;
+    position: relative;
     grid-template-columns: minmax(38px, .65fr) minmax(0, 2fr) minmax(38px, .65fr);
     min-height: clamp(140px, 15vw, 220px);
     margin-block: clamp(15px, 2vw, 25px);

@@ -105,7 +105,15 @@
   font-size: clamp(14px, 1.2vw, 18px);
 }
 
+.homeBenefits {
+  position: relative;
+  margin-top: 16px;
+  border-radius: 999px;
+  --animated-rim-color: #d988ff;
+}
+
 .homeBenefits > ul {
+  margin-top: 0;
   padding-block: 10px;
   border-color: transparent;
   background:
@@ -236,6 +244,7 @@
 }
 
 @container (max-width: 760px) {
+  .homeBenefits { border-radius: 18px; }
   .summaryBar { flex-wrap: wrap; justify-content: center; }
   .summaryBar ul { flex-basis: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
   .summaryBar li:nth-child(3) { border: 0; }

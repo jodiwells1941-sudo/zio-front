@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useId, type CSSProperties } from 'react';
 import { Laurels } from '@/components/containers/lottery/WinnerShield';
+import boardStyles from '@/components/containers/lottery/LotteryBoard.module.css';
 import styles from '@/app/dashboard/investment/investment.module.css';
 
 export type InvestmentPlan = {
@@ -68,9 +69,10 @@ type Props = {
   onSelect?: () => void;
   href?: string;
   compact?: boolean;
+  animatedRim?: boolean;
 };
 
-export default function InvestmentPlanCard({ plan, selected = false, onSelect, href, compact = false }: Props) {
+export default function InvestmentPlanCard({ plan, selected = false, onSelect, href, compact = false, animatedRim = false }: Props) {
   const ribbonGradient = useId();
   const frequency = plan.payout_frequency || 'fixed';
   const rate = totalRate(plan);
@@ -83,6 +85,7 @@ export default function InvestmentPlanCard({ plan, selected = false, onSelect, h
   const opacity = Math.min(100, Math.max(0, plan.theme_opacity ?? 100)) / 100;
   const theme = {
     '--plan-opacity': opacity,
+    '--animated-rim-color': 'var(--plan-accent)',
     ...(color && /^#[0-9a-f]{6}$/i.test(color) ? {
     '--plan-accent': color,
     '--plan-line': `color-mix(in srgb, ${color} 55%, #24303a)`,
@@ -90,7 +93,8 @@ export default function InvestmentPlanCard({ plan, selected = false, onSelect, h
     } : {}),
   } as CSSProperties;
 
-  return <article style={theme} className={`${styles.plan} ${styles[`plan_${frequency}`] || ''} ${selected ? styles.selectedPlan : ''} ${compact ? styles.planCompact : ''}`}>
+  return <article style={theme} className={`${styles.plan} ${styles[`plan_${frequency}`] || ''} ${selected ? styles.selectedPlan : ''} ${compact ? styles.planCompact : ''} ${animatedRim ? `${styles.rimOnly} ${boardStyles.animatedRimCard}` : ''}`}>
+    {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
     {(frequency === 'fixed' || frequency === 'daily') && (
       <span className={styles.planRibbon}>
         <svg viewBox="0 0 160 85" aria-hidden="true" focusable="false">

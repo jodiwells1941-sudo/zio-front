@@ -9,6 +9,7 @@ import InvestmentPlanCard, { type InvestmentPlan } from './InvestmentPlanCard';
 import planStyles from '@/app/dashboard/investment/investment.module.css';
 import styles from './InvestmentSection.module.css';
 import InvestmentBenefits from './InvestmentBenefits';
+import boardStyles from '@/components/containers/lottery/LotteryBoard.module.css';
 import firstPortrait from '@/public/images/avatar/three.png';
 import secondPortrait from '@/public/images/avatar/one.png';
 import thirdPortrait from '@/public/images/avatar/two.png';
@@ -53,7 +54,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
           {plans.map(plan => {
             const destination = `/dashboard/investment/?plan=${plan.id}`;
             const href = isLoggedIn ? destination : `/sign-in?redirect=${encodeURIComponent(destination)}`;
-            return <InvestmentPlanCard key={plan.id} plan={plan} href={href} />;
+            return <InvestmentPlanCard key={plan.id} plan={plan} href={href} animatedRim={home} />;
           })}
         </div>
   );
@@ -79,7 +80,10 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
           {home ? (
             <>
               {renderCards ? renderCards(cards) : cards}
-              <div className={styles.homeBenefits}><InvestmentBenefits /></div>
+              <div className={`${styles.homeBenefits} ${boardStyles.animatedRimCard}`}>
+                <span className={boardStyles.animatedRim} aria-hidden="true" />
+                <InvestmentBenefits />
+              </div>
               <div className={styles.summaryBar}>
                 <ul aria-label="Investment plan overview">
                   <li><span className={styles.planBadges} aria-hidden="true">

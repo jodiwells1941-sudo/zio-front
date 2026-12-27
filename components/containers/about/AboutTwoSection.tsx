@@ -75,7 +75,8 @@ export default function AboutTwoSection() {
                     <p className={styles.intro}>Browse upcoming lottery draws, check published results, and manage your tickets in one place.</p>
                     <ul className={styles.features}>
                         {features.map(([icon, title, description]) => (
-                            <li key={title}>
+                            <li key={title} className="home-hover-card">
+                                <span className="home-hover-rim" aria-hidden="true" />
                                 <span className={styles.icon}><i className={`fa-solid ${icon}`} aria-hidden="true" /></span>
                                 <div>
                                     <h3>{title}</h3>

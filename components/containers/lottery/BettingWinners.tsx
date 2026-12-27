@@ -10,6 +10,7 @@ import styles from "./BettingWinners.module.css";
 import footerStyles from "./WinnerCardFooter.module.css";
 import WinnerCardArtwork from "./WinnerCardArtwork";
 import WinnerShield, { Laurels } from "./WinnerShield";
+import boardStyles from "./LotteryBoard.module.css";
 
 type WinnerRow = {
   rank: string;
@@ -157,7 +158,7 @@ function NextDrawCountdown({ isoTime }: { isoTime?: string }) {
 
 // ─── Single winner card ──────────────────────────────────────────────────────
 
-function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null; lottery: LotteryApi }) {
+function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null; lottery: LotteryApi; animatedRim: boolean }) {
   // Start at the latest round (last index)
   const [index, setIndex] = useState(rounds.length - 1);
   const card = mapRoundToCard(rounds[index]);  
@@ -176,10 +177,12 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery }: { idx: number; r
       : lotteryCardAccent(color, lottery.name),
     "--winner-accent": "var(--lottery-primary)",
     "--winner-art": `url('${lotteryCardBackground(color, lottery.name)}')`,
+    "--animated-rim-color": "var(--winner-accent)",
   } as CSSProperties;
 
   return (
-    <div className={`lotteries-card-items style-lottery ${styles.winnerCard}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+    <div className={`lotteries-card-items style-lottery ${styles.winnerCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+      {animatedRim && <span className={`${boardStyles.animatedRim} ${styles.lotteryRim}`} aria-hidden="true" />}
       <span className="serial"><WinnerShield rank={idx + 1} /></span>
       <span className="price">{card.serial}</span>
 
@@ -286,7 +289,7 @@ export default function BettingWinners({
             data-aos="fade-up"
             data-aos-duration="600"
           >
-            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} lottery={lottery} />
+            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} lottery={lottery} animatedRim={compact} />
           </div>
         );
       })}

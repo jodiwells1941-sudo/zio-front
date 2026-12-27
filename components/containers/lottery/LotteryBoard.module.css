@@ -1329,7 +1329,7 @@
   initial-value: 0deg;
 }
 
-.boardCard > .animatedRim {
+.animatedRimCard > .animatedRim {
   position: absolute;
   z-index: 3;
   inset: 0;
@@ -1349,19 +1349,39 @@
   background: conic-gradient(
     from var(--trending-rim-angle),
     #fff 0deg,
-    color-mix(in srgb, var(--lottery-primary) 70%, #fff) 10deg,
-    color-mix(in srgb, var(--lottery-primary) 75%, #241235) 40deg,
-    color-mix(in srgb, var(--lottery-primary) 70%, #241235) 90deg,
-    color-mix(in srgb, var(--lottery-primary) 70%, #241235) 270deg,
-    color-mix(in srgb, var(--lottery-primary) 75%, #241235) 320deg,
-    color-mix(in srgb, var(--lottery-primary) 70%, #fff) 350deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 70%, #fff) 10deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 75%, #241235) 40deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 70%, #241235) 90deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 70%, #241235) 270deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 75%, #241235) 320deg,
+    color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 70%, #fff) 350deg,
     #fff 360deg
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
-  filter: drop-shadow(0 0 5px var(--lottery-primary)) drop-shadow(0 0 8px color-mix(in srgb, var(--lottery-primary) 55%, transparent));
+  filter: drop-shadow(0 0 5px var(--animated-rim-color, var(--lottery-primary))) drop-shadow(0 0 8px color-mix(in srgb, var(--animated-rim-color, var(--lottery-primary)) 55%, transparent));
+}
+
+/* Transparent trails let both opposing lights show on solid benefit and plan bars. */
+.animatedRimPoints::before,
+.animatedRimPoints::after {
+  background: conic-gradient(
+    from var(--trending-rim-angle),
+    #fff 0deg,
+    color-mix(in srgb, var(--animated-rim-color) 55%, #fff) 10deg,
+    color-mix(in srgb, var(--animated-rim-color) 50%, transparent) 32deg,
+    transparent 55deg,
+    transparent 305deg,
+    color-mix(in srgb, var(--animated-rim-color) 50%, transparent) 328deg,
+    color-mix(in srgb, var(--animated-rim-color) 55%, #fff) 350deg,
+    #fff 360deg
+  );
+  filter:
+    drop-shadow(0 0 4px #ffffffb3)
+    drop-shadow(0 0 9px var(--animated-rim-color))
+    drop-shadow(0 0 14px color-mix(in srgb, var(--animated-rim-color) 70%, transparent));
 }
 
 .animatedRimCard:is(:hover, :focus-within) > .animatedRim {

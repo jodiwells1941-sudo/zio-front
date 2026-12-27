@@ -13,6 +13,7 @@ import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
 import { toast } from "react-toastify";
 import themeStyles from "./LotteryDetailsTheme.module.css";
+import boardStyles from "./LotteryBoard.module.css";
 import TicketPriceIcon from "./TicketPriceIcon";
 import { LotteryCard as DashboardLotteryCard, type Round as DashboardRound } from "@/components/dashboard/LotterySectionTwo";
 
@@ -579,7 +580,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
   return (
     <div className={`prize-pyramid py-5 ${themeStyles.themeShell} ${themeStyles.dashboardThreeColumn} ${publicMode ? themeStyles.publicThreeColumn : ""} lottery-theme-shell`} style={{ "--lottery-primary": lotteryTheme.primary, "--lottery-gold": lotteryTheme.gold, "--lottery-accent": lotteryTheme.accent, "--lottery-first": lotteryTheme.first_prize, "--lottery-second": lotteryTheme.second_prize, "--lottery-third": lotteryTheme.third_prize, "--lottery-other": lotteryTheme.other_prizes } as React.CSSProperties}>
       {!publicMode && <header className={themeStyles.dashboardTitle}><span>Lottery details</span><h1>{details?.lottery_name ?? "Lottery"} · Round {details?.round ?? 1}</h1><p>Review the prizes, draw results, and your tickets for this round.</p></header>}
-      {cardRound && <div className={themeStyles.referenceCard}><DashboardLotteryCard round={cardRound} hideHistory serial={`#${details?.round ?? 1}`} onPurchaseSuccess={fetchRound} /></div>}
+      {cardRound && <div className={themeStyles.referenceCard}><DashboardLotteryCard round={cardRound} hideHistory animatedRim={publicMode} serial={`#${details?.round ?? 1}`} onPurchaseSuccess={fetchRound} /></div>}
       <div className="container px-0 mx-0">
         <div className={themeStyles.themeHeader}>
           <span className={themeStyles.roundBadge}>#{String(details?.round ?? 1).padStart(2, "0")}</span>
@@ -623,7 +624,9 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
           <div className={`row g-4 ${themeStyles.contentGrid}`}>
             {/* ── Winners Table ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 ${themeStyles.historyColumn}`}>
-              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.winnerCard}`}>
+              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.winnerCard} ${publicMode ? boardStyles.animatedRimCard : ""}`}>
+                {publicMode && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+                <Image className={themeStyles.cardBrandLogo} src={details?.img || "/images/logo.png"} alt="" width={132} height={82} unoptimized />
                 <span className="serial"><i className="fa-solid fa-crown" aria-hidden="true" /> #1</span>
                 <span className="price">R-{topWinners?.id}</span>
                 <div className="thumb py-3 d-md-none">
@@ -773,7 +776,9 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
 
             {/* ── Ticket History / Stats ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 d-none d-md-block ${themeStyles.ticketHistoryColumn}`}>
-              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.ticketStatsCard}`}>
+              <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.ticketStatsCard} ${publicMode ? boardStyles.animatedRimCard : ""}`}>
+                {publicMode && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+                <Image className={themeStyles.cardBrandLogo} src={details?.img || "/images/logo.png"} alt="" width={132} height={82} unoptimized />
                 <div className="content">
                   <h5>{drawTitle}</h5>
                   <p className="text-white">

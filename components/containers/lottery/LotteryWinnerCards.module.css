@@ -32,6 +32,7 @@
   pointer-events: none;
 }
 :global(.lotteries-card-items.style-2).resultCard > * { position: relative; }
+:global(.lotteries-card-items.style-2).resultCard > .lotteryRim { position: absolute; z-index: 30; inset: 0; }
 :global(.lotteries-card-items.style-2).resultCard > :global(.serial),
 :global(.lotteries-card-items.style-2).resultCard > :global(.price) { position: absolute; }
 .resultCard :global(.content) { min-height: 78px; text-align: center; }

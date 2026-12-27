@@ -1359,6 +1359,20 @@
 .plan.planCompact .planHighlights > div { min-height: 22px; padding-block: 2px; }
 .plan.planCompact .planSelect { min-height: 31px; }
 
+/* Home plans use the lottery card's moving rim as their only card hover effect. */
+.plan.rimOnly:is(:hover, :focus-within) {
+  transform: none;
+  border-color: var(--plan-border);
+  box-shadow:
+    inset 0 3px 12px var(--header-halo),
+    inset 0 0 0 1px var(--plan-glow),
+    0 0 12px var(--plan-glow);
+}
+
+.plan.rimOnly .planSelect:hover {
+  background: linear-gradient(180deg, var(--button-light), var(--button-mid) 46%, var(--button-base));
+}
+
 @media (max-width: 575px) {
   .investmentBenefits {
     display: grid;

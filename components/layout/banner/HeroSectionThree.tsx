@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./HeroSectionThree.module.css";
+import boardStyles from "@/components/containers/lottery/LotteryBoard.module.css";
 
 const highlights = [
   ["ti-shield-check", "100%", "Secure & trusted"],
@@ -63,11 +64,14 @@ export default function HeroSectionThree() {
             </div>
           </div>
         </div>
-        <ul className={styles.statistics} aria-label="Zio Lottery statistics">
-          {statistics.map(([icon, value, label]) => (
-            <li key={label}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{value}</strong>{label}</span></li>
-          ))}
-        </ul>
+        <div className={`${styles.statisticsFrame} ${boardStyles.animatedRimCard}`}>
+          <ul className={styles.statistics} aria-label="Zio Lottery statistics">
+            {statistics.map(([icon, value, label]) => (
+              <li key={label}><i className={`ti ${icon}`} aria-hidden="true" /><span><strong>{value}</strong>{label}</span></li>
+            ))}
+          </ul>
+          <span className={`${boardStyles.animatedRim} ${styles.statsRim}`} aria-hidden="true" />
+        </div>
       </div>
     </section>
   );
