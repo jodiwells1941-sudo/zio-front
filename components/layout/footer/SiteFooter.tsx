@@ -41,7 +41,7 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
         <div className={styles.contact}>
           <h2>Get In Touch</h2>
           <ul>
-            <li><span><i className="fa-solid fa-phone" aria-hidden="true" /> +880 1234 567 890</span></li>
+            <li><span><i className="fa-solid fa-phone" aria-hidden="true" /> 01234 567 890</span></li>
             <li><span><i className="fa-solid fa-envelope" aria-hidden="true" /> support@ziolottery.com</span></li>
             <li><Link href="/"><i className="fa-solid fa-globe" aria-hidden="true" /> www.ziolottery.com</Link></li>
             <li><Link href="/dashboard/support"><i className="fa-solid fa-headset" aria-hidden="true" /> 24/7 Customer Support</Link></li>
