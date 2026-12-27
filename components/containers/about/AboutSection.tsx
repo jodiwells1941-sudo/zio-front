@@ -25,9 +25,7 @@ const AboutSection = () => {
 									Join the Top-Rated Lottery, <span>Play Here</span>
 								</h2>
 								<p className="mt-25">
-									We go beyond simply offering lottery games; we provide a
-									trusted, secure environment where millions of players come to
-									enjoy.
+									Experience a world of lottery opportunities on a trusted, secure, and transparent platform designed for everyone.
 								</p>
 							</div>
 							<hr className="divider mt-35 mb-40" />

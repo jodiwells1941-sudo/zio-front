@@ -225,6 +225,8 @@
 }
 
 .features li {
+    position: relative;
+    --animated-rim-color: #cb59f5;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
@@ -277,10 +279,16 @@
     line-height: 1.32;
 }
 
+.highlightsFrame {
+    position: relative;
+    --animated-rim-color: #cb59f5;
+    margin-top: 13px;
+    border-radius: 17px;
+}
+
 .highlights {
     position: relative;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 13px;
     border: 1px solid #7331af55;
     border-radius: 17px;
     padding: clamp(8px, 1.2vw, 15px) 5px;

@@ -199,8 +199,8 @@ const LotteryCard = ({
   
 
   return (
-    <div className={`${boardStyles.boardCard} ${boardStyles.publicCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
-      {animatedRim && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+    <div className={`${boardStyles.boardCard} ${boardStyles.publicCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity), "--lottery-card-background": `url('${lotteryCardBackground(themeColor, round.lottery_name || round.name)}')`, "--lottery-prize-accent": lotteryCardAccent(themeColor, round.lottery_name || round.name), "--animated-rim-color": lotteryCardAccent(themeColor, round.lottery_name || round.name) } as React.CSSProperties}>
+      {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
       <div className={boardStyles.boardTop}>
         <span className={boardStyles.roundBadge}>{serial}</span>
         <LotteryBrandLogo src={round.img} name={round.lottery_name || round.name} />

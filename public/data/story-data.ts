@@ -34,8 +34,7 @@ const StoryData = [
     authorRole: "App Developer",
     authorHandle: "-Denial Malan (@malan)",
     date: "July 25, 2025",
-    quote:
-      "I've won big on several games, and the payouts were instant. Can't recommend it enough!",
+    quote:"“I’ve won prizes across several lottery draws, and the payout process was seamless. Highly recommended!”",
     image: three,
     alt: "Darrell Steward",
     stars: 5,
@@ -83,7 +82,7 @@ const StoryData = [
     authorHandle: "-Denial Malan (@malan)",
     date: "July 25, 2025",
     quote:
-      "I've won big on several games, and the payouts were instant. Can't recommend it enough!",
+      "I've won big on several games, and the payouts were instant. Can't recommend it enough!quote:“I’ve won prizes across several lottery draws, and the payout process was seamless. Highly recommended!”,",
     image: three,
     alt: "Darrell Steward",
     stars: 5,

@@ -625,7 +625,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
             {/* ── Winners Table ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 ${themeStyles.historyColumn}`}>
               <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.winnerCard} ${publicMode ? boardStyles.animatedRimCard : ""}`}>
-                {publicMode && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+                {publicMode && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
                 <Image className={themeStyles.cardBrandLogo} src={details?.img || "/images/logo.png"} alt="" width={132} height={82} unoptimized />
                 <span className="serial"><i className="fa-solid fa-crown" aria-hidden="true" /> #1</span>
                 <span className="price">R-{topWinners?.id}</span>
@@ -643,7 +643,10 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                   </p>
                 </div>
 
-                <h6 className={themeStyles.winnerHeading}>Top 10 Winning Numbers</h6>
+                <h6 className={themeStyles.winnerHeading}>
+                  <i className="fa-solid fa-trophy" aria-hidden="true" />
+                  Top 10 Winning Numbers
+                </h6>
 
                 <div className="winner-table-container">
                   <table className="winner-table-item w-100">
@@ -777,7 +780,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
             {/* ── Ticket History / Stats ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 d-none d-md-block ${themeStyles.ticketHistoryColumn}`}>
               <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.ticketStatsCard} ${publicMode ? boardStyles.animatedRimCard : ""}`}>
-                {publicMode && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+                {publicMode && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
                 <Image className={themeStyles.cardBrandLogo} src={details?.img || "/images/logo.png"} alt="" width={132} height={82} unoptimized />
                 <div className="content">
                   <h5>{drawTitle}</h5>
@@ -817,8 +820,8 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                   </div> */}
                   {/* ── Ticket Grid with "See More" ── */}
                   <div className="ticket-grid text-start text-left">
-                    {(round?.my_tickets?.length ?? 0) > 29
-                      ? round!.my_tickets!.slice(0, 29).map((p, index) => (
+                    {(round?.my_tickets?.length ?? 0) > 28
+                      ? round!.my_tickets!.slice(0, 28).map((p, index) => (
                           <span key={index} className="text-start text-left">
                             <i className="fa-solid fa-ticket me-1 text-warning"></i>{p}
                           </span>
@@ -832,7 +835,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                   </div>
 
                   {/* See More button */}
-                  {(round?.my_tickets?.length ?? 0) > 29 && (
+                  {(round?.my_tickets?.length ?? 0) > 28 && (
                     <div className="text-center mt-3 w-50 mx-auto">
                       <button
                         className="btn btn-sm btn-outline-warning mt-2 w-100"
@@ -917,7 +920,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                     </div>
                   )}
                 </div>
-                <div className="lotterie-btn style-3 mt-3">
+                <div className="lotterie-btn style-3">
                   <Link href={`/dashboard/ticket-history?tab=${tabKey}`} className="btn--primary">
                     <i className="fa-solid fa-ticket" aria-hidden="true" /> Tickets History
                   </Link>

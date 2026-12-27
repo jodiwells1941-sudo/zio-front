@@ -24,7 +24,7 @@ const featuredRating = (featuredStories.reduce((sum, story) => sum + story.stars
 
 const heroLinks = [
     ["Published Draw Results", "/lottery-result"],
-    ["Multiple Lottery Games", "#trending-lotteries-title"],
+    ["Multiple Lottery Options", "#trending-lotteries-title"],
     ["Recent Lottery Winners", "/lottery-winner"],
     ["Customer Support", "/contact-us"],
     ["How It Works", "#how-it-works"],
@@ -87,7 +87,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                             <h2 id="closing-lottery-title"><span>Your Trusted</span> <span>Online <em>Lottery Platform</em></span></h2>
                             <Laurels right />
                         </div>
-                        <p>Explore lottery games, review published results, and find help with your account in one place.</p>
+                        <p>Explore available lotteries, view official draw results, and access account support — all in one place.</p>
                         <div className={`${styles.heroReviewsFrame} ${boardStyles.animatedRimCard}`}>
                             <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                             <ul className={styles.heroReviews} aria-label="Featured testimonial ratings">
@@ -100,9 +100,9 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                                 <li key={label}><Link href={href}><i className="ti ti-circle-check" aria-hidden="true" />{label}</Link></li>
                             ))}
                         </ul>
-                        <div className={styles.actions}>
+                        <div className={styles.actions}> 
                             <Link href="/lottery"><i className={`ti ti-player-play-filled ${styles.playIcon}`} aria-hidden="true" /> Play Now <i className="ti ti-arrow-right" aria-hidden="true" /></Link>
-                            <Link href="#trending-lotteries-title"><span className={styles.goldIcon} data-icon="gamepad" aria-hidden="true" /> Explore Games</Link>
+                            <Link href="#trending-lotteries-title"><span className={styles.goldIcon} data-icon="gamepad" aria-hidden="true" /> Explore Lottery</Link>
                         </div>
                     </div>
                 </div>

@@ -76,7 +76,7 @@ const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
 						<div className={styles.description}>
 							<p>Explore the featured lottery draws at Zio Lottery, where every ticket brings you closer to exciting rewards and opportunities.</p>
 							<Link href="/lottery" className={styles.cta}>
-								Explore All Games <i className="ti ti-arrow-right" aria-hidden="true" />
+								Explore All Lotteries <i className="ti ti-arrow-right" aria-hidden="true" />
 							</Link>
 						</div>
 						<Image className={styles.artwork} data-home-float data-home-tilt src={crown} alt="" sizes="(max-width: 575px) 235px, (max-width: 991px) 36vw, 24vw" />
