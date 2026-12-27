@@ -415,31 +415,9 @@
   .statistics { padding: 9px 6px; }
 }
 
-/* The outer frame uses the lottery card's actual animated rim layer. */
+/* The outer frame uses the lottery card's animated rim layer. */
 .statisticsFrame { position: relative; width: min(96%, 1260px); margin: -9px auto 0; border-radius: 999px; --animated-rim-color: #ffd36e; }
 .statisticsFrame > .statistics { width: 100%; margin: 0; }
-.statisticsFrame > .statsRim { z-index: 3; }
-.statisticsFrame > .statsRim::before,
-.statisticsFrame > .statsRim::after {
-  padding: 2px;
-  background: conic-gradient(
-    from var(--trending-rim-angle),
-    #fff 0deg,
-    #fff8d5 8deg,
-    #ffd36e 19deg,
-    #9f6092 48deg,
-    #7b527d 90deg,
-    #7b527d 270deg,
-    #9f6092 312deg,
-    #ffd36e 341deg,
-    #fff8d5 352deg,
-    #fff 360deg
-  );
-}
-.statisticsFrame:is(:hover, :focus-within) > .statsRim::before,
-.statisticsFrame:is(:hover, :focus-within) > .statsRim::after { animation-duration: 2s; }
-.statisticsFrame:is(:hover, :focus-within) > .statsRim::before { animation-delay: -1s; }
-.statisticsFrame:is(:hover, :focus-within) > .statsRim::after { animation-delay: 0s; }
 @media (min-width: 992px) { .statisticsFrame { margin-top: -20px; } }
 @media (max-width: 991px) { .statisticsFrame { width: min(100%, 1140px); margin-top: -10px; } }
 @media (max-width: 767px) { .statisticsFrame { margin-top: -4px; border-radius: 16px; } }

@@ -102,7 +102,7 @@ export default function Discover() {
                             </li>
                         ))}
                     </ul>
-                    <span className={boardStyles.animatedRim} aria-hidden="true" />
+                    <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                 </div>
             </div>
         </section>

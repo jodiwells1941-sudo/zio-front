@@ -384,6 +384,8 @@
 }
 
 .section .steps h3 {
+    --animated-rim-color: #d88aff;
+    position: relative;
     width: min(86%, 335px);
     margin: clamp(10px, 1vw, 16px) auto 0;
     padding: 12px 8px;

@@ -110,7 +110,7 @@ const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winne
 							{winners?.map((winner) => (
 								<SwiperSlide key={winner.id}>
 									<div className={`lottery__type lt-type-two text-center ${themed ? boardStyles.animatedRimCard : ""}`} style={winnerSlideTheme(winner, champions, pick)}>
-										{themed && <span className={boardStyles.animatedRim} aria-hidden="true" />}
+										{themed && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
 										<div className="thumb text-center w-100">
 											<Image
 												width={150}
