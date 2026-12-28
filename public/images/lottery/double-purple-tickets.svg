@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 60" fill="none">
+  <defs>
+    <linearGradient id="back" x1="8" y1="9" x2="53" y2="46" gradientUnits="userSpaceOnUse"><stop stop-color="#ffd2ff"/><stop offset=".55" stop-color="#bb57e4"/><stop offset="1" stop-color="#66248e"/></linearGradient>
+    <linearGradient id="front" x1="18" y1="12" x2="65" y2="51" gradientUnits="userSpaceOnUse"><stop stop-color="#ffe2ff"/><stop offset=".48" stop-color="#e78afa"/><stop offset="1" stop-color="#9e39c7"/></linearGradient>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#581365" flood-opacity=".8"/></filter>
+  </defs>
+  <g filter="url(#shadow)" transform="rotate(-18 36 30)">
+    <path d="M5 13a4 4 0 0 1 4-4h45a4 4 0 0 1 4 4v5a4 4 0 0 0 0 8v13a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V26a4 4 0 0 0 0-8v-5Z" fill="url(#back)" stroke="#6a2188" stroke-width="2"/>
+    <path d="M11 14h40v24H11z" stroke="#f9caff" stroke-width="1.5"/>
+    <path d="M15 18a4 4 0 0 1 4-4h45a4 4 0 0 1 4 4v5a4 4 0 0 0 0 8v13a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4V31a4 4 0 0 0 0-8v-5Z" fill="url(#front)" stroke="#75218d" stroke-width="2"/>
+    <path d="M21 19h40v24H21z" stroke="#ffe9ff" stroke-width="1.5"/>
+    <path d="m41 23 2.7 5.5 6.1.9-4.4 4.3 1.1 6-5.5-2.9-5.5 2.9 1-6-4.4-4.3 6.1-.9L41 23Z" fill="#6b2189"/>
+  </g>
+</svg>

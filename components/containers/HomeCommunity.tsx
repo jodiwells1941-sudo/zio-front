@@ -1,7 +1,7 @@
 "use client";
 
 import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import StoryData from "@/public/data/story-data";
@@ -10,8 +10,7 @@ import { Laurels } from "./lottery/WinnerShield";
 import boardStyles from "./lottery/LotteryBoard.module.css";
 import styles from "./HomeCommunity.module.css";
 
-const pageSize = 6;
-const pageCount = Math.ceil(StoryData.length / pageSize);
+const desktopPageSize = 6;
 const reviewerCount = new Set(StoryData.map((review) => review.authorName)).size;
 const average = StoryData.reduce((sum, review) => sum + review.stars, 0) / StoryData.length;
 const referralSteps = [
@@ -23,6 +22,17 @@ const referralSteps = [
 export default function HomeCommunity() {
     const reviewsRef = useRef<HTMLElement>(null);
     const [page, setPage] = useState(0);
+    const [isMobile, setIsMobile] = useState(false);
+    useEffect(() => {
+        const media = window.matchMedia("(max-width: 600px)");
+        const update = () => setIsMobile(media.matches);
+        update();
+        media.addEventListener("change", update);
+        return () => media.removeEventListener("change", update);
+    }, []);
+    const pageSize = isMobile ? 1 : desktopPageSize;
+    const pageCount = Math.ceil(StoryData.length / pageSize);
+    useEffect(() => setPage(0), [pageSize]);
     useHomeAutoplay(reviewsRef, () => setPage((index) => (index + 1) % pageCount), pageCount > 1, 9000);
     const { isLoggedIn } = useAuth();
     const affiliatePath = "/dashboard/affiliate/";

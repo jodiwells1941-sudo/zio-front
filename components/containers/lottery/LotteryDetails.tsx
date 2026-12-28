@@ -4,6 +4,7 @@ import { getLotteryWinnersById, getRoundById, ticketPurchase } from "@/app/api/l
 import { useAuth } from "@/hooks/useAuth";
 import { useCountUp } from "@/hooks/useCountUp";
 import { getTradeEcho } from "@/utils/tradeEcho";
+import { createPortal } from "react-dom";
 import moment from "moment";
 import Image from "next/image";
 import Link from "next/link";
@@ -51,6 +52,7 @@ type ApiRound = {
     theme_opacity?: number | null;
   };
   my_tickets?: string[];
+  auth_tickets?: { ticket_code: string; created_at?: string }[];
   user_ticket: number;
   total_tickets: number;
   winning_possibility: string;
@@ -346,6 +348,7 @@ const MobilePrizeBox = ({ prize, label }: { prize: ApiPrize; label: string }) =>
 export default function LotteryDetails({ slug, publicMode = false }: { slug?: string; publicMode?: boolean }) {
   const [round, setRound] = useState<ApiRound | null>(null);
   const [loading, setLoading] = useState(true);
+  const [systemTimestamp, setSystemTimestamp] = useState<string>();
   const [ticketCount, setTicketCount] = useState(1);
   const handleMinus = () => setTicketCount((v) => Math.max(1, v - 1));
   const handlePlus = () => setTicketCount((v) => v + 1);
@@ -353,6 +356,10 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
   const [winnersData, setWinnersData] = useState<WinnersRound[] | null>(null);
   const [currentRound, setCurrentRound] = useState<number | null>(null);
   const [topWinners, setTopWinners] = useState<WinnersRound | null>(null);
+
+  useEffect(() => {
+    setSystemTimestamp(new Date().toISOString());
+  }, []);
 
   const fetchRound = React.useCallback(async () => {
     try {
@@ -474,6 +481,36 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const [showAllTickets, setShowAllTickets] = useState(false);
+  const [ticketPage, setTicketPage] = useState(1);
+  const authTickets = round?.auth_tickets ?? [];
+  const rawTicketCodes = round?.my_tickets ?? [];
+  const hasTicketTimestamps = authTickets.some(ticket => ticket.created_at && moment(ticket.created_at).isValid());
+  const ticketTimes = new Map(authTickets.map(ticket => [ticket.ticket_code, ticket.created_at]));
+  const ticketCodes = [...rawTicketCodes].sort((a, b) => {
+    const aTime = ticketTimes.get(a);
+    const bTime = ticketTimes.get(b);
+    if (aTime && bTime && moment(aTime).isValid() && moment(bTime).isValid()) {
+      return moment(bTime).valueOf() - moment(aTime).valueOf();
+    }
+    if (aTime && moment(aTime).isValid()) return -1;
+    if (bTime && moment(bTime).isValid()) return 1;
+    return 0;
+  });
+  if (!hasTicketTimestamps) ticketCodes.reverse();
+  const recentPurchaseTime = round?.auth_tickets?.reduce<string | undefined>((latest, ticket) => {
+    const value = ticket.created_at;
+    return value && moment(value).isValid() && (!latest || moment(value).isAfter(latest)) ? value : latest;
+  }, undefined);
+  const ownedTicketCount = Array.isArray(round?.my_tickets) ? round.my_tickets.length : userTicket;
+  const recentTicketCodes = new Set(authTickets
+    .filter(ticket => recentPurchaseTime && ticket.created_at && moment(ticket.created_at).isSame(recentPurchaseTime))
+    .map(ticket => ticket.ticket_code));
+  const ticketPageSize = 15;
+  const ticketPageCount = Math.max(1, Math.ceil(ticketCodes.length / ticketPageSize));
+  const currentTicketPage = Math.min(ticketPage, ticketPageCount);
+  const visibleTicketCodes = ticketCodes.slice((currentTicketPage - 1) * ticketPageSize, currentTicketPage * ticketPageSize);
+
+  useEffect(() => setTicketPage(1), [slug]);
 
   const handleLoginClick = () => {
     router.push("/sign-in?redirect=" + (publicMode ? "/lottery-details/" : "/dashboard/lottery-details/") + slug);
@@ -536,8 +573,35 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
 
   if (loading) {
     return (
-      <div className="prize-pyramid py-5 text-center text-white">
-        <p>Loading...</p>
+      <div className={`${themeStyles.detailsLoader} ${publicMode ? themeStyles.publicDetailsLoader : ""}`} role="status" aria-label="Loading lottery details">
+        <div className={themeStyles.loaderHeading}>
+          <span className={themeStyles.loaderLogo} />
+          <span className={themeStyles.loaderTitle} />
+          <span className={themeStyles.loaderDate} />
+        </div>
+        <div className={themeStyles.loaderColumns}>
+          <section className={themeStyles.loaderCard}>
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderSectionTitle}`} />
+            <div className={themeStyles.loaderTableHead}>{Array.from({ length: 5 }, (_, i) => <span key={i} className={themeStyles.loaderBlock} />)}</div>
+            {Array.from({ length: 10 }, (_, i) => <div key={i} className={themeStyles.loaderTableRow}>{Array.from({ length: 5 }, (_, j) => <span key={j} className={themeStyles.loaderBlock} />)}</div>)}
+          </section>
+          <section className={`${themeStyles.loaderCard} ${themeStyles.loaderPrizeCard}`}>
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderBrand}`} />
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderTitle}`} />
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderPrice}`} />
+            <div className={themeStyles.loaderPrizeRows}>{Array.from({ length: 4 }, (_, i) => <span key={i} className={themeStyles.loaderBlock} />)}</div>
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderTimer}`} />
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderPurchase}`} />
+          </section>
+          <section className={themeStyles.loaderCard}>
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderTitle} ${themeStyles.loaderSummaryTitle}`} />
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderSectionTitle}`} />
+            {Array.from({ length: 3 }, (_, i) => <span key={i} className={`${themeStyles.loaderBlock} ${themeStyles.loaderStat}`} />)}
+            <span className={`${themeStyles.loaderBlock} ${themeStyles.loaderSectionTitle}`} />
+            <div className={themeStyles.loaderTicketGrid}>{Array.from({ length: 15 }, (_, i) => <span key={i} className={themeStyles.loaderBlock} />)}</div>
+          </section>
+        </div>
+        <span className={themeStyles.loaderMessage}><i /> Loading lottery details…</span>
       </div>
     );
   }
@@ -717,7 +781,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
             {/* ── Buy Tickets ── */}
             <div className={`col-xl-4 col-lg-6 col-md-6 d-none d-md-block ${themeStyles.purchaseColumn}`}>
               <div className="lotteries-card-items style-lottery style-padding-30">
-                <div className="content">
+                <div className={`content ${publicMode ? themeStyles.summaryHeading : ""}`}>
                   <h5>{drawTitle}</h5>
                   <p className="text-white">{drawAtText}</p>
                 </div>
@@ -782,149 +846,171 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
               <div className={`lotteries-card-items style-lottery style-padding-30 ${themeStyles.ticketStatsCard} ${publicMode ? boardStyles.animatedRimCard : ""}`}>
                 {publicMode && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
                 <Image className={themeStyles.cardBrandLogo} src={details?.img || "/images/logo.png"} alt="" width={132} height={82} unoptimized />
-                <div className="content">
+                <div className={`content ${publicMode ? themeStyles.summaryHeading : ""}`}>
                   <h5>{drawTitle}</h5>
                   <p className="text-white">
                     <i className="fa-regular fa-calendar-days" aria-hidden="true" /> {drawAtText}
                   </p>
                 </div>
-                <h6>Recent Tickets Purchase</h6>
+                <h6>
+                  {publicMode ? <span className={themeStyles.purchaseLabel}>Recent Tickets Purchase</span> : "Recent Tickets Purchase"}
+                </h6>
                 <div className="ticket-purchase-history-box">
-                  <div className="info-row">
-                    <span className={themeStyles.statLabel}><TicketPriceIcon />Your Ticket</span>
-                    {/* Shows count from current round's auth tickets if available, else falls back to round data */}
-                    <span className="value">
-                      {topWinners?.auth_tickets?.length ?? userTicket}
-                    </span>
+                  <div className={themeStyles.statsGrid}>
+                    <div className="info-row">
+                      <span className={themeStyles.statLabel}>
+                        {publicMode ? <span className={`${themeStyles.ticketStack} ${themeStyles.pinkTickets}`} aria-hidden="true">
+                          <Image src="/images/lottery/double-purple-tickets.svg" alt="" width={38} height={34} />
+                        </span> : <TicketPriceIcon />}
+                        <span className={themeStyles.statText}>Your Tickets</span>
+                      </span>
+                      <span className="value">{ownedTicketCount}</span>
+                    </div>
+                    <div className="divider"></div>
+                    <div className="info-row">
+                      <span className={themeStyles.statLabel}><i className="fa-solid fa-coins" aria-hidden="true" /><span className={themeStyles.statText}>Total Amount</span></span>
+                      <span className="value">${(ownedTicketCount * ticketPrice).toFixed(2)}</span>
+                    </div>
+                    <div className="divider"></div>
+                    <div className={`info-row ${Number.parseFloat(winningPossibility) > 0 ? themeStyles.chanceStat : ""}`}>
+                      <span className={themeStyles.statLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" /><span className={themeStyles.statText}>Winning Chance</span></span>
+                      <span className="value">{winningPossibility}</span>
+                    </div>
+                    <div className="divider"></div>
                   </div>
-                  <div className="divider"></div>
-                  <div className="info-row">
-                    <span className={themeStyles.statLabel}><i className="fa-solid fa-coins" aria-hidden="true" />Total Amount</span>
-                    <span className="value">${((topWinners?.auth_tickets?.length ?? userTicket) * ticketPrice).toFixed(2)}</span>
-                  </div>
-                  <div className="divider"></div>
-                  <div className="info-row">
-                    <span className={themeStyles.statLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" />Winning Chance</span>
-                    <span className="value">{winningPossibility}</span>
-                  </div>
-                  <div className="divider"></div>
                   <div className="ticket-header">
-                    <h3>Winning Tickets</h3>
-                    <div className="short-line"></div>
+                    {publicMode && <Image className={themeStyles.winningTrophy} src="/images/lottery/first-place-trophy.png" alt="" width={110} height={55} />}
+                    <h3>Winning Tickets {publicMode && <span className={themeStyles.winningCount}>({ownedTicketCount})</span>}</h3>
+                    {!publicMode && <div className="short-line" />}
                   </div>
-                  {/* <div className="ticket-grid text-start text-left">
-                    {round?.my_tickets?.map((p, index) => (
-                      <span key={index} className="text-start text-left">
-                        <i className="fa-solid fa-ticket me-1 text-warning"></i>{p}</span>
-                    ))}
-                  </div> */}
-                  {/* ── Ticket Grid with "See More" ── */}
-                  <div className="ticket-grid text-start text-left">
-                    {(round?.my_tickets?.length ?? 0) > 28
-                      ? round!.my_tickets!.slice(0, 28).map((p, index) => (
-                          <span key={index} className="text-start text-left">
-                            <i className="fa-solid fa-ticket me-1 text-warning"></i>{p}
-                          </span>
-                        ))
-                      : round?.my_tickets?.map((p, index) => (
-                          <span key={index} className="text-start text-left">
-                            <i className="fa-solid fa-ticket me-1 text-warning"></i>{p}
-                          </span>
-                        ))
-                    }
-                  </div>
+                  {publicMode ? (
+                    <div className={themeStyles.purchasePanel}>
+                      <div className={themeStyles.purchaseReceipt}>
+                        <span><i className="fa-regular fa-clock" aria-hidden="true" /> Recent Purchase</span>
+                        <span className={themeStyles.purchaseDate}>{recentPurchaseTime ? moment(recentPurchaseTime).local().format("MMM D, YYYY, h:mm:ss A") : "Date unavailable"}</span>
+                        <strong className={ticketCodes.length > 0 ? themeStyles.purchasedState : themeStyles.emptyState}>
+                          {ticketCodes.length > 0 ? "✓ Purchased" : "No purchase"}
+                        </strong>
+                      </div>
+                      {ticketCodes.length > 0 ? (
+                        <>
+                          <div className={themeStyles.purchaseLegend}>
+                            <span title="Recently purchased in this transaction"><i className="fa-solid fa-circle-check" aria-hidden="true" /> Recent purchase</span>
+                            <span title="Other purchased tickets"><i className="fa-solid fa-ticket" aria-hidden="true" /> Other tickets</span>
+                          </div>
+                          <div className={themeStyles.purchaseTicketGrid}>
+                            {visibleTicketCodes.map((code, index) => {
+                              const purchasedAt = round?.auth_tickets?.find(ticket => ticket.ticket_code === code)?.created_at;
+                              const timestamp = purchasedAt || recentPurchaseTime || systemTimestamp;
+                              const purchaseMoment = timestamp ? moment(timestamp).local() : null;
+                              return (
+                                <span key={`${code}-${index}`} title={code} className={recentTicketCodes.has(code) ? themeStyles.recentTicket : undefined}>
+                                  <i className="fa-solid fa-ticket" aria-hidden="true" />
+                                  <span className={themeStyles.purchaseTicketInfo}>
+                                    <span>{code}</span>
+                                    {purchaseMoment?.isValid() && (
+                                      <small>
+                                        <time dateTime={timestamp}>{purchaseMoment.format("DD MMM YY, HH:mm:ss")}</time>
+                                      </small>
+                                    )}
+                                  </span>
+                                  {recentTicketCodes.has(code) && <span className={themeStyles.purchaseCheck} aria-hidden="true"><i className="fa-solid fa-check" /></span>}
+                                </span>
+                              );
+                            })}
+                          </div>
+                          {ticketPageCount > 1 && (
+                            <div className={themeStyles.ticketPager}>
+                              <button type="button" aria-label="Previous ticket page" disabled={currentTicketPage === 1} onClick={() => setTicketPage(currentTicketPage - 1)}>‹</button>
+                              <span>{currentTicketPage} / {ticketPageCount}</span>
+                              <button type="button" aria-label="Next ticket page" disabled={currentTicketPage === ticketPageCount} onClick={() => setTicketPage(currentTicketPage + 1)}>›</button>
+                            </div>
+                          )}
+                        </>
+                      ) : (
+                        <p className={themeStyles.noTicketsMessage}>No tickets purchased for this round yet.</p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="ticket-grid text-start text-left">
+                      {ticketCodes.slice(0, 28).map((code, index) => (
+                        <span key={`${code}-${index}`} className="text-start text-left"><i className="fa-solid fa-ticket me-1 text-warning" />{code}</span>
+                      ))}
+                    </div>
+                  )}
 
-                  {/* See More button */}
-                  {(round?.my_tickets?.length ?? 0) > 28 && (
+                  {!publicMode && ticketCodes.length > 28 && (
                     <div className="text-center mt-3 w-50 mx-auto">
-                      <button
-                        className="btn btn-sm btn-outline-warning mt-2 w-100"
-                        onClick={() => setShowAllTickets(true)}
-                      >
-                        See More ({round!.my_tickets!.length} total)
-                      </button>
+                      <button className="btn btn-sm btn-outline-warning mt-2 w-100" onClick={() => setShowAllTickets(true)}>See More ({ticketCodes.length} total)</button>
                     </div>
                   )}
 
 
                   {/* ── All Tickets Modal ── */}
-                  {showAllTickets && (
-                    <div
-                      style={{
-                        position: "fixed", inset: 0, zIndex: 9999,
-                        background: "rgba(0,0,0,0.75)",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                      }}
-                      onClick={() => setShowAllTickets(false)}
-                    >
-                      <div className="bg-dark"
-                        style={{
-                          borderRadius: "12px",
-                          padding: "24px", maxWidth: "600px", width: "90%",
-                          maxHeight: "80vh", display: "flex", flexDirection: "column",
-                          border: "1px solid rgba(255,255,255,0.1)",
-                        }}
+                  {showAllTickets && typeof document !== "undefined" && createPortal(
+                    <div className={themeStyles.allTicketsOverlay} onClick={() => setShowAllTickets(false)}>
+                      <section
+                        className={themeStyles.allTicketsModal}
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="all-tickets-title"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        {/* Modal Header */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "16px" }}>
-                          <h5 style={{ color: "#fff", margin: 0 }}>
-                            All Tickets
-                            <span style={{ color: "#ffc107", marginLeft: "8px", fontSize: "14px" }}>
-                              ({round?.my_tickets?.length} total)
-                            </span>
-                          </h5>
-                          <button
-                            onClick={() => setShowAllTickets(false)}
-                            style={{
-                              background: "none", border: "none", color: "#aaa",
-                              fontSize: "22px", cursor: "pointer", lineHeight: 1,
-                            }}
-                          >
-                            &times;
-                          </button>
+                        <header className={themeStyles.allTicketsHeader}>
+                          <div>
+                            <span className={themeStyles.allTicketsEyebrow}><i className="fa-solid fa-ticket" aria-hidden="true" /> Ticket history</span>
+                            <h2 id="all-tickets-title">All Tickets <span>{ticketCodes.length} total</span></h2>
+                          </div>
+                          <button type="button" className={themeStyles.allTicketsClose} aria-label="Close ticket history" onClick={() => setShowAllTickets(false)}>×</button>
+                        </header>
+                        <div className={themeStyles.allTicketsGrid}>
+                          {ticketCodes.map((code, index) => {
+                            const purchasedAt = round?.auth_tickets?.find(ticket => ticket.ticket_code === code)?.created_at;
+                            const timestamp = purchasedAt || recentPurchaseTime || systemTimestamp;
+                            const purchaseMoment = timestamp ? moment(timestamp).local() : null;
+                            return (
+                              <div key={`${code}-${index}`} className={`${themeStyles.allTicketItem} ${boardStyles.animatedRimCard} ${boardStyles.animatedRimPoints}`}>
+                                <span className={boardStyles.animatedRim} aria-hidden="true" />
+                                <i className="fa-solid fa-ticket" aria-hidden="true" />
+                                <div>
+                                  <strong>{code}</strong>
+                                  {purchaseMoment?.isValid() && (
+                                    <small>
+                                      <time dateTime={timestamp}>{purchaseMoment.format("DD MMM YYYY, HH:mm:ss")}</time>
+                                    </small>
+                                  )}
+                                </div>
+                                {recentTicketCodes.has(code) && <span className={themeStyles.allTicketCheck} aria-label="Recent purchase"><i className="fa-solid fa-check" aria-hidden="true" /></span>}
+                              </div>
+                            );
+                          })}
                         </div>
-
-                        {/* Scrollable ticket list */}
-                        <div
-                          style={{
-                            overflowY: "auto", flex: 1,
-                            display: "flex", flexWrap: "wrap", gap: "8px",
-                          }}
-                        >
-                          {round?.my_tickets?.map((p, index) => (
-                            <span
-                              key={index}
-                              style={{
-                                background: "rgba(255,193,7,0.1)",
-                                border: "1px solid rgba(255,193,7,0.3)",
-                                borderRadius: "6px", padding: "4px 10px",
-                                color: "#fff", fontSize: "13px", whiteSpace: "nowrap",
-                              }}
-                            >
-                              <i className="fa-solid fa-ticket me-1 text-warning"></i>{p}
-                            </span>
-                          ))}
-                        </div>
-
-                        {/* Modal Footer */}
-                        <div style={{ marginTop: "16px", textAlign: "center" }}>
-                          <button
-                            className="btn btn-sm btn-outline-secondary"
-                            onClick={() => setShowAllTickets(false)}
-                          >
-                            Close
-                          </button>
-                        </div>
-                      </div>
+                        <footer className={themeStyles.allTicketsFooter}>
+                          <span><i className="fa-regular fa-clock" aria-hidden="true" /> Date and time shown in your local timezone</span>
+                          <button type="button" onClick={() => setShowAllTickets(false)}>Cancel</button>
+                        </footer>
+                      </section>
                     </div>
-                  )}
+                  , document.body)}
                 </div>
-                <div className="lotterie-btn style-3">
-                  <Link href={`/dashboard/ticket-history?tab=${tabKey}`} className="btn--primary">
-                    <i className="fa-solid fa-ticket" aria-hidden="true" /> Tickets History
-                  </Link>
-                </div>
+                {publicMode ? (
+                  <div className={themeStyles.ticketActions}>
+                    {ticketCodes.length > 0 && (
+                      <button type="button" className={themeStyles.seeMoreButton} onClick={() => setShowAllTickets(true)}>
+                        See More ({ticketCodes.length} total) <i className="fa-solid fa-chevron-down" aria-hidden="true" />
+                      </button>
+                    )}
+                    <Link href={`/dashboard/ticket-history?tab=${tabKey}`} className={themeStyles.historyButton}>
+                      <i className="fa-solid fa-ticket" aria-hidden="true" /> Tickets History
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="lotterie-btn style-3">
+                    <Link href={`/dashboard/ticket-history?tab=${tabKey}`} className="btn--primary">
+                      <i className="fa-solid fa-ticket" aria-hidden="true" /> Tickets History
+                    </Link>
+                  </div>
+                )}
               </div>
             </div>
           </div>
