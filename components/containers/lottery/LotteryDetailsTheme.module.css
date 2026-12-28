@@ -216,7 +216,7 @@
   .dashboardThreeColumn {
     display: grid !important;
     grid-template-columns: minmax(0, 1fr) minmax(370px, 1.15fr) minmax(0, 1fr);
-    align-items: start !important;
+    align-items: stretch !important;
     gap: 18px !important;
     width: min(100% - 32px, 1440px);
   }
@@ -231,7 +231,9 @@
   .publicThreeColumn .historyColumn,
   .publicThreeColumn .ticketHistoryColumn { grid-row: 1; }
   .dashboardThreeColumn .historyColumn,
-  .dashboardThreeColumn .ticketHistoryColumn { align-self: start; margin-top: 0 !important; }
+  .dashboardThreeColumn .ticketHistoryColumn { align-self: stretch; height: 100%; margin-top: 0 !important; }
+  .dashboardThreeColumn .referenceCard { align-self: stretch; height: 100%; }
+  .dashboardThreeColumn .referenceCard > * { height: 100%; }
   .dashboardThreeColumn .historyColumn > :global(.lotteries-card-items),
   .dashboardThreeColumn .ticketHistoryColumn > :global(.lotteries-card-items) { padding: 15px !important; }
 }
@@ -850,6 +852,27 @@
   .publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
     margin-top: 44px;
   }
+}
+
+@media (min-width: 1280px) {
+  .publicThreeColumn .historyColumn .winnerCard {
+    display: flex;
+    flex-direction: column;
+  }
+  .publicThreeColumn .historyColumn .winnerCard :global(.winner-table-container) { flex: 1 1 auto; }
+  .publicThreeColumn .historyColumn .winnerCard :global(.winner-table-item) { border-spacing: 0 5px; }
+  .publicThreeColumn .historyColumn .winnerCard :global(.winner-table-item tbody tr td) { height: 32px; }
+  .publicThreeColumn .historyColumn .winnerCard :global(.lotterie-btn) {
+    flex: 0 0 auto;
+    margin-top: auto !important;
+    padding-top: 12px;
+  }
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
+    display: flex;
+    flex-direction: column;
+    height: 100% !important;
+  }
+  .publicThreeColumn .ticketStatsCard .ticketActions { margin-top: auto; }
 }
 
 .publicThreeColumn :is(.winnerCard, .ticketStatsCard) {
