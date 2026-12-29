@@ -647,3 +647,27 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 575px) {
+  .compactGrid .resultsTable table { border-spacing: 0 3px; }
+  .compactGrid .resultsTable :is(td, th) { line-height: 1.2; }
+  .compactGrid .resultsTable td { padding-block: 2px; }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content) + div {
+    width: 48%;
+    margin-block: -8px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items) {
+    margin-block: 8px 6px;
+    padding-block: 4px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p) {
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p i) { font-size: 16px; }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items span) {
+    min-width: 42px;
+    padding: 3px 5px;
+    font-size: 12px;
+  }
+}
