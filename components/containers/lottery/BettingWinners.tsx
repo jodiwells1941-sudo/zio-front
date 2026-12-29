@@ -1,8 +1,9 @@
 "use client";
 
 import { useCountdown } from "@/components/dashboard/Tickets/TicketHistoryPage";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { winnerCardThemeStyle, type WinnerTheme } from "./winnerCardTheme";
 import { lotteryCardAccent, lotteryCardBackground } from "./lotteryCardBackground";
@@ -275,17 +276,49 @@ export default function BettingWinners({
   compact?: boolean;
 }) {
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileCard, setMobileCard] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 650px)");
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  useEffect(() => setMobileCard(0), [winners]);
+  const mobileSlider = compact && isMobile;
+  const activeMobileCard = Math.min(mobileCard, Math.max(0, lotteries.length - 1));
+  const visibleLotteries = mobileSlider
+    ? lotteries.slice(activeMobileCard, activeMobileCard + 1)
+    : lotteries;
+  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, 6500);
 
   return (
-    <div className={compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid} data-dashboard-card-track="results">
-      {lotteries.map((lottery, idx) => {
+    <>
+    <div
+      ref={carouselRef}
+      className={`${compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid} ${mobileSlider ? styles.compactMobileSlider : ""}`}
+      data-dashboard-card-track="results"
+      onTouchStart={mobileSlider ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+      onTouchEnd={mobileSlider ? (event) => {
+        if (touchStartX.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchStartX.current;
+        touchStartX.current = null;
+        if (Math.abs(delta) < 40 || lotteries.length < 2) return;
+        setMobileCard((index) => (index + (delta < 0 ? 1 : lotteries.length - 1)) % lotteries.length);
+      } : undefined}
+    >
+      {visibleLotteries.map((lottery) => {
+        const idx = lotteries.findIndex((item) => item.id === lottery.id);
         const rounds = lottery.lottery_rounds ?? [];
         if (rounds.length === 0) return null;
 
         return (
           <div
             key={idx}
-            className={styles.winnerColumn}
+            className={`${styles.winnerColumn} ${mobileSlider ? styles.mobileWinnerSlide : ""}`}
             data-aos="fade-up"
             data-aos-duration="600"
           >
@@ -294,5 +327,28 @@ export default function BettingWinners({
         );
       })}
     </div>
+    {mobileSlider && lotteries.length > 1 && (
+      <nav className={styles.mobileWinnerControls} aria-label="Recent champion cards">
+        <button type="button" aria-label="Previous champion" onClick={() => setMobileCard((index) => (index + lotteries.length - 1) % lotteries.length)}>
+          <i className="ti ti-chevron-left" aria-hidden="true" />
+        </button>
+        <div>
+          {lotteries.map((lottery, index) => (
+            <button
+              key={lottery.id}
+              type="button"
+              aria-label={`Show champion card ${index + 1}: ${lottery.name || "Lottery"}`}
+              aria-current={activeMobileCard === index ? "true" : undefined}
+              onClick={() => setMobileCard(index)}
+            />
+          ))}
+        </div>
+        <span aria-live="polite">{activeMobileCard + 1} / {lotteries.length}</span>
+        <button type="button" aria-label="Next champion" onClick={() => setMobileCard((index) => (index + 1) % lotteries.length)}>
+          <i className="ti ti-chevron-right" aria-hidden="true" />
+        </button>
+      </nav>
+    )}
+    </>
   );
 }

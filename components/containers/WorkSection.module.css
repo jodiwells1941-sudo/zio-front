@@ -585,5 +585,101 @@
 
 @media (max-width: 575px) {
     .steps { grid-template-columns: minmax(0, 1fr); max-width: 330px; margin-inline: auto; }
-    .artwork { width: min(52vw, 155px); }
+    .mobileSteps {
+        display: flex;
+        overflow: hidden;
+        touch-action: pan-y;
+        overscroll-behavior-x: contain;
+    }
+    .mobileSteps > li {
+        flex: 0 0 100%;
+        width: 100%;
+        animation: workStepReveal .22s ease-out both;
+    }
+    .artwork { width: min(42vw, 125px); }
+    .artwork > :is(.ticketBadge, .cartBadge, .trophyBadge) { inset: 5% 8% auto auto; }
+    .section .steps h3 { width: min(58%, 210px); margin-top: 8px; padding: 9px 7px; font-size: 16px; }
+    .section .steps p { margin-top: 6px; font-size: 12px; }
+    .mobileStepControls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 12px auto 0;
+        color: #f8efff;
+        font-size: 12px;
+        font-weight: 800;
+    }
+    .mobileStepControls > button {
+        display: grid;
+        flex: 0 0 32px;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border: 1px solid #c879e8;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #35104a, #160921);
+        box-shadow: inset 0 1px 5px #e2a3ff24, 0 0 9px #c35ce95c;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+    }
+    .mobileStepControls > div { display: flex; align-items: center; gap: 5px; }
+    .mobileStepControls > div button {
+        width: 7px;
+        height: 7px;
+        padding: 0;
+        border: 0;
+        border-radius: 999px;
+        background: #87539c;
+        cursor: pointer;
+    }
+    .mobileStepControls > div button[aria-current="true"] {
+        width: 17px;
+        background: linear-gradient(90deg, #ffe58a, #ffbf35);
+        box-shadow: 0 0 8px #ffca4d9c;
+    }
+    .mobileStepControls :focus-visible { outline: 2px solid #ffd774; outline-offset: 3px; }
+    .footer {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+        min-height: 0;
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 18px;
+        text-align: center;
+    }
+    .footerLead { justify-content: center; gap: 8px; }
+    .footerLead > img { width: 36px; height: 34px; }
+    .footerLead b { font-size: 15px !important; }
+    .footerFeatures {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        border-inline: 0;
+        border-block: 1px solid #cc92ea77;
+        padding: 8px 0;
+    }
+    .footerFeatures > span {
+        flex-direction: column;
+        justify-content: center;
+        gap: 3px;
+        min-width: 0;
+        font-size: 9px;
+    }
+    .footerFeatures img { width: 31px; height: 31px; }
+    .footerEnd { justify-content: center; gap: 8px; }
+    .footerEnd > img { width: 29px; height: 32px; }
+    .footerEnd b { font-size: 11px; }
+    .footerFree { width: 40px; font-size: 14px; }
+}
+
+@keyframes workStepReveal {
+    from { opacity: .7; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mobileSteps > li { animation: none; }
 }

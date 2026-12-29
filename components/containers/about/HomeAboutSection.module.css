@@ -343,3 +343,7 @@
     0%, 100% { filter: brightness(1); }
     50% { filter: brightness(1.2) drop-shadow(0 0 5px #f1b85d66); }
 }
+
+@media (max-width: 767px) {
+    .section { display: none; }
+}

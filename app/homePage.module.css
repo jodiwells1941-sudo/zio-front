@@ -369,7 +369,15 @@
 .homePage :global(#how-it-works) { scroll-margin-top: 100px; }
 
 @media (max-width: 575px) {
-  .showcase :global(.featured-lotteries) { padding-bottom: 24px; }
+  .showcase :global(.featured-lotteries) { padding-block: 12px 20px; }
+  .showcase :global(.featured-lotteries__header) { margin-bottom: 12px; }
+  .showcase :global(.featured-lotteries__header h2) {
+    gap: 5px;
+    font-size: clamp(20px, 5.8vw, 24px);
+    line-height: 1.08;
+  }
+  .showcase :global(.featured-lotteries__header h2 svg) { width: 19px !important; height: 29px !important; }
+  .showcase :global(.featured-lotteries__header p) { margin-top: 5px; font-size: 12px; }
   .showcase :global(.featured-lotteries__item) { min-height: 86px; }
 }
 
@@ -716,4 +724,13 @@
 @media (prefers-reduced-motion: reduce) {
   .homePage :global(.home-hover-card:is(:hover, :focus-within) > .home-hover-rim)::before,
   .homePage :global(.home-hover-card:is(:hover, :focus-within) > .home-hover-rim)::after { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .homePage { background-color: #070511; }
+  .homePage .pageSections > *,
+  .homePage .pageSections > * :global(section) {
+    background-color: rgba(4, 3, 12, .28);
+    background-blend-mode: multiply;
+  }
 }
