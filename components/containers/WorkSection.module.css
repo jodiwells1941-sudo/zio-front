@@ -584,7 +584,9 @@
 }
 
 @media (max-width: 575px) {
-    .steps { grid-template-columns: minmax(0, 1fr); max-width: 330px; margin-inline: auto; }
+    .footer { display: none; }
+    .section .header p { font-size: 12px; line-height: 1.25; }
+    .steps { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-inline: auto; }
     .mobileSteps {
         display: flex;
         overflow: hidden;
@@ -596,10 +598,10 @@
         width: 100%;
         animation: workStepReveal .22s ease-out both;
     }
-    .artwork { width: min(42vw, 125px); }
+    .artwork { width: min(60vw, 180px); }
     .artwork > :is(.ticketBadge, .cartBadge, .trophyBadge) { inset: 5% 8% auto auto; }
-    .section .steps h3 { width: min(58%, 210px); margin-top: 8px; padding: 9px 7px; font-size: 16px; }
-    .section .steps p { margin-top: 6px; font-size: 12px; }
+    .section .steps h3 { width: min(64%, 230px); margin-top: 8px; padding: 9px 7px; font-size: 16px; }
+    .section .steps p { margin-top: 6px; font-size: 10px; }
     .mobileStepControls {
         display: flex;
         align-items: center;

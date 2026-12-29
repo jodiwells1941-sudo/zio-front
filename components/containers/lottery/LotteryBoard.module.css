@@ -2451,3 +2451,163 @@
 :global(.compact-lottery-board) .boardCard:not(.compactCard) .prizeSection + .timeLeft {
   margin-top: 0;
 }
+
+@media (max-width: 767px) {
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) {
+    --logo-height: 68px;
+    gap: 4px;
+    padding: 6px 8px 8px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop {
+    min-height: 48px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .boardTop .brandLogo {
+    width: 126px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .playPanel {
+    gap: 4px;
+    padding-block: 4px 2px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .prizeSection {
+    gap: 4px;
+    margin-top: 3px;
+    padding-bottom: 2px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .firstPrize {
+    height: 36px;
+    min-height: 36px;
+    flex-basis: 36px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .firstPrize .prizeAmount {
+    font-size: 25px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .topPrizeRow .prizeAmount {
+    font-size: 12px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .firstPrizeBadge {
+    top: -11px;
+    min-height: 18px;
+    padding-block: 1px;
+    font-size: 9px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .topPrizeRow .prizeCapsule {
+    min-height: 27px;
+    padding-block: 1px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) :is(.middlePrizeRow, .lastPrizeRow) .prizeCapsule {
+    min-height: 23px;
+    padding-block: 0;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .timeLeft {
+    margin-block: 2px;
+    padding-block: 2px;
+    gap: 3px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > span {
+    min-height: 34px;
+    padding-block: 1px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .purchasePanel {
+    gap: 3px;
+    padding-block: 5px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketCounter {
+    min-height: 32px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .payButton {
+    min-height: 30px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .trustRow {
+    margin-block: 1px;
+    font-size: 8px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .timeLeft {
+    gap: 2px;
+    padding-block: 1px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .timeLeft > p {
+    font-size: 10px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown {
+    gap: 2px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > span {
+    min-height: 27px;
+    padding: 1px;
+    border-radius: 7px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > span > b {
+    font-size: 12px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > span > small {
+    font-size: 7px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > i {
+    font-size: 11px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .purchasePanel {
+    width: 92%;
+    align-self: center;
+    gap: 2px;
+    padding: 4px 5px;
+    border-radius: 10px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketPrice {
+    gap: 5px;
+    font-size: 11px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketPriceValue {
+    font-size: 13px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketCounter {
+    min-height: 26px;
+    gap: 4px;
+    padding: 2px 5px;
+    font-size: 9px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketControls {
+    gap: 3px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketControls button {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .ticketControls input {
+    width: 40px;
+    height: 22px;
+    font-size: 10px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .payButton {
+    width: 62%;
+    min-height: 22px;
+    gap: 5px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .payButton > span {
+    font-size: 12px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .historyButton {
+    min-height: 26px;
+    padding: 2px 12px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .countdown > span {
+    flex: 0 1 56px;
+    max-width: 56px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .topPrizeRow .prizeCapsule .prizeAmount {
+    font-size: 18px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .prizeSection {
+    gap: 6px;
+  }
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .topPrizeRow + .middlePrizeRow,
+  :global(.compact-lottery-board) .boardCard:not(.compactCard) .middlePrizeRow + .lastPrizeRow {
+    margin-top: -3px;
+  }
+}

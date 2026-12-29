@@ -470,6 +470,7 @@
 }
 
 @media (max-width: 767px) {
+    .testimonials { padding-bottom: 10px; }
     .referral { display: none; }
     .reviews, .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .review figcaption { gap: 8px; }

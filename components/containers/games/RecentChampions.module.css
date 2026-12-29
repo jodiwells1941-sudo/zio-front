@@ -233,6 +233,8 @@
 @media (max-width: 575px) {
     .section { padding-block: 54px 42px; }
     .section .header { padding-block-end: 8px; }
+    .section .header p,
+    .section .carousel { display: none; }
     .badge { padding: 6px 12px; }
     .section .header h2 { margin-block: 9px; font-size: clamp(28px, 8vw, 38px); }
     .section .header p { max-width: 39ch; }

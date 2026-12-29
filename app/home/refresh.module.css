@@ -178,12 +178,20 @@
 }
 
 @media (max-width: 767px) {
-    .refresh { --home-background-art-opacity: .08; }
+    .refresh {
+        --home-background-art-opacity: .08;
+        --home-section-padding: 24px;
+    }
     .refresh .showcaseBand::before { opacity: .32; }
     .refresh :global(section[aria-labelledby="home-top-rated-title"]) { --home-background-art-opacity: .08; }
     .refresh :global(section[aria-labelledby="trending-lotteries-title"])::before,
     .refresh :global(section[aria-labelledby="how-it-works-title"])::before { opacity: .08; }
     .refresh :global([data-home-closing])::before { opacity: .08; }
+    .refresh .sectionSpacing :global([data-home-closing]) { padding-top: 0; }
+    .refresh .sectionSpacing :global([data-home-story-band]) { padding-block: 0 8px; }
+    .refresh .sectionSpacing :global(section[aria-labelledby="trending-lotteries-title"]) {
+        padding-block: 28px 24px;
+    }
 }
 
 .refresh :is(a[href], button, input, select, textarea):focus-visible {

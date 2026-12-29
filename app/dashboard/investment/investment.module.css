@@ -1374,6 +1374,18 @@
 }
 
 @media (max-width: 575px) {
+  .plan.rimOnly { padding: 10px 9px 9px; }
+  .plan.rimOnly .planIcon { margin-bottom: 4px; }
+  .plan.rimOnly h3 { margin-bottom: 4px; }
+  .plan.rimOnly .planDescription { min-height: 26px; padding-block: 3px; }
+  .plan.rimOnly .planArt { padding-top: 2px; }
+  .plan.rimOnly .planRate { margin-block: 9px 11px; }
+  .plan.rimOnly .planHighlights { gap: 2px; margin-bottom: 4px; }
+  .plan.rimOnly .planHighlights > div { line-height: 1.15; }
+  .plan.rimOnly .planSelect { min-height: 34px; }
+}
+
+@media (max-width: 575px) {
   .investmentBenefits {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1442,4 +1454,27 @@
     .investmentBenefits li + li { border-inline-start: 1px solid #c8a76a55; }
     .investmentBenefits i { font-size: 20px; }
   }
+}
+
+@media (max-width: 575px) {
+  .plan.rimOnly {
+    padding: 8px 8px 7px;
+  }
+  .plan.rimOnly .planIcon {
+    width: 47px;
+    height: 43px;
+    margin: 0 0 3px;
+  }
+  .plan.rimOnly .planIcon > img { width: 38px; height: 35px; }
+  .plan.rimOnly h3 { margin-bottom: 3px; font-size: 17px; }
+  .plan.rimOnly .planDescription { min-height: 23px; padding: 2px 8px; font-size: 11px; }
+  .plan.rimOnly .planArt { padding-top: 0; margin-bottom: -10px; }
+  .plan.rimOnly .planArt img { height: 58px; }
+  .plan.rimOnly .planRate { min-height: 25px; margin-block: 6px 8px; padding-block: 2px; }
+  .plan.rimOnly .planRate::before { bottom: -9px; }
+  .plan.rimOnly .planRate::after { bottom: -7px; }
+  .plan.rimOnly .planHighlights { gap: 0; margin: 0 0 3px; }
+  .plan.rimOnly .planHighlights > div { min-height: 26px; padding-block: 2px; font-size: 16px; line-height: 1.2; }
+  .plan.rimOnly .planHighlights i { font-size: 16px; }
+  .plan.rimOnly .planSelect { min-height: 31px; }
 }
