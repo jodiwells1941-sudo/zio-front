@@ -842,13 +842,14 @@
 .newsletterGiftScene::before { position: absolute; inset: 26% 6% 4%; border-radius: 50%; background: radial-gradient(ellipse, #9f35ed4a, transparent 68%); content: ""; }
 .newsletterGiftScene > span { position: absolute; display: block; }
 .newsletterGiftScene img { object-fit: contain; }
-.newsletterGift { z-index: 2; inset: 27% 4% 0; filter: drop-shadow(0 7px 10px #b929eb65); }
+.newsletterGift { z-index: 2; inset: 27% 4% 0; translate: 0 5px; filter: drop-shadow(0 7px 10px #b929eb65); }
+.newsletterGiftScene > .newsletterTicket { display: none; }
 .newsletterTicket { z-index: 1; inset: -2% 6% 61% 12%; filter: drop-shadow(0 3px 4px #fbbf24a1); }
 .newsletterTicketText { position: absolute; top: 39%; left: 5%; display: block; width: 64%; transform: rotate(-13deg); color: #623008; font: italic 900 clamp(9px, .8vw, 12px) / 1 Arial, Helvetica, sans-serif; letter-spacing: -.07em; text-align: center; white-space: nowrap; text-shadow: 0 1px #ffe59a; }
 .newsletterConfetti { z-index: 3; width: 7px; height: 12px; clip-path: polygon(20% 0, 100% 20%, 70% 100%, 0 78%); background: linear-gradient(140deg, #ffe587, #c07509); filter: drop-shadow(0 0 3px #f8bc34a0); }
-.newsletterConfettiOne { top: 25%; left: 13%; rotate: -27deg; }
-.newsletterConfettiTwo { top: 23%; right: 10%; rotate: 34deg; }
-.newsletterConfettiThree { top: 8%; right: 21%; rotate: -15deg; }
+.newsletterConfettiOne { top: 38%; left: 0%; rotate: -27deg; }
+.newsletterConfettiTwo { top: 40%; right: auto; left: 68%; rotate: 34deg; }
+.newsletterConfettiThree { top: 22%; right: auto; left: 33%; rotate: -15deg; }
 @media (prefers-reduced-motion: no-preference) {
     .newsletterArt:first-child { animation: newsletterEnvelopeFloat 5.6s ease-in-out infinite; }
     .newsletterGift { animation: newsletterGiftFloat 6.2s ease-in-out -2.3s infinite; }
@@ -889,15 +890,21 @@
 
 @media (max-width: 480px) {
     .storyBand .newsletter {
-        grid-template-columns: 46px minmax(0, 1fr) 46px;
-        gap: 5px;
+        grid-template-columns: 42px minmax(0, 1fr) 42px;
+        gap: 4px;
         min-height: 0;
         margin-block: 10px;
-        padding: 10px 7px;
+        padding: 12px 8px;
     }
-    .newsletterArt, .newsletterGiftScene { display: block; width: 46px; }
+    .newsletterArt, .newsletterGiftScene { display: block; width: 42px; }
+    .storyBand .newsletterGiftScene { overflow: hidden; border-radius: 9px; }
+    .storyBand .newsletterGiftScene > .newsletterConfetti { width: 4px; height: 7px; }
     .newsletter h2 { font-size: 15px; line-height: 1.15; }
     .newsletter p { font-size: 10px; line-height: 1.3; }
+    .storyBand .newsletter form { min-width: 0; min-height: 38px; margin-top: 8px; padding: 2px; }
+    .storyBand .newsletter form > i { flex: 0 0 auto; margin-inline-start: 7px; font-size: 12px; }
+    .storyBand .newsletter input { min-width: 0; padding: 5px 7px; font-size: 13px; }
+    .storyBand .newsletter button { flex: 0 0 33px; width: 33px; min-height: 33px; padding: 0; }
 }
 
 @media (max-width: 575px) {
@@ -914,4 +921,8 @@
     .footerGrid .contact li,
     .footerGrid .contact li :is(a, span) { margin-block: 3px; font-size: 12px; line-height: 1.1; }
     .footerGrid .contact ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; }
+}
+
+@media (max-width: 575px) {
+    .footerGrid .contact { display: none; }
 }

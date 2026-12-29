@@ -1458,23 +1458,28 @@
 
 @media (max-width: 575px) {
   .plan.rimOnly {
-    padding: 8px 8px 7px;
+    padding: 14px 8px 20px;
   }
   .plan.rimOnly .planIcon {
-    width: 47px;
-    height: 43px;
+    width: 64px;
+    height: 58px;
     margin: 0 0 3px;
   }
-  .plan.rimOnly .planIcon > img { width: 38px; height: 35px; }
+  .plan.rimOnly .planIcon > img { width: 54px; height: 50px; }
   .plan.rimOnly h3 { margin-bottom: 3px; font-size: 17px; }
   .plan.rimOnly .planDescription { min-height: 23px; padding: 2px 8px; font-size: 11px; }
   .plan.rimOnly .planArt { padding-top: 0; margin-bottom: -10px; }
   .plan.rimOnly .planArt img { height: 58px; }
-  .plan.rimOnly .planRate { min-height: 25px; margin-block: 6px 8px; padding-block: 2px; }
+  .plan.rimOnly .planRate {
+    width: calc(100% - 16px);
+    min-height: 25px;
+    margin: 6px 8px 8px;
+    padding-block: 2px;
+  }
   .plan.rimOnly .planRate::before { bottom: -9px; }
   .plan.rimOnly .planRate::after { bottom: -7px; }
   .plan.rimOnly .planHighlights { gap: 0; margin: 0 0 3px; }
   .plan.rimOnly .planHighlights > div { min-height: 26px; padding-block: 2px; font-size: 16px; line-height: 1.2; }
   .plan.rimOnly .planHighlights i { font-size: 16px; }
-  .plan.rimOnly .planSelect { min-height: 31px; }
+  .plan.rimOnly .planSelect { min-height: 40px; margin-top: 10px; }
 }

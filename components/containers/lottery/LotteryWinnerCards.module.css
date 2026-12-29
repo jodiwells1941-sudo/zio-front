@@ -629,6 +629,10 @@
 }
 
 @media (max-width: 575px) {
+  .compactGrid :global(.lotteries-card-items.style-2).resultCard :global(.content) + div {
+    width: 48%;
+    margin-block: -8px;
+  }
   .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard {
     padding-top: 4px;
   }
