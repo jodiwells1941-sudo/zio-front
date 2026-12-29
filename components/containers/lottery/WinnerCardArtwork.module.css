@@ -59,3 +59,10 @@
   transform: translateX(-50%);
   filter: drop-shadow(0 0 5px color-mix(in srgb, var(--scene-accent) 65%, transparent));
 }
+
+@media (max-width: 575px) {
+  .artwork {
+    width: 40%;
+    margin: -21px auto -21px;
+  }
+}

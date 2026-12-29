@@ -248,11 +248,15 @@
     .filterButtons button { flex: 1 1 auto; }
     .filters select { width: 100%; }
     .mobileSlider {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
         margin-inline: 0 !important;
+        transition: height .28s cubic-bezier(.22, .7, .18, 1);
         touch-action: pan-y;
     }
     .mobileSlide {
-        flex: 0 0 100%;
+        min-width: 0;
         width: 100%;
         max-width: 100%;
         padding-inline: 0;
@@ -319,4 +323,5 @@
 
 @media (prefers-reduced-motion: reduce) {
     .mobileSlide { animation: none; }
+    .mobileSlider { transition: none; }
 }

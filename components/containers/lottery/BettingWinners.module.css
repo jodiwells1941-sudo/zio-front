@@ -455,6 +455,56 @@
   font-size: 12px;
 }
 
+@media (max-width: 575px) {
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard {
+    padding: 8px 8px 10px;
+    border-radius: 18px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb),
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) {
+    height: 45px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) {
+    max-width: 100px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content) {
+    min-height: 0;
+    padding-bottom: 2px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content h5) {
+    margin-bottom: 2px;
+    font-size: 17px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard .roundLabel {
+    height: 22px;
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard .roundLabel span {
+    padding-block: 2px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content p) {
+    margin-bottom: 3px;
+    padding: 2px 8px;
+    font-size: 10px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard > h6 {
+    margin-block: 2px 4px;
+    padding-block: 3px;
+  }
+  .compactGrid .resultsTable table {
+    border-spacing: 0 1px;
+    font-size: 10px;
+  }
+  .compactGrid .resultsTable th { padding-block: 1px 2px; }
+  .compactGrid .resultsTable td { padding-block: 0; }
+  .compactGrid .rank { width: 16px; height: 16px; }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items) {
+    margin-block: 6px 4px;
+    padding-block: 2px;
+  }
+}
+
 @media (max-width: 650px) {
   .compactMobileSlider {
     display: flex;
@@ -531,4 +581,69 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mobileWinnerSlide { animation: none; }
+}
+
+@media (max-width: 575px) {
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb),
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) {
+    height: 42px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.thumb img) {
+    max-width: 90px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.serial) {
+    top: 7px;
+    left: 8px;
+    width: 27px;
+    height: 27px;
+    font-size: 14px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.price) {
+    top: 8px;
+    right: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content h5) {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard .roundLabel {
+    height: 19px;
+    font-size: 13px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard .roundLabel span {
+    padding: 1px 10px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.content p) {
+    margin-bottom: 1px;
+    padding: 1px 6px;
+    font-size: 9px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items) {
+    margin: 3px 0 2px;
+    padding-block: 0;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p) {
+    margin-bottom: 2px;
+    font-size: 11px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items p i) {
+    font-size: 14px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.time-left-items span) {
+    min-width: 38px;
+    padding: 2px 4px;
+    font-size: 10px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.lotterie-btn) {
+    margin-block: 0;
+    gap: 10px;
+  }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard :global(.lotterie-btn .btns) {
+    min-width: 92px;
+    min-height: 26px;
+    padding: 3px 10px;
+    font-size: 12px;
+  }
 }

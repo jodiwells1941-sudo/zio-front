@@ -14,7 +14,7 @@ import moment from "moment";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LotteryCardsLoading from "./LotteryCardsLoading";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
@@ -445,6 +445,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
   const [sort, setSort] = useState<LotteryView | "default">("default");
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [mobileSlide, setMobileSlide] = useState(0);
+  const [mobileSliderHeight, setMobileSliderHeight] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -465,6 +466,23 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
   const roundsToRender = mobileCarousel
     ? displayedRounds.slice(activeMobileSlide, activeMobileSlide + 1)
     : displayedRounds;
+  useLayoutEffect(() => {
+    const slider = carouselRef.current;
+    if (!mobileCarousel || !slider) {
+      setMobileSliderHeight(null);
+      return;
+    }
+
+    const measure = () => {
+      const slide = slider.firstElementChild;
+      if (slide) setMobileSliderHeight(Math.ceil(slide.getBoundingClientRect().height));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (slider.firstElementChild) observer.observe(slider.firstElementChild);
+    return () => observer.disconnect();
+  }, [activeMobileSlide, displayedRounds, mobileCarousel]);
   useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1, 6000);
 
   useEffect(() => setMobileSlide(0), [view, sort]);
@@ -564,6 +582,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
       <div
         ref={carouselRef}
         className={`row gutter-24 ${mobileCarousel ? trendingStyles.mobileSlider : ""}`}
+        style={mobileCarousel && mobileSliderHeight ? { height: `${mobileSliderHeight}px` } : undefined}
         onTouchStart={mobileCarousel ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
         onTouchEnd={mobileCarousel ? (event) => {
           if (touchStartX.current === null) return;
