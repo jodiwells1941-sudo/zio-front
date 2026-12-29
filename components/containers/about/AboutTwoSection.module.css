@@ -507,3 +507,6 @@
 @media (prefers-reduced-motion: reduce) {
     .artworkScene .asset, .artworkScene .piece, .artworkScene .spark, .orbitGlow, .orbitLine { animation: none; will-change: auto; }
 }
+@media (max-width: 767px) {
+    .section { display: none; }
+}

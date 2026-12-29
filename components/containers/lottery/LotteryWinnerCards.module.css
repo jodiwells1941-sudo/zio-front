@@ -78,6 +78,87 @@
 .resultCard :global(.time-left-items p i) { color: #ffca55; font-size: 17px; vertical-align: -2px; }
 .resultCard :global(.time-left-items span) { border-color: color-mix(in srgb, var(--result-accent) 70%, white 12%) !important; background: linear-gradient(145deg, color-mix(in srgb, var(--result-accent) 48%, #161020), color-mix(in srgb, var(--result-accent) 30%, #0e0b17)) !important; color: #fff; box-shadow: inset 0 1px 0 #ffffff35, 0 3px 9px color-mix(in srgb, var(--result-accent) 18%, transparent); }
 .resultCard :global(.btns:not(:disabled):last-child) { border-color: #f1bb37; background: linear-gradient(#ffe87b, #ffb62e); color: #1b1307; font-weight: 800; }
+
+@media (max-width: 650px) {
+  .compactMobileSlider {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    max-width: none;
+    margin-bottom: 0;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .compactMobileSlider .mobileResultSlide {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0;
+    animation: winningNumbersSlideIn .22s ease-out both;
+  }
+  .mobileResultControls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 14px auto 40px;
+    color: #f8efff;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .mobileResultControls > button {
+    display: grid;
+    flex: 0 0 32px;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid #c879e8;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #35104a, #160921);
+    box-shadow: inset 0 1px 5px #e2a3ff24, 0 0 9px #c35ce95c;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .mobileResultControls > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: min(34vw, 120px);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .mobileResultControls > div::-webkit-scrollbar { display: none; }
+  .mobileResultControls > div button {
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #87539c;
+    cursor: pointer;
+  }
+  .mobileResultControls > div button[aria-current="true"] {
+    flex-basis: 17px;
+    width: 17px;
+    background: linear-gradient(90deg, #ffe58a, #ffbf35);
+    box-shadow: 0 0 8px #ffca4d9c;
+  }
+  .mobileResultControls :is(button, div button):focus-visible { outline: 2px solid #ffd774; outline-offset: 3px; }
+}
+
+@keyframes winningNumbersSlideIn {
+  from { opacity: .7; transform: translateX(8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobileResultSlide { animation: none; }
+}
 @media (max-width: 1100px) { .resultsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 650px) { .resultsGrid { grid-template-columns: minmax(0, 1fr); width: min(100%, 460px); gap: 18px; } }
 

@@ -8,12 +8,13 @@ import {
 } from "@/app/api/lottery";
 import { useAuth } from "@/hooks/useAuth";
 import { useCountUp } from "@/hooks/useCountUp";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
 import { getTradeEcho } from "@/utils/tradeEcho";
 import moment from "moment";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import LotteryCardsLoading from "./LotteryCardsLoading";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 import CountdownTimerNew from "../CountdownTimerNew";
@@ -442,12 +443,31 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
   const [allRounds, setAllRounds] = useState<Round[]>([]);
   const [view, setView] = useState<LotteryView>("trending");
   const [sort, setSort] = useState<LotteryView | "default">("default");
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const [mobileSlide, setMobileSlide] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 575px)");
+    const update = () => setIsSmallScreen(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   const displayedRounds = useMemo(() => {
     const order = sort === "default" ? view : sort;
     if (!showFilters || order === "all") return allRounds;
     const now = Date.now();
     return [...allRounds].sort((a, b) => roundRanking(b, order, now) - roundRanking(a, order, now));
   }, [allRounds, showFilters, sort, view]);
+  const mobileCarousel = embedded && showFilters && isSmallScreen;
+  const activeMobileSlide = Math.min(mobileSlide, Math.max(0, displayedRounds.length - 1));
+  const roundsToRender = mobileCarousel
+    ? displayedRounds.slice(activeMobileSlide, activeMobileSlide + 1)
+    : displayedRounds;
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1, 6000);
+
+  useEffect(() => setMobileSlide(0), [view, sort]);
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -541,12 +561,25 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
           </select>
         </div>
       )}
-      <div className="row gutter-24">
-        {displayedRounds.map((round, idx) => (
+      <div
+        ref={carouselRef}
+        className={`row gutter-24 ${mobileCarousel ? trendingStyles.mobileSlider : ""}`}
+        onTouchStart={mobileCarousel ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+        onTouchEnd={mobileCarousel ? (event) => {
+          if (touchStartX.current === null) return;
+          const delta = event.changedTouches[0].clientX - touchStartX.current;
+          touchStartX.current = null;
+          if (Math.abs(delta) < 40 || displayedRounds.length < 2) return;
+          setMobileSlide((index) => (index + (delta < 0 ? 1 : displayedRounds.length - 1)) % displayedRounds.length);
+        } : undefined}
+      >
+        {roundsToRender.map((round) => {
+          const idx = displayedRounds.findIndex((item) => item.id === round.id);
+          return (
           <div
             suppressHydrationWarning
             key={round.id}
-            className={`col-12 col-md-6 col-xl-4 ${boardStyles.boardColumn}`}
+            className={`col-12 col-md-6 col-xl-4 ${boardStyles.boardColumn} ${mobileCarousel ? trendingStyles.mobileSlide : ""}`}
             data-aos="fade-up"
             data-aos-duration="600"
           >
@@ -558,8 +591,35 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
               animatedRim={embedded && showFilters}
             />
           </div>
-        ))}
+          );
+        })}
       </div>
+      {mobileCarousel && displayedRounds.length > 1 && (
+        <nav className={trendingStyles.mobileSliderControls} aria-label="Trending lotteries">
+          <button
+            type="button"
+            aria-label="Previous lottery"
+            onClick={() => setMobileSlide((index) => (index + displayedRounds.length - 1) % displayedRounds.length)}
+          ><i className="ti ti-chevron-left" aria-hidden="true" /></button>
+          <div>
+            {displayedRounds.map((round, index) => (
+              <button
+                key={round.id}
+                type="button"
+                aria-label={`Show lottery ${index + 1}: ${round.lottery_name}`}
+                aria-current={activeMobileSlide === index ? "true" : undefined}
+                onClick={() => setMobileSlide(index)}
+              />
+            ))}
+          </div>
+          <span aria-live="polite">{activeMobileSlide + 1} / {displayedRounds.length}</span>
+          <button
+            type="button"
+            aria-label="Next lottery"
+            onClick={() => setMobileSlide((index) => (index + 1) % displayedRounds.length)}
+          ><i className="ti ti-chevron-right" aria-hidden="true" /></button>
+        </nav>
+      )}
     </div>
   );
 };

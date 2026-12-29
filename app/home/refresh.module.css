@@ -177,6 +177,15 @@
     .refresh :global([id]) { scroll-margin-top: 90px; }
 }
 
+@media (max-width: 767px) {
+    .refresh { --home-background-art-opacity: .08; }
+    .refresh .showcaseBand::before { opacity: .32; }
+    .refresh :global(section[aria-labelledby="home-top-rated-title"]) { --home-background-art-opacity: .08; }
+    .refresh :global(section[aria-labelledby="trending-lotteries-title"])::before,
+    .refresh :global(section[aria-labelledby="how-it-works-title"])::before { opacity: .08; }
+    .refresh :global([data-home-closing])::before { opacity: .08; }
+}
+
 .refresh :is(a[href], button, input, select, textarea):focus-visible {
     outline: 2px solid #ffd575;
     outline-offset: 3px;

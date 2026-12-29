@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { investmentsApi } from '@/app/api/lottery';
 import { useAuth } from '@/hooks/useAuth';
+import { useHomeAutoplay } from '@/hooks/useHomeAutoplay';
 import InvestmentPlanCard, { type InvestmentPlan } from './InvestmentPlanCard';
 import planStyles from '@/app/dashboard/investment/investment.module.css';
 import styles from './InvestmentSection.module.css';
@@ -30,6 +31,18 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
   const [plans, setPlans] = useState<InvestmentPlan[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [isMobile, setIsMobile] = useState(false);
+  const [mobileSlide, setMobileSlide] = useState(0);
+  const touchStartX = useRef<number | null>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 650px)');
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -46,12 +59,30 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
     return () => { active = false; };
   }, []);
 
+  useEffect(() => setMobileSlide(0), [plans]);
+
   const payoutOptions = new Set(plans.map((plan) => plan.payout_frequency || 'fixed')).size;
   const calculatorHref = isLoggedIn ? calculatorPath : `/sign-in?redirect=${encodeURIComponent(calculatorPath)}`;
+  const mobileCarousel = home && isMobile;
+  const activeMobileSlide = Math.min(mobileSlide, Math.max(0, plans.length - 1));
+  const visiblePlans = mobileCarousel ? plans.slice(activeMobileSlide, activeMobileSlide + 1) : plans;
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % plans.length), mobileCarousel && plans.length > 1, 6500);
 
   const cards = (
-        <div className={`${planStyles.planGrid} ${styles.grid}`} data-dashboard-card-track="investment">
-          {plans.map(plan => {
+        <div
+          ref={carouselRef}
+          className={`${planStyles.planGrid} ${styles.grid} ${mobileCarousel ? styles.mobilePlanSlider : ''}`}
+          data-dashboard-card-track="investment"
+          onTouchStart={mobileCarousel ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+          onTouchEnd={mobileCarousel ? (event) => {
+            if (touchStartX.current === null) return;
+            const delta = event.changedTouches[0].clientX - touchStartX.current;
+            touchStartX.current = null;
+            if (Math.abs(delta) < 40 || plans.length < 2) return;
+            setMobileSlide((index) => (index + (delta < 0 ? 1 : plans.length - 1)) % plans.length);
+          } : undefined}
+        >
+          {visiblePlans.map(plan => {
             const destination = `/dashboard/investment/?plan=${plan.id}`;
             const href = isLoggedIn ? destination : `/sign-in?redirect=${encodeURIComponent(destination)}`;
             return <InvestmentPlanCard key={plan.id} plan={plan} href={href} animatedRim={home} />;
@@ -80,6 +111,28 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
           {home ? (
             <>
               {renderCards ? renderCards(cards) : cards}
+              {mobileCarousel && plans.length > 1 && (
+                <nav className={styles.mobilePlanControls} aria-label="Investment plans">
+                  <button type="button" aria-label="Previous investment plan" onClick={() => setMobileSlide((index) => (index + plans.length - 1) % plans.length)}>
+                    <i className="ti ti-chevron-left" aria-hidden="true" />
+                  </button>
+                  <div>
+                    {plans.map((plan, index) => (
+                      <button
+                        key={plan.id}
+                        type="button"
+                        aria-label={`Show investment plan ${index + 1}: ${plan.name}`}
+                        aria-current={activeMobileSlide === index ? 'true' : undefined}
+                        onClick={() => setMobileSlide(index)}
+                      />
+                    ))}
+                  </div>
+                  <span aria-live="polite">{activeMobileSlide + 1} / {plans.length}</span>
+                  <button type="button" aria-label="Next investment plan" onClick={() => setMobileSlide((index) => (index + 1) % plans.length)}>
+                    <i className="ti ti-chevron-right" aria-hidden="true" />
+                  </button>
+                </nav>
+              )}
               <div className={`${styles.homeBenefits} ${boardStyles.animatedRimCard}`}>
                 <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                 <InvestmentBenefits />

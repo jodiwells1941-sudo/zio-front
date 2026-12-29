@@ -1,4 +1,8 @@
+'use client';
+
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { useHomeAutoplay } from "@/hooks/useHomeAutoplay";
 import styles from "./WorkSection.module.css";
 import boardStyles from "./lottery/LotteryBoard.module.css";
 
@@ -9,8 +13,24 @@ const steps = [
 ];
 
 export default function WorkSection() {
+    const sectionRef = useRef<HTMLElement>(null);
+    const [isMobile, setIsMobile] = useState(false);
+    const [activeStep, setActiveStep] = useState(0);
+    const touchStartX = useRef<number | null>(null);
+
+    useEffect(() => {
+        const media = window.matchMedia("(max-width: 575px)");
+        const update = () => setIsMobile(media.matches);
+        update();
+        media.addEventListener("change", update);
+        return () => media.removeEventListener("change", update);
+    }, []);
+
+    const visibleSteps = isMobile ? steps.slice(activeStep, activeStep + 1) : steps;
+    useHomeAutoplay(sectionRef, () => setActiveStep((index) => (index + 1) % steps.length), isMobile && steps.length > 1, 6000);
+
     return (
-        <section id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
+        <section ref={sectionRef} id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
             <div className={`container ${styles.content}`}>
                 <header className={styles.header}>
                     <span className={styles.badge}>
@@ -21,8 +41,20 @@ export default function WorkSection() {
                     </div>
                     <p>Explore the free demo in 3 simple steps. No purchases or prizes.</p>
                 </header>
-                <ol className={styles.steps}>
-                    {steps.map(({ title, description }, index) => (
+                <ol
+                    className={`${styles.steps} ${isMobile ? styles.mobileSteps : ""}`}
+                    onTouchStart={isMobile ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+                    onTouchEnd={isMobile ? (event) => {
+                        if (touchStartX.current === null) return;
+                        const delta = event.changedTouches[0].clientX - touchStartX.current;
+                        touchStartX.current = null;
+                        if (Math.abs(delta) < 40) return;
+                        setActiveStep((index) => (index + (delta < 0 ? 1 : steps.length - 1)) % steps.length);
+                    } : undefined}
+                >
+                    {visibleSteps.map(({ title, description }) => {
+                        const index = steps.findIndex((step) => step.title === title);
+                        return (
                         <li key={title}>
                             <div className={styles.artwork} aria-hidden="true">
                                 {index === 0 ? (
@@ -77,8 +109,25 @@ export default function WorkSection() {
                             </h3>
                             <p>{description}</p>
                         </li>
-                    ))}
+                        );
+                    })}
                 </ol>
+                {isMobile && (
+                    <nav className={styles.mobileStepControls} aria-label="How it works steps">
+                        <button type="button" aria-label="Previous step" onClick={() => setActiveStep((index) => (index + steps.length - 1) % steps.length)}>
+                            <i className="ti ti-chevron-left" aria-hidden="true" />
+                        </button>
+                        <div>
+                            {steps.map(({ title }, index) => (
+                                <button key={title} type="button" aria-label={`Show step ${index + 1}: ${title}`} aria-current={activeStep === index ? "true" : undefined} onClick={() => setActiveStep(index)} />
+                            ))}
+                        </div>
+                        <span aria-live="polite">{activeStep + 1} / {steps.length}</span>
+                        <button type="button" aria-label="Next step" onClick={() => setActiveStep((index) => (index + 1) % steps.length)}>
+                            <i className="ti ti-chevron-right" aria-hidden="true" />
+                        </button>
+                    </nav>
+                )}
                 <div className={`${styles.footer} ${boardStyles.animatedRimCard}`}>
                     <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.footerRim}`} aria-hidden="true" />
                     <span className={styles.footerLead}>
