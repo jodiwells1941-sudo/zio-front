@@ -9,6 +9,12 @@
     #21232b;
 }
 
+@media (max-width: 767px) {
+  .homePage :global(section[aria-labelledby="featured-lotteries-title"]) {
+    display: none;
+  }
+}
+
 .homePage :global(.featured-lotteries__header) {
   margin: 0 auto 34px;
   text-align: center;
