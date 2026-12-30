@@ -71,6 +71,7 @@ export default function InvestmentPage() {
           title={<>Secure <em>Investment Platform</em></>}
           description="Compare every available plan by duration, payout schedule, investment amount, and return."
           wrapperClassName="container investment-history-area investment-area"
+          showOverview
         />
       </main>
 

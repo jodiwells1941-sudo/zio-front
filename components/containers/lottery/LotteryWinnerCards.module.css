@@ -201,7 +201,8 @@
     justify-content: center;
   }
   .compactMobileSlider .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard {
-    width: min(92%, 360px);
+    width: 100%;
+    max-width: none;
     height: auto;
     padding: 7px 7px 9px;
     border-radius: 17px;

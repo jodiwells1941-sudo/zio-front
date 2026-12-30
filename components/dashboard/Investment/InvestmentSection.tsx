@@ -24,9 +24,10 @@ type SectionProps = {
   description: string;
   wrapperClassName?: string;
   renderCards?: (cards: ReactNode) => ReactNode;
+  showOverview?: boolean;
 };
 
-export default function InvestmentSection({ bannerSrc, title, description, home = false, wrapperClassName = 'investment-area', renderCards }: SectionProps) {
+export default function InvestmentSection({ bannerSrc, title, description, home = false, wrapperClassName = 'investment-area', renderCards, showOverview = false }: SectionProps) {
   const { isLoggedIn } = useAuth();
   const [plans, setPlans] = useState<InvestmentPlan[]>([]);
   const [loading, setLoading] = useState(true);
@@ -156,7 +157,29 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
           ) : (
             <>
               {renderCards ? renderCards(cards) : cards}
-              <InvestmentBenefits />
+              {showOverview ? (
+                <>
+                  <div className={`${styles.homeBenefits} ${boardStyles.animatedRimCard}`}>
+                    <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
+                    <InvestmentBenefits />
+                  </div>
+                  <div className={styles.summaryBar}>
+                    <ul aria-label="Investment plan overview">
+                      <li><span className={styles.planBadges} aria-hidden="true">
+                        {[firstPortrait, secondPortrait, thirdPortrait].map((portrait) => (
+                          <Image key={portrait.src} src={portrait} alt="" width={46} height={46} />
+                        ))}
+                      </span><span><strong>{plans.length}</strong><small>Active Plans</small></span></li>
+                      <li><i className="fa-solid fa-users" aria-hidden="true" /><span><strong>{payoutOptions}</strong><small>Payout Schedules</small></span></li>
+                      <li><i className="fa-solid fa-award" aria-hidden="true" /><span><strong>Plan Terms</strong><small>Review Before Investing</small></span></li>
+                      <li><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Customer</strong><small>Support</small></span></li>
+                    </ul>
+                    <Link className={styles.calculatorLink} href={calculatorHref}>
+                      <i className="fa-solid fa-calculator" aria-hidden="true" /> Investment Calculator <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                    </Link>
+                  </div>
+                </>
+              ) : <InvestmentBenefits />}
             </>
           )}
         </>
