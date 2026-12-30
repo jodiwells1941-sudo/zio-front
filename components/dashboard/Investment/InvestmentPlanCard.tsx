@@ -95,6 +95,7 @@ export default function InvestmentPlanCard({ plan, selected = false, onSelect, h
 
   return <article style={theme} className={`${styles.plan} ${styles[`plan_${frequency}`] || ''} ${selected ? styles.selectedPlan : ''} ${compact ? styles.planCompact : ''} ${animatedRim ? `${styles.rimOnly} ${boardStyles.animatedRimCard}` : ''}`}>
     {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />}
+    <div className={styles.planCardKicker}><span>Investment Plan</span></div>
     {(frequency === 'fixed' || frequency === 'daily') && (
       <span className={styles.planRibbon}>
         <svg viewBox="0 0 160 85" aria-hidden="true" focusable="false">
@@ -151,13 +152,13 @@ export default function InvestmentPlanCard({ plan, selected = false, onSelect, h
     <div className={styles.planRate}><Laurels /><small>Up to</small> <strong>{Number.isFinite(rate) ? `${rate.toFixed(2)}%` : '—'}</strong> <span>Profit</span><Laurels right /></div>
     
     <div className={`${styles.planHighlights} gap-2 mt-2`}>
-      <div><i className="fa-solid fa-chart-simple" aria-hidden="true" /><span>Profit Rate: <strong>{Number.isFinite(perPaymentRate) ? `${perPaymentRate.toFixed(2)}%` : '—'} {frequency === 'fixed' ? '(One Time)' : `/ ${periodName(frequency)}`}</strong></span></div>
-      {annualRate !== null && Number.isFinite(annualRate) && <div className={styles.planAnnual}><i className="fa-solid fa-coins" aria-hidden="true" /><span>≈ {annualRate.toFixed(2)}% / Year</span></div>}
-      <div><i className="fa-regular fa-calendar-days" aria-hidden="true" /><span>Duration: {availableDays.length ? `${availableDays[0]} days${availableDays.length > 1 ? ` · Up to ${availableDays[availableDays.length - 1]} days` : ''}` : '—'}</span></div>
-      <div><i className="fa-solid fa-wallet" aria-hidden="true" /><span>Payout: {frequency === 'fixed' ? '1 Time' : payoutLabel(frequency)}</span></div>
-      <div><i className="fa-solid fa-arrows-rotate" aria-hidden="true" /><span>{frequency === 'fixed' ? 'Total Payment' : 'Total Payment (Yearly)'}: {yearlyPeriods[frequency] ? `${yearlyPeriods[frequency]} times` : '1 Time'}</span></div>
-      <div><i className="fa-solid fa-layer-group" aria-hidden="true" /><span>Capital: 100% Return</span></div>
-      <div><i className="fa-solid fa-shield-halved" aria-hidden="true" /><span>Min: {money(plan.min_amount ?? plan.investment_amount)} · Max: {money(plan.max_amount ?? plan.investment_amount)}</span></div>
+      <div className={styles.planHighlightRow}><span className={styles.planHighlightIcon}><i className="fa-solid fa-chart-simple" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Profit Rate</span><strong className={styles.planHighlightValue}>{Number.isFinite(perPaymentRate) ? `${perPaymentRate.toFixed(2)}% / ${frequency === 'fixed' ? 'One Time' : periodName(frequency)}` : '—'}</strong></div>
+      {annualRate !== null && Number.isFinite(annualRate) && <div className={`${styles.planHighlightRow} ${styles.planAnnual}`}><span className={styles.planHighlightIcon}><i className="fa-solid fa-coins" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Estimated Yearly Profit</span><strong className={styles.planHighlightValue}>≈ {annualRate.toFixed(2)}%</strong></div>}
+      <div className={styles.planHighlightRow}><span className={styles.planHighlightIcon}><i className="fa-regular fa-calendar-days" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Duration</span><strong className={styles.planHighlightValue}>{availableDays.length ? `${availableDays[0]}${availableDays.length > 1 ? ` – ${availableDays[availableDays.length - 1]}` : ''} Days` : '—'}</strong></div>
+      <div className={styles.planHighlightRow}><span className={styles.planHighlightIcon}><i className="fa-solid fa-wallet" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Payout</span><strong className={styles.planHighlightValue}>{frequency === 'fixed' ? 'One Time' : payoutLabel(frequency)}</strong></div>
+      <div className={styles.planHighlightRow}><span className={styles.planHighlightIcon}><i className="fa-solid fa-arrows-rotate" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>{frequency === 'fixed' ? 'Total Payment' : 'Total Payment (Yearly)'}</span><strong className={styles.planHighlightValue}>{yearlyPeriods[frequency] ? `${yearlyPeriods[frequency]} Times` : '1 Time'}</strong></div>
+      <div className={styles.planHighlightRow}><span className={styles.planHighlightIcon}><i className="fa-solid fa-layer-group" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Capital Return</span><strong className={styles.planHighlightValue}>100% Return</strong></div>
+      <div className={`${styles.planHighlightRow} ${styles.planRange}`}><span className={styles.planHighlightIcon}><i className="fa-solid fa-shield-halved" aria-hidden="true" /></span><span className={styles.planHighlightLabel}>Investment</span><strong className={`${styles.planHighlightValue} ${styles.planRangeAmounts}`}><span className={styles.planRangeMin}>Min: <b>{money(plan.min_amount ?? plan.investment_amount)}</b></span><span className={styles.planRangeMax}>Max: <b>{money(plan.max_amount ?? plan.investment_amount)}</b></span></strong></div>
     </div>
     {href ? <Link className={styles.planSelect} href={href} aria-label={`Select ${plan.name} investment plan`}>{action}</Link> : <button type="button" className={styles.planSelect} onClick={onSelect} aria-label={selected ? `${plan.name} selected` : `Select ${plan.name} investment plan`}>{action}</button>}
   </article>;
