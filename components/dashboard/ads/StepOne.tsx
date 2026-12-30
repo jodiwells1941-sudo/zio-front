@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { StepErrors } from "@/app/dashboard/ads/AdsPage";
 import { GetCurrencyLimitApi } from "@/app/api/p2p";
 
@@ -262,10 +263,10 @@ export default function StepOne({ formData, onFormChange, errors = {}, compact =
 
       </div>
 
-      {!compact && <a href="#" className="help-guide-link">
+      {!compact && <Link href="#" className="help-guide-link">
         <span className="help-icon"><i className="fa-regular fa-circle-question" /></span>
         Help &amp; Guide
-      </a>}
+      </Link>}
     </>
   );
 }

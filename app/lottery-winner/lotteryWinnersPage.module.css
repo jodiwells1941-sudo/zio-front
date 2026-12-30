@@ -1,0 +1,19 @@
+.pageSections.pageSections :global(section[aria-labelledby="home-top-rated-title"]) {
+    padding-block: clamp(20px, 2vw, 32px);
+}
+
+.pageSections :global(section[aria-labelledby="secure-lottery-title"]) {
+    padding-bottom: clamp(16px, 1.5vw, 24px);
+}
+
+.pageSections.pageSections :global([data-home-closing]) {
+    padding-top: 0;
+}
+
+.pageSections.pageSections :global([data-home-closing] > div:first-child) {
+    padding-top: 14px;
+}
+
+.pageSections.pageSections :global(section[aria-labelledby="closing-benefits-title"]) {
+    margin-top: 12px;
+}

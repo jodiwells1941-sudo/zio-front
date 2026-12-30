@@ -886,6 +886,8 @@
     .storyBand { margin-top: 0; padding-block: 0; }
     .storyBand .panel { grid-template-columns: minmax(0, 1fr); }
     .storyBand .storyVisual { max-width: 530px; justify-self: center; }
+    .sectionsOnly .why,
+    .sectionsOnly .stories { display: block; }
 }
 
 @media (max-width: 480px) {

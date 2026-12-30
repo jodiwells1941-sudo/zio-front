@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./dashboard.module.css";
 
 type Winner = {
@@ -88,9 +89,9 @@ export default function TopWinnersMobileCard() {
           Top <span className={styles.headingAccent}>Winners</span>
         </div>
 
-        <a href="#" className={styles.seeAll}>
+        <Link href="#" className={styles.seeAll}>
           See All <i className="fa-solid fa-arrow-right" />
-        </a>
+        </Link>
       </div>
 
       {/* Cards row */}

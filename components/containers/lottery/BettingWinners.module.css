@@ -518,7 +518,7 @@
     width: 100%;
     max-width: 100%;
     padding-inline: 0;
-    animation: winnerSlideIn .22s ease-out both;
+    animation: winnerSlideIn 1s cubic-bezier(.22, .7, .18, 1) both;
   }
   .mobileWinnerControls {
     display: flex;
@@ -575,7 +575,7 @@
 }
 
 @keyframes winnerSlideIn {
-  from { opacity: .7; transform: translateX(8px); }
+  from { opacity: .7; transform: translateX(48px); }
   to { opacity: 1; transform: translateX(0); }
 }
 

@@ -1,0 +1,27 @@
+.pageSections.pageSections :global(.home-compact-section [data-dashboard-card-track="results"]) {
+    margin-bottom: 14px;
+}
+
+.pageSections.pageSections :global(.home-compact-section [aria-label="Winning number cards"]) {
+    margin-bottom: 14px;
+}
+
+.pageSections.pageSections :global(section[aria-labelledby="home-top-rated-title"]) {
+    padding-top: clamp(16px, 1.6vw, 24px);
+}
+
+.pageSections.pageSections :global(section[aria-labelledby="secure-lottery-title"]) {
+    padding-bottom: clamp(20px, 1.8vw, 30px);
+}
+
+.pageSections.pageSections :global([data-home-closing]) {
+    padding-top: 0;
+}
+
+.pageSections.pageSections :global([data-home-closing] > div:first-child) {
+    padding-top: 20px;
+}
+
+.pageSections.pageSections :global(section[aria-labelledby="closing-benefits-title"]) {
+    margin-top: 16px;
+}

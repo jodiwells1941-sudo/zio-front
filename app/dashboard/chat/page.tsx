@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import P2PTopNav from "@/components/dashboard/p2p/P2PTopNav";
 import { chatAvatarColor } from "@/components/dashboard/chat/ChatData";
 import { getTrades, type TradeListRow } from "@/app/api/trade";
@@ -208,10 +209,10 @@ export default function ChatPage() {
                               }`}
                             >
                               {m.attachment && (
-                                <a href={m.attachment} target="_blank" rel="noopener noreferrer">
+                                <Link href={m.attachment} target="_blank" rel="noopener noreferrer">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img src={m.attachment} alt="" className="chat-bubble-image" />
-                                </a>
+                                </Link>
                               )}
                               {m.message ? <div>{m.message}</div> : null}
                             </div>

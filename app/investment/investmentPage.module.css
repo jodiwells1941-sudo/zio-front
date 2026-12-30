@@ -1,0 +1,29 @@
+.page {
+  padding-top: 88px;
+}
+
+.content {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 58px) 0 clamp(40px, 5vw, 72px);
+  background:
+    radial-gradient(ellipse at 50% 0, #30114a 0, #17102d 45%, #0e0a22 100%);
+}
+
+.content::before {
+  position: absolute;
+  inset: 0;
+  background: url("/images/banner/home-investment-background.webp") center / 100% 100% no-repeat;
+  opacity: .34;
+  pointer-events: none;
+  content: "";
+}
+
+.content > section {
+  position: relative;
+}
+
+@media (max-width: 767px) {
+  .page { padding-top: 66px; }
+  .content { padding-block: 24px 38px; }
+}

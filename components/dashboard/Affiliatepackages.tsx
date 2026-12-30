@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import apiClient from "@/utils/apiClient";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
@@ -204,7 +205,7 @@ function PackageCard({
       {sub && sub.status !== "rejected" && (
         <div className="submitted-link mb-3">
           <span className="text-secondary small">Submitted:</span>
-          <a
+          <Link
             href={sub.video_link}
             target="_blank"
             rel="noopener noreferrer"
@@ -212,7 +213,7 @@ function PackageCard({
             style={{ maxWidth: "180px", verticalAlign: "bottom" }}
           >
             {sub.video_link}
-          </a>
+          </Link>
         </div>
       )}
 

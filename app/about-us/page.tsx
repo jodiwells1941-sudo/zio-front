@@ -3,47 +3,35 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/layout/header/Header";
-import AboutSection from "@/components/containers/about/AboutSection";
-import ChooseSection from "@/components/containers/ChooseSection";
-import CounterSection from "@/components/containers/CounterSection";
-import Testimonial from "@/components/containers/testimonial/Testimonial";
-import ReferTwoSection from "@/components/containers/ReferTwoSection";
+import HomeAboutSection from "@/components/containers/about/HomeAboutSection";
+import AboutTwoSection from "@/components/containers/about/AboutTwoSection";
+import HomeClosing from "@/components/containers/HomeClosing";
 import SiteFooter from "@/components/layout/footer/SiteFooter";
-import bannerStyles from "@/app/contact-us/contactPage.module.css";
 import homeStyles from "@/app/homePage.module.css";
+import refreshStyles from "@/app/home/refresh.module.css";
+import bannerStyles from "@/app/contact-us/contactPage.module.css";
 import styles from "./aboutPage.module.css";
 
-
-const ClientWrapper = dynamic(
-	() => import("@/components/widgets/ClientWrapper")
-);
+const ClientWrapper = dynamic(() => import("@/components/widgets/ClientWrapper"));
 
 export const generateMetadata = async (): Promise<Metadata> => ({
 	title: "About | Zio Lottery – Online Lottery Platform",
-	description:
-		"Welcome to Zio Lottery – the ultimate online lottery experience.",
+	description: "Learn how Zio Lottery supports fair draws, secure payouts, and a trusted lottery experience.",
 	keywords: ["crypto gaming", "lottery", "lotto", "zio", "jio", "gio", "ziolottery", "jiolottery", "giolottery", "Zio Lottery", "casino", "blockchain"],
 	openGraph: {
 		title: "Official Zio Lottery – Secure Online Lottery Platform",
 		description: "Experience seamless blockchain - based gaming and lotteries.",
 		url: "https://ziolottery.com/",
 		siteName: "Zio Lottery",
-		images: [
-			{
-				url: "/images/og-image.png",
-				width: 1200,
-				height: 630,
-				alt: "Lottery img",
-			},
-		],
+		images: [{ url: "/images/og-image.png", width: 1200, height: 630, alt: "Lottery img" }],
 		type: "website",
 	},
 	twitter: { card: "summary_large_image" },
 });
 
-const page = () => {
+export default function AboutPage() {
 	return (
-		<div className={`page-wrapper a-cursor ${styles.page} ${homeStyles.homePage}`}>
+		<div className={`page-wrapper a-cursor ${styles.page} ${homeStyles.homePage} ${refreshStyles.refresh}`}>
 			<Header />
 			<section className={bannerStyles.hero}>
 				<div className={`${bannerStyles.heroInner} ${styles.heroInner}`}>
@@ -52,24 +40,22 @@ const page = () => {
 						<nav aria-label="Breadcrumb"><Link href="/"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2 11h2.3v10h6.1v-6.3h3.2V21h6.1V11H22L12 2.5Z"/></svg> Home</Link><span>›</span><span>About Us</span></nav>
 					</div>
 					<div className={bannerStyles.heroScene} aria-hidden="true">
-						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballOne}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt="" /><span className={bannerStyles.ballNumber}>3</span></span>
-						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballTwo}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt="" /><span className={bannerStyles.ballNumber}>5</span></span>
-						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballThree}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt="" /><span className={bannerStyles.ballNumber}>7</span></span>
-						<Image className={`${bannerStyles.heroBall} ${bannerStyles.ballFour}`} src="/images/contact-banner-ball-8.png" width={1254} height={1254} alt="" />
-						<Image className={bannerStyles.heroPlayer} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw" />
-						<span className={bannerStyles.heroTicket}><span className={bannerStyles.ticketFace}><strong>LOTTERY</strong><span className={bannerStyles.ticketBarcode} /><small>LOTTERY TICKET</small></span><span className={bannerStyles.ticketStub}>ZIO LOTTERY · 2026</span></span>
+						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballOne}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>3</span></span>
+						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballTwo}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>5</span></span>
+						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballThree}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>7</span></span>
+						<Image className={`${bannerStyles.heroBall} ${bannerStyles.ballFour}`} src="/images/contact-banner-ball-8.png" width={1254} height={1254} alt=""/>
+						<Image className={bannerStyles.heroPlayer} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw"/>
+						<span className={bannerStyles.heroTicket}><span className={bannerStyles.ticketFace}><strong>LOTTERY</strong><span className={bannerStyles.ticketBarcode}/><small>LOTTERY TICKET</small></span><span className={bannerStyles.ticketStub}>ZIO LOTTERY · 2026</span></span>
 					</div>
 				</div>
 			</section>
-			<AboutSection />
-			<ChooseSection />
-			<CounterSection />
-			<Testimonial />
-			<ReferTwoSection />
-			<SiteFooter />
+			<div className={`${homeStyles.pageSections} ${refreshStyles.sectionSpacing} ${styles.pageSections}`}>
+				<HomeAboutSection />
+				<AboutTwoSection />
+				<HomeClosing sectionsOnly />
+				<SiteFooter />
+			</div>
 			<ClientWrapper />
 		</div>
 	);
-};
-
-export default page;
+}

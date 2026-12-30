@@ -260,7 +260,7 @@
         width: 100%;
         max-width: 100%;
         padding-inline: 0;
-        animation: trendingSlideIn .24s ease-out both;
+        animation: trendingSlideIn 1s cubic-bezier(.22, .7, .18, 1) both;
     }
     .mobileSliderControls {
         display: flex;
@@ -317,7 +317,7 @@
 }
 
 @keyframes trendingSlideIn {
-    from { opacity: .65; transform: translateX(10px); }
+    from { opacity: .65; transform: translateX(48px); }
     to { opacity: 1; transform: translateX(0); }
 }
 
