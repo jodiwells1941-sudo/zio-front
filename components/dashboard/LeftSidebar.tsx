@@ -341,7 +341,7 @@ export default function LeftSidebar({
                     .join(" ")}
                 >
                   {hasSubItems ? (
-                    <a
+                    <Link
                       href="#"
                       onClick={(e) => {
                         e.preventDefault();
@@ -354,7 +354,7 @@ export default function LeftSidebar({
                       <i
                         className={`fas fa-chevron-right submenu-arrow sidebar-text ${subOpen ? "open" : ""}`}
                       ></i>
-                    </a>
+                    </Link>
                   ) : (
                     <Link href={item.href} onClick={(e) => { e.preventDefault(); onNavigate(item.href); }}>
                       <i className={item.iconClass}></i>
@@ -406,9 +406,9 @@ export default function LeftSidebar({
           <p className="section-label">JOIN OUR COMMUNITY</p>
           <div className="social-grid d-flex flex-wrap">
             {socials.map((s, idx) => (
-              <a key={idx} href={s.href} onClick={stop}>
+              <Link key={idx} href={s.href} onClick={stop}>
                 <i className={s.iconClass}></i>
-              </a>
+              </Link>
             ))}
           </div>
         </div>
@@ -434,10 +434,10 @@ export default function LeftSidebar({
           <ul>
             {faqItems.map((item) => (
               <li key={item.label} className="mb-0">
-                <a href={item.href} onClick={(e) => { e.preventDefault(); onNavigate(item.href); }}>
+                <Link href={item.href} onClick={(e) => { e.preventDefault(); onNavigate(item.href); }}>
                   <i className={item.iconClass}></i>{" "}
                   <span className="sidebar-text">{item.label}</span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   allCountries,
@@ -292,10 +293,10 @@ export default function MerchantProfile({
             <i className="fa-solid fa-store-slash fs-2" />
             <h2 style={{ marginTop: 12 }}>No Merchant Application Found</h2>
             <p>You haven&apos;t submitted a merchant application yet.</p>
-            <a href="/dashboard/merchant/application" className="sidebar-purple-btn">
+            <Link href="/dashboard/merchant/application" className="sidebar-purple-btn">
               Apply Now
               <i className="fa-solid fa-arrow-up-right-from-square" />
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { chatAvatarColor } from "@/components/dashboard/chat/ChatData";
 import { getLocalTradeChatList, type TradeListRow } from "@/app/api/trade";
 import { useTradeChat } from "@/hooks/useTradeChat";
@@ -229,10 +230,10 @@ export default function ChatPage() {
                               }`}
                             >
                               {m.attachment && (
-                                <a href={m.attachment} target="_blank" rel="noopener noreferrer">
+                                <Link href={m.attachment} target="_blank" rel="noopener noreferrer">
                                   {/* eslint-disable-next-line @next/next/no-img-element */}
                                   <img src={m.attachment} alt="" className="chat-bubble-image" />
-                                </a>
+                                </Link>
                               )}
                               {m.message ? <div>{m.message}</div> : null}
                             </div>

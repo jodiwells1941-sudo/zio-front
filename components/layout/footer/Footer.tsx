@@ -209,12 +209,12 @@ const Footer = () => {
 									</div>
 									<div className="content">
 										<p>
-											<a
+											<Link
 												href="https://www.google.com/maps/place/Kentucky,+USA/@37.8172108,-87.087054,8z/data=!3m1!4b1!4m6!3m5!1s0x8842734c8b1953c9:0x771f6f4ec5ccdffc!8m2!3d37.8393332!4d-84.2700179!16zL20vMDQ5OHk?entry=ttu"
 												target="_blank"
 											>
 												1901 Thornridge Cir. Shiloh, Hawaii 81063
-											</a>
+											</Link>
 										</p>
 									</div>
 								</div>

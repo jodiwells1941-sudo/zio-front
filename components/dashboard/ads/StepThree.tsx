@@ -1,6 +1,7 @@
 'use client';
 
 import { StepErrors } from "@/app/dashboard/ads/AdsPage";
+import Link from "next/link";
 
 
 
@@ -110,10 +111,10 @@ export default function StepThree({ formData, onFormChange, errors = {} }: StepT
       </div>
 
       {/* Help & Guide */}
-      <a href="#" className="help-guide-link">
+      <Link href="#" className="help-guide-link">
         <span className="help-icon"><i className="fa-regular fa-circle-question" /></span>
         Help &amp; Guide
-      </a>
+      </Link>
     </div>
   );
 }

@@ -31,7 +31,7 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
           <Link href={homeHref} className={styles.wordmark}><Image src={logo} width={192} alt="Zio Lottery home" /></Link>
           <p>Explore lotteries, upcoming draws, and published results on a seamless, user-friendly platform.</p>
           <ul className={styles.socials} aria-label="Zio Lottery social links">
-            {shareLinks.map(([icon, label, href]) => <li key={label}>{href ? <a href={href} aria-label={label}><i className={icon} aria-hidden="true" /></a> : <span role="img" aria-label={label}><i className={icon} aria-hidden="true" /></span>}</li>)}
+            {shareLinks.map(([icon, label, href]) => <li key={label}>{href ? <Link href={href} aria-label={label}><i className={icon} aria-hidden="true" /></Link> : <span role="img" aria-label={label}><i className={icon} aria-hidden="true" /></span>}</li>)}
           </ul>
         </div>
         {groups.map(([label, links]) => <nav key={label} aria-label={label}>

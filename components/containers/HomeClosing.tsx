@@ -31,9 +31,10 @@ const heroLinks = [
     ["Referral Rewards", "#home-referral-title"],
 ];
 
-export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
+export default function HomeClosing({ homeHref = "/", sectionsOnly = false }: { homeHref?: string; sectionsOnly?: boolean }) {
     const [recentGames, setRecentGames] = useState<[string, string][]>([]);
     useEffect(() => {
+        if (sectionsOnly) return;
         let active = true;
         void getLotteryLatestRounds().then((response) => {
             const rounds = response?.data?.data;
@@ -50,7 +51,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
             setRecentGames([...games]);
         }).catch(() => { if (active) setRecentGames([]); });
         return () => { active = false; };
-    }, []);
+    }, [sectionsOnly]);
     const storiesRef = useRef<HTMLElement>(null);
     const [storyIndex, setStoryIndex] = useState(0);
     const story = featuredStories[storyIndex];
@@ -59,8 +60,8 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
     useHomeAutoplay(storiesRef, () => moveStory(1), featuredStories.length > 1, 8500);
 
     return (
-        <div className={styles.closing} data-home-closing>
-            <section className={`container ${styles.heroSection}`} aria-labelledby="closing-lottery-title">
+        <div className={`${styles.closing} ${sectionsOnly ? styles.sectionsOnly : ""}`} data-home-closing>
+            {!sectionsOnly && <section className={`container ${styles.heroSection}`} aria-labelledby="closing-lottery-title">
                 <div className={`${styles.panel} ${styles.heroPanel}`}>
                     <div className={styles.heroArtwork} aria-hidden="true">
                         <span className={styles.carHalo} />
@@ -106,7 +107,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                         </div>
                     </div>
                 </div>
-            </section>
+            </section>}
 
             <div className={styles.proofBand}>
                 <section className={`container ${styles.why}`} aria-labelledby="closing-benefits-title">
@@ -198,7 +199,7 @@ export default function HomeClosing({ homeHref = "/" }: { homeHref?: string }) {
                 </div>
             </div>
 
-            <SiteFooter homeHref={homeHref} recentGames={recentGames} />
+            {!sectionsOnly && <SiteFooter homeHref={homeHref} recentGames={recentGames} />}
         </div>
     );
 }

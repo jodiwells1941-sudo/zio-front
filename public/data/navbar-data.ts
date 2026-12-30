@@ -26,6 +26,10 @@ const NavbarData = [
     ],
   },
   {
+    title: "Investment",
+    path: "investment",
+  },
+  {
     title: "Winners",
     path: "lottery-winner",
   },

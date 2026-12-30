@@ -299,15 +299,15 @@ export default function Header({
               <nav className="navbar p-0 gap-2">
                 <div className="d-flex align-items-center gap-sm-3 gap-2">
                   <div className="navbar-logo d-none d-xl-block">
-                    <a href={"/"}>
+                    <Link href="/">
                       <img src="/images/logo.png" alt="Image" />
-                    </a>
+                    </Link>
                   </div>
 
                   <div className="navbar-logo2 d-xl-none">
-                    <a href="index.html">
+                    <Link href="/">
                       <img src="/images/phone-logo.png" alt="Image" />
-                    </a>
+                    </Link>
                   </div>
 
                   <button
@@ -342,29 +342,29 @@ export default function Header({
                       </button>
                       <ul className="wallet-submenu">
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab1">Balance</a>
+                          <Link href="/dashboard/wallet/?tab=tab1">Balance</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab2">Deposit</a>
+                          <Link href="/dashboard/wallet/?tab=tab2">Deposit</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab3">P2P</a>
+                          <Link href="/dashboard/wallet/?tab=tab3">P2P</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab4">Transfer</a>
+                          <Link href="/dashboard/wallet/?tab=tab4">Transfer</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab5">Withdraw</a>
+                          <Link href="/dashboard/wallet/?tab=tab5">Withdraw</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab6">
+                          <Link href="/dashboard/wallet/?tab=tab6">
                             Transactions History
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -381,29 +381,29 @@ export default function Header({
 
                       <ul className="wallet-submenu">
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab1">Balance</a>
+                          <Link href="/dashboard/wallet/?tab=tab1">Balance</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab2">Deposit</a>
+                          <Link href="/dashboard/wallet/?tab=tab2">Deposit</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab3">P2P</a>
+                          <Link href="/dashboard/wallet/?tab=tab3">P2P</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab4">Transfer</a>
+                          <Link href="/dashboard/wallet/?tab=tab4">Transfer</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab5">Withdraw</a>
+                          <Link href="/dashboard/wallet/?tab=tab5">Withdraw</Link>
                         </li>
 
                         <li>
-                          <a href="/dashboard/wallet/?tab=tab6">
+                          <Link href="/dashboard/wallet/?tab=tab6">
                             Transactions History
-                          </a>
+                          </Link>
                         </li>
                       </ul>
                     </div>
@@ -458,7 +458,7 @@ export default function Header({
                           {notificationsLoading && notificationItems.length === 0 ? (
                             <div className="header-notification-empty"><i className="fa-solid fa-spinner fa-spin" /> Loading notifications…</div>
                           ) : notificationItems.length > 0 ? notificationItems.map(notification => (
-                            <a
+                            <Link
                               key={notification.id}
                               href={notification.data?.url ?? "/dashboard/local-buy-sell/my-orders"}
                               onClick={() => void handleNotificationClick(notification)}
@@ -475,7 +475,7 @@ export default function Header({
                                 </div>
                               </div>
                               <span className="header-notification-time">{formatNotificationTime(notification.created_at)}</span>
-                            </a>
+                            </Link>
                           )) : (
                             <div className="header-notification-empty">
                               <i className="fa-regular fa-bell-slash" />

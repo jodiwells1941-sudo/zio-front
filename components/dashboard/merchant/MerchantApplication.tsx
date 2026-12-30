@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import ReactSelect from "react-select";
 import countryList from "react-select-country-list";
 import { toast } from "react-toastify";
@@ -1889,13 +1890,13 @@ function StepReview({
             I confirm that all the information
             provided is accurate and I agree to
             the{" "}
-            <a href="#">
+            <Link href="#">
               Terms of Service
-            </a>{" "}
+            </Link>{" "}
             and{" "}
-            <a href="#">
+            <Link href="#">
               P2P Policy
-            </a>
+            </Link>
             .
           </span>
 

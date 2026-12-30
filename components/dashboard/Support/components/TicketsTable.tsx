@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { TicketItem, TicketMessage } from '@/types/SupportTypes';
 import { getTicketMessages, replyToTicket, closeTicket } from '@/app/api/support';
 import Swal from 'sweetalert2';
@@ -24,21 +25,21 @@ function MessageAttachment({ url }: { url: string }) {
 
   if (isImage) {
     return (
-      <a href={url} target="_blank" rel="noopener noreferrer" className="chat-attachment-link">
+      <Link href={url} target="_blank" rel="noopener noreferrer" className="chat-attachment-link">
         <img
           src={url}
           alt="attachment"
           className="chat-attachment-img"
           style={{ maxWidth: '100%', maxHeight: 200, borderRadius: 6, marginTop: 6, display: 'block' }}
         />
-      </a>
+      </Link>
     );
   }
 
   // Non-image fallback (pdf, doc, etc.)
   const filename = url.split('/').pop() ?? 'attachment';
   return (
-    <a
+    <Link
       href={url}
       target="_blank"
       rel="noopener noreferrer"
@@ -46,7 +47,7 @@ function MessageAttachment({ url }: { url: string }) {
       style={{ display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 6, fontSize: '0.8rem' }}
     >
       📎 {filename}
-    </a>
+    </Link>
   );
 }
 

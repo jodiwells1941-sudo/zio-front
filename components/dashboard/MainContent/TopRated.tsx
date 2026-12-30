@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 const TopRated = () => {
     return (
@@ -65,12 +66,12 @@ const TopRated = () => {
                             </ul>
 
                             <div className="mt-40">
-                                <a
+                                <Link
                                     href="/lottery"
                                     className="btn--primary"
                                 >
                                     Play Lottery <i className="ti ti-arrow-narrow-right"></i>
-                                </a>
+                                </Link>
                             </div>
                         </div>
                     </div>

@@ -51,12 +51,14 @@ const Header = ({ homeHref = "/" }: HeaderProps) => {
 														className="navbar__item navbar__item--has-children nav-fade"
 														key={index}
 													>
-														<a
+														<Link
+															href="#"
+									onClick={(event) => event.preventDefault()}
 																	className={`navbar__dropdown-label dropdown-label-alter${active ? ` ${activeStyles.active}` : ""}`}
 															aria-label="dropdown menu"
 														>
 															{item.title}
-														</a>
+														</Link>
 														<ul className="navbar__sub-menu">
 															{item.submenu.map((sub, i) => (
 																<li key={i}>

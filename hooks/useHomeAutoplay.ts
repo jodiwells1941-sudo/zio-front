@@ -17,6 +17,7 @@ export function useHomeAutoplay(
         if (!enabled || !element?.closest("#refreshed-home") || !("IntersectionObserver" in window)) return;
 
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const mobileViewport = window.matchMedia("(max-width: 767px)");
         let visible = false;
         let hovered = window.matchMedia("(any-hover: hover)").matches && element.matches(":hover");
         let focused = element.matches(":focus-within");
@@ -30,7 +31,7 @@ export function useHomeAutoplay(
         const schedule = () => {
             window.clearTimeout(timer);
             if (visible && !hovered && !document.hidden && !reducedMotion.matches && !focused) {
-                timer = window.setTimeout(tick, delay);
+                timer = window.setTimeout(tick, mobileViewport.matches ? 2000 : delay);
             }
         };
 
@@ -62,6 +63,7 @@ export function useHomeAutoplay(
         element.addEventListener("focusout", focus);
         document.addEventListener("visibilitychange", schedule);
         reducedMotion.addEventListener("change", schedule);
+        mobileViewport.addEventListener("change", schedule);
 
         return () => {
             window.clearTimeout(timer);
@@ -73,6 +75,7 @@ export function useHomeAutoplay(
             element.removeEventListener("focusout", focus);
             document.removeEventListener("visibilitychange", schedule);
             reducedMotion.removeEventListener("change", schedule);
+            mobileViewport.removeEventListener("change", schedule);
         };
     }, [delay, enabled, region]);
 }

@@ -1,55 +1,76 @@
 import apiClient from "@/utils/apiClient";
 
+const publicReadTtlMs = 20_000;
+const publicReadCache = new Map<string, { expiresAt: number; request: Promise<unknown> }>();
+
+function cacheIdentity() {
+  if (typeof window === "undefined") return "server";
+  return localStorage.getItem("access_token") || "guest";
+}
+
+function cachedLotteryRead<T = any>(path: string, refresh = false): Promise<T> {
+  const key = `${cacheIdentity()}::${path}`;
+  const cached = publicReadCache.get(key);
+  if (!refresh && cached && cached.expiresAt > Date.now()) return cached.request as Promise<T>;
+
+  const entry = { expiresAt: Number.POSITIVE_INFINITY, request: Promise.resolve() as Promise<unknown> };
+  entry.request = apiClient.get<T>(path).then(({ data }) => {
+    if (publicReadCache.get(key) === entry) entry.expiresAt = Date.now() + publicReadTtlMs;
+    return data;
+  }).catch((error: unknown) => {
+    if (publicReadCache.get(key) === entry) publicReadCache.delete(key);
+    throw error;
+  });
+  publicReadCache.set(key, entry);
+  return entry.request as Promise<T>;
+}
+
+function clearLotteryReadCache() {
+  publicReadCache.clear();
+}
+
 export const getAllActiveRounds = async () => {
-  const response = await apiClient.get('/user/rounds');
-  return response.data;
+  return cachedLotteryRead('/user/rounds');
 };
 
-export const getAllActiveRoundsWithTickets = async () => {
-  const response = await apiClient.get('/user/rounds-tickets');
-  return response.data;
+export const getAllActiveRoundsWithTickets = async (refresh = false) => {
+  return cachedLotteryRead('/user/rounds-tickets', refresh);
 };
 
 export const getTopRoundTicket = async () => {
-  const response = await apiClient.get('/user/top-round');
-  return response.data;
+  return cachedLotteryRead('/user/top-round');
 };
 
 export const getLotteryLatestRounds = async () => {
-  const response = await apiClient.get(`/user/lotteries-latest-rounds`);
-  return response.data;
+  return cachedLotteryRead('/user/lotteries-latest-rounds');
 };
 
 export const getLotteryLatestResults = async (page = 1) => {
-  const response = await apiClient.get(`/user/lottery-latest-results?page=${page}`);
-  return response.data;
+  return cachedLotteryRead(`/user/lottery-latest-results?page=${page}`);
 };
 
 export const getLotteryLatestOneRound = async () => {
-  const response = await apiClient.get(`/user/lotteries-latest-one-round`);
-  return response.data;
+  return cachedLotteryRead('/user/lotteries-latest-one-round');
 };
 
 export const getLotteryWinners = async () => {
-  const response = await apiClient.get(`/user/lottery-winners`);
-  return response.data;
+  return cachedLotteryRead('/user/lottery-winners');
 };
 
 export const getRoundById = async (slug: string) => {
-  const response = await apiClient.get(`/user/rounds/${slug}`);
-  return response.data;
+  return cachedLotteryRead(`/user/rounds/${encodeURIComponent(slug)}`);
 };
 
 export const ticketPurchase = async (roundId: number, quantity: number) => {
   const response = await apiClient.post(`/user/rounds/${roundId}/purchase`, {
     'tickets': quantity
   });
+  clearLotteryReadCache();
   return response.data;
 }
 
 export const getTicketHistory = async (page = 1) => {
-  const response = await apiClient.get(`/user/lottery-ticket-history?page=${page}`);
-  return response.data;
+  return cachedLotteryRead(`/user/lottery-ticket-history?page=${page}`);
 }
 
 // export const getLotterywithLastRound = async () => {
@@ -58,13 +79,11 @@ export const getTicketHistory = async (page = 1) => {
 // };
 
 export const getLotteryWinnersById = async (lotteryId: string) => {
-  const response = await apiClient.get(`/user/lotteries/${lotteryId}/winners`);
-  return response.data;
+  return cachedLotteryRead(`/user/lotteries/${encodeURIComponent(lotteryId)}/winners`);
 };
 
 export const getPopularLottery = async () => {
-  const response = await apiClient.get(`/user/popular-lottery-round`);
-  return response.data;
+  return cachedLotteryRead('/user/popular-lottery-round');
 };
 
 const url = '/user/investments';

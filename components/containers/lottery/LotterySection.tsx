@@ -489,9 +489,9 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
-  const getRounds = async () => {
+  const getRounds = async (refresh = false) => {
     try {
-      const response = await getAllActiveRoundsWithTickets();
+      const response = await getAllActiveRoundsWithTickets(refresh);
       setAllRounds(Array.isArray(response?.data) ? response.data : []);
       setStatus("ready");
     } catch {
@@ -519,7 +519,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
       channel.listen(".lottery-round-result.update", () => {
         if (refreshTimer) clearTimeout(refreshTimer);
         refreshTimer = setTimeout(() => {
-          getRounds();
+          getRounds(true);
         }, 250);
       });
       return { channel, channelName };
