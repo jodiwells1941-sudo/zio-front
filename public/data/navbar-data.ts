@@ -1,4 +1,10 @@
-const NavbarData = [
+type NavbarItem = {
+  title: string;
+  path: string;
+  submenu?: Array<{ title: string; path: string }>;
+};
+
+const NavbarData: NavbarItem[] = [
    {
     title: "Home",
     path: "/",
