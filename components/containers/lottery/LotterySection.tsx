@@ -59,6 +59,7 @@ type LotteryCardProps = {
   serial?: string;
   drawAtText?: string;
   onPurchaseSuccess?: () => Promise<void> | void;
+  onHistoryChange?: (open: boolean) => void;
   animatedRim?: boolean;
 };
 
@@ -80,6 +81,7 @@ const LotteryCard = ({
   serial = "#1",
   drawAtText = "Pricing List",
   onPurchaseSuccess,
+  onHistoryChange,
   animatedRim = false,
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
@@ -341,7 +343,11 @@ const LotteryCard = ({
           </div>
       <div className={boardStyles.historyAction}>
             <button
-              onClick={() => setShowHistory(!showHistory)}
+              onClick={() => {
+                const nextOpen = !showHistory;
+                setShowHistory(nextOpen);
+                onHistoryChange?.(nextOpen);
+              }}
               className={boardStyles.historyButton}
               aria-expanded={showHistory}
             >
@@ -445,6 +451,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
   const [sort, setSort] = useState<LotteryView | "default">("default");
   const [isSmallScreen, setIsSmallScreen] = useState(false);
   const [mobileSlide, setMobileSlide] = useState(0);
+  const [mobileHistoryOpen, setMobileHistoryOpen] = useState(false);
   const [mobileSliderHeight, setMobileSliderHeight] = useState<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
@@ -483,9 +490,17 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
     if (slider.firstElementChild) observer.observe(slider.firstElementChild);
     return () => observer.disconnect();
   }, [activeMobileSlide, displayedRounds, mobileCarousel]);
-  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1, 3000);
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1 && !mobileHistoryOpen, 3000);
 
-  useEffect(() => setMobileSlide(0), [view, sort]);
+  useEffect(() => {
+    setMobileSlide(0);
+    setMobileHistoryOpen(false);
+  }, [view, sort]);
+
+  const moveMobileSlide = (getNextIndex: (index: number) => number) => {
+    setMobileHistoryOpen(false);
+    setMobileSlide(getNextIndex);
+  };
 
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
 
@@ -595,7 +610,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
           const delta = event.changedTouches[0].clientX - touchStartX.current;
           touchStartX.current = null;
           if (Math.abs(delta) < 40 || displayedRounds.length < 2) return;
-          setMobileSlide((index) => (index + (delta < 0 ? 1 : displayedRounds.length - 1)) % displayedRounds.length);
+          moveMobileSlide((index) => (index + (delta < 0 ? 1 : displayedRounds.length - 1)) % displayedRounds.length);
         } : undefined}
       >
         {roundsToRender.map((round) => {
@@ -613,6 +628,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
               roundShow={roundShow}
               serial={`#${idx + 1}`}
               onPurchaseSuccess={getRounds}
+              onHistoryChange={mobileCarousel ? setMobileHistoryOpen : undefined}
               animatedRim={embedded && showFilters}
             />
           </div>
@@ -624,7 +640,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
           <button
             type="button"
             aria-label="Previous lottery"
-            onClick={() => setMobileSlide((index) => (index + displayedRounds.length - 1) % displayedRounds.length)}
+            onClick={() => moveMobileSlide((index) => (index + displayedRounds.length - 1) % displayedRounds.length)}
           ><i className="ti ti-chevron-left" aria-hidden="true" /></button>
           <div>
             {displayedRounds.map((round, index) => (
@@ -633,7 +649,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
                 type="button"
                 aria-label={`Show lottery ${index + 1}: ${round.lottery_name}`}
                 aria-current={activeMobileSlide === index ? "true" : undefined}
-                onClick={() => setMobileSlide(index)}
+                onClick={() => moveMobileSlide(() => index)}
               />
             ))}
           </div>
@@ -641,7 +657,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
           <button
             type="button"
             aria-label="Next lottery"
-            onClick={() => setMobileSlide((index) => (index + 1) % displayedRounds.length)}
+            onClick={() => moveMobileSlide((index) => (index + 1) % displayedRounds.length)}
           ><i className="ti ti-chevron-right" aria-hidden="true" /></button>
         </nav>
       )}
