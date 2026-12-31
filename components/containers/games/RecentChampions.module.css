@@ -236,7 +236,7 @@
     .section .header p,
     .section .carousel { display: none; }
     .badge { padding: 6px 12px; }
-    .section .header h2 { margin-block: 9px; font-size: clamp(28px, 8vw, 38px); }
+    .section .header h2 { margin: 15px 0 9px; font-size: clamp(28px, 8vw, 38px); }
     .section .header p { max-width: 39ch; }
     .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 0; margin-inline: 0; border-radius: 22px; }
     .section .carousel :global(.lottery__type-wrapper) { padding-inline: 38px; }

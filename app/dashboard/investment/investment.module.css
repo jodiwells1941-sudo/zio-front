@@ -860,7 +860,6 @@
   .plan .planHighlights > div { gap: 6px; padding-inline: 5px; }
 }
 
-
 .plan .planRate small { font-size: clamp(14px, 1.4vw, 18px); }
 .plan .planRate strong { font-size: clamp(23px, 2.3vw, 31px); }
 .plan .planRate span { font-size: clamp(14px, 1.4vw, 18px); }
@@ -1650,4 +1649,54 @@
   .plan .planHighlights .planRangeAmounts { gap: 2px; padding-inline-start: 4px; font-size: 10px; }
   .plan .planHighlights .planRangeMin,
   .plan .planHighlights .planRangeMax { font-size: inherit; }
+}
+
+/* Use a visibly brighter, theme-tinted fill for each plan's detail rows. */
+.plan .planHighlights > div {
+  border: 1px solid color-mix(in srgb, var(--plan-accent) 76%, #a79aad);
+  background: linear-gradient(100deg,
+    color-mix(in srgb, var(--plan-accent) 62%, #25212d),
+    color-mix(in srgb, var(--plan-accent) 50%, #211e29) 58%,
+    color-mix(in srgb, var(--plan-accent) 38%, #191721));
+  box-shadow: inset 0 1px 8px color-mix(in srgb, var(--plan-accent) 35%, transparent), 0 2px 7px #08020e50;
+}
+
+.plan .planHighlights > div + div {
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--plan-accent) 65%, transparent) 24% 78%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(100deg,
+      color-mix(in srgb, var(--plan-accent) 62%, #25212d),
+      color-mix(in srgb, var(--plan-accent) 50%, #211e29) 58%,
+      color-mix(in srgb, var(--plan-accent) 38%, #191721));
+}
+
+/* Override the more specific detail-row styling with a clearly visible plan tint. */
+.plan .planHighlights .planHighlightRow {
+  background: linear-gradient(105deg,
+    color-mix(in srgb, var(--plan-accent) 24%, #25212d),
+    color-mix(in srgb, var(--plan-accent) 18%, #211e29) 58%,
+    color-mix(in srgb, var(--plan-accent) 12%, #191721));
+  border-color: color-mix(in srgb, var(--plan-accent) 46%, #8b8190);
+  box-shadow: inset 0 1px 4px color-mix(in srgb, var(--plan-accent) 9%, transparent), 0 2px 7px #08020e50;
+}
+
+.plan .planHighlights .planHighlightRow + .planHighlightRow {
+  background:
+    linear-gradient(90deg, transparent, color-mix(in srgb, var(--plan-accent) 36%, transparent) 24% 78%, transparent) top / 100% 1px no-repeat,
+    linear-gradient(105deg,
+      color-mix(in srgb, var(--plan-accent) 24%, #25212d),
+      color-mix(in srgb, var(--plan-accent) 18%, #211e29) 58%,
+      color-mix(in srgb, var(--plan-accent) 12%, #191721));
+}
+
+@media (max-width: 575px) {
+  .plan .planHighlights .planHighlightIcon {
+    width: 25px;
+    height: 22px;
+    font-size: 12px;
+  }
+  .plan .planHighlights .planHighlightLabel {
+    font-size: 10px;
+    line-height: 1.15;
+  }
 }

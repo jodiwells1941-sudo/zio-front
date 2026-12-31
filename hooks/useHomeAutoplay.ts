@@ -31,7 +31,7 @@ export function useHomeAutoplay(
         const schedule = () => {
             window.clearTimeout(timer);
             if (visible && !hovered && !document.hidden && !reducedMotion.matches && !focused) {
-                timer = window.setTimeout(tick, mobileViewport.matches ? 2000 : delay);
+                timer = window.setTimeout(tick, delay);
             }
         };
 
