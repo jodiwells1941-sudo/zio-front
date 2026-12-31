@@ -488,6 +488,7 @@
 
 @media (max-width: 600px) {
     .reviews { grid-template-columns: minmax(0, 1fr); }
+    .review blockquote { font-size: 14px; line-height: 1.35; }
 }
 
 @media (max-width: 460px) {

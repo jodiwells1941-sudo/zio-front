@@ -299,7 +299,7 @@ export default function BettingWinners({
   const visibleLotteries = mobileSlider
     ? lotteries.slice(activeMobileCard, activeMobileCard + 1)
     : lotteries;
-  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, 6500);
+  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, 3000);
 
   return (
     <>

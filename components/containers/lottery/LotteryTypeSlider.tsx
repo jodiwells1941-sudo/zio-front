@@ -67,7 +67,7 @@ const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winne
 	useHomeAutoplay(carouselRef, () => {
 		const swiper = swiperRef.current;
 		if (swiper && !swiper.destroyed && !swiper.isLocked && !swiper.animating) swiper.slideNext();
-	}, themed && winners.length > 1);
+	}, themed && winners.length > 1, 3000);
 
 	return (
 		<div className="row">
@@ -86,7 +86,7 @@ const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winne
 							freeMode={!themed}
 							centeredSlides={!themed}
 							autoplay={themed ? false : {
-								delay: 2000,
+								delay: 3000,
 								disableOnInteraction: false,
 								pauseOnMouseEnter: true,
 							}}

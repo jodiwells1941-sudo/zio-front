@@ -510,6 +510,7 @@
     display: flex;
     gap: 0;
     max-width: none;
+    padding-top: 40px;
     overflow: hidden;
     touch-action: pan-y;
   }
@@ -732,7 +733,9 @@
   .compactGrid .compactHeaderCard :global(.thumb) {
     margin-top: -7px !important;
     margin-bottom: -7px !important;
+    transform: translateY(-20px);
   }
+  .compactGrid .compactHeaderCard :global(.content) { margin-top: 0; }
   .compactGrid .compactHeaderCard :global(.thumb img) { max-width: 145px; }
   .compactGrid .compactHeaderCard :global(.price) { top: 12px; right: 12px; }
   .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard :global(.serial) {

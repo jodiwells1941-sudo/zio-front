@@ -67,7 +67,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
   const mobileCarousel = home && isMobile;
   const activeMobileSlide = Math.min(mobileSlide, Math.max(0, plans.length - 1));
   const visiblePlans = mobileCarousel ? plans.slice(activeMobileSlide, activeMobileSlide + 1) : plans;
-  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % plans.length), mobileCarousel && plans.length > 1, 6500);
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % plans.length), mobileCarousel && plans.length > 1, 3000);
 
   const cards = (
         <div

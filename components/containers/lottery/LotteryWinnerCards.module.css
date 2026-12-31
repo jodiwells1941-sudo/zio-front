@@ -230,6 +230,9 @@
 }
 :global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.serial)::after { content: none; }
 :global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.price) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   top: 17px;
   right: 17px;
   z-index: 3;
@@ -835,7 +838,7 @@
 @media (max-width: 650px) {
   :global(.home-pick-numbers) .compactGrid.compactMobileSlider {
     padding-top: 32px;
-    margin-top: -32px;
+    margin-top: -16px;
   }
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard .logoSlot {
     flex-basis: 72px;

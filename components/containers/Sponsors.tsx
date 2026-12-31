@@ -64,7 +64,7 @@ export default function Sponsors() {
     });
   }
 
-  useHomeAutoplay(sectionRef, () => showPage((activePage + 1) % pageCount), pageCount > 1);
+  useHomeAutoplay(sectionRef, () => showPage((activePage + 1) % pageCount), pageCount > 1, 3000);
 
   useEffect(() => {
     let active = true;
