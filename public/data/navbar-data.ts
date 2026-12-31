@@ -10,20 +10,6 @@ const NavbarData = [
   {
     title: "Lottery",
     path: "lottery",
-    submenu: [
-      {
-        title: "Lottery",
-        path: "lottery",
-      },
-      {
-        title: "Lottery Winners",
-        path: "lottery-winner",
-      },
-      {
-        title: "Lottery Results",
-        path: "lottery-result",
-      },
-    ],
   },
   {
     title: "Investment",

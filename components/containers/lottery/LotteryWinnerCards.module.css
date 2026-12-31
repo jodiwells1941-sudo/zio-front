@@ -195,6 +195,112 @@
     font-size: 8px;
   }
 }
+
+/* Pick card header matches the compact lottery-card reference. */
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard {
+  overflow: visible;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard .logoSlot {
+  position: relative;
+  z-index: 2;
+  flex-basis: 70px;
+  height: 70px;
+  margin-bottom: -22px;
+  transform: translateY(-26px);
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard .logoSlot img {
+  width: 120px;
+  height: 84px;
+  max-width: none;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.serial) {
+  top: 17px;
+  left: 17px;
+  z-index: 3;
+  display: grid;
+  width: 52px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid #8c799c;
+  border-radius: 999px;
+  background: #171321e8;
+  box-shadow: none;
+  font-size: 12px;
+  line-height: 1;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.serial)::after { content: none; }
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.price) {
+  top: 17px;
+  right: 17px;
+  z-index: 3;
+  min-height: 23px;
+  padding: 3px 11px;
+  border-color: #5d4a2a;
+  background: #101018e8;
+  color: #fff;
+  font-size: 11px;
+  line-height: 1;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.content h5) {
+  margin: 0 auto 7px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.15;
+}
+
+@media (max-width: 650px) {
+  :global(.home-pick-numbers) .compactGrid.compactMobileSlider {
+    padding-top: 20px;
+    margin-top: -20px;
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).referenceHeaderCard .logoSlot {
+    flex-basis: 56px;
+    height: 56px;
+    margin-bottom: -16px;
+    transform: translateY(-17px);
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).referenceHeaderCard .logoSlot img {
+    width: 86px;
+    height: 66px;
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.content h5) {
+    margin-bottom: 4px;
+    font-size: 14px;
+  }
+}
+
+/* Final sizing keeps the logo fully visible while matching the reference header. */
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard {
+  overflow: visible;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard > .lotteryRim {
+  z-index: 1;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
+  z-index: 2;
+  flex-basis: 64px;
+  height: 64px;
+  margin-bottom: -16px;
+  transform: translateY(-28px);
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {
+  width: 112px;
+  height: 82px;
+  max-width: none;
+}
+
+@media (max-width: 650px) {
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
+    flex-basis: 50px;
+    height: 50px;
+    margin-bottom: -14px;
+    transform: translateY(-18px);
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {
+    width: 82px;
+    height: 64px;
+  }
+}
+
 @media (max-width: 575px) {
   .compactMobileSlider .mobileResultSlide {
     display: flex;
@@ -678,5 +784,67 @@
     padding: 1px 6px;
     font-size: 8px;
     line-height: 1.1;
+  }
+}
+
+/* Keep the Pick Your Winning Numbers header in the reference proportions. */
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
+  flex-basis: 64px !important;
+  height: 64px !important;
+  margin-bottom: -16px !important;
+  transform: translateY(-44px) !important;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {
+  width: 98px !important;
+  height: 72px !important;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard :global(.content p) {
+  font-size: 12px !important;
+}
+@media (max-width: 650px) {
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
+    flex-basis: 50px !important;
+    height: 50px !important;
+    margin-bottom: -14px !important;
+    transform: translateY(-24px) !important;
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {
+    width: 82px !important;
+    height: 64px !important;
+  }
+}
+
+/* Pick Your Winning Numbers uses the oversized, raised lottery logo header. */
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard {
+  overflow: visible;
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard .logoSlot {
+  position: relative;
+  z-index: 2;
+  flex-basis: 104px;
+  height: 104px;
+  margin-bottom: -30px;
+  transform: translateY(-43px);
+}
+:global(.home-pick-numbers) .compactGrid :global(.lotteries-card-items.style-2).resultCard .logoSlot img {
+  width: min(148px, 48%);
+  max-width: none;
+  height: 104px;
+}
+
+@media (max-width: 650px) {
+  :global(.home-pick-numbers) .compactGrid.compactMobileSlider {
+    padding-top: 32px;
+    margin-top: -32px;
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard .logoSlot {
+    flex-basis: 72px;
+    height: 72px;
+    margin-bottom: -20px;
+    transform: translateY(-20px);
+  }
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard .logoSlot img {
+    width: min(100px, 38%);
+    height: 72px;
   }
 }

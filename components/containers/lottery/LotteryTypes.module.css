@@ -250,17 +250,28 @@
     .mobileSlider {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
         align-items: start;
         margin-inline: 0 !important;
-        transition: height .28s cubic-bezier(.22, .7, .18, 1);
+        padding-inline: 0;
+        overflow: hidden;
+        transition: height .42s cubic-bezier(.22, .7, .18, 1);
         touch-action: pan-y;
     }
     .mobileSlide {
+        box-sizing: border-box;
+        grid-column: 1;
         min-width: 0;
         width: 100%;
         max-width: 100%;
         padding-inline: 0;
-        animation: trendingSlideIn 1s cubic-bezier(.22, .7, .18, 1) both;
+        animation: trendingSlideIn .72s cubic-bezier(.22, .7, .18, 1) both;
+    }
+    .mobileSlide :global(.boardCard) {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
     }
     .mobileSliderControls {
         display: flex;

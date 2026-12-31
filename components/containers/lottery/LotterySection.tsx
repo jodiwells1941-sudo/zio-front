@@ -483,7 +483,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
     if (slider.firstElementChild) observer.observe(slider.firstElementChild);
     return () => observer.disconnect();
   }, [activeMobileSlide, displayedRounds, mobileCarousel]);
-  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1, 6000);
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1, 3000);
 
   useEffect(() => setMobileSlide(0), [view, sort]);
 
@@ -583,7 +583,13 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
         ref={carouselRef}
         className={`row gutter-24 ${mobileCarousel ? trendingStyles.mobileSlider : ""}`}
         style={mobileCarousel && mobileSliderHeight ? { height: `${mobileSliderHeight}px` } : undefined}
-        onTouchStart={mobileCarousel ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
+        onTouchStart={mobileCarousel ? (event) => {
+          const target = event.target;
+          const startedOnControl = target instanceof Element && Boolean(
+            target.closest("button, a, input, select, textarea, [role='button']"),
+          );
+          touchStartX.current = startedOnControl ? null : (event.touches[0]?.clientX ?? null);
+        } : undefined}
         onTouchEnd={mobileCarousel ? (event) => {
           if (touchStartX.current === null) return;
           const delta = event.changedTouches[0].clientX - touchStartX.current;

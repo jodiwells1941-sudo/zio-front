@@ -168,16 +168,21 @@ function WinnerCardStyle2({
   lotteryImage,
   lottery,
   animatedRim,
+  referenceHeader = false,
 }: {
   idx: number;
   rounds: LotteryRound[];
   lotteryImage?: string | null;
   lottery: LotteryApi;
   animatedRim: boolean;
+  referenceHeader?: boolean;
 }) {
   // Start at the latest round (last index) — same as BettingWinners
   const [index, setIndex] = useState(rounds.length - 1);
   const card = mapRoundToCard(rounds[index]);
+  const referenceTitle = /[-–]\s*Round\s+\d+\s*$/i.test(card.title)
+    ? card.title
+    : `${card.lotteryName || card.title} – Round ${rounds[index]?.count ?? "-"}`;
 
   const goOlder = () => setIndex((i) => Math.max(0, i - 1));
   const goNewer = () => setIndex((i) => Math.min(rounds.length - 1, i + 1));
@@ -201,10 +206,10 @@ function WinnerCardStyle2({
   } as CSSProperties;
 
   return (
-    <div className={`lotteries-card-items style-2 ${styles.resultCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+    <div className={`lotteries-card-items style-2 ${styles.resultCard} ${referenceHeader ? styles.referenceHeaderCard : ""} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(card.lotteryName || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
       {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.lotteryRim}`} aria-hidden="true" />}
-      <span className="serial"><WinnerShield rank={idx + 1} /></span>
-      <span className="price">{card.serial}</span>
+      <span className="serial">{referenceHeader ? `#${idx + 1}` : <WinnerShield rank={idx + 1} />}</span>
+      <span className="price">{referenceHeader ? `R-${rounds[index]?.count ?? "-"}` : card.serial}</span>
 
       <div className={styles.logoSlot}>
         <Image
@@ -216,8 +221,8 @@ function WinnerCardStyle2({
       </div>
 
       <div className="content">
-        <h5>{card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}</h5>
-        <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>
+        <h5>{referenceHeader ? referenceTitle : card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}</h5>
+        {!referenceHeader && <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>}
         <p className="text-white"><i className="ti ti-calendar-event" aria-hidden="true" /> {card.drawAt}</p>
       </div>
 
@@ -261,7 +266,7 @@ function WinnerCardStyle2({
 
 // ─── Main export ──────────────────────────────────────────────────────────────
 
-export default function LotteryWinnerCards({ compact = false }: { compact?: boolean }) {
+export default function LotteryWinnerCards({ compact = false, referenceHeader = false }: { compact?: boolean; referenceHeader?: boolean }) {
   const [lotteries, setLotteries] = useState<LotteryApi[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [isMobile, setIsMobile] = useState(false);
@@ -345,6 +350,7 @@ export default function LotteryWinnerCards({ compact = false }: { compact?: bool
               lotteryImage={lottery.feature_img_url}
               lottery={lottery}
               animatedRim={compact}
+              referenceHeader={referenceHeader}
             />
           </div>
         );
