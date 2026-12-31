@@ -159,7 +159,7 @@ function NextDrawCountdown({ isoTime }: { isoTime?: string }) {
 
 // ─── Single winner card ──────────────────────────────────────────────────────
 
-function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null; lottery: LotteryApi; animatedRim: boolean }) {
+function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim, compactHeader = false }: { idx: number; rounds: LotteryRound[]; lotteryImage?: string | null; lottery: LotteryApi; animatedRim: boolean; compactHeader?: boolean }) {
   // Start at the latest round (last index)
   const [index, setIndex] = useState(rounds.length - 1);
   const card = mapRoundToCard(rounds[index]);  
@@ -182,19 +182,25 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim }: { i
   } as CSSProperties;
 
   return (
-    <div className={`lotteries-card-items style-lottery ${styles.winnerCard} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
+    <div className={`lotteries-card-items style-lottery ${styles.winnerCard} ${compactHeader ? styles.compactHeaderCard : ""} ${animatedRim ? boardStyles.animatedRimCard : ""}`} data-brand={(lottery.name || card.title).trim().slice(0, 3).toUpperCase()} style={cardStyle}>
       {animatedRim && <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.lotteryRim}`} aria-hidden="true" />}
-      <span className="serial"><WinnerShield rank={idx + 1} /></span>
-      <span className="price">{card.serial}</span>
+      <span className="serial">{compactHeader ? `#${idx + 1}` : <WinnerShield rank={idx + 1} />}</span>
+      <span className="price" style={compactHeader ? { color: "#ffd84f", fontSize: "11px", lineHeight: 1, display: "inline-flex", alignItems: "center", justifyContent: "center" } : undefined}>
+        {compactHeader ? `R-${rounds[index]?.count ?? "-"}` : card.serial}
+      </span>
 
       <div className="thumb">
         <Image width={100} height={100} src={lotteryImage || card.thumb} alt="Lottery" />
       </div>
 
       <div className="content">
-        <h5>{card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}</h5>
-        <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>
-        <p className="text-white"><i className="ti ti-calendar-event" aria-hidden="true" /> {card.drawAt}</p>
+        <h5 style={compactHeader ? { fontSize: "20px", lineHeight: 1.12 } : undefined}>
+          {compactHeader ? card.title : card.title.replace(/\s*[-–]\s*Round\s+\d+\s*$/i, "")}
+        </h5>
+        {!compactHeader && <div className={styles.roundLabel}><Laurels /> <span>Round {rounds[index]?.count ?? "-"}</span> <Laurels right /></div>}
+        <p className="text-white" style={compactHeader ? { fontSize: "11px", lineHeight: 1.2 } : undefined}>
+          <i className="ti ti-calendar-event" aria-hidden="true" /> {card.drawAt}
+        </p>
       </div>
 
       <WinnerCardArtwork firstPlace={idx === 0} />
@@ -322,7 +328,7 @@ export default function BettingWinners({
             data-aos="fade-up"
             data-aos-duration="600"
           >
-            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} lottery={lottery} animatedRim={compact} />
+            <WinnerCardItem idx={idx} rounds={rounds} lotteryImage={lottery.feature_img_url} lottery={lottery} animatedRim={compact} compactHeader={compact} />
           </div>
         );
       })}

@@ -204,6 +204,10 @@
     padding-inline: clamp(32px, 4vw, 60px);
 }
 
+.section .carousel {
+    margin-bottom: 40px;
+}
+
 .section .carousel :global(.lottery__type-slider > .swiper) {
     padding-block: var(--slide-pad-start) var(--slide-pad-end);
 }

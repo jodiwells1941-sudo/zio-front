@@ -85,7 +85,7 @@ const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
 				<div className={styles.carousel}>
 					{loading ? <LotterySkeleton /> : winners.length > 0 ? <LotteryTypeSlider winners={winners} pick /> : null}
 				</div>
-				<LotteryWinnerCards compact />
+				<LotteryWinnerCards compact referenceHeader />
 			</div>
 		</section>
 	);

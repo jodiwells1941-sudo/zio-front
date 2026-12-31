@@ -671,3 +671,72 @@
     font-size: 12px;
   }
 }
+
+/* Recent Champions uses the enlarged centered logo header from the reference card. */
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard :global(.serial) {
+  top: 17px;
+  left: 17px;
+  z-index: 2;
+  display: grid;
+  width: 52px;
+  height: 23px;
+  border: 1px solid #8b7a9b;
+  border-radius: 999px;
+  background: #171321e8;
+  box-shadow: none;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard { overflow: visible; }
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard > .lotteryRim { z-index: 1; }
+.compactGrid .compactHeaderCard :global(.thumb),
+.compactGrid .compactHeaderCard :global(.thumb img) { height: 104px; }
+.compactGrid .compactHeaderCard :global(.thumb) {
+  z-index: 2;
+  margin-top: -9px !important;
+  margin-bottom: -9px !important;
+  transform: translateY(-32px);
+}
+.compactGrid .compactHeaderCard :global(.thumb img) {
+  width: 110px !important;
+  max-width: none !important;
+  height: 82px !important;
+}
+.compactGrid .compactHeaderCard :global(.content) {
+  margin-top: -14px;
+}
+.compactGrid .compactHeaderCard :global(.price) {
+  top: 16px;
+  right: 17px;
+  z-index: 2;
+  min-height: 20px;
+  padding: 2px 9px;
+  font-size: 11px;
+  line-height: 1;
+}
+.compactGrid .compactHeaderCard :global(.content h5) {
+  margin-top: 0;
+  margin-bottom: 18px;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.12;
+}
+.compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard :global(.content p) {
+  margin-top: 6px !important;
+  font-size: 11px !important;
+}
+
+@media (max-width: 575px) {
+  .compactGrid .compactHeaderCard :global(.thumb),
+  .compactGrid .compactHeaderCard :global(.thumb img) { height: 88px; }
+  .compactGrid .compactHeaderCard :global(.thumb) {
+    margin-top: -7px !important;
+    margin-bottom: -7px !important;
+  }
+  .compactGrid .compactHeaderCard :global(.thumb img) { max-width: 145px; }
+  .compactGrid .compactHeaderCard :global(.price) { top: 12px; right: 12px; }
+  .compactGrid :global(.lotteries-card-items.style-lottery).winnerCard.compactHeaderCard :global(.serial) {
+    top: 12px;
+    left: 12px;
+  }
+}

@@ -2611,3 +2611,22 @@
     margin-top: -3px;
   }
 }
+
+@media (max-width: 575px) {
+  .boardCard > * { min-width: 0; }
+  .boardCard .historyPanel {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    align-self: stretch;
+  }
+  .historyTicketGrid { min-width: 0; }
+}
+
+@media (max-width: 767px) {
+  /* Keep the mobile card centered when touch leaves it in :hover state. */
+  .boardCard:hover {
+    transform: translateX(-50%) translateY(-3px) scale(1.005);
+  }
+}
