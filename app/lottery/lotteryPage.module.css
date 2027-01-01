@@ -35,3 +35,13 @@
 .pageSections.pageSections :global(section[aria-labelledby="closing-benefits-title"]) {
     margin-top: 10px;
 }
+
+@media (max-width: 575px) {
+    .pageSections :global(.row.gutter-24) {
+        row-gap: 0;
+    }
+
+    .pageSections :global(.compact-lottery-board .boardCard:not(.compactCard)) {
+        margin-top: 8px;
+    }
+}

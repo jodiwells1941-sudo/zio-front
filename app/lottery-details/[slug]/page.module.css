@@ -74,19 +74,20 @@
 @media (max-width: 600px) {
   .page { padding-top: 66px; background-size: auto 100%; }
   .detailsHero,
-  .detailsHero :global(.heroInner) { height: 280px; min-height: 280px; }
-  .detailsContent { padding: 34px 0 56px; background-position: center top; }
-  .detailsHero :global(.heroCopy) { max-width: 100%; padding-top: 38px; }
+  .detailsHero :global(.heroInner) { height: 190px; min-height: 190px; }
+  .detailsContent { padding: 0 0 56px; background-position: center top; }
+  .detailsContent :global(.prize-pyramid) { padding-top: 4px !important; }
+  .detailsHero :global(.heroCopy) { max-width: 100%; padding-top: 20px; }
   .detailsHero :global(.heroCopy h1) { font-size: clamp(23px, 5.4vw, 32px); }
   .detailsHero :global(.heroCopy h1 .heroMailIcon) { flex-basis: 40px; width: 40px; height: 40px; }
   .detailsHero :global(.heroCopy h1 .heroMailIcon svg) { width: 40px; height: 32px; }
   .detailsHero :global(.heroCopy nav) { font-size: 11px; }
-  .artScene { top: 108px; right: 0; bottom: auto; width: 100%; height: 165px; }
-  .ballEight { left: 10%; bottom: 18%; width: 13%; }
-  .ballThreeLow { left: 28%; bottom: 43%; width: 7%; }
-  .ballFive { left: 29%; bottom: 13%; width: 11%; }
-  .ballThreeHigh { left: 38%; bottom: 63%; width: 7%; }
-  .ticketArtwork { right: 4%; bottom: 3%; width: 49%; }
+  .artScene { top: 78px; right: 0; bottom: auto; width: 100%; height: 108px; }
+  .ballEight { left: auto; right: 27%; bottom: 18%; width: 13%; }
+  .ballThreeLow { left: auto; right: 12%; bottom: 43%; width: 7%; }
+  .ballFive { left: auto; right: 13%; bottom: 13%; width: 11%; }
+  .ballThreeHigh { left: auto; right: 4%; bottom: 63%; width: 7%; }
+  .ticketArtwork { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
