@@ -85,7 +85,7 @@ const SelectLottery = ({ showStats = true, autoplayDelay = 3000 }: { showStats?:
 				<div className={styles.carousel}>
 					{loading ? <LotterySkeleton /> : winners.length > 0 ? <LotteryTypeSlider winners={winners} pick autoplayDelay={autoplayDelay} /> : null}
 				</div>
-				<LotteryWinnerCards compact referenceHeader autoplayDelay={autoplayDelay} />
+				<LotteryWinnerCards compact referenceHeader mobileSideControls autoplayDelay={autoplayDelay} />
 			</div>
 		</section>
 	);

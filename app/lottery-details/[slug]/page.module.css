@@ -88,6 +88,22 @@
   .ballFive { left: auto; right: 13%; bottom: 13%; width: 11%; }
   .ballThreeHigh { left: auto; right: 4%; bottom: 63%; width: 7%; }
   .ticketArtwork { display: none; }
+
+  .page :global(*),
+  .page :global(*::before),
+  .page :global(*::after) {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .page :global(.boardCard:hover),
+  .page :global(.lotteries-card-items:hover) {
+    transform: none !important;
+  }
+
+  .page :global(.animatedRimCard:is(:hover, :focus-within) > .animatedRim) {
+    opacity: 0 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

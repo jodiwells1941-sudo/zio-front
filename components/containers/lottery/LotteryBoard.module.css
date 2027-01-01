@@ -2283,6 +2283,23 @@
   .boardCard.detailsCard .lastPrizeRow .prizeAmount { font-size: 13px; }
   .boardCard.smallLogo { --logo-height: 82px; }
   .boardCard.smallLogo .boardTop .brandLogo { top: 4px; width: 140px; height: 82px; }
+  .boardCard.smallLogo { min-height: 0 !important; height: auto !important; }
+  .boardCard.smallLogo .boardHeading { margin-top: -44px !important; }
+  .boardCard.smallLogo .playPanel { gap: 3px !important; padding-block: 2px 1px !important; }
+  .boardCard.smallLogo .prizeSection { gap: 8px !important; margin-top: 1px !important; padding-bottom: 0 !important; }
+  .boardCard.smallLogo .firstPrize { height: 34px !important; min-height: 34px !important; flex-basis: 34px !important; }
+  .boardCard.smallLogo .firstPrize .prizeAmount { font-size: 22px !important; transform: translateY(3px); }
+  .boardCard.smallLogo .firstPrize::before,
+  .boardCard.smallLogo .firstPrize::after { width: 17px !important; height: 25px !important; }
+  .boardCard.smallLogo .firstPrizeBadge { top: -9px !important; min-height: 18px !important; padding: 1px 8px !important; font-size: 9px !important; }
+  .boardCard.smallLogo .topPrizeRow .prizeCapsule { min-height: 34px !important; padding-block: 2px !important; }
+  .boardCard.smallLogo .topPrizeRow .prizeAmount { font-size: 17px !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeCapsule { min-height: 16px !important; padding: 0 2px !important; gap: 2px !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeCopy { gap: 0 !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeTitle { font-size: 7px !important; line-height: .95 !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeAmount { font-size: 11px !important; line-height: .95 !important; }
+  .boardCard.smallLogo .prizeTitle { font-size: 8px !important; line-height: 1.1 !important; }
+  .boardCard.smallLogo .prizeCapsule .prizeAmount { font-size: 12px !important; line-height: 1 !important; }
 }
 
 
@@ -2673,4 +2690,34 @@
   .boardCard:hover {
     transform: translateX(-50%) translateY(-3px) scale(1.005);
   }
+}
+
+@media (max-width: 640px) {
+  .boardCard.smallLogo { min-height: 0 !important; height: auto !important; }
+  .boardCard.smallLogo .topPrizeRow .prizeAmount { font-size: 17px !important; }
+  .boardCard.smallLogo .firstPrizeBadge { top: -13px !important; }
+  .boardCard.smallLogo .timeLeft { margin-block: 2px !important; padding-block: 1px !important; gap: 2px !important; }
+  .boardCard.smallLogo .timeLeft > p { margin: 0 !important; font-size: 9px !important; }
+  .boardCard.smallLogo .countdown { gap: 2px !important; }
+  .boardCard.smallLogo .countdown > span { min-height: 28px !important; padding: 2px !important; }
+  .boardCard.smallLogo .countdown > span > b { font-size: 12px !important; }
+  .boardCard.smallLogo .countdown > span > small { font-size: 7px !important; }
+  .boardCard.smallLogo .purchasePanel { width: 100% !important; gap: 5px !important; padding: 7px 8px !important; border-radius: 12px !important; }
+  .boardCard.smallLogo .ticketPrice { justify-content: center; gap: 5px !important; font-size: 11px !important; }
+  .boardCard.smallLogo .ticketPriceValue { font-size: 14px !important; }
+  .boardCard.smallLogo .ticketCounter { min-height: 30px !important; gap: 5px !important; padding: 3px 6px !important; font-size: 9px !important; }
+  .boardCard.smallLogo .ticketControls { gap: 3px !important; }
+  .boardCard.smallLogo .ticketControls button { width: 21px !important; height: 21px !important; font-size: 13px !important; }
+  .boardCard.smallLogo .ticketControls input { width: 38px !important; height: 21px !important; font-size: 10px !important; }
+  .boardCard.smallLogo .payButton { width: 64% !important; min-height: 28px !important; gap: 5px !important; padding: 3px 8px !important; font-size: 11px !important; }
+  .boardCard.smallLogo .payButton > span { font-size: 13px !important; }
+  .boardCard.smallLogo .trustRow { margin-block: 2px 0 !important; font-size: 8px !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeCapsule {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 2px !important;
+  }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeCopy { gap: 0 !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeTitle { font-size: 9px !important; line-height: .95 !important; }
+  .boardCard.smallLogo :is(.middlePrizeRow, .lastPrizeRow) .prizeAmount { font-size: 13px !important; line-height: .95 !important; }
 }

@@ -252,7 +252,7 @@
 .controls button { display: grid; place-items: center; padding: 0; border: 1px solid #c25aec; color: #fff; background: #271040; cursor: pointer; }
 .controls > button { width: 33px; aspect-ratio: 1; border-radius: 50%; }
 .controls div button { width: 15px; height: 9px; border-radius: 999px; }
-.controls div button[aria-current] { width: 28px; background: #ffcb58; border-color: #ffe194; }
+.controls div button[aria-current] { width: 24px; background: #ffcb58; border-color: #ffe194; }
 
 .referral {
     border-top: 1px solid #bc50eea6;
@@ -488,7 +488,37 @@
 
 @media (max-width: 600px) {
     .reviews { grid-template-columns: minmax(0, 1fr); }
-    .review blockquote { font-size: 14px; line-height: 1.35; }
+    .review blockquote { font-size: 12px; line-height: 1.35; }
+    .mobileReviewFrame { position: relative; padding: 0 0 34px; }
+    .mobileReviewFrame .sideControls {
+        position: absolute;
+        inset: 0 0 34px;
+        display: block;
+        margin: 0;
+        pointer-events: none;
+    }
+    .mobileReviewFrame .sideControls > button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: auto;
+        width: 24px;
+        height: 24px;
+        border-color: #ffd15c;
+        background: transparent;
+        box-shadow: 0 0 10px #ffca4d70;
+        color: #ffd35e;
+        font-size: 12px;
+    }
+    .mobileReviewFrame .sideControls > button:first-child { left: -14px; }
+    .mobileReviewFrame .sideControls > button:last-of-type { right: -14px; }
+    .mobileReviewFrame .sideControls > button { z-index: 2; }
+    .mobileReviewFrame .sideControls > div {
+        position: absolute;
+        left: 50%;
+        bottom: -26px;
+        transform: translateX(-50%);
+    }
 }
 
 @media (max-width: 460px) {

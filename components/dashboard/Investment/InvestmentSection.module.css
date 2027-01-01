@@ -4,7 +4,7 @@
 .heading { margin-bottom: 22px; text-align: center; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #ffcb4b; font-size: 12px; font-weight: 800; letter-spacing: .12em; }
 .heading h2 { margin: 0; color: #f7f8fb; font-size: clamp(25px, 3vw, 36px); font-weight: 800; }
-.heading p { max-width: 680px; margin: 9px auto 0; color: #aeb8c8; font-size: 14px; line-height: 1.55; white-space: pre-line; }
+.heading p { max-width: 680px; margin: 9px auto 0; color: #aeb8c8; font-size: 12px; line-height: 1.55; white-space: pre-line; }
 .state { padding: 20px; border: 1px solid #454b56; border-radius: 12px; background: #20252e; color: #d9e0e9; text-align: center; }
 
 .home {
@@ -239,6 +239,10 @@
 .calculatorLink:focus-visible { outline: 2px solid #ffdf90; outline-offset: 3px; }
 
 @media (max-width: 650px) {
+  .mobilePlanFrame {
+    position: relative;
+    padding: 0 0 35px;
+  }
   .grid.mobilePlanSlider {
     display: flex;
     min-width: 0;
@@ -278,6 +282,37 @@
     font-size: 16px;
     cursor: pointer;
   }
+  .mobilePlanSideControls {
+    position: absolute;
+    inset: 0 0 35px;
+    display: block;
+    margin: 0;
+    pointer-events: none;
+  }
+  .mobilePlanSideControls > button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+    border-color: #ffd15c;
+    background: transparent;
+    box-shadow: 0 0 10px #ffca4d70;
+    color: #ffd35e;
+    font-size: 12px;
+  }
+  .mobilePlanSideControls > button:first-child { left: -14px; }
+  .mobilePlanSideControls > button:last-child { right: -14px; }
+  .mobilePlanSideControls > button { z-index: 2; }
+  .mobilePlanSideControls > div {
+    position: absolute;
+    left: 50%;
+    bottom: -27px;
+    transform: translateX(-50%);
+  }
+  .mobilePlanSideControls > span { display: none; }
   .mobilePlanControls > div {
     display: flex;
     align-items: center;

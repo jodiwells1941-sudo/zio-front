@@ -903,6 +903,208 @@
 }
 
 @media (max-width: 600px) {
+  .publicThreeColumn {
+    margin-top: -8px !important;
+    gap: 0 !important;
+  }
+  .publicThreeColumn .referenceCard { margin-top: 0 !important; margin-bottom: 0 !important; }
+
+  .publicThreeColumn .historyColumn .winnerCard > :global(.cardBrandLogo) {
+    top: 5px;
+    width: 118px;
+    height: 52px;
+  }
+  .publicThreeColumn .winnerCard :global(.content h5) { margin-top: 18px !important; }
+
+  .publicThreeColumn .winnerCard :global(.winner-table-item) {
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(1)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(1)) { width: 15%; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(2)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(2)) { width: 16%; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(3)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(3)) { width: 24%; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(4)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(4)) { width: 25%; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(5)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(5)) { width: 20%; }
+
+  .publicThreeColumn .winnerCard :global(.winner-table-item th) {
+    overflow: hidden;
+    text-overflow: clip;
+    white-space: nowrap;
+  }
+
+  .publicThreeColumn .winnerCard :global(.winner-table-item td) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th:nth-child(3)),
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(3)) { text-align: center !important; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item td:nth-child(3) .win-no) {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    text-align: center;
+  }
+
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard)) {
+    --logo-height: 58px;
+    gap: 2px !important;
+    padding: 5px 6px 7px !important;
+    margin-top: 0 !important;
+  }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .boardTop) { min-height: 39px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .brandLogo) { width: 112px !important; height: 54px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .boardHeading) { margin-top: 0 !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .boardHeading a) { font-size: 17px !important; line-height: 1.1 !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .pricingPill) { margin-top: 5px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .pricingPill span) { padding: 3px 10px !important; font-size: 11px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .playPanel) { gap: 2px !important; padding-block: 2px 1px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .prizeSection) { gap: 3px !important; margin-top: 1px !important; padding-bottom: 0 !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .firstPrize) { height: 31px !important; min-height: 31px !important; flex-basis: 31px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .firstPrize .prizeAmount) { font-size: 21px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .firstPrizeBadge) { top: -9px !important; min-height: 17px !important; padding: 1px 8px !important; font-size: 9px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .topPrizeRow .prizeCapsule) { min-height: 25px !important; padding-block: 0 !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .middlePrizeRow .prizeCapsule),
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .lastPrizeRow .prizeCapsule) { min-height: 21px !important; padding-block: 0 !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .prizeTitle) { font-size: 8px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .prizeCapsule .prizeAmount) { font-size: 12px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .timeLeft) { margin-block: 2px !important; padding-block: 1px !important; gap: 2px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .timeLeft > p) { margin: 0 !important; font-size: 9px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .countdown) { gap: 2px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .countdown > span) { min-height: 24px !important; padding: 1px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .countdown > span > b) { font-size: 11px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .countdown > span > small) { font-size: 6px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .purchasePanel) { width: 94% !important; gap: 2px !important; padding: 3px 4px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketPrice) { gap: 4px !important; font-size: 10px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketPriceValue) { font-size: 12px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketCounter) { min-height: 23px !important; gap: 3px !important; padding: 1px 4px !important; font-size: 8px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketControls) { gap: 2px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketControls button) { width: 19px !important; height: 19px !important; font-size: 12px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .ticketControls input) { width: 34px !important; height: 19px !important; font-size: 9px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .payButton) { width: 58% !important; min-height: 21px !important; gap: 4px !important; padding: 2px 6px !important; font-size: 9px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .payButton > span) { font-size: 11px !important; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard) .trustRow) { margin-block: 0 !important; font-size: 7px !important; }
+
+  .publicThreeColumn .historyColumn .winnerCard { padding: 76px 9px 10px !important; }
+  .publicThreeColumn .winnerCard :global(.content h5) { font-size: 16px !important; }
+  .publicThreeColumn .winnerCard .winnerDate { font-size: 10px !important; }
+  .publicThreeColumn .winnerCard .winnerHeading { min-height: 34px !important; margin-bottom: 7px !important; font-size: 12px !important; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item) { border-spacing: 0 1px !important; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item th) { padding: 2px !important; font-size: 8px !important; }
+  .publicThreeColumn .winnerCard :global(.winner-table-item tbody tr td) { height: 22px !important; padding: 0 2px !important; font-size: 9px !important; }
+  .publicThreeColumn .winnerCard .rankMedal { flex-basis: 14px !important; width: 14px !important; height: 14px !important; font-size: 8px !important; }
+  .publicThreeColumn .winnerCard :global(.lotterie-btn) { gap: 8px !important; margin-top: 6px !important; }
+  .publicThreeColumn .winnerCard :global(.lotterie-btn .btns) { min-width: 80px !important; padding: 3px 10px !important; font-size: 11px !important; }
+
   .publicThreeColumn .historyColumn .winnerCard,
   .publicThreeColumn .ticketHistoryColumn .ticketStatsCard { margin-top: 4px; }
+
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard {
+    padding: 64px 9px 10px !important;
+    border-radius: 22px;
+  }
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard > :global(.cardBrandLogo) {
+    top: -10px !important;
+    width: 120px !important;
+    height: 52px !important;
+  }
+  .publicThreeColumn .ticketStatsCard > .summaryHeading {
+    margin-top: 20px !important;
+    padding-top: 8px !important;
+  }
+
+  .publicThreeColumn .ticketStatsCard > :global(h6) {
+    width: min(100% - 70px, 270px);
+    min-height: 30px;
+    margin-bottom: 9px;
+    padding: 4px 8px;
+    font-size: 14px !important;
+  }
+  .publicThreeColumn .ticketStatsCard > :global(h6)::before,
+  .publicThreeColumn .ticketStatsCard > :global(h6)::after { width: 30px; height: 18px; }
+
+  .publicThreeColumn .ticketStatsCard :global(.content h5) {
+    margin-top: 0 !important;
+    margin-bottom: 5px;
+    font-size: clamp(17px, 4.6vw, 20px);
+  }
+
+  .publicThreeColumn .ticketStatsCard :global(.content p) {
+    font-size: 11px;
+  }
+
+  .publicThreeColumn .ticketStatsCard .statsGrid {
+    gap: 6px;
+    margin-bottom: 7px;
+  }
+
+  .publicThreeColumn .ticketStatsCard .statsGrid :global(.info-row) {
+    min-height: 54px !important;
+    padding: 5px 2px;
+    border-radius: 11px;
+  }
+
+  .publicThreeColumn .ticketStatsCard .statsGrid .statText { font-size: 8px !important; }
+  .publicThreeColumn .ticketStatsCard .statsGrid :global(.info-row .value) { font-size: 14px !important; }
+
+  .publicThreeColumn .ticketStatsCard .purchasePanel {
+    padding: 6px;
+    border-radius: 13px;
+  }
+
+  .publicThreeColumn .ticketStatsCard .purchaseReceipt {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 3px 6px;
+    min-height: 38px;
+    padding: 5px 7px;
+  }
+
+  .publicThreeColumn .ticketStatsCard .purchaseDate {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    padding: 2px 0 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .publicThreeColumn .ticketStatsCard .noTicketsMessage {
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+    margin: 2px 0 0;
+    padding: 8px 4px;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .publicThreeColumn .ticketStatsCard .ticketActions { margin-top: 7px; }
+  .publicThreeColumn .ticketStatsCard .historyButton { min-height: 36px; padding-inline: 16px; }
+
+  .publicThreeColumn :global(.boardCard),
+  .publicThreeColumn .winnerCard,
+  .publicThreeColumn .ticketStatsCard,
+  .publicThreeColumn :global(.boardCard) * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .publicThreeColumn :global(.boardCard:hover) {
+    transform: none !important;
+    box-shadow: 0 0 13px color-mix(in srgb, var(--lottery-primary) 30%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--lottery-primary) 38%, transparent) !important;
+  }
+
+  .publicThreeColumn :global(.animatedRimCard:is(:hover, :focus-within) > .animatedRim) {
+    opacity: 0 !important;
+  }
+  .publicThreeColumn :global(.animatedRimCard:is(:hover, :focus-within) > .animatedRim::before),
+  .publicThreeColumn :global(.animatedRimCard:is(:hover, :focus-within) > .animatedRim::after) {
+    animation: none !important;
+  }
 }

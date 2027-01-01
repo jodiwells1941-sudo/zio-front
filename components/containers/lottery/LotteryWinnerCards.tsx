@@ -266,7 +266,7 @@ function WinnerCardStyle2({
 
 // ─── Main export ──────────────────────────────────────────────────────────────
 
-export default function LotteryWinnerCards({ compact = false, referenceHeader = false, autoplayDelay = 3000 }: { compact?: boolean; referenceHeader?: boolean; autoplayDelay?: number }) {
+export default function LotteryWinnerCards({ compact = false, referenceHeader = false, autoplayDelay = 3000, mobileSideControls = false }: { compact?: boolean; referenceHeader?: boolean; autoplayDelay?: number; mobileSideControls?: boolean }) {
   const [lotteries, setLotteries] = useState<LotteryApi[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [isMobile, setIsMobile] = useState(false);
@@ -319,6 +319,7 @@ export default function LotteryWinnerCards({ compact = false, referenceHeader = 
 
   return (
     <>
+    <div className={mobileSlider && mobileSideControls ? styles.mobileSliderFrame : undefined}>
     <div
       ref={carouselRef}
       className={`${compact ? `${styles.resultsGrid} ${styles.compactGrid}` : styles.resultsGrid} ${mobileSlider ? styles.compactMobileSlider : ""}`}
@@ -357,7 +358,7 @@ export default function LotteryWinnerCards({ compact = false, referenceHeader = 
       })}
     </div>
     {mobileSlider && lotteries.length > 1 && (
-      <nav className={styles.mobileResultControls} aria-label="Winning number cards">
+      <nav className={`${styles.mobileResultControls} ${mobileSideControls ? styles.sideMobileResultControls : ""}`} aria-label="Winning number cards">
         <button type="button" aria-label="Previous winning numbers" onClick={() => setMobileCard((index) => (index + lotteries.length - 1) % lotteries.length)}>
           <i className="ti ti-chevron-left" aria-hidden="true" />
         </button>
@@ -378,6 +379,7 @@ export default function LotteryWinnerCards({ compact = false, referenceHeader = 
         </button>
       </nav>
     )}
+    </div>
     </>
   );
 }

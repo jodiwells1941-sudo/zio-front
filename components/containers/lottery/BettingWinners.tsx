@@ -278,10 +278,12 @@ export default function BettingWinners({
   winners,
   compact = false,
   autoplayDelay = 3000,
+  mobileSideControls = false,
 }: {
   winners: LotteryApi | LotteryApi[] | null | undefined;
   compact?: boolean;
   autoplayDelay?: number;
+  mobileSideControls?: boolean;
 }) {
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
   const [isMobile, setIsMobile] = useState(false);
@@ -305,6 +307,7 @@ export default function BettingWinners({
 
   return (
     <>
+    <div className={mobileSlider && mobileSideControls ? styles.mobileSliderFrame : undefined}>
     <div
       ref={carouselRef}
       className={`${compact ? `${styles.winnerGrid} ${styles.compactGrid}` : styles.winnerGrid} ${mobileSlider ? styles.compactMobileSlider : ""}`}
@@ -336,7 +339,7 @@ export default function BettingWinners({
       })}
     </div>
     {mobileSlider && lotteries.length > 1 && (
-      <nav className={styles.mobileWinnerControls} aria-label="Recent champion cards">
+      <nav className={`${styles.mobileWinnerControls} ${mobileSideControls ? styles.sideMobileWinnerControls : ""}`} aria-label="Recent champion cards">
         <button type="button" aria-label="Previous champion" onClick={() => setMobileCard((index) => (index + lotteries.length - 1) % lotteries.length)}>
           <i className="ti ti-chevron-left" aria-hidden="true" />
         </button>
@@ -357,6 +360,7 @@ export default function BettingWinners({
         </button>
       </nav>
     )}
+    </div>
     </>
   );
 }
