@@ -13,7 +13,7 @@ export default function InvestmentBenefits() {
     <ul className={styles.investmentBenefits} aria-label="Investment package benefits">
       {benefits.map(([icon, label]) => (
         <li key={label}>
-          <i className={`fa-solid ${icon}`} aria-hidden="true" />
+          <i className={`fa-solid ${icon} ${styles.benefitIcon}`} aria-hidden="true" />
           <span>{label}</span>
         </li>
       ))}

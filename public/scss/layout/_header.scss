@@ -674,7 +674,7 @@
   visibility: hidden;
   z-index: 9999;
   max-width: 400px;
-  transition: all 900ms ease;
+  transition: all 100ms ease;
 
   .mobile-menu__header {
     display: flex;
@@ -718,7 +718,7 @@
     flex-direction: column;
     gap: 60px;
 
-    transition: all 900ms ease;
+    transition: all 100ms ease;
 
     &::-webkit-scrollbar {
       width: 0px;
@@ -770,7 +770,7 @@
   .nav-fade {
     transform: translateY(30px);
     opacity: 0;
-    transition: all 0.7s ease-in-out !important;
+    transition: all 0.1s ease-in-out !important;
   }
 
   .navbar__item--has-children {
@@ -917,14 +917,14 @@
     progress;
   visibility: hidden;
   transform: translateX(101%);
-  transition: all 900ms ease;
-  transition-delay: 300ms;
+  transition: all 100ms ease;
+  transition-delay: 0ms;
 }
 
 .mobile-menu__backdrop-active {
   width: 100%;
   visibility: visible;
-  transition: all 900ms ease;
+  transition: all 100ms ease;
   transform: translateX(0%);
 }
 
@@ -934,12 +934,14 @@
 
   .mobile-menu__wrapper {
     inset-inline-start: 0px;
-    transition-delay: 600ms;
+    transition-delay: 0ms;
   }
 
   .nav-fade {
-    animation: navLinkFade 0.5s ease forwards;
-    transition: all 0.7s ease-in-out !important;
+    opacity: 1;
+    transform: translateY(0);
+    animation: none !important;
+    transition: none !important;
   }
 }
 

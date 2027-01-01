@@ -759,6 +759,84 @@
   .page :global(.contact-map-location-icon) { width: 48px; height: 48px; flex: 0 0 48px; font-size: 25px; }
   .page :global(.contact-map-location a) { min-height: 40px; margin-top: 12px; }
 }
+
+@media (max-width: 600px) {
+  .page :global(.contact__content) {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .page :global(.contact__content-single) {
+    min-height: 0;
+    gap: 10px;
+    border-color: #8f4ba778;
+    border-radius: 15px;
+    padding: 10px 12px !important;
+    background: linear-gradient(135deg, #241038ed, #12091feF 74%, #1c0c2b);
+    box-shadow: inset 0 1px #ffffff0d, 0 6px 16px #07010c4d;
+  }
+
+  .page :global(.contact__content-single .icon) {
+    flex-basis: 44px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #70239a, #351049);
+    box-shadow: inset 0 1px #f4c2ff55, 0 3px 9px #08010e66;
+  }
+
+  .page :global(.contact__content-single .icon i) {
+    font-size: 24px;
+  }
+
+  .page :global(.contact__content-single .content) {
+    max-width: calc(100% - 56px);
+  }
+
+  .page :global(.contact__content-single h6) {
+    margin-bottom: 1px !important;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+
+  .page :global(.contact__content-single .content-group p) {
+    margin: 0 !important;
+    color: #d9cce8;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .page :global(.contact__content-single .content-group p + p) {
+    margin-top: 2px !important;
+  }
+
+  .page :global(.contact__content-single a) {
+    display: inline-flex;
+    min-height: 24px;
+    align-items: center;
+    color: #eee5f5;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .page :global(.contact-benefits > div),
+  .page :global(.contact-benefits > div + div),
+  .page :global(.contact-benefits > div:nth-child(3)),
+  .page :global(.contact-benefits > div:nth-child(4)) {
+    min-height: 70px;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 8px;
+  }
+
+  .page :global(.contact-benefits i) {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+    font-size: 20px;
+  }
+}
 @media (max-width: 380px) {
   .page :global(.contact-mode-tabs button) { padding-inline: 12px; }
   .page :global(.contact-benefits > div) { padding-inline: 8px; }

@@ -77,11 +77,11 @@ const AuthenticationSection = ({ initialTab = "signin" }: { initialTab?: TabKey 
 											<RegisterForm />
 										)}
 									</div>
-									{isSignIn && <div className="auth-benefits">
+									<div className="auth-benefits">
 										<div><span className="secure-safe-icon" aria-hidden="true" /><span><strong>Secure &amp; Safe</strong>Access your account securely</span></div>
 										<div><i className="ti ti-bolt" aria-hidden="true" /><span><strong>Fast Access</strong>Login and play in seconds</span></div>
 										<div><i className="ti ti-headset" aria-hidden="true" /><span><strong>24/7 Support</strong>We’re always here for you</span></div>
-									</div>}
+									</div>
 								</div>
 
 						</div>

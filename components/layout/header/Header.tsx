@@ -19,11 +19,30 @@ const LanguageSelector = dynamic(
 interface HeaderProps {
 	showTopGames?: boolean;
 	homeHref?: string;
+	logoOnly?: boolean;
 }
 
-const Header = ({ homeHref = "/" }: HeaderProps) => {
+const Header = ({ homeHref = "/", logoOnly = false }: HeaderProps) => {
 	const {isLoggedIn} = useAuth();
 	const pathname = usePathname();
+
+	if (logoOnly) {
+		return (
+			<header className="header header--logo-only">
+				<div className="container">
+					<div className="navbar-logo">
+						<Link href={homeHref} aria-label="Zio Lottery home">
+							<Image src={logo} alt="Zio Lottery" />
+						</Link>
+					</div>
+					<Link href={homeHref} className="auth-back-home">
+						<i className="ti ti-arrow-left" aria-hidden="true" />
+						Back to Home
+					</Link>
+				</div>
+			</header>
+		);
+	}
 
 	return (
 		<HeaderClient homeHref={homeHref}>

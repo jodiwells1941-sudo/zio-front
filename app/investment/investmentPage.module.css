@@ -26,4 +26,22 @@
 @media (max-width: 767px) {
   .page { padding-top: 66px; }
   .content { padding-block: 24px 38px; }
+
+  .pageSections :global(section[aria-labelledby="home-top-rated-title"]),
+  .pageSections :global(section[aria-labelledby="secure-lottery-title"]) {
+    display: block !important;
+  }
+
+  .heroBanner,
+  .heroBanner > div {
+    height: 130px !important;
+    min-height: 130px !important;
+  }
+
+  .heroBanner .mobileHeroPlayer {
+    top: 28px !important;
+    right: -14px !important;
+    width: min(39vw, 140px) !important;
+    height: 94px !important;
+  }
 }

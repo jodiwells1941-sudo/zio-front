@@ -33,7 +33,7 @@ export default function AboutPage() {
 	return (
 		<div className={`page-wrapper a-cursor ${styles.page} ${homeStyles.homePage} ${refreshStyles.refresh}`}>
 			<Header />
-			<section className={bannerStyles.hero}>
+			<section className={`${bannerStyles.hero} ${styles.heroBanner}`}>
 				<div className={`${bannerStyles.heroInner} ${styles.heroInner}`}>
 					<div className={bannerStyles.heroCopy}>
 						<h1><span className={bannerStyles.heroMailIcon} aria-hidden="true"><svg viewBox="0 0 52 38" fill="none"><circle cx="26" cy="19" r="16" fill="#FFD352" stroke="#5D2371" strokeWidth="3"/><circle cx="26" cy="11" r="2.5" fill="#5D2371"/><path d="M26 17v11" stroke="#5D2371" strokeWidth="4" strokeLinecap="round"/></svg></span><span className={bannerStyles.heroTitleText}>About <em>Us</em></span></h1>
@@ -44,7 +44,7 @@ export default function AboutPage() {
 						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballTwo}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>5</span></span>
 						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballThree}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>7</span></span>
 						<Image className={`${bannerStyles.heroBall} ${bannerStyles.ballFour}`} src="/images/contact-banner-ball-8.png" width={1254} height={1254} alt=""/>
-						<Image className={bannerStyles.heroPlayer} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw"/>
+						<Image className={`${bannerStyles.heroPlayer} ${styles.mobileHeroPlayer}`} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw"/>
 						<span className={bannerStyles.heroTicket}><span className={bannerStyles.ticketFace}><strong>LOTTERY</strong><span className={bannerStyles.ticketBarcode}/><small>LOTTERY TICKET</small></span><span className={bannerStyles.ticketStub}>ZIO LOTTERY · 2026</span></span>
 					</div>
 				</div>

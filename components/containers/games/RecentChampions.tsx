@@ -15,7 +15,7 @@ type LatestRounds = ComponentProps<typeof LotteryTypeSlider>["winners"];
 type WinnerResults = NonNullable<ComponentProps<typeof BettingWinners>["winners"]>;
 type WinnerLottery = Extract<WinnerResults, unknown[]>[number];
 
-export default function RecentChampions() {
+export default function RecentChampions({ showMobileDetails = false }: { showMobileDetails?: boolean }) {
     const [rounds, setRounds] = useState<LatestRounds | null>(null);
 
     const [winners, setWinners] = useState<WinnerLottery[] | null>(null);
@@ -61,11 +61,11 @@ export default function RecentChampions() {
                         </span>
                         <span className={styles.headingText}>Recent <em>Champions</em> in Action</span>
                     </h2>
-                    <p>We celebrate every win, no matter how big or small. Our platform is full of excitement as participants win jackpots and receive amazing lottery prizes every day.</p>
+                    <p className={showMobileDetails ? styles.showMobileDetails : undefined}>We celebrate every win, no matter how big or small. Our platform is full of excitement as participants win jackpots and receive amazing lottery prizes every day.</p>
                     <Image className={styles.trophy} data-home-float src={trophy} alt="" sizes="(max-width: 991px) 1px, 330px" />
                 </header>
                 {rounds?.length ? (
-                    <div className={styles.carousel}>
+                    <div className={`${styles.carousel} ${showMobileDetails ? styles.showMobileDetails : ""}`}>
                         <LotteryTypeSlider winners={rounds} champions />
                     </div>
                 ) : (

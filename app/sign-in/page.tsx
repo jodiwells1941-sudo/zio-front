@@ -1,7 +1,6 @@
 import dynamic from "next/dynamic";
 import type { Metadata } from "next";
 import AuthenticationSection from "@/components/containers/AuthenticationSection";
-import SiteFooter from "@/components/layout/footer/SiteFooter";
 import Header from "@/components/layout/header/Header";
 import styles from "./signIn.module.css";
 const ClientWrapper = dynamic(
@@ -35,9 +34,9 @@ const page = () => {
 
 	return (
 		<div className={`page-wrapper ${styles.page} ${styles.authDarkPage}`}>
-			<Header />
+			<Header logoOnly />
 			<AuthenticationSection />
-			<SiteFooter />
+			<footer className={styles.authCopyright}>© {new Date().getFullYear()} Zio Lottery. All Rights Reserved.</footer>
 			<ClientWrapper />
 		</div>
 	);
