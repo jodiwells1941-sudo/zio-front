@@ -1396,6 +1396,22 @@
   animation: trendingRimRotate 3s linear infinite;
 }
 
+@media (max-width: 767px), (hover: none) {
+  .animatedRimCard:is(:hover, :focus-within) > .animatedRim {
+    opacity: 0 !important;
+  }
+  .animatedRimCard:is(:hover, :focus-within) > .animatedRim::before,
+  .animatedRimCard:is(:hover, :focus-within) > .animatedRim::after {
+    animation: none !important;
+  }
+  .boardCard:hover,
+  .boardCard:focus-within {
+    transform: none !important;
+    translate: none !important;
+    filter: none !important;
+  }
+}
+
 @keyframes trendingRimRotate {
   to { --trending-rim-angle: 1turn; }
 }

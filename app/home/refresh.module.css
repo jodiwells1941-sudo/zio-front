@@ -222,6 +222,22 @@
     }
 }
 
+@media (max-width: 767px), (hover: none) {
+    .refresh :is(:global(.lotteries-card-items), [data-dashboard-card-track="investment"] > *, figure):hover {
+        filter: none;
+        border-color: initial;
+        translate: none;
+        transform: none;
+    }
+
+    .refresh :global(.animatedRimCard:hover > .animatedRim),
+    .refresh :global(.animatedRimCard:hover > .animatedRim::before),
+    .refresh :global(.animatedRimCard:hover > .animatedRim::after) {
+        opacity: 0;
+        animation: none;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .refresh :global([data-aos]) {
         opacity: 1 !important;

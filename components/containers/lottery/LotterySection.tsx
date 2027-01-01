@@ -13,7 +13,7 @@ import { getTradeEcho } from "@/utils/tradeEcho";
 import moment from "moment";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
 import LotteryCardsLoading from "./LotteryCardsLoading";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -439,7 +439,11 @@ const LotteryCard = ({
             <button
               onClick={() => {
                 const nextOpen = !showHistory;
-                setShowHistory(nextOpen);
+                if (mobileHistoryModal && nextOpen) {
+                  flushSync(() => setShowHistory(true));
+                } else {
+                  setShowHistory(nextOpen);
+                }
                 onHistoryChange?.(nextOpen);
               }}
               className={boardStyles.historyButton}

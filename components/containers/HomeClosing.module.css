@@ -268,7 +268,7 @@
 .newsletter h2 { font-size: clamp(23px, 2.8vw, 40px); }
 .newsletter > i { font-size: clamp(25px, 6vw, 92px); filter: drop-shadow(0 2px 7px #ffad435e); }
 .newsletter form { display: flex; max-width: 480px; margin: 9px auto 0; border: 1px solid #c685ec; border-radius: 999px; padding: 3px; background: #130b28; }
-.newsletter input { flex: 1; font-size: 16px; min-width: 0; border: 0; border-radius: 999px; padding: 7px 11px; background: transparent; color: #fff; }
+.newsletter input { flex: 1; font-size: 20px; min-width: 0; border: 0; border-radius: 999px; padding: 7px 11px; background: transparent; color: #fff; }
 .newsletter input:focus, .newsletter input:focus-visible { border: 0; outline: 0; box-shadow: none; }
 .newsletter form:focus-within { border-color: #c685ec; box-shadow: inset 0 0 7px #cd76f05e, 0 0 12px #be65eb66; }
 .newsletter input::placeholder { color: #a294b4; opacity: 1; }
@@ -729,14 +729,14 @@
         pointer-events: auto;
         width: 24px;
         height: 24px;
-        border-color: #ffd15c;
+        border: 0;
         background: transparent;
-        box-shadow: 0 0 10px #ffca4d70;
+        box-shadow: none;
         color: #ffd35e;
-        font-size: 12px;
+        font-size: 20px;
     }
-    .storyQuoteFrame .storySideControls > button:first-child { left: -14px; }
-    .storyQuoteFrame .storySideControls > button:last-of-type { right: -14px; }
+    .storyQuoteFrame .storySideControls > button:first-child { left: -22px; }
+    .storyQuoteFrame .storySideControls > button:last-of-type { right: -22px; }
     .storyQuoteFrame .storySideControls > button { z-index: 2; }
     .storyQuoteFrame .storySideControls > div {
         position: absolute;

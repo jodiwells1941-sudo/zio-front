@@ -276,8 +276,8 @@
 
 .section .carousel :global(.swiper-button-prev),
 .section .carousel :global(.swiper-button-next) {
-    --swiper-navigation-size: 14px;
-    --swiper-navigation-sides-offset: 0px;
+    --swiper-navigation-size: 20px;
+    --swiper-navigation-sides-offset: -8px;
     top: calc((100% + var(--slide-pad-start) - var(--slide-pad-end)) / 2);
     width: clamp(25px, 3vw, 43px);
     height: clamp(25px, 3vw, 43px);
@@ -296,9 +296,9 @@
     .section .carousel :global(.swiper-button-next) {
         width: 24px;
         height: 24px;
-        border-color: #ffd15c;
+        border: 0;
         background: transparent;
         color: #ffd35e;
-        box-shadow: 0 0 10px #ffca4d70;
+        box-shadow: none;
     }
 }
