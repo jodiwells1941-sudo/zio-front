@@ -11,7 +11,6 @@ import logo from "@/public/images/logo.png";
 import TopGames from "./TopGames";
 import { useAuth } from "@/hooks/useAuth";
 const HeaderClient = dynamic(() => import("./HeaderClient"));
-const SearchTrigger = dynamic(() => import("./SearchTrigger"));
 const OffcanvasTrigger = dynamic(() => import("./OffcanvasTrigger"));
 const LanguageSelector = dynamic(
 	() => import("@/components/layout/header/LanguageSelector")
@@ -102,9 +101,6 @@ const Header = ({ homeHref = "/", logoOnly = false }: HeaderProps) => {
 									<div className="navbar__options">
 										<div className="navbar__mobile-options">
 											<div className="navbar__mobile-icons">
-												<div className="search-box">
-													<SearchTrigger />
-												</div>
 												<LanguageSelector />
 											</div>
 
