@@ -34,7 +34,7 @@ export default function InvestmentPage() {
   return (
     <div className={`page-wrapper a-cursor ${styles.page} ${homeStyles.homePage} ${refreshStyles.refresh}`}>
       <Header />
-      <section className={bannerStyles.hero}>
+      <section className={`${bannerStyles.hero} ${styles.heroBanner}`}>
         <div className={bannerStyles.heroInner}>
           <div className={bannerStyles.heroCopy}>
             <h1>
@@ -60,7 +60,7 @@ export default function InvestmentPage() {
             <span className={`${bannerStyles.heroBall} ${bannerStyles.ballTwo}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt="" /><span className={bannerStyles.ballNumber}>5</span></span>
             <span className={`${bannerStyles.heroBall} ${bannerStyles.ballThree}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt="" /><span className={bannerStyles.ballNumber}>7</span></span>
             <Image className={`${bannerStyles.heroBall} ${bannerStyles.ballFour}`} src="/images/contact-banner-ball-8.png" width={1254} height={1254} alt="" />
-            <Image className={bannerStyles.heroPlayer} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw" />
+            <Image className={`${bannerStyles.heroPlayer} ${styles.mobileHeroPlayer}`} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw" />
             <span className={bannerStyles.heroTicket}><span className={bannerStyles.ticketFace}><strong>INVEST</strong><span className={bannerStyles.ticketBarcode} /><small>ZIO LOTTERY</small></span><span className={bannerStyles.ticketStub}>PLAN · 2026</span></span>
           </div>
         </div>
@@ -76,7 +76,7 @@ export default function InvestmentPage() {
       </main>
 
       <div className={`${homeStyles.pageSections} ${refreshStyles.sectionSpacing} ${winnersStyles.pageSections}`}>
-        <RecentChampions />
+        <RecentChampions showMobileDetails />
         <HomeAboutSection />
         <AboutTwoSection />
         <HomeClosing sectionsOnly />

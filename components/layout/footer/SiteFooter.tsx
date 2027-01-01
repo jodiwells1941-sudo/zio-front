@@ -6,6 +6,7 @@ import styles from "@/components/containers/HomeClosing.module.css";
 type SiteFooterProps = {
   homeHref?: string;
   recentGames?: [string, string][];
+  showMobileContact?: boolean;
 };
 
 const groups = [
@@ -23,7 +24,7 @@ const shareLinks = [
   ["fa-brands fa-instagram", "Instagram", ""],
 ] as const;
 
-export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFooterProps) {
+export default function SiteFooter({ homeHref = "/", recentGames = [], showMobileContact = false }: SiteFooterProps) {
   return <footer className={styles.footer}>
     <div className="container">
       <div className={styles.footerGrid}>
@@ -38,7 +39,7 @@ export default function SiteFooter({ homeHref = "/", recentGames = [] }: SiteFoo
           <h2>{label}</h2>
           <ul>{(label === "Lottery" && recentGames.length ? recentGames : links).map(([text, href]) => <li key={text}>{href ? <Link href={href === "/" ? homeHref : href} className={styles.footerNavLink}><i className="fa-solid fa-arrow-right" aria-hidden="true" />{text}</Link> : text}</li>)}</ul>
         </nav>)}
-        <div className={styles.contact}>
+        <div className={`${styles.contact} ${showMobileContact ? styles.showMobileContact : ""}`}>
           <h2>Get In Touch</h2>
           <ul>
             <li><span><i className="fa-solid fa-phone" aria-hidden="true" /> 01234 567 890</span></li>

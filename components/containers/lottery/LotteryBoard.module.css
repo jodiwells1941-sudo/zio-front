@@ -2124,8 +2124,8 @@
   padding: 10px;
   border-color: color-mix(in srgb, var(--lottery-primary) 58%, #8b70a7);
   background: linear-gradient(155deg,
-    color-mix(in srgb, var(--lottery-primary) 32%, #14101f),
-    color-mix(in srgb, var(--lottery-primary) 19%, #110d1b));
+    color-mix(in srgb, var(--lottery-primary) 48%, #252a40),
+    color-mix(in srgb, var(--lottery-primary) 38%, #1c2236));
 }
 .historyTicketHeading {
   margin: 7px 0 3px;

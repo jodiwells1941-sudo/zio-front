@@ -442,9 +442,10 @@ type LotterySectionProps = {
   roundShow?: number;
   embedded?: boolean;
   showFilters?: boolean;
+  mobileSlider?: boolean;
 };
 
-const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }: LotterySectionProps) => {
+const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, mobileSlider = false }: LotterySectionProps) => {
   const containerClass = embedded ? undefined : "container px-2 px-md-0";
   const [allRounds, setAllRounds] = useState<Round[]>([]);
   const [view, setView] = useState<LotteryView>("trending");
@@ -468,7 +469,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false }
     const now = Date.now();
     return [...allRounds].sort((a, b) => roundRanking(b, order, now) - roundRanking(a, order, now));
   }, [allRounds, showFilters, sort, view]);
-  const mobileCarousel = embedded && showFilters && isSmallScreen;
+  const mobileCarousel = isSmallScreen && (mobileSlider || (embedded && showFilters));
   const activeMobileSlide = Math.min(mobileSlide, Math.max(0, displayedRounds.length - 1));
   const roundsToRender = mobileCarousel
     ? displayedRounds.slice(activeMobileSlide, activeMobileSlide + 1)

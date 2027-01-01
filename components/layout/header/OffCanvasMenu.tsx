@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -27,18 +27,6 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
     return path.startsWith("/") ? path : `/${path}`;
   };
 
-  const menuWrapperRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (isOpen && menuWrapperRef.current) {
-      const fadeEls =
-        menuWrapperRef.current.querySelectorAll<HTMLElement>(".nav-fade");
-      fadeEls.forEach((el, i) => {
-        el.style.animationDelay = `${1.75 + i * 0.25}s`;
-      });
-    }
-  }, [isOpen]);
-
   // Reset open dropdown whenever the menu closes
   useEffect(() => {
     if (!isOpen) setOpenDropdown(null);
@@ -47,7 +35,7 @@ const OffCanvasMenu = ({ isOpen, onClose, homeHref = "/" }: OffCanvasMenuProps) 
   return (
     <>
       <div className={`mobile-menu d-block d-xl-none${isOpen ? " show-menu" : ""}`}>
-        <nav className="mobile-menu__wrapper" ref={menuWrapperRef}>
+        <nav className="mobile-menu__wrapper">
 
           {/* Header */}
           <div className="mobile-menu__header nav-fade">

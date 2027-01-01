@@ -9,6 +9,11 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 .page > header { position: relative; background: transparent; border-bottom: 0 !important; }
+.page > :global(header.header--logo-only) { z-index: 2; border-bottom: 1px solid #76218f !important; }
+.page > :global(header.header--logo-only) :global(.container) { display: flex; min-height: 78px; align-items: center; justify-content: space-between; }
+.page :global(.auth-back-home) { display: inline-flex; min-height: 40px; align-items: center; gap: 8px; border: 1px solid #9d58b4; border-radius: 999px; padding: 0 15px; background: #170b25; color: #f8f3ff; font-size: 14px; font-weight: 700; text-decoration: none; transition: border-color .18s ease, color .18s ease, background .18s ease; }
+.page :global(.auth-back-home:hover) { border-color: #ffd34a; background: #251033; color: #ffd34a; }
+.page :global(.auth-back-home:focus-visible) { outline: 2px solid #71f6f4; outline-offset: 3px; }
 .page > header::after,
 .page :global(.footer__copyright)::before {
     content: '';
@@ -64,6 +69,7 @@
 .page :global(.footer-two), .page :global(.footer__copyright) { background: transparent; }
 .page :global(.footer__copyright) { position: relative; border-top: 0; padding: 23px 0; }
 .page :global(.footer__copyright a) { color: #ffd34a; }
+.authCopyright { position: relative; display: grid; min-height: 72px; place-items: center; border-top: 1px solid #5b2672; padding: 18px var(--home-gutter); color: #c8bad3; font-size: 14px; text-align: center; }
 .page :global(button:focus-visible), .page :global(a:focus-visible) { outline: 2px solid #71f6f4; outline-offset: 4px; }
 @media (max-width: 991px) {
     .page :global(.authentication__inner) { max-width: 580px; margin: auto; }
@@ -275,6 +281,34 @@
   .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules) { min-width: 0; padding: 12px; }
   .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules ul) { min-width: 0; }
   .page :global(.authentication[data-auth-tab="signup"] .auth-password-rules li) { overflow-wrap: anywhere; }
+}
+
+@media (min-width: 576px) {
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits) { display: none; }
+}
+
+@media (max-width: 575px) {
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits > div) {
+    min-height: 62px;
+    gap: 11px;
+    border: 1px solid #743c914f;
+    border-radius: 13px;
+    padding: 9px 12px;
+    background: linear-gradient(135deg, #1d0d2c, #11081d);
+    box-shadow: inset 0 1px #ffffff0b, 0 5px 12px #03010744;
+  }
+
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits > div + div)::before { display: none; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits i) { font-size: 24px; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits .secure-safe-icon) { width: 28px; height: 28px; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits span) { font-size: 11px; line-height: 1.3; }
+  .page :global(.authentication[data-auth-tab="signup"] .auth-benefits strong) { margin-bottom: 2px; font-size: 13px; }
 }
 
 .page :global(.header) {

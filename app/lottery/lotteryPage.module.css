@@ -2,6 +2,28 @@
     padding-bottom: 14px;
 }
 
+@media (max-width: 767px) {
+    .pageSections :global(section[aria-labelledby="home-top-rated-title"]),
+    .pageSections :global(section[aria-labelledby="secure-lottery-title"]) {
+        display: block !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .heroBanner,
+    .heroBanner > div {
+        height: 150px !important;
+        min-height: 150px !important;
+    }
+
+    .heroBanner .mobileHeroPlayer {
+        top: 34px !important;
+        right: -14px !important;
+        width: min(42vw, 155px) !important;
+        height: 110px !important;
+    }
+}
+
 .pageSections.pageSections :global([data-home-closing]) {
     padding-top: 0;
 }

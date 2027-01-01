@@ -2444,7 +2444,7 @@ span {
   visibility: hidden;
   z-index: 99999;
   max-width: 400px;
-  transition: all 900ms ease;
+  transition: all 100ms ease;
 }
 .mobile-menu .mobile-menu__header {
   display: flex;
@@ -2474,7 +2474,9 @@ span {
   width: 100%;
   height: 100%;
   max-height: 100%;
-  background-color: var(--template-bg);
+  background: linear-gradient(160deg, #1c0b32 0%, #12091f 48%, #0d0718 100%);
+  border-inline-end: 1px solid rgba(194, 72, 255, 0.42);
+  box-shadow: 12px 0 38px rgba(91, 16, 140, 0.2), inset -1px 0 rgba(255, 210, 74, 0.08);
   padding: 60px 0px;
   z-index: 9999;
   border-radius: 0px;
@@ -2483,7 +2485,7 @@ span {
   display: flex;
   flex-direction: column;
   gap: 60px;
-  transition: all 900ms ease;
+  transition: all 100ms ease;
 }
 .mobile-menu .mobile-menu__wrapper::-webkit-scrollbar {
   width: 0px;
@@ -2494,10 +2496,10 @@ span {
 }
 .mobile-menu .navbar__list > li > a,
 .mobile-menu .navbar__list > li button {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1215686275);
+  border-bottom: 1px solid rgba(192, 91, 255, 0.2);
 }
 .mobile-menu .navbar__list > li:nth-of-type(1) {
-  border-top: 1px solid rgba(255, 255, 255, 0.1215686275);
+  border-top: 1px solid rgba(192, 91, 255, 0.2);
 }
 .mobile-menu .navbar__item {
   width: 100%;
@@ -2640,14 +2642,14 @@ span {
   cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVBAMAAABbObilAAAAMFBMVEVMaXH////////////////////////////////////////////////////////////6w4mEAAAAD3RSTlMAlAX+BKLcA5+b6hJ7foD4ZP1OAAAAkUlEQVR4XkWPoQ3CUBQAL4SktoKAbCUjgAKLJZ2ABYosngTJCHSD6joUI6BZgqSoB/+Shqde7sS9x3OGk81fdO+texMtRVTia+TsQtHEUJLdohJfgNNPJHyEJPZTsWLoxShqsWITazEwqePAn69Sw2TUxk1+euPis3EwaXy8RMHSZBIlRcKKnC5hRctjMf57/wJbBlAIs9k1BAAAAABJRU5ErkJggg==), progress;
   visibility: hidden;
   transform: translateX(101%);
-  transition: all 900ms ease;
-  transition-delay: 300ms;
+  transition: all 100ms ease;
+  transition-delay: 0ms;
 }
 
 .mobile-menu__backdrop-active {
   width: 100%;
   visibility: visible;
-  transition: all 900ms ease;
+  transition: all 100ms ease;
   transform: translateX(0%);
 }
 
@@ -2657,7 +2659,13 @@ span {
 }
 .show-menu .mobile-menu__wrapper {
   inset-inline-start: 0px;
-  transition-delay: 600ms;
+  transition-delay: 0ms;
+}
+.show-menu .mobile-menu__wrapper .nav-fade {
+  opacity: 1;
+  transform: translateY(0);
+  animation: none !important;
+  transition: none !important;
 }
 
 /* ==== 

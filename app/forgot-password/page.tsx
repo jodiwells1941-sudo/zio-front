@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import ForgotPasswordSection from "@/components/containers/ForgotPasswordSection";
-import SiteFooter from "@/components/layout/footer/SiteFooter";
 import Header from "@/components/layout/header/Header";
 import ClientWrapper from "@/components/widgets/ClientWrapper";
 import authStyles from "@/app/sign-in/signIn.module.css";
@@ -18,9 +17,9 @@ export default async function ForgotPasswordPage({ searchParams }: Props) {
 
   return (
     <div className={`${authStyles.page} ${styles.page}`}>
-      <Header />
+      <Header logoOnly />
       <ForgotPasswordSection token={token} initialEmail={email} />
-      <SiteFooter />
+      <footer className={authStyles.authCopyright}>© {new Date().getFullYear()} Zio Lottery. All Rights Reserved.</footer>
       <ClientWrapper />
     </div>
   );

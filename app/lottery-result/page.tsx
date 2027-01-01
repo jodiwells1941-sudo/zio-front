@@ -35,7 +35,7 @@ export default function LotteryResultPage() {
 	return (
 		<div className={`page-wrapper a-cursor ${styles.page} ${homeStyles.homePage} ${refreshStyles.refresh}`}>
 			<Header />
-			<section className={bannerStyles.hero}>
+			<section className={`${bannerStyles.hero} ${pageStyles.heroBanner}`}>
 				<div className={`${bannerStyles.heroInner} ${styles.heroInner}`}>
 					<div className={bannerStyles.heroCopy}>
 						<h1><span className={bannerStyles.heroMailIcon} aria-hidden="true"><svg viewBox="0 0 52 38" fill="none"><path d="M5 10h5a4 4 0 0 0 0 8H5v10h42V18h-5a4 4 0 0 0 0-8h5V3H5v7Z" fill="#FFD352" stroke="#5D2371" strokeWidth="3" strokeLinejoin="round"/><path d="M23 6v19" stroke="#7A3189" strokeWidth="2" strokeDasharray="3 3"/><circle cx="35" cy="16" r="5" fill="#7A3189"/></svg></span><span className={bannerStyles.heroTitleText}>Lottery <em>Results</em></span></h1>
@@ -46,7 +46,7 @@ export default function LotteryResultPage() {
 						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballTwo}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>5</span></span>
 						<span className={`${bannerStyles.heroBall} ${bannerStyles.ballThree}`}><Image src="/images/contact-banner-ball-3.png" width={1254} height={1254} alt=""/><span className={bannerStyles.ballNumber}>7</span></span>
 						<Image className={`${bannerStyles.heroBall} ${bannerStyles.ballFour}`} src="/images/contact-banner-ball-8.png" width={1254} height={1254} alt=""/>
-						<Image className={bannerStyles.heroPlayer} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw"/>
+						<Image className={`${bannerStyles.heroPlayer} ${pageStyles.mobileHeroPlayer}`} src="/images/contact-banner-player.png" width={1536} height={1024} alt="" sizes="(max-width: 767px) 42vw, 32vw"/>
 						<span className={bannerStyles.heroTicket}><span className={bannerStyles.ticketFace}><strong>LOTTERY</strong><span className={bannerStyles.ticketBarcode}/><small>LOTTERY TICKET</small></span><span className={bannerStyles.ticketStub}>ZIO LOTTERY · 2026</span></span>
 					</div>
 				</div>
@@ -58,7 +58,7 @@ export default function LotteryResultPage() {
 				<HomeAboutSection />
 				<AboutTwoSection />
 				<HomeClosing sectionsOnly />
-				<SiteFooter />
+				<SiteFooter showMobileContact />
 			</div>
 			<ClientWrapper />
 		</div>

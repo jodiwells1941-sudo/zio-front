@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import SiteFooter from "@/components/layout/footer/SiteFooter";
 import Header from "@/components/layout/header/Header";
 import ClientWrapper from "@/components/widgets/ClientWrapper";
 import ResetCodeFlow from "@/components/containers/ResetCodeFlow";
@@ -17,9 +16,9 @@ type Props = { searchParams: Promise<{ email?: string }> };
 export default async function VerifyResetPage({ searchParams }: Props) {
   const { email } = await searchParams;
   return <div className={`${authStyles.page} ${styles.page} ${resetStyles.page}`}>
-    <Header />
+    <Header logoOnly />
     <ResetCodeFlow initialEmail={email || ""} />
-    <SiteFooter />
+    <footer className={authStyles.authCopyright}>© {new Date().getFullYear()} Zio Lottery. All Rights Reserved.</footer>
     <ClientWrapper />
   </div>;
 }
