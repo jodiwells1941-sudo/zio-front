@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useState } from 'react';
 import type { TransferRow } from '../types';
 import StatusTd from './StatusTd';
 import { TransactionCard } from './TransactionCard';
-import { GLOBAL_CONFIG } from '@/app/config';
 import { GenerateEVoucherApi, GetEVoucherListApi, GetUserApi, GetWalletTransferListApi, RedeemEVoucherApi, WalletTransferApi } from '@/app/api/p2p';
 import { getWithdrawChargeApi } from '@/app/api/wallet';
 import { toast } from 'react-toastify';
@@ -49,8 +48,7 @@ export default function TransferLayout({
   const [code, setCode] = useState<string>('');
   const [activeTab, setActiveTab] = useState('transfer-history');
 
-  // ── withdraw charge (fetched from API instead of hardcoded GLOBAL_CONFIG.transferCommission) ──
-  const [withdrawChargePercent, setWithdrawChargePercent] = useState<number>(GLOBAL_CONFIG.transferCommission ?? 3); // fallback until API resolves
+  const [withdrawFeeTiers, setWithdrawFeeTiers] = useState<Array<{ min_amount: number | string; max_amount: number | string | null; fee_percent: number | string; priority: number }>>([]);
   const [isChargeLoading, setIsChargeLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -58,7 +56,7 @@ export default function TransferLayout({
       try {
         const res = await getWithdrawChargeApi();
         if (!res.error) {
-          setWithdrawChargePercent(Number(res.data?.withdraw_charge ?? GLOBAL_CONFIG.transferCommission ?? 3));
+          setWithdrawFeeTiers(Array.isArray(res.data?.withdraw_fee_tiers) ? res.data.withdraw_fee_tiers : []);
         } else {
           console.error('Failed to fetch withdraw charge:', res.message);
         }
@@ -73,6 +71,10 @@ export default function TransferLayout({
   }, []);
 
   // UI shows total amount including the withdrawal charge, but the API still receives the original selected amount.
+  const matchingWithdrawTier = withdrawFeeTiers
+    .filter((tier) => selectedAmount >= Number(tier.min_amount) && (tier.max_amount === null || selectedAmount <= Number(tier.max_amount)))
+    .sort((a, b) => b.priority - a.priority || Number(b.min_amount) - Number(a.min_amount))[0];
+  const withdrawChargePercent = matchingWithdrawTier ? Number(matchingWithdrawTier.fee_percent) : 0;
   const withdrawalCharge = selectedAmount * (withdrawChargePercent / 100);
   const totalWithCharge = selectedAmount + withdrawalCharge;
   const transferAmount = selectedAmount;

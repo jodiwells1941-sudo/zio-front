@@ -163,7 +163,7 @@ export default function WithdrawLayout({
   });
 
   // ── withdraw charge (fetched from API instead of hardcoded 3%) ──────────────
-  const [withdrawChargePercent, setWithdrawChargePercent] = useState<number>(3); // fallback until API resolves
+  const [withdrawFeeTiers, setWithdrawFeeTiers] = useState<Array<{ min_amount: number | string; max_amount: number | string | null; fee_percent: number | string; priority: number }>>([]);
   const [isChargeLoading, setIsChargeLoading] = useState<boolean>(true);
 
   useEffect(() => {
@@ -171,7 +171,7 @@ export default function WithdrawLayout({
       try {
         const res = await getWithdrawChargeApi();
         if (!res.error) {
-          setWithdrawChargePercent(Number(res.data?.withdraw_charge ?? 3));
+          setWithdrawFeeTiers(Array.isArray(res.data?.withdraw_fee_tiers) ? res.data.withdraw_fee_tiers : []);
         } else {
           console.error('Failed to fetch withdraw charge:', res.message);
         }
@@ -235,7 +235,11 @@ export default function WithdrawLayout({
   const usesWalletDestination = !isBinanceMethod && formData.depositAddress.trim() !== '';
 
   // ── derived fee/receive amount — now based on the fetched charge percent ────
-  const withdrawalCharge = selectedAmount * (withdrawChargePercent / 100);
+  const matchedWithdrawTier = withdrawFeeTiers
+    .filter((tier) => selectedAmount >= Number(tier.min_amount) && (tier.max_amount === null || selectedAmount <= Number(tier.max_amount)))
+    .sort((a, b) => b.priority - a.priority || Number(b.min_amount) - Number(a.min_amount))[0];
+  const effectiveWithdrawChargePercent = matchedWithdrawTier ? Number(matchedWithdrawTier.fee_percent) : 0;
+  const withdrawalCharge = selectedAmount * (effectiveWithdrawChargePercent / 100);
   const receiveAmount = selectedAmount - withdrawalCharge;
 
   // ── Validation ───────────────────────────────────────────────────────────────
@@ -342,7 +346,7 @@ export default function WithdrawLayout({
             <span>USDT</span>
           </div>
 
-          <p>After ${withdrawChargePercent}% withdrawal fee</p>
+          <p>After ${effectiveWithdrawChargePercent}% withdrawal fee</p>
         </div>
 
         <div class="withdraw-confirm-details">
@@ -357,7 +361,7 @@ export default function WithdrawLayout({
           <div class="withdraw-confirm-row">
             <span>
               <i class="fa-solid fa-percent"></i>
-              Fee (${withdrawChargePercent}%)
+              Fee (${effectiveWithdrawChargePercent}%)
             </span>
             <strong class="fee-value">
               -${withdrawalCharge.toFixed(2)} USDT
@@ -771,7 +775,7 @@ export default function WithdrawLayout({
                 <div className="d-flex justify-content-between w-full">
                     <div className='text-warning'>
                       Fees {withdrawalCharge.toFixed(2)} USDT
-                      {!isChargeLoading && ` (${withdrawChargePercent}%)`}
+                      {!isChargeLoading && ` (${effectiveWithdrawChargePercent}%)`}
                     </div>
                     <div style={{ fontWeight: 600, color: 'green', fontSize: '18px' }}>
                       You will receive {receiveAmount.toFixed(2)} USDT

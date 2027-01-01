@@ -255,7 +255,7 @@ export default function QuickSellModal({ onClose, onSuccess, editId }: Props) {
         const res = await getWithdrawChargeApi();
         if (cancelled) return;
         if (!res?.error) {
-          const pct = Number(res?.data?.withdraw_charge ?? DEFAULT_FEE_PCT);
+          const pct = Number(res?.data?.sell_ad_fee_percent ?? DEFAULT_FEE_PCT);
           if (Number.isFinite(pct) && pct >= 0) {
             setFeePercent(pct);
             setFeeReady(true);
