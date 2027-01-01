@@ -137,6 +137,7 @@ export default function HomeClosing({ homeHref = "/", sectionsOnly = false }: { 
                         <div>
                             <span className={styles.badge}><i className="ti ti-message-circle" aria-hidden="true" /> Player Success Stories</span>
                             <h2 id="closing-stories-title"><span>Real Stories From</span> Our <em>Winning Players</em></h2>
+                            <div className={styles.storyQuoteFrame}>
                             <figure className={styles.quote} aria-live="polite">
                                 <div className={styles.stars} role="img" aria-label={`${story.stars} out of 5 stars`}>{"★".repeat(story.stars)}</div>
                                 <blockquote>“{story.quote}”</blockquote>
@@ -145,7 +146,7 @@ export default function HomeClosing({ homeHref = "/", sectionsOnly = false }: { 
                                     <span><strong>{story.authorName}</strong><small>{story.authorRole}</small></span>
                                 </figcaption>
                             </figure>
-                            <nav className={styles.controls} aria-label="Player stories">
+                            <nav className={`${styles.controls} ${styles.storySideControls}`} aria-label="Player stories">
                                 <button type="button" onClick={() => moveStory(-1)} aria-label="Previous story"><i className="ti ti-chevron-left" aria-hidden="true" /></button>
                                 <div>
                                     {featuredStories.map((item, index) => (
@@ -154,6 +155,7 @@ export default function HomeClosing({ homeHref = "/", sectionsOnly = false }: { 
                                 </div>
                                 <button type="button" onClick={() => moveStory(1)} aria-label="Next story"><i className="ti ti-chevron-right" aria-hidden="true" /></button>
                             </nav>
+                            </div>
                         </div>
                         <div className={styles.storyVisual}>
                             <div className={styles.storyArtwork} aria-hidden="true">

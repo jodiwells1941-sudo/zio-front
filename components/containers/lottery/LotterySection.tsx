@@ -647,6 +647,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, 
           </select>
         </div>
       )}
+      <div className={mobileCarousel ? trendingStyles.mobileSliderFrame : undefined}>
       <div
         ref={carouselRef}
         className={`row gutter-24 ${mobileCarousel ? trendingStyles.mobileSlider : ""}`}
@@ -715,6 +716,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, 
           ><i className="ti ti-chevron-right" aria-hidden="true" /></button>
         </nav>
       )}
+      </div>
     </div>
   );
 };

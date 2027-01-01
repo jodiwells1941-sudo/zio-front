@@ -748,7 +748,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
                             })()}
                           </td>
                           <td>
-                            <span className="win-no">{w.winner_ticket?.ticket_code}</span>
+                            <span className="win-no">{w.winner_ticket?.ticket_code || "—"}</span>
                           </td>
                           <td>
                             {/*  Fixed: was double-braced broken expression */}

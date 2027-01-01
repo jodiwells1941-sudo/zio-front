@@ -41,6 +41,7 @@ export default function WorkSection() {
                     </div>
                     <p>Explore the free demo in 3 simple steps. No purchases or prizes.</p>
                 </header>
+                <div className={isMobile ? styles.mobileStepFrame : undefined}>
                 <ol
                     className={`${styles.steps} ${isMobile ? styles.mobileSteps : ""}`}
                     onTouchStart={isMobile ? (event) => { touchStartX.current = event.touches[0]?.clientX ?? null; } : undefined}
@@ -113,7 +114,7 @@ export default function WorkSection() {
                     })}
                 </ol>
                 {isMobile && (
-                    <nav className={styles.mobileStepControls} aria-label="How it works steps">
+                    <nav className={`${styles.mobileStepControls} ${styles.mobileStepSideControls}`} aria-label="How it works steps">
                         <button type="button" aria-label="Previous step" onClick={() => setActiveStep((index) => (index + steps.length - 1) % steps.length)}>
                             <i className="ti ti-chevron-left" aria-hidden="true" />
                         </button>
@@ -128,6 +129,7 @@ export default function WorkSection() {
                         </button>
                     </nav>
                 )}
+                </div>
                 <div className={`${styles.footer} ${boardStyles.animatedRimCard}`}>
                     <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints} ${styles.footerRim}`} aria-hidden="true" />
                     <span className={styles.footerLead}>

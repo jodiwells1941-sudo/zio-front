@@ -111,9 +111,10 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
         <>
           {home ? (
             <>
+              <div className={mobileCarousel ? styles.mobilePlanFrame : undefined}>
               {renderCards ? renderCards(cards) : cards}
               {mobileCarousel && plans.length > 1 && (
-                <nav className={styles.mobilePlanControls} aria-label="Investment plans">
+                <nav className={`${styles.mobilePlanControls} ${styles.mobilePlanSideControls}`} aria-label="Investment plans">
                   <button type="button" aria-label="Previous investment plan" onClick={() => setMobileSlide((index) => (index + plans.length - 1) % plans.length)}>
                     <i className="ti ti-chevron-left" aria-hidden="true" />
                   </button>
@@ -134,6 +135,7 @@ export default function InvestmentSection({ bannerSrc, title, description, home 
                   </button>
                 </nav>
               )}
+              </div>
               <div className={`${styles.homeBenefits} ${boardStyles.animatedRimCard}`}>
                 <span className={`${boardStyles.animatedRim} ${boardStyles.animatedRimPoints}`} aria-hidden="true" />
                 <InvestmentBenefits />

@@ -499,7 +499,7 @@
 }
 .responsibility i::after {
     position: absolute;
-    top: 28%;
+    top: 50%;
     left: 34%;
     width: .34em;
     height: .19em;
@@ -585,6 +585,7 @@
 
 @media (max-width: 575px) {
     .footer { display: none; }
+    .mobileStepFrame { position: relative; padding: 0 0 35px; }
     .section .header p { font-size: 12px; line-height: 1.25; }
     .steps { grid-template-columns: minmax(0, 1fr); max-width: 360px; margin-inline: auto; }
     .mobileSteps {
@@ -627,6 +628,37 @@
         font-size: 16px;
         cursor: pointer;
     }
+    .mobileStepSideControls {
+        position: absolute;
+        inset: 0 0 35px;
+        display: block;
+        margin: 0;
+        pointer-events: none;
+    }
+    .mobileStepSideControls > button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: auto;
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+        border-color: #ffd15c;
+        background: transparent;
+        box-shadow: 0 0 10px #ffca4d70;
+        color: #ffd35e;
+        font-size: 12px;
+    }
+    .mobileStepSideControls > button:first-child { left: -14px; }
+    .mobileStepSideControls > button:last-child { right: -14px; }
+    .mobileStepSideControls > button { z-index: 2; }
+    .mobileStepSideControls > div {
+        position: absolute;
+        left: 50%;
+        bottom: -27px;
+        transform: translateX(-50%);
+    }
+    .mobileStepSideControls > span { display: none; }
     .mobileStepControls > div { display: flex; align-items: center; gap: 5px; }
     .mobileStepControls > div button {
         width: 7px;
@@ -674,7 +706,7 @@
     .footerEnd { justify-content: center; gap: 8px; }
     .footerEnd > img { width: 29px; height: 32px; }
     .footerEnd b { font-size: 11px; }
-    .footerFree { width: 40px; font-size: 14px; }
+    .footerFree { width: 40px; font-size: 12px; }
 }
 
 @keyframes workStepReveal {

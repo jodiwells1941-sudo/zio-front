@@ -75,7 +75,7 @@ export default function RecentChampions({ showMobileDetails = false }: { showMob
                 )}
                 <div className={styles.results} aria-label="Lottery results">
                     {winners?.length ? (
-                        <BettingWinners winners={winners} compact autoplayDelay={30000} />
+                        <BettingWinners winners={winners} compact mobileSideControls autoplayDelay={30000} />
                     ) : (
                         <p className={styles.resultsStatus} role="status">
                             {resultsFailed ? "Lottery results could not be loaded."

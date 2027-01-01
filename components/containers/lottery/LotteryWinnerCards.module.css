@@ -80,6 +80,10 @@
 .resultCard :global(.btns:not(:disabled):last-child) { border-color: #f1bb37; background: linear-gradient(#ffe87b, #ffb62e); color: #1b1307; font-weight: 800; }
 
 @media (max-width: 650px) {
+  .mobileSliderFrame {
+    position: relative;
+    padding: 0 0 35px;
+  }
   .compactMobileSlider {
     display: flex;
     gap: 0;
@@ -107,6 +111,37 @@
     font-size: 12px;
     font-weight: 800;
   }
+  .sideMobileResultControls {
+    position: absolute;
+    inset: 0 0 35px;
+    display: block;
+    width: auto;
+    margin: 0;
+    pointer-events: none;
+  }
+  .sideMobileResultControls > button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: auto;
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+    border-color: #ffd15c;
+    background: transparent;
+    box-shadow: 0 0 10px #ffca4d70;
+    color: #ffd35e;
+  }
+  .sideMobileResultControls > button:first-child { left: -14px; }
+  .sideMobileResultControls > button:last-child { right: -14px; }
+  .sideMobileResultControls > button { z-index: 2; }
+  .sideMobileResultControls > div {
+    position: absolute;
+    left: 50%;
+    bottom: -27px;
+    transform: translateX(-50%);
+  }
+  .sideMobileResultControls > span { display: none; }
   .mobileResultControls > button {
     display: grid;
     flex: 0 0 32px;
@@ -267,7 +302,7 @@
   }
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).referenceHeaderCard :global(.content h5) {
     margin-bottom: 4px;
-    font-size: 14px;
+    font-size: 12px;
   }
 }
 
@@ -333,7 +368,7 @@
   .compactGrid :global(.lotteries-card-items.style-2).resultCard .roundLabel {
     height: 21px;
     margin-bottom: 2px;
-    font-size: 14px;
+    font-size: 12px;
   }
   .compactGrid :global(.lotteries-card-items.style-2).resultCard .roundLabel span { padding: 1px 10px; }
   .compactMobileSlider .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard :global(.content p) {
@@ -383,9 +418,9 @@
     margin-bottom: 22px;
   }
   .mobileResultControls > button {
-    flex-basis: 28px;
-    width: 28px;
-    height: 28px;
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
   }
 }
 @media (max-width: 1100px) { .resultsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -396,7 +431,7 @@
 :global(.lotteries-card-items).resultCard { padding: 18px 12px 20px; border-radius: 26px; }
 .resultCard :global(.content p) { display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; margin-inline: auto; padding: 6px 12px; }
 .resultCard :global(.content h5) { font-size: clamp(21px, 2vw, 28px); font-weight: 700; }
-.resultCard > h6 { margin: 3px 0 10px; border-radius: 999px; font-size: 14px; padding: 9px 4px; text-align: center; box-shadow: inset 0 2px 5px #ffffff38, 0 0 12px color-mix(in srgb, var(--result-accent) 40%, transparent); }
+.resultCard > h6 { margin: 3px 0 10px; border-radius: 999px; font-size: 12px; padding: 9px 4px; text-align: center; box-shadow: inset 0 2px 5px #ffffff38, 0 0 12px color-mix(in srgb, var(--result-accent) 40%, transparent); }
 .resultCard :global(.time-left-items) { margin-top: 18px; padding: 15px 0; text-align: center; }
 .resultCard :global(.time-left-items p) { font-size: 17px; margin-bottom: 10px; }
 .resultCard :global(.time-left-items span) { min-width: 49px; padding: 8px 6px; font-size: 20px; border-radius: 9px; }
@@ -613,7 +648,7 @@
 
 .rankHeading { padding-inline: 10px 4px; margin-bottom: 7px; }
 .rankRow {
-  min-height: 28px;
+  min-height: 24px;
   grid-template-columns: 37% minmax(0, 1fr);
   border-color: color-mix(in srgb, var(--result-detail-color) 42%, var(--card-surface));
   background:
@@ -713,7 +748,7 @@
 }
 
 .compactGrid :global(.lotteries-card-items.style-2).resultCard .roundLabel {
-  height: 28px;
+  height: 24px;
   font-size: 19px;
 }
 
@@ -731,7 +766,7 @@
 }
 .compactGrid :global(.lotteries-card-items.style-2).resultCard .pickTimer p {
   margin-bottom: 5px;
-  font-size: 14px;
+  font-size: 12px;
 }
 .compactGrid :global(.lotteries-card-items.style-2).resultCard .pickTimer span {
   padding-block: 5px;

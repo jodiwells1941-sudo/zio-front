@@ -61,6 +61,7 @@ export default function HomeCommunity() {
                             <li><Link href="/contact-us"><i className="fa-solid fa-headset" aria-hidden="true" /><span><strong>Support</strong> Contact Us</span></Link></li>
                         </ul>
                     </div>
+                    <div className={isMobile ? styles.mobileReviewFrame : undefined}>
                     <div className={styles.reviews} id="home-testimonial-reviews">
                         {reviews.map((review) => (
                             <figure key={review.id} className={`${styles.review} ${boardStyles.animatedRimCard}`}>
@@ -118,7 +119,7 @@ export default function HomeCommunity() {
                         ))}
                     </div>
                     {pageCount > 1 && (
-                        <nav className={styles.controls} aria-label="Testimonial pages">
+                        <nav className={`${styles.controls} ${isMobile ? styles.sideControls : ""}`} aria-label="Testimonial pages">
                             <button type="button" aria-label="Previous reviews" aria-controls="home-testimonial-reviews" onClick={() => setPage((page + pageCount - 1) % pageCount)}><i className="ti ti-chevron-left" aria-hidden="true" /></button>
                             <div>
                                 {Array.from({ length: pageCount }, (_, index) => (
@@ -129,6 +130,7 @@ export default function HomeCommunity() {
                             <span className="visually-hidden" aria-live="polite">Review page {page + 1} of {pageCount}</span>
                         </nav>
                     )}
+                    </div>
                 </div>
             </section>
             <section className={styles.referral} aria-labelledby="home-referral-title">

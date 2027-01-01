@@ -33,7 +33,7 @@
 .badge i, .heroLinks i, .footer i { color: var(--gold); }
 .heroLinks, .metrics, .benefits, .footer ul { margin: 0; padding: 0; list-style: none; }
 .heroLinks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 17px auto; text-align: start; }
-.heroLinks a { display: flex; gap: 6px; align-items: center; color: #f4eaff; font-size: 14px; }
+.heroLinks a { display: flex; gap: 6px; align-items: center; color: #f4eaff; font-size: 12px; }
 
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .actions a, .newsletter button {
@@ -314,7 +314,7 @@
 }
 .footerGrid nav h2::after, .contact h2::after {
     display: block;
-    width: 28px;
+    width: 24px;
     height: 2px;
     margin-top: 8px;
     border-radius: 2px;
@@ -394,7 +394,7 @@
     width: 18px;
     place-items: center;
     color: #edc468;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .policyLinks { border-inline-start: 1px solid #9d78ba53; }
@@ -711,6 +711,39 @@
     .heroCopy .headline h2 { font-size: clamp(25px, 6.2vw, 40px); }
     .heroPanel .actions a { padding-inline: 8px; }
     .heroReviews li { gap: 5px; }
+}
+
+@media (max-width: 600px) {
+    .storyQuoteFrame { position: relative; padding: 0 0 32px; }
+    .storyQuoteFrame .storySideControls {
+        position: absolute;
+        inset: 0 0 32px;
+        display: block;
+        margin: 0;
+        pointer-events: none;
+    }
+    .storyQuoteFrame .storySideControls > button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        pointer-events: auto;
+        width: 24px;
+        height: 24px;
+        border-color: #ffd15c;
+        background: transparent;
+        box-shadow: 0 0 10px #ffca4d70;
+        color: #ffd35e;
+        font-size: 12px;
+    }
+    .storyQuoteFrame .storySideControls > button:first-child { left: -14px; }
+    .storyQuoteFrame .storySideControls > button:last-of-type { right: -14px; }
+    .storyQuoteFrame .storySideControls > button { z-index: 2; }
+    .storyQuoteFrame .storySideControls > div {
+        position: absolute;
+        left: 50%;
+        bottom: -25px;
+        transform: translateX(-50%);
+    }
 }
 
 .storyBand {

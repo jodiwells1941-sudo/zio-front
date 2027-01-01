@@ -293,5 +293,12 @@
 @media (max-width: 575px) {
     .section .carousel :global(.lottery__type-wrapper) { padding-inline: 38px; }
     .section .carousel :global(.swiper-button-prev),
-    .section .carousel :global(.swiper-button-next) { width: 32px; height: 32px; }
+    .section .carousel :global(.swiper-button-next) {
+        width: 24px;
+        height: 24px;
+        border-color: #ffd15c;
+        background: transparent;
+        color: #ffd35e;
+        box-shadow: 0 0 10px #ffca4d70;
+    }
 }
