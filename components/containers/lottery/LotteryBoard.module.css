@@ -2127,6 +2127,46 @@
     color-mix(in srgb, var(--lottery-primary) 48%, #252a40),
     color-mix(in srgb, var(--lottery-primary) 38%, #1c2236));
 }
+.historyModalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 12000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgb(5 3 15 / 78%);
+  backdrop-filter: blur(7px);
+}
+.historyModalPanel {
+  position: relative;
+  width: min(480px, 100%);
+  max-height: min(84dvh, 720px);
+  margin: 0;
+  padding: 16px 14px 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 18px;
+  box-shadow: 0 18px 56px #000b, 0 0 24px color-mix(in srgb, var(--lottery-primary) 36%, transparent);
+}
+.historyModalPanel > h6 { padding: 8px 34px !important; }
+.historyModalClose {
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, var(--lottery-primary) 65%, #d9c5e8);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--lottery-primary) 24%, #171026);
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+}
 .historyTicketHeading {
   margin: 7px 0 3px;
   padding-top: 6px;
@@ -2232,6 +2272,8 @@
 .boardCard.detailsCard .lastPrizeRow .prizeAmount { font-size: 21px; }
 .boardCard.detailsCard .middlePrizeRow .prizeIcon,
 .boardCard.detailsCard .lastPrizeRow .prizeIcon { font-size: 16px; }
+.boardCard.smallLogo { --logo-height: 76px; }
+.boardCard.smallLogo .boardTop .brandLogo { width: 124px; height: 76px; }
 @media (max-width: 640px) {
   .boardCard.detailsCard { padding: 14px 10px 18px; gap: 10px; }
   .boardCard.detailsCard .firstPrize { height: 58px; flex-basis: 58px; }
@@ -2239,6 +2281,8 @@
   .boardCard.detailsCard .topPrizeRow .prizeAmount { font-size: 18px; }
   .boardCard.detailsCard .middlePrizeRow .prizeAmount,
   .boardCard.detailsCard .lastPrizeRow .prizeAmount { font-size: 13px; }
+  .boardCard.smallLogo { --logo-height: 82px; }
+  .boardCard.smallLogo .boardTop .brandLogo { top: 4px; width: 140px; height: 82px; }
 }
 
 

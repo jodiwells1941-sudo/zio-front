@@ -322,7 +322,8 @@
 
 @media (max-width: 600px) {
   .publicThreeColumn { width: calc(100% - 24px); }
-  .publicThreeColumn .referenceCard { margin-bottom: 18px; }
+  .publicThreeColumn .referenceCard { margin-bottom: 0; }
+  .publicThreeColumn .referenceCard :global(.boardCard:not(.compactCard)) { margin-top: 8px; }
   .publicThreeColumn .contentGrid { gap: 16px !important; }
   .publicThreeColumn .historyColumn,
   .publicThreeColumn .ticketHistoryColumn { min-width: 0; }
@@ -899,4 +900,9 @@
 }
 .publicThreeColumn .ticketStatsCard > .summaryHeading + h6 {
   margin-top: 0 !important;
+}
+
+@media (max-width: 600px) {
+  .publicThreeColumn .historyColumn .winnerCard,
+  .publicThreeColumn .ticketHistoryColumn .ticketStatsCard { margin-top: 4px; }
 }

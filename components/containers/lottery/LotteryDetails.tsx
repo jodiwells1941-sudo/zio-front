@@ -644,7 +644,7 @@ export default function LotteryDetails({ slug, publicMode = false }: { slug?: st
   return (
     <div className={`prize-pyramid py-5 ${themeStyles.themeShell} ${themeStyles.dashboardThreeColumn} ${publicMode ? themeStyles.publicThreeColumn : ""} lottery-theme-shell`} style={{ "--lottery-primary": lotteryTheme.primary, "--lottery-gold": lotteryTheme.gold, "--lottery-accent": lotteryTheme.accent, "--lottery-first": lotteryTheme.first_prize, "--lottery-second": lotteryTheme.second_prize, "--lottery-third": lotteryTheme.third_prize, "--lottery-other": lotteryTheme.other_prizes } as React.CSSProperties}>
       {!publicMode && <header className={themeStyles.dashboardTitle}><span>Lottery details</span><h1>{details?.lottery_name ?? "Lottery"} · Round {details?.round ?? 1}</h1><p>Review the prizes, draw results, and your tickets for this round.</p></header>}
-      {cardRound && <div className={themeStyles.referenceCard}><DashboardLotteryCard round={cardRound} hideHistory animatedRim={publicMode} serial={`#${details?.round ?? 1}`} onPurchaseSuccess={fetchRound} /></div>}
+      {cardRound && <div className={themeStyles.referenceCard}><DashboardLotteryCard round={cardRound} hideHistory animatedRim={publicMode} smallLogo={publicMode} serial={`#${details?.round ?? 1}`} onPurchaseSuccess={fetchRound} /></div>}
       <div className="container px-0 mx-0">
         <div className={themeStyles.themeHeader}>
           <span className={themeStyles.roundBadge}>#{String(details?.round ?? 1).padStart(2, "0")}</span>

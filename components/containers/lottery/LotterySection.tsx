@@ -13,6 +13,7 @@ import { getTradeEcho } from "@/utils/tradeEcho";
 import moment from "moment";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import LotteryCardsLoading from "./LotteryCardsLoading";
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
@@ -60,6 +61,7 @@ type LotteryCardProps = {
   drawAtText?: string;
   onPurchaseSuccess?: () => Promise<void> | void;
   onHistoryChange?: (open: boolean) => void;
+  mobileHistoryModal?: boolean;
   animatedRim?: boolean;
 };
 
@@ -82,6 +84,7 @@ const LotteryCard = ({
   drawAtText = "Pricing List",
   onPurchaseSuccess,
   onHistoryChange,
+  mobileHistoryModal = false,
   animatedRim = false,
 }: LotteryCardProps) => {
   const [ticketCount, setTicketCount] = useState<number | "">(1);
@@ -93,6 +96,23 @@ const LotteryCard = ({
   const savedTheme = round.theme_color ?? round.theme_colors?.primary;
   const themeColor = savedTheme && /^#[0-9a-f]{6}$/i.test(savedTheme) ? savedTheme : "#a855f7";
   const authTickets = round?.auth_tickets ?? [];
+
+  useEffect(() => {
+    if (!showHistory || !mobileHistoryModal) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowHistory(false);
+        onHistoryChange?.(false);
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [showHistory, mobileHistoryModal, onHistoryChange]);
 
   const totalAmount = useMemo(() => {
     const count = typeof ticketCount === "number" ? ticketCount : 0;
@@ -199,6 +219,80 @@ const LotteryCard = ({
     if (n === 3) return '3rd';
     return `${n}th`;
   };
+
+  const historyPanel = (
+    <section
+      className={`${boardStyles.historyPanel} ${mobileHistoryModal ? boardStyles.historyModalPanel : ""}`}
+      role={mobileHistoryModal ? "dialog" : undefined}
+      aria-modal={mobileHistoryModal ? true : undefined}
+      aria-label={mobileHistoryModal ? `Recent tickets for ${round?.lottery_name || round?.name || "lottery"}` : undefined}
+      style={{ "--lottery-primary": lotteryThemeColor(themeColor, round.theme_opacity) } as React.CSSProperties}
+      onClick={mobileHistoryModal ? (event) => event.stopPropagation() : undefined}
+    >
+      {mobileHistoryModal && (
+        <button
+          type="button"
+          className={boardStyles.historyModalClose}
+          aria-label="Close ticket history"
+          onClick={() => {
+            setShowHistory(false);
+            onHistoryChange?.(false);
+          }}
+        >×</button>
+      )}
+      <h6 className="py-3 mt-1">
+        Recent <span className="fw-7 text-warning">9</span> Tickets
+        Purchase
+      </h6>
+
+      <div className="ticket-purchase-history-box pb-2">
+        <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
+          <span className={boardStyles.historyStatLabel}><TicketPriceIcon />Your Tickets</span>
+          <span className="value">{round?.auth_ticket_count ?? 0}</span>
+        </div>
+
+        <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
+          <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-layer-group" aria-hidden="true" />Total Sold</span>
+          <span className="value">{round?.total_tickets_sold ?? 0}</span>
+        </div>
+
+        <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
+          <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" />Winning Chance</span>
+          <span className="value text-warning">
+            {round?.winning_chance != null
+              ? `${round.winning_chance}%`
+              : "—"}
+          </span>
+        </div>
+
+        <div className={boardStyles.historyTicketHeading}>Ticket No</div>
+
+        {authTickets.length > 0 ? (
+          <div className={boardStyles.historyTicketGrid}>
+            {authTickets.slice(0, 9).map((item, idx) => (
+              <div key={idx} className={boardStyles.historyTicket}>
+                <TicketPriceIcon />
+                <span>{item.ticket_code}</span>
+                <small>{moment(item.created_at).format("DD MMM YY, hh:mm A")}</small>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-center text-secondary py-3">
+            No tickets purchased yet.
+          </p>
+        )}
+      </div>
+
+      <div className="lotterie-btn style-3 mt-3 border-top border-secondary pt-3">
+        <Link href={`/lottery-details/${round?.slug}`}>
+          <span className="text-xl-start text-warning border px-3 py-2 rounded-pill border-warning">
+            Tickets History
+          </span>
+        </Link>
+      </div>
+    </section>
+  );
   
 
   return (
@@ -355,62 +449,19 @@ const LotteryCard = ({
             </button>
       </div>
 
-      {/* history panel */}
-      {showHistory && (
-        <section className={boardStyles.historyPanel}>
-          <h6 className="py-3 mt-1">
-            Recent <span className="fw-7 text-warning">9</span> Tickets
-            Purchase
-          </h6>
-
-          <div className="ticket-purchase-history-box pb-2">
-            <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span className={boardStyles.historyStatLabel}><TicketPriceIcon />Your Tickets</span>
-              <span className="value">{round?.auth_ticket_count ?? 0}</span>
-            </div>
-
-            <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-layer-group" aria-hidden="true" />Total Sold</span>
-              <span className="value">{round?.total_tickets_sold ?? 0}</span>
-            </div>
-
-            <div className="d-flex justify-content-between border-bottom py-2 border-dark-light px-2">
-              <span className={boardStyles.historyStatLabel}><i className="fa-solid fa-bullseye" aria-hidden="true" />Winning Chance</span>
-              <span className="value text-warning">
-                {round?.winning_chance != null
-                  ? `${round.winning_chance}%`
-                  : "—"}
-              </span>
-            </div>
-
-            <div className={boardStyles.historyTicketHeading}>Ticket No</div>
-
-            {authTickets.length > 0 ? (
-              <div className={boardStyles.historyTicketGrid}>
-                {authTickets.slice(0, 9).map((item, idx) => (
-                  <div key={idx} className={boardStyles.historyTicket}>
-                    <TicketPriceIcon />
-                    <span>{item.ticket_code}</span>
-                    <small>{moment(item.created_at).format("DD MMM YY, hh:mm A")}</small>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-center text-secondary py-3">
-                No tickets purchased yet.
-              </p>
-            )}
-          </div>
-
-          <div className="lotterie-btn style-3 mt-3 border-top border-secondary pt-3">
-            <Link href={`/lottery-details/${round?.slug}`}>
-              <span className="text-xl-start text-warning border px-3 py-2 rounded-pill border-warning">
-                Tickets History
-              </span>
-            </Link>
-          </div>
-        </section>
-      )}
+      {showHistory && (mobileHistoryModal ? createPortal(
+        <div
+          className={boardStyles.historyModalOverlay}
+          role="presentation"
+          onClick={() => {
+            setShowHistory(false);
+            onHistoryChange?.(false);
+          }}
+        >
+          {historyPanel}
+        </div>,
+        document.body,
+      ) : historyPanel)}
     </div>
   );
 };
@@ -631,6 +682,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, 
               serial={`#${idx + 1}`}
               onPurchaseSuccess={getRounds}
               onHistoryChange={mobileCarousel ? setMobileHistoryOpen : undefined}
+              mobileHistoryModal={mobileCarousel}
               animatedRim={embedded && showFilters}
             />
           </div>
