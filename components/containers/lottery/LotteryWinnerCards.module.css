@@ -67,7 +67,7 @@
 .resultCard :global(.lotterie-btn) { margin-top: 8px; }
 .resultCard :global(.btns) { border-color: color-mix(in srgb, var(--result-accent) 42%, #63566d); background: color-mix(in srgb, var(--result-accent) 13%, #211a29); }
 .resultCard :global(.serial) { top: 12px; left: 12px; width: 35px; height: 35px; display: grid; place-items: center; padding: 0; border-radius: 8px; border-color: var(--result-accent); background: linear-gradient(145deg, color-mix(in srgb, var(--result-accent) 72%, #20152b), #1a1324); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 0 13px color-mix(in srgb, var(--result-accent) 55%, transparent); }
-.resultCard :global(.serial)::after { content: "❧"; position: absolute; top: 29px; color: #ffd760; font-size: 16px; }
+.resultCard :global(.serial)::after { content: "❧"; position: absolute; top: 29px; color: #ffd760; font-size: 20px; }
 .resultCard :global(.price) { top: 13px; right: 12px; padding: 4px 11px; border: 1px solid var(--result-accent); border-radius: 999px; background: color-mix(in srgb, var(--result-accent) 24%, #110c17); color: #fff; box-shadow: 0 0 9px color-mix(in srgb, var(--result-accent) 35%, transparent); }
 .resultCard :global(.content h5) { margin-bottom: 4px; }
 .roundLabel { width: fit-content; margin: 0 auto 7px; padding: 3px 16px; border: 1px solid #e5b941; border-radius: 999px; background: linear-gradient(90deg, #24181a, #46320f, #24181a); color: #ffe47b; font-size: 13px; font-weight: 800; line-height: 1.2; box-shadow: 0 0 8px #e7af3e55; }
@@ -82,7 +82,7 @@
 @media (max-width: 650px) {
   .mobileSliderFrame {
     position: relative;
-    padding: 0 0 35px;
+    padding: 0 0 45px;
   }
   .compactMobileSlider {
     display: flex;
@@ -127,18 +127,19 @@
     flex-basis: 24px;
     width: 24px;
     height: 24px;
-    border-color: #ffd15c;
+    border: 0;
     background: transparent;
-    box-shadow: 0 0 10px #ffca4d70;
+    box-shadow: none;
     color: #ffd35e;
+    font-size: 20px;
   }
-  .sideMobileResultControls > button:first-child { left: -14px; }
-  .sideMobileResultControls > button:last-child { right: -14px; }
+  .sideMobileResultControls > button:first-child { left: -20px; }
+  .sideMobileResultControls > button:last-child { right: -20px; }
   .sideMobileResultControls > button { z-index: 2; }
   .sideMobileResultControls > div {
     position: absolute;
     left: 50%;
-    bottom: -27px;
+    bottom: -37px;
     transform: translateX(-50%);
   }
   .sideMobileResultControls > span { display: none; }
@@ -154,8 +155,18 @@
     background: linear-gradient(145deg, #35104a, #160921);
     box-shadow: inset 0 1px 5px #e2a3ff24, 0 0 9px #c35ce95c;
     color: #fff;
-    font-size: 16px;
+    font-size: 20px;
     cursor: pointer;
+  }
+  .sideMobileResultControls > button {
+    flex-basis: 24px;
+    width: 24px;
+    height: 24px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #ffd35e;
   }
   .mobileResultControls > div {
     display: flex;
@@ -330,7 +341,7 @@
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
     flex-basis: 50px;
     height: 50px;
-    margin-bottom: -14px;
+    margin-bottom: -22px;
     transform: translateY(-18px);
   }
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {
@@ -436,7 +447,7 @@
 .resultCard :global(.time-left-items p) { font-size: 17px; margin-bottom: 10px; }
 .resultCard :global(.time-left-items span) { min-width: 49px; padding: 8px 6px; font-size: 20px; border-radius: 9px; }
 .resultCard :global(.lotterie-btn) { justify-content: center; gap: 18px; margin-top: 5px; }
-.resultCard :global(.lotterie-btn .btns) { min-width: 112px; border-radius: 999px; padding: 10px 18px; font-size: 16px; box-shadow: inset 0 2px 3px #ffffff40, 0 4px 8px #0007; }
+.resultCard :global(.lotterie-btn .btns) { min-width: 112px; border-radius: 999px; padding: 10px 18px; font-size: 20px; box-shadow: inset 0 2px 3px #ffffff40, 0 4px 8px #0007; }
 .resultCard :global(.lotterie-btn .btns:last-child) { border-color: #f1bb37; background: linear-gradient(#ffe87b, #ffb62e); color: #1b1307; font-weight: 800; }
 .resultCard :global(.serial) { border-radius: 6px 6px 15px 15px; }
 
@@ -843,7 +854,7 @@
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot {
     flex-basis: 50px !important;
     height: 50px !important;
-    margin-bottom: -14px !important;
+    margin-bottom: -22px !important;
     transform: translateY(-24px) !important;
   }
   :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard .logoSlot img {

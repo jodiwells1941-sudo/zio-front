@@ -601,7 +601,7 @@
     }
     .artwork { width: min(60vw, 180px); }
     .artwork > :is(.ticketBadge, .cartBadge, .trophyBadge) { inset: 5% 8% auto auto; }
-    .section .steps h3 { width: min(64%, 230px); margin-top: 8px; padding: 9px 7px; font-size: 16px; }
+    .section .steps h3 { width: min(64%, 230px); margin-top: 8px; padding: 9px 7px; font-size: 20px; }
     .section .steps p { margin-top: 6px; font-size: 10px; }
     .mobileStepControls {
         display: flex;
@@ -625,7 +625,7 @@
         background: linear-gradient(145deg, #35104a, #160921);
         box-shadow: inset 0 1px 5px #e2a3ff24, 0 0 9px #c35ce95c;
         color: #fff;
-        font-size: 16px;
+        font-size: 20px;
         cursor: pointer;
     }
     .mobileStepSideControls {
@@ -643,14 +643,14 @@
         flex-basis: 24px;
         width: 24px;
         height: 24px;
-        border-color: #ffd15c;
+        border: 0;
         background: transparent;
-        box-shadow: 0 0 10px #ffca4d70;
+        box-shadow: none;
         color: #ffd35e;
-        font-size: 12px;
+        font-size: 20px;
     }
-    .mobileStepSideControls > button:first-child { left: -14px; }
-    .mobileStepSideControls > button:last-child { right: -14px; }
+    .mobileStepSideControls > button:first-child { left: -22px; }
+    .mobileStepSideControls > button:last-child { right: -22px; }
     .mobileStepSideControls > button { z-index: 2; }
     .mobileStepSideControls > div {
         position: absolute;
