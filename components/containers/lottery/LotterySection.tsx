@@ -443,9 +443,10 @@ type LotterySectionProps = {
   embedded?: boolean;
   showFilters?: boolean;
   mobileSlider?: boolean;
+  autoplayDelay?: number;
 };
 
-const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, mobileSlider = false }: LotterySectionProps) => {
+const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, mobileSlider = false, autoplayDelay = 3000 }: LotterySectionProps) => {
   const containerClass = embedded ? undefined : "container px-2 px-md-0";
   const [allRounds, setAllRounds] = useState<Round[]>([]);
   const [view, setView] = useState<LotteryView>("trending");
@@ -491,7 +492,7 @@ const LotterySection = ({ roundShow = 0, embedded = false, showFilters = false, 
     if (slider.firstElementChild) observer.observe(slider.firstElementChild);
     return () => observer.disconnect();
   }, [activeMobileSlide, displayedRounds, mobileCarousel]);
-  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1 && !mobileHistoryOpen, 3000);
+  useHomeAutoplay(carouselRef, () => setMobileSlide((index) => (index + 1) % displayedRounds.length), mobileCarousel && displayedRounds.length > 1 && !mobileHistoryOpen, autoplayDelay);
 
   useEffect(() => {
     setMobileSlide(0);

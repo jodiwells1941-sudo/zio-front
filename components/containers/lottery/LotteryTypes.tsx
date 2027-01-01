@@ -49,7 +49,7 @@ const LotteryTypesServer = () => {
                 </div>
             </header>
             <div className="container">
-                <LotterySection roundShow={4} embedded showFilters />
+                <LotterySection roundShow={4} embedded showFilters autoplayDelay={30000} />
             </div>
         </section>
     );

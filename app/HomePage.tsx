@@ -38,7 +38,7 @@ export default function HomePage() {
 				</div>
 				<Discover />
 				<WorkSection />
-				<SelectLottery showStats={false} />
+				<SelectLottery showStats={false} autoplayDelay={30000} />
 				<AboutTwoSection />
 
 				<div id="home-investment-plans">

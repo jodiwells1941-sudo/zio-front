@@ -27,7 +27,7 @@ export default function WorkSection() {
     }, []);
 
     const visibleSteps = isMobile ? steps.slice(activeStep, activeStep + 1) : steps;
-    useHomeAutoplay(sectionRef, () => setActiveStep((index) => (index + 1) % steps.length), isMobile && steps.length > 1, 3000);
+    useHomeAutoplay(sectionRef, () => setActiveStep((index) => (index + 1) % steps.length), isMobile && steps.length > 1, 30000);
 
     return (
         <section ref={sectionRef} id="how-it-works" className={styles.section} aria-labelledby="how-it-works-title">
