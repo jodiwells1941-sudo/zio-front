@@ -33,7 +33,7 @@ export default function HomeCommunity() {
     const pageSize = isMobile ? 1 : desktopPageSize;
     const pageCount = Math.ceil(StoryData.length / pageSize);
     useEffect(() => setPage(0), [pageSize]);
-    useHomeAutoplay(reviewsRef, () => setPage((index) => (index + 1) % pageCount), pageCount > 1, 3000);
+    useHomeAutoplay(reviewsRef, () => setPage((index) => (index + 1) % pageCount), pageCount > 1, 30000);
     const { isLoggedIn } = useAuth();
     const affiliatePath = "/dashboard/affiliate/";
     const inviteUrl = isLoggedIn ? affiliatePath : `/sign-in?redirect=${encodeURIComponent(affiliatePath)}`;

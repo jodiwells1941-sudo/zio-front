@@ -266,7 +266,7 @@ function WinnerCardStyle2({
 
 // ─── Main export ──────────────────────────────────────────────────────────────
 
-export default function LotteryWinnerCards({ compact = false, referenceHeader = false }: { compact?: boolean; referenceHeader?: boolean }) {
+export default function LotteryWinnerCards({ compact = false, referenceHeader = false, autoplayDelay = 3000 }: { compact?: boolean; referenceHeader?: boolean; autoplayDelay?: number }) {
   const [lotteries, setLotteries] = useState<LotteryApi[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [isMobile, setIsMobile] = useState(false);
@@ -305,7 +305,7 @@ export default function LotteryWinnerCards({ compact = false, referenceHeader = 
   const visibleLotteries = mobileSlider
     ? lotteries.slice(activeMobileCard, activeMobileCard + 1)
     : lotteries;
-  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, 3000);
+  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, autoplayDelay);
 
   if (status === "loading") {
     return <LotteryCardsLoading label="Loading lottery results…" kind="results" gridClassName={styles.resultsGrid} />;

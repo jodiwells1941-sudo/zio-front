@@ -57,7 +57,7 @@ export default function HomeClosing({ homeHref = "/", sectionsOnly = false }: { 
     const story = featuredStories[storyIndex];
     const moveStory = (direction: number) => setStoryIndex((index) => (index + direction + featuredStories.length) % featuredStories.length);
 
-    useHomeAutoplay(storiesRef, () => moveStory(1), featuredStories.length > 1, 3000);
+    useHomeAutoplay(storiesRef, () => moveStory(1), featuredStories.length > 1, 30000);
 
     return (
         <div className={`${styles.closing} ${sectionsOnly ? styles.sectionsOnly : ""}`} data-home-closing>

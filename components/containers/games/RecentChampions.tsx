@@ -66,7 +66,7 @@ export default function RecentChampions({ showMobileDetails = false }: { showMob
                 </header>
                 {rounds?.length ? (
                     <div className={`${styles.carousel} ${showMobileDetails ? styles.showMobileDetails : ""}`}>
-                        <LotteryTypeSlider winners={rounds} champions />
+                        <LotteryTypeSlider winners={rounds} champions autoplayDelay={30000} />
                     </div>
                 ) : (
                     <p className={styles.empty} role="status">
@@ -75,7 +75,7 @@ export default function RecentChampions({ showMobileDetails = false }: { showMob
                 )}
                 <div className={styles.results} aria-label="Lottery results">
                     {winners?.length ? (
-                        <BettingWinners winners={winners} compact />
+                        <BettingWinners winners={winners} compact autoplayDelay={30000} />
                     ) : (
                         <p className={styles.resultsStatus} role="status">
                             {resultsFailed ? "Lottery results could not be loaded."

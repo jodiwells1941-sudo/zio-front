@@ -59,7 +59,7 @@ function winnerSlideTheme(winner: Winner, champions: boolean, pick: boolean): CS
 	return champions ? { ...theme, "--champion-accent": paletteAccent, "--animated-rim-color": paletteAccent } as CSSProperties : theme;
 }
 
-const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winners: Winner[]; champions?: boolean; pick?: boolean }) => {
+const LotteryTypeSlider = ({ winners, champions = false, pick = false, autoplayDelay = 3000 }: { winners: Winner[]; champions?: boolean; pick?: boolean; autoplayDelay?: number }) => {
 	const navigationId = useId();
 	const themed = champions || pick;
 	const carouselRef = useRef<HTMLDivElement>(null);
@@ -67,7 +67,7 @@ const LotteryTypeSlider = ({ winners, champions = false, pick = false }: { winne
 	useHomeAutoplay(carouselRef, () => {
 		const swiper = swiperRef.current;
 		if (swiper && !swiper.destroyed && !swiper.isLocked && !swiper.animating) swiper.slideNext();
-	}, themed && winners.length > 1, 3000);
+	}, themed && winners.length > 1, autoplayDelay);
 
 	return (
 		<div className="row">

@@ -277,9 +277,11 @@ function WinnerCardItem({ idx, rounds, lotteryImage, lottery, animatedRim, compa
 export default function BettingWinners({
   winners,
   compact = false,
+  autoplayDelay = 3000,
 }: {
   winners: LotteryApi | LotteryApi[] | null | undefined;
   compact?: boolean;
+  autoplayDelay?: number;
 }) {
   const lotteries = Array.isArray(winners) ? winners : winners ? [winners] : [];   
   const [isMobile, setIsMobile] = useState(false);
@@ -299,7 +301,7 @@ export default function BettingWinners({
   const visibleLotteries = mobileSlider
     ? lotteries.slice(activeMobileCard, activeMobileCard + 1)
     : lotteries;
-  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, 3000);
+  useHomeAutoplay(carouselRef, () => setMobileCard((index) => (index + 1) % lotteries.length), mobileSlider && lotteries.length > 1, autoplayDelay);
 
   return (
     <>

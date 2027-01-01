@@ -21,7 +21,7 @@ const stats = [
 	["fa-calendar-days", "Live", "Lottery Rounds"],
 ];
 
-const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
+const SelectLottery = ({ showStats = true, autoplayDelay = 3000 }: { showStats?: boolean; autoplayDelay?: number }) => {
 
 	const [winners, setWinners] = useState<ComponentProps<typeof LotteryTypeSlider>["winners"]>([]);
 	const [loading, setLoading] = useState(true);
@@ -83,9 +83,9 @@ const SelectLottery = ({ showStats = true }: { showStats?: boolean }) => {
 					</div>
 				</header>
 				<div className={styles.carousel}>
-					{loading ? <LotterySkeleton /> : winners.length > 0 ? <LotteryTypeSlider winners={winners} pick /> : null}
+					{loading ? <LotterySkeleton /> : winners.length > 0 ? <LotteryTypeSlider winners={winners} pick autoplayDelay={autoplayDelay} /> : null}
 				</div>
-				<LotteryWinnerCards compact referenceHeader />
+				<LotteryWinnerCards compact referenceHeader autoplayDelay={autoplayDelay} />
 			</div>
 		</section>
 	);
