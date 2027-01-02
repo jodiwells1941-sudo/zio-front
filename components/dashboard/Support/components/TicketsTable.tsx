@@ -301,18 +301,21 @@ export default function TicketsTable({
   return (
     <div className="ticket-section">
       <div className="ticket-head-row">
-        <h5 className="m-0">My Tickets</h5>
+        <h5 className="m-0">
+          <svg className="ticket-heading-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.2 23.6 5l3.2 6.1-3.1 1.2a4 4 0 0 0 1.7 7.6l1.8-.5 1.3 6.1L10 29l-2-6.2 2.2-.6a4 4 0 0 0-1.7-7.6l-2.1.5L5 9.2Z" fill="currentColor"/><path d="m11 12 12-2.7M12.5 16l12-2.7M14 20l8.5-1.9" stroke="#21150a" strokeWidth="1.7" strokeLinecap="round"/></svg>
+          My Tickets
+        </h5>
         <button
           type="button"
-          className="btn--primary py-2 px-3 text-sm d-flex align-items-center justify-content-center"
+          className="ticket-new-btn"
           onClick={onOpenCreate}
         >
-          + New Ticket <span className="arrow">›</span>
+          <span aria-hidden="true">+</span> New Ticket
         </button>
       </div>
 
       {/* Desktop table */}
-      <div className="table-responsive rounded border border-dark-light d-none d-lg-block">
+      <div className="table-responsive ticket-table-shell d-none d-lg-block">
         <table className="ticket-table">
           <thead>
             <tr>
@@ -332,8 +335,13 @@ export default function TicketsTable({
               </tr>
             ) : tickets.length === 0 ? (
               <tr>
-                <td colSpan={6} className="ticket-empty py-4">
-                  No tickets yet. Click <b>New Ticket</b> to create one.
+                <td colSpan={6} className="ticket-empty-cell">
+                  <div className="ticket-empty-state">
+                    <svg className="ticket-empty-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 19.5 45 14l5 8.5-4.3 1.2a5.5 5.5 0 0 0 2.5 10.7l3.8-.8 2.2 8.9-30.4 7.1-2.5-8.9 4.2-1a5.5 5.5 0 0 0-2.5-10.7l-3.8.8-2.2-10.3Z" fill="currentColor"/><path d="m27 25 15-3M25 32l15-3M27 39l10-2" stroke="#21112e" strokeWidth="3.5" strokeLinecap="round"/></svg>
+                    <h3>No Tickets Yet</h3>
+                    <p>You haven’t created any support ticket.</p>
+                    <button type="button" className="ticket-empty-cta" onClick={onOpenCreate}>Create New Ticket <span aria-hidden="true">→</span></button>
+                  </div>
                 </td>
               </tr>
             ) : (
@@ -396,8 +404,11 @@ export default function TicketsTable({
         {loading ? (
           <div className="ticket-empty py-4">Loading tickets…</div>
         ) : tickets.length === 0 ? (
-          <div className="ticket-empty py-4">
-            No tickets yet. Click <b>New Ticket</b> to create one.
+          <div className="ticket-empty-state ticket-empty-mobile">
+            <svg className="ticket-empty-icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M15 19.5 45 14l5 8.5-4.3 1.2a5.5 5.5 0 0 0 2.5 10.7l3.8-.8 2.2 8.9-30.4 7.1-2.5-8.9 4.2-1a5.5 5.5 0 0 0-2.5-10.7l-3.8.8-2.2-10.3Z" fill="currentColor"/><path d="m27 25 15-3M25 32l15-3M27 39l10-2" stroke="#21112e" strokeWidth="3.5" strokeLinecap="round"/></svg>
+            <h3>No Tickets Yet</h3>
+            <p>You haven’t created any support ticket.</p>
+            <button type="button" className="ticket-empty-cta" onClick={onOpenCreate}>Create New Ticket <span aria-hidden="true">→</span></button>
           </div>
         ) : (
           tickets.map(t => (

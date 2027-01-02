@@ -9,7 +9,10 @@ export default function SearchBox({
 }) {
   return (
     <div className="search-box-container">
-      <input type="text" placeholder="Search" value={value} onChange={(e) => onChange(e.target.value)} />
+      <span className="search-leading-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.2 4.2"/></svg>
+      </span>
+      <input type="text" placeholder="Search for help, topics, or keywords..." value={value} onChange={(e) => onChange(e.target.value)} />
       <button type="button" className="search-icon" aria-label="Search">
         {/* <SearchIcon /> */}
          <svg

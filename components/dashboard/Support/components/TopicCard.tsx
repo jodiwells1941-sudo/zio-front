@@ -1,14 +1,25 @@
 import React from 'react';
-import Image from 'next/image';
 import { TopicItem } from '../../../../types/SupportTypes';
 
-export default function TopicCard({ item }: { item: TopicItem }) {
+const topicDescriptions: Record<string, string> = {
+  Account: 'Manage your account',
+  Support: 'Get support & help',
+  'Bonus promotions': 'Offers & special rewards',
+  Winning: 'Prize & payout info',
+  Education: 'Learn & play smart',
+  Security: 'Keep your account safe',
+  Retailers: 'Buy from trusted sellers',
+  Partnerships: 'Business & affiliate',
+};
+
+export default function TopicCard({ item, index }: { item: TopicItem; index: number }) {
   return (
     <div className={`topic-card ${item.glowClass}`}>
       <div className="icon-box">
-        <Image src={item.imgSrc} alt={item.title} width={40} height={40} />
+        <span className={`topic-icon topic-icon-${index}`} aria-hidden="true" />
       </div>
       <h3>{item.title}</h3>
+      <p>{topicDescriptions[item.title] ?? 'Browse helpful information'}</p>
     </div>
   );
 }

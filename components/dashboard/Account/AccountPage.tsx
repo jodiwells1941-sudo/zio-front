@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   allCountries,
   type CountryTelephoneData,
@@ -76,8 +76,15 @@ export default function AccountPage({
 }: AccountPageProps) {
   return (
     <div className="content-area flex-grow-1 px-xl-0 px-2">
-      <div className="d-flex align-items-center justify-content-between mb-4">
-        <h2 className="page-title">{title}</h2>
+      <div className="account-page-heading">
+        <div className="account-page-heading-copy">
+          <span className="account-page-heading-icon" aria-hidden="true"><i className="fa-solid fa-user" /></span>
+          <div>
+            <h2>{title}</h2>
+            <p>Manage your profile, security and account settings.</p>
+          </div>
+        </div>
+        <div className="account-page-breadcrumb"><Link href="/dashboard" aria-label="Dashboard"><i className="fa-solid fa-house" /></Link><span>/</span> My Account</div>
 
         {isVerified == 3 && 
           <Link
@@ -113,15 +120,24 @@ export default function AccountPage({
       </div>
 
       <div className="account-edit-box-items">
-        <EditProfile
-          avatarSrc={profile.avatarSrc}
-          onAvatarChange={onAvatarChange}
-          onAvatarDelete={onAvatarDelete}
-        />
-        <PersonalInfoForm
-          defaultValue={personalInfo}
-          onSave={onSavePersonalInfo}
-        />
+        <section className="account-edit-section">
+          <div className="account-edit-heading">
+            <span className="account-edit-heading-icon" aria-hidden="true"><i className="fa-regular fa-pen-to-square" /></span>
+            <div><h2>Edit Profile</h2><p>Update your personal information and account details.</p></div>
+          </div>
+          <div className="account-edit-panel">
+            <EditProfile
+              avatarSrc={profile.avatarSrc}
+              onAvatarChange={onAvatarChange}
+              onAvatarDelete={onAvatarDelete}
+            />
+            <PersonalInfoForm
+              defaultValue={personalInfo}
+              onSave={onSavePersonalInfo}
+            />
+          </div>
+        </section>
+        <AccountVerification email={personalInfo.email} emailVerified={personalInfo.emailVerified} kycStatus={isVerified} />
         <SecuritySettings
           defaultValue={security}
           onSave={onSaveSecurity}
@@ -134,15 +150,21 @@ export default function AccountPage({
 // ─── ProfileCard ──────────────────────────────────────────────────────────────
 
 function ProfileCard({ profile, isVerified }: { profile: Profile; isVerified: number; }) {
+  const copyUserId = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      void navigator.clipboard.writeText(profile.user_id);
+    }
+  };
+
   return (
     <div className="user-profile-card">
       <div className="user-header">
-        <div className=" position-relative">
+        <div className="account-avatar-wrap position-relative">
         <Image
           src={profile.avatarSrc}
           alt="User"
-          width={56}
-          height={56}
+          width={128}
+          height={128}
           className="rounded-circle"
         />
 
@@ -151,20 +173,20 @@ function ProfileCard({ profile, isVerified }: { profile: Profile; isVerified: nu
         />
       </div>
         <div className="user-name-wrapper">
-          <h4 className="username">User ID: <span className="text-base change-link">{profile.user_id}</span></h4>
-          <div className=" text-xl">
-            {profile.username}
-          </div>
+          <h4 className="username">User ID:</h4>
+          <div className="account-user-id"><span>{profile.user_id}</span><button type="button" onClick={copyUserId} aria-label="Copy user ID"><i className="fa-regular fa-copy" /></button></div>
+          <div className="account-username">{profile.username}</div>
+          {isVerified === 1 && <span className="account-verified-pill"><i className="fa-regular fa-circle-check" /> Verified</span>}
         </div>
       </div>
 
       <div className="user-stats">
         <div className="stat-row">
-          <span>Total all-time wins</span>
+          <span><i className="fa-solid fa-trophy" /> Total All-Time Wins</span>
           <span className="val">{profile.totalWins}</span>
         </div>
         <div className="stat-row">
-          <span>Wins due</span>
+          <span><i className="fa-solid fa-coins" /> Wins Due</span>
           <span className="val">{profile.winsDue}</span>
         </div>
       </div>
@@ -188,8 +210,8 @@ function BalanceCard({
   return (
     <div className="balance-card">
       <div className="balance-header d-flex justify-content-between">
-        <div className="">
-          <span className="label">Balance</span>
+        <div className="account-balance-heading">
+          <span className="label">Account Balance</span>
           <h2 className="amount">{balance.total}</h2>
         </div>
         {/* show verification status if not verified */}
@@ -206,43 +228,70 @@ function BalanceCard({
       </div>
 
       <div className="balance-breakdown">
-        <div className="item">
-          <span className="text">Real money</span>
-          <span className="price">{balance.real}</span>
+        <div className="item real-money-item">
+          <i className="fa-solid fa-coins" />
+          <span className="text">Real Money <b>{balance.real}</b></span>
         </div>
-        <div className="item">
-          <span className="text">Bonus money</span>
-          <span className="price">{balance.bonus}</span>
+        <div className="item bonus-money-item">
+          <i className="fa-solid fa-gift" />
+          <span className="text">Bonus Money <b>{balance.bonus}</b></span>
         </div>
-        <div className="item">
-          <span className="text">Pending Withdrawals</span>
-          <span className="price">{balance.pendingWithdrawals}</span>
+        <div className="item pending-money-item">
+          <i className="fa-regular fa-clock" />
+          <span className="text">Pending Withdrawals <b>{balance.pendingWithdrawals}</b></span>
         </div>
       </div>
 
       <div className="action-buttons">
         <Link href="/dashboard/wallet/?tab=tab2">
-          <button className="btn-withdrawal px-5" type="button">
-            Deposit <i className="fas fa-chevron-right" />
+          <button className="account-action-btn account-deposit-btn" type="button">
+            <i className="fa-solid fa-coins" /> Deposit <i className="fas fa-arrow-right" />
           </button>
         </Link>
         <Link href="/dashboard/wallet?tab=tab5">
-          <button className="btn-withdrawal px-5" type="button">
-            <i className="fas fa-print" /> Withdrawal
+          <button className="account-action-btn" type="button">
+            <i className="fas fa-wallet" /> Withdraw
           </button>
         </Link>
         <Link href="/dashboard/wallet?tab=tab3">
-          <button className="btn-withdrawal px-5" type="button">
-            P2P <i className="fas fa-chevron-right" />
+          <button className="account-action-btn" type="button">
+            <i className="fas fa-right-left" /> P2P <i className="fas fa-arrow-right" />
           </button>
         </Link>
         <Link href="/dashboard/wallet?tab=tab4">
-          <button className="btn-withdrawal px-5" type="button">
-            Transfer <i className="fas fa-chevron-right" />
+          <button className="account-action-btn" type="button">
+            <i className="fas fa-paper-plane" /> Transfer
           </button>
         </Link>
       </div>
     </div>
+  );
+}
+
+function AccountVerification({ email, emailVerified, kycStatus }: { email: string; emailVerified: boolean; kycStatus: number }) {
+  const kycLabel = kycStatus === 1 ? "Verified" : kycStatus === 2 ? "Under Review" : "Not Submitted";
+  const kycAction = kycStatus === 1 ? "View KYC" : kycStatus === 2 ? "View Status" : "Submit KYC";
+  return (
+    <section className="account-verification-section">
+      <div className="account-verification-heading">
+        <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+        <div><h2>Account Verification</h2><p>Complete verification to secure your account and unlock full features.</p></div>
+      </div>
+      <div className="account-verification-list">
+        <div className="account-verification-row">
+          <span className="verification-row-icon"><i className="fa-regular fa-envelope" /></span>
+          <div className="verification-row-copy"><h3>Email Verification</h3><p>Verify your email to keep your account secure.</p></div>
+          <span className={`verification-status-pill ${emailVerified ? "is-verified" : "is-pending"}`}><i className={`fa-regular ${emailVerified ? "fa-circle-check" : "fa-circle-exclamation"}`} />{emailVerified ? "Verified" : "Not Verified"}</span>
+          {!emailVerified && <Link className="verification-action" href={`/verify-email?email=${encodeURIComponent(email)}`}>Verify Now <i className="fa-solid fa-arrow-right" /></Link>}
+        </div>
+        <div className="account-verification-row">
+          <span className="verification-row-icon"><i className="fa-regular fa-address-card" /></span>
+          <div className="verification-row-copy"><h3>KYC Verification</h3><p>Verify your identity to increase account limit and trust.</p></div>
+          <span className={`verification-status-pill ${kycStatus === 1 ? "is-verified" : kycStatus === 2 ? "is-pending" : "is-unsubmitted"}`}><i className={`fa-regular ${kycStatus === 1 ? "fa-circle-check" : kycStatus === 2 ? "fa-clock" : "fa-circle-user"}`} />{kycLabel}</span>
+          <Link className="verification-action" href="/dashboard/verify-profile">{kycAction} <i className="fa-solid fa-arrow-right" /></Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -259,8 +308,6 @@ function EditProfile({
 }) {
   return (
     <div className="edit-profile-box">
-      <h6>Edit Profile</h6>
-
       <div className="profile-card">
         <div className="avatar-section">
           <div className="text-content">
@@ -323,80 +370,62 @@ function PersonalInfoForm({
 }) {
   const [form, setForm] = useState<PersonalInfo>(defaultValue);
 
-  // Keep in sync if parent re-provides data (e.g. after user loads)
-  useState(() => {
+  // Keep in sync when the account data finishes loading.
+  useEffect(() => {
     setForm(defaultValue);
-  });
+  }, [defaultValue.name, defaultValue.email, defaultValue.emailVerified, defaultValue.countryCode, defaultValue.phone, defaultValue.phoneVerified]);
 
   const update = <K extends keyof PersonalInfo>(key: K, value: PersonalInfo[K]) =>
     setForm((p) => ({ ...p, [key]: value }));
+  const selectedCountry = allCountries.find((country: CountryTelephoneData) => `+${country.dialCode}` === form.countryCode);
+  const countryFlag = (iso2?: string) => iso2
+    ? String.fromCodePoint(...iso2.toUpperCase().split("").map((char) => 127397 + char.charCodeAt(0)))
+    : "🌐";
 
   return (
     <div className="personal-info-wrapper">
       <div className="info-header">
         <div className="text-group">
-          <h2>Personal information</h2>
-          <p>Change your identity information</p>
+          <span className="personal-info-icon" aria-hidden="true"><i className="fa-regular fa-address-card" /></span>
+          <h2>Personal Information</h2>
         </div>
-        <button className="btn-save" type="button" onClick={() => onSave?.(form)}>
-          Save
-        </button>
       </div>
 
       <form className="info-form" onSubmit={(e) => e.preventDefault()}>
         <div className="field-group">
-          <label>Your name</label>
-          <input
-            type="text"
-            placeholder="Your name"
-            value={form.name}
-            onChange={(e) => update("name", e.target.value)}
-          />
+          <label>Your Name <span className="required-mark">*</span></label>
+          <div className="field-control"><i className="fa-solid fa-user" aria-hidden="true" /><input type="text" placeholder="Your name" value={form.name} onChange={(e) => update("name", e.target.value)} /></div>
         </div>
 
         <div className="field-group">
-          <label>Email address</label>
-          {/* Email is read-only — cannot be changed */}
-          <input
-            type="email"
-            placeholder="Your email"
-            value={form.email}
-            disabled
-            readOnly
-          />
-          <div className={`status ${form.emailVerified ? "verified" : "unverified"}`}>
-            <span className="icon">{form.emailVerified ? "✔" : "!"}</span>{" "}
-            {form.emailVerified ? "Email verified" : "Not verified"}
+          <label>Email Address <span className="required-mark">*</span></label>
+          <div className="field-control has-status"><i className="fa-regular fa-envelope" aria-hidden="true" /><input type="email" placeholder="Your email" value={form.email} disabled readOnly />
+            <div className={`status ${form.emailVerified ? "verified" : "unverified"}`}><span className="icon">{form.emailVerified ? "✔" : "!"}</span>{form.emailVerified ? "Verified" : "Not Verified"}</div>
           </div>
         </div>
 
         <div className="field-group">
           <label>Phone (optional)</label>
-          <div className="phone-input-container">
-            <div className="country-code">
-              <select
-                value={form.countryCode}
-                onChange={(e) => update("countryCode", e.target.value)}
-              >
-                {allCountries.map((country: CountryTelephoneData) => (
-                  <option key={country.iso2} value={`+${country.dialCode}`}>
-                     (+{country.dialCode})
-                  </option>
-                ))}
-              </select>
+          <div className="field-control phone-field-control">
+            <div className="phone-input-container">
+              <div className="country-code">
+                <span className="country-flag" aria-hidden="true">{countryFlag(selectedCountry?.iso2)}</span>
+                <select value={form.countryCode} onChange={(e) => update("countryCode", e.target.value)}>
+                  {allCountries.map((country: CountryTelephoneData) => (
+                    <option key={country.iso2} value={`+${country.dialCode}`}>+{country.dialCode}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="divider" />
+              <input type="text" placeholder="Phone number" value={form.phone} onChange={(e) => update("phone", e.target.value)} />
             </div>
-            <div className="divider" />
-            <input
-              type="text"
-              placeholder="Phone number"
-              value={form.phone}
-              onChange={(e) => update("phone", e.target.value)}
-            />
+            <div className={`status ${form.phoneVerified ? "verified" : "unverified"}`}><span className="icon">{form.phoneVerified ? "✔" : "!"}</span>{form.phoneVerified ? "Verified" : "Not Verified"}</div>
           </div>
-          <div className={`status ${form.phoneVerified ? "verified" : "unverified"}`}>
-            <span className="icon">{form.phoneVerified ? "✔" : "!"}</span>{" "}
-            {form.phoneVerified ? "Verified" : "Not verified"}
-          </div>
+        </div>
+
+        <div className="info-actions">
+          <button className="btn-save" type="button" onClick={() => onSave?.(form)}><i className="fa-solid fa-floppy-disk" /> Save Changes</button>
+          <button className="btn-cancel" type="button" onClick={() => setForm(defaultValue)}>Cancel</button>
         </div>
       </form>
     </div>
@@ -417,6 +446,7 @@ function SecuritySettings({
     twoStepEnabled: boolean;
   }) => void;
 }) {
+  const [activeTab, setActiveTab] = useState<"password" | "two-step" | "activity" | "settings">("password");
   const [oldPassword,      setOldPassword]      = useState("");
   const [password,         setPassword]         = useState("");
   const [confirmPassword,  setConfirmPassword]  = useState("");
@@ -439,113 +469,77 @@ function SecuritySettings({
     </svg>
   );
 
-  return (
-    <div className="personal-info-wrapper">
-      <div className="info-header">
-        <div className="text-group">
-          <h2>Security</h2>
-          <p>{defaultValue.lastChangeText}</p>
-        </div>
-      </div>
+  const requirements = [
+    { label: "Minimum 8 characters", done: has8 },
+    { label: "At least 1 uppercase letter (A–Z)", done: hasUpper },
+    { label: "At least 1 lowercase letter (a–z)", done: hasLower },
+    { label: "At least 1 number (0–9)", done: hasNumber },
+    { label: "At least 1 special character (!@#$&)", done: hasSymbol },
+  ];
 
-      <div className="password-settings-container">
-        {/* ── Old password ── */}
-        <div className="input-group">
-          <label>Old Password *</label>
-          <div className="input-wrapper">
-            <input
-              type={showOld ? "text" : "password"}
-              placeholder="Old password"
-              value={oldPassword}
-              onChange={(e) => setOldPassword(e.target.value)}
-            />
-            <button className="eye-btn" type="button" onClick={() => setShowOld((p) => !p)}>
-              <EyeIcon />
-            </button>
-          </div>
-        </div>
-
-        {/* ── New password ── */}
-        <div className="input-group">
-          <label>Password *</label>
-          <div className="input-wrapper">
-            <input
-              type={show1 ? "text" : "password"}
-              placeholder="New password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <button className="eye-btn" type="button" onClick={() => setShow1((p) => !p)}>
-              <EyeIcon />
-            </button>
-          </div>
-
-          <div className="validation-row">
-            <div className={`status ${has8 ? "success" : "muted"}`}>
-              <span className="icon">{has8 ? "✔" : "✖"}</span> 8 character
-            </div>
-            <div className={`status ${hasUpper && hasLower ? "success" : "muted"}`}>
-              <span className="icon">{hasUpper && hasLower ? "✔" : "✖"}</span> Capital &amp; small
-            </div>
-            <div className={`status ${hasNumber ? "success" : "muted"}`}>
-              <span className="icon">{hasNumber ? "✔" : "✖"}</span> Numbers
-            </div>
-            <div className={`status ${hasSymbol ? "success" : "muted"}`}>
-              <span className="icon">{hasSymbol ? "✔" : "✖"}</span> Symbols
-            </div>
-          </div>
-        </div>
-
-        {/* ── Confirm password ── */}
-        <div className="input-group">
-          <label>Confirm password *</label>
-          <div className="input-wrapper">
-            <input
-              type={show2 ? "text" : "password"}
-              placeholder="Confirm password"
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-            />
-            <button className="eye-btn" type="button" onClick={() => setShow2((p) => !p)}>
-              <EyeIcon />
-            </button>
-          </div>
-        </div>
-
-        <div className="info-header">
-          <button
-            className="btn-save"
-            type="button"
-            onClick={() =>
-              onSave?.({ oldPassword, password, confirmPassword, twoStepEnabled })
-            }
-          >
-            Save
-          </button>
-        </div>
-
-        {/* ── Two-step toggle ── */}
-        <div
-          className="two-step-wrapper"
-          role="button"
-          tabIndex={0}
-          onClick={() => setTwoStepEnabled((p) => !p)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") setTwoStepEnabled((p) => !p);
-          }}
-        >
-          <div className="checkbox-orange">
-            <span className="check-mark">{twoStepEnabled ? "✔" : ""}</span>
-          </div>
-          <div className="text-content">
-            <h3>Two-step authentication</h3>
-            <p>
-              If you activate this check then any time you want to log in you
-              have to confirm yourself with email or text.
-            </p>
-          </div>
-        </div>
-      </div>
+  const renderTwoStepPanel = () => (
+    <div className="security-two-step-panel">
+      <div className="security-panel-title"><span className="security-title-icon"><i className="fa-solid fa-shield-halved" /></span><div><h3>Two-Step Authentication</h3><p>Protect your account with an additional verification step.</p></div></div>
+      <button type="button" className={`security-toggle ${twoStepEnabled ? "is-enabled" : ""}`} role="switch" aria-checked={twoStepEnabled} onClick={() => setTwoStepEnabled((value) => !value)}><span /></button>
     </div>
+  );
+
+  return (
+    <section className="account-security-section">
+      <div className="account-security-heading">
+        <i className="fa-solid fa-lock" aria-hidden="true" />
+        <div><h2>Security</h2><p>{defaultValue.lastChangeText}</p></div>
+      </div>
+
+      <div className="account-security-panel">
+        <nav className="security-tabs" aria-label="Security settings">
+          <button type="button" className={activeTab === "password" ? "active" : ""} onClick={() => setActiveTab("password")}><i className="fa-solid fa-lock" />Change Password</button>
+          <button type="button" className={activeTab === "two-step" ? "active" : ""} onClick={() => setActiveTab("two-step")}><i className="fa-solid fa-shield-halved" />Two-Step Authentication (2FA)</button>
+          <button type="button" className={activeTab === "activity" ? "active" : ""} onClick={() => setActiveTab("activity")}><i className="fa-solid fa-display" />Login Activity</button>
+          <button type="button" className={activeTab === "settings" ? "active" : ""} onClick={() => setActiveTab("settings")}><i className="fa-solid fa-gear" />Security Settings</button>
+        </nav>
+
+        <div className="security-tab-content">
+          {activeTab === "password" ? (
+            <div className="security-password-layout">
+              <div className="security-password-main">
+                <div className="security-panel-title"><span className="security-title-icon"><i className="fa-solid fa-lock" /></span><div><h3>Change Password</h3><p>Update your password to keep your account secure.</p></div></div>
+                <div className="password-settings-container">
+                  <div className="input-group">
+                    <label>Old Password <b>*</b></label>
+                    <div className="input-wrapper"><input type={showOld ? "text" : "password"} placeholder="Old password" value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} /><i className="fa-solid fa-lock input-lock" /><button className="eye-btn" type="button" onClick={() => setShowOld((value) => !value)} aria-label={showOld ? "Hide old password" : "Show old password"}><EyeIcon /></button></div>
+                  </div>
+                  <div className="input-group">
+                    <label>New Password <b>*</b></label>
+                    <div className="input-wrapper"><input type={show1 ? "text" : "password"} placeholder="New password" value={password} onChange={(e) => setPassword(e.target.value)} /><i className="fa-solid fa-lock input-lock" /><button className="eye-btn" type="button" onClick={() => setShow1((value) => !value)} aria-label={show1 ? "Hide new password" : "Show new password"}><EyeIcon /></button></div>
+                  </div>
+                  <div className="input-group">
+                    <label>Confirm Password <b>*</b></label>
+                    <div className="input-wrapper"><input type={show2 ? "text" : "password"} placeholder="Confirm password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} /><i className="fa-solid fa-lock input-lock" /><button className="eye-btn" type="button" onClick={() => setShow2((value) => !value)} aria-label={show2 ? "Hide confirmation password" : "Show confirmation password"}><EyeIcon /></button></div>
+                  </div>
+                  <button className="security-save-btn" type="button" onClick={() => onSave?.({ oldPassword, password, confirmPassword, twoStepEnabled })}><i className="fa-solid fa-floppy-disk" /> Save Password</button>
+                </div>
+              </div>
+              <aside className="password-requirements">
+                <h4><i className="fa-solid fa-shield-halved" /> Password Requirements</h4>
+                {requirements.map((requirement) => <div key={requirement.label} className={requirement.done ? "complete" : ""}><i className={requirement.done ? "fa-solid fa-check" : "fa-solid fa-circle"} />{requirement.label}</div>)}
+              </aside>
+            </div>
+          ) : activeTab === "two-step" ? (
+            renderTwoStepPanel()
+          ) : activeTab === "activity" ? (
+            <div className="security-empty-tab"><i className="fa-solid fa-clock-rotate-left" /><h3>Login Activity</h3><p>Recent login activity will appear here.</p></div>
+          ) : (
+            <div className="security-empty-tab"><i className="fa-solid fa-gear" /><h3>Security Settings</h3><p>Manage your account security preferences here.</p>{renderTwoStepPanel()}</div>
+          )}
+        </div>
+      </div>
+
+      <button type="button" className="two-step-banner" role="switch" aria-checked={twoStepEnabled} onClick={() => setTwoStepEnabled((value) => !value)}>
+        <span className="two-step-banner-icon"><i className="fa-solid fa-comment-dots" /></span>
+        <span className="two-step-banner-copy"><strong>Two-Step Authentication</strong><small>If you activate this check then any time you want to log in you have to confirm yourself with email or text.</small></span>
+        <span className={`security-toggle ${twoStepEnabled ? "is-enabled" : ""}`}><span /></span>
+      </button>
+    </section>
   );
 }

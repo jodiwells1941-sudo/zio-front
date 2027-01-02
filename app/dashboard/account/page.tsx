@@ -210,7 +210,7 @@ export default function Page() {
       />
 
       <AccountPage
-        title="Account"
+        title="My Account"
         isVerified={user?.verify_status}
         profile={{
           user_id:   user?.uu_id ?? "N/A",
@@ -228,7 +228,7 @@ export default function Page() {
         personalInfo={{
           name:          user?.name  ?? "",
           email:         user?.email ?? "",
-          emailVerified: user?.email_verified ?? false,
+          emailVerified: Boolean(user?.email_verified_at || user?.email_verified),
           countryCode:   user?.country_code   ?? "+880",
           phone:         user?.phone ?? "",
           phoneVerified: user?.phone_verified ?? false,

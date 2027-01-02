@@ -6,7 +6,7 @@ export async function POST() {
 
   cookieStore.set("auth_token", "", {
     httpOnly: true,
-    secure: true,
+    secure: process.env.NODE_ENV === "production",
     path: "/",
     sameSite: "strict",
     maxAge: 0, // immediately expire
