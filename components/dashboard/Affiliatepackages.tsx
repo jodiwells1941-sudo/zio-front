@@ -102,11 +102,28 @@ export default function AffiliatePackages() {
     );
   }
 
-  if (!packages.length) return null;
+  if (!packages.length) {
+    return (
+      <section className="affiliate-packages-section">
+        <header className="affiliate-packages-heading">
+          <span className="affiliate-packages-heading-icon"><i className="fas fa-chart-line" /></span>
+          <div><h2>All Investment</h2><p>Explore available affiliate packages and their rewards.</p></div>
+        </header>
+        <div className="affiliate-packages-empty">
+          <span className="affiliate-packages-empty-icon"><i className="fas fa-box-open" /></span>
+          <h3>No investment packages available</h3>
+          <p>New affiliate opportunities will appear here when they become available.</p>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <div className="affiliate-packages-section mb-4">
-      <h2 className="section-title mb-4">Affiliate Packages</h2>
+      <header className="affiliate-packages-heading">
+        <span className="affiliate-packages-heading-icon"><i className="fas fa-chart-line" /></span>
+        <div><h2>All Investment</h2><p>Choose a package, share your content, and earn its listed reward.</p></div>
+      </header>
 
       <div className="row g-3">
         {packages.map(pkg => (
@@ -162,17 +179,20 @@ function PackageCard({
 
       {/* Header */}
       <div className="d-flex align-items-start justify-content-between mb-3">
-        <div>
+        <div className="affiliate-package-card-heading">
+          <span className="affiliate-package-card-icon"><i className="fas fa-bullhorn" /></span>
+          <div className="affiliate-package-card-copy">
           <h6 className="text-white fw-bold mb-1">{pkg.name}</h6>
           <div className="d-flex gap-3 py-2">
-            <span className="text-secondary small fs-6 text-warning">
+            <span className="affiliate-package-views">
               <i className="fas fa-eye me-1" />
               {pkg.required_views.toLocaleString()} views
             </span>
-            <span className="text-success small fw-bold fs-6">
+            <span className="affiliate-package-reward">
               <i className="fas fa-dollar-sign me-1" />
               {pkg.amount.toFixed(2)} reward
             </span>
+          </div>
           </div>
         </div>
 
