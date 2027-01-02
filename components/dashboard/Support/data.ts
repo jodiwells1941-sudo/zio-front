@@ -40,13 +40,13 @@ export const supportCards: SupportCardType[] = [
   {
     title: 'Talk to our support team',
     description: 'Got a question about Lotteries? Get in touch with our friendly staff.',
-    imgSrc: '/images/new/09.png',
+    imgSrc: '/images/support-agent-card.png',
     buttonText: 'Contact us',
   },
   {
     title: 'Our Guide to Lode.',
     description: 'Check out our FAQ section to see if we can provide the information you need.',
-    imgSrc: '/images/new/10.png',
+    imgSrc: '/images/support-guide-card.png',
     buttonText: 'Help center',
   },
 ];

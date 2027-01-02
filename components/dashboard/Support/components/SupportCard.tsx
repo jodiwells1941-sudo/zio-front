@@ -12,12 +12,11 @@ export default function SupportCard({ item }: { item: SupportCardType }) {
         <div className="text-box">
           <h3>{item.title}</h3>
           <p>{item.description}</p>
+          <button type="button" className="floating-btn">
+            {item.buttonText} <span className="arrow">→</span>
+          </button>
         </div>
       </div>
-
-      <button type="button" className="floating-btn">
-        {item.buttonText} <span className="arrow">›</span>
-      </button>
     </div>
   );
 }

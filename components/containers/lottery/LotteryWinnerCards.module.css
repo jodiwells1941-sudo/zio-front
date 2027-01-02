@@ -351,6 +351,16 @@
 }
 
 @media (max-width: 575px) {
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide :global(.lotteries-card-items.style-2).resultCard.referenceHeaderCard :global(.content) {
+    padding-top: 15px !important;
+  }
+}
+
+@media (max-width: 575px) {
+  :global(.home-pick-numbers) .compactGrid .mobileResultSlide .winningCode > span {
+    font-size: 7px;
+    line-height: 1.05;
+  }
   .compactMobileSlider .mobileResultSlide {
     display: flex;
     justify-content: center;

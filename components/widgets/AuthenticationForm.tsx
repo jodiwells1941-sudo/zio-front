@@ -52,6 +52,10 @@ const AuthenticationForm = () => {
 
     try {
       const data = (await loginAPI(email, password)) as LoginResponse;
+      if ((data as { error?: boolean; message?: string })?.error) {
+        toast.error((data as { message?: string }).message || "Login failed. Please check your details and try again.");
+        return;
+      }
       const responseData = data?.data;
 
       if (responseData?.access_token && responseData?.user) {
