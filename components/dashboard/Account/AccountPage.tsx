@@ -75,7 +75,7 @@ export default function AccountPage({
   onAvatarDelete,
 }: AccountPageProps) {
   return (
-    <div className="content-area flex-grow-1 px-xl-0 px-2">
+    <div className="content-area account-page-content flex-grow-1 px-xl-0 px-2">
       <div className="account-page-heading">
         <div className="account-page-heading-copy">
           <span className="account-page-heading-icon" aria-hidden="true"><i className="fa-solid fa-user" /></span>
