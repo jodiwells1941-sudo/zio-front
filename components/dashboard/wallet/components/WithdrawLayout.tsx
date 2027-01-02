@@ -772,16 +772,57 @@ export default function WithdrawLayout({
               </div>
 
               {selectedAmount > 0 && (
-                <div className="d-flex justify-content-between w-full">
-                    <div className='text-warning'>
-                      Fees {withdrawalCharge.toFixed(2)} USDT
-                      {!isChargeLoading && ` (${effectiveWithdrawChargePercent}%)`}
-                    </div>
-                    <div style={{ fontWeight: 600, color: 'green', fontSize: '18px' }}>
-                      You will receive {receiveAmount.toFixed(2)} USDT
-                    </div>
+                <div className="withdraw-fee-summary">
+                  <div className="withdraw-fee-value withdraw-fee-summary-item">
+                    <span><i className="fa-solid fa-percent" />Withdrawal fee</span>
+                    <strong>{withdrawalCharge.toFixed(2)} <small>USDT</small></strong>
+                    {!isChargeLoading && <em>{effectiveWithdrawChargePercent}% rate</em>}
+                  </div>
+                  <div className="withdraw-receive-value withdraw-fee-summary-item">
+                    <span>You will receive</span>
+                    <strong>{receiveAmount.toFixed(2)} <small>USDT</small></strong>
+                  </div>
                 </div>
               )}
+              <section className="withdraw-fee-tiers" aria-label="Withdrawal fee tiers">
+                <div className="withdraw-fee-tiers-heading">
+                  <span><i className="fa-solid fa-layer-group" />Withdrawal fee tiers</span>
+                  <small>Fee by amount range</small>
+                </div>
+                {isChargeLoading ? (
+                  <p className="withdraw-fee-tiers-empty">Loading fee tiers…</p>
+                ) : withdrawFeeTiers.length ? (
+                  <div className="withdraw-fee-tier-list">
+                    {withdrawFeeTiers
+                      .slice()
+                      .sort((a, b) => Number(a.min_amount) - Number(b.min_amount))
+                      .map((tier) => {
+                        const isCurrentTier = tier === matchedWithdrawTier;
+                        const min = Number(tier.min_amount).toLocaleString();
+                        const max = tier.max_amount === null ? null : Number(tier.max_amount).toLocaleString();
+                        return (
+                          <button
+                            type="button"
+                            className={`withdraw-fee-tier${isCurrentTier ? ' is-current' : ''}`}
+                            key={`${tier.min_amount}-${tier.max_amount ?? 'open'}-${tier.priority}`}
+                            aria-pressed={isCurrentTier}
+                            aria-label={`Select ${max ? `${min} to ${max}` : `${min} and above`} USDT fee tier`}
+                            onClick={() => {
+                              const tierAmount = Number(tier.max_amount ?? tier.min_amount);
+                              setSelectedAmount(Math.min(4000, Math.max(20, tierAmount)));
+                              setErrors((prev) => ({ ...prev, amount: undefined }));
+                            }}
+                          >
+                            <span className="withdraw-fee-tier-range"><small>Amount range</small><strong>{max ? `${min} – ${max} USDT` : `${min}+ USDT`}</strong></span>
+                            <span className="withdraw-fee-tier-rate"><strong>{Number(tier.fee_percent)}%</strong><small>fee</small></span>
+                          </button>
+                        );
+                      })}
+                  </div>
+                ) : (
+                  <p className="withdraw-fee-tiers-empty">No fee tiers are currently available.</p>
+                )}
+              </section>
               <div className="w-full border-bottom border-dark-light pt-2 mb-3"></div>
 
               {isBinanceMethod ? (

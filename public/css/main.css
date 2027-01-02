@@ -6489,6 +6489,120 @@ span {
 .affiliate-wrapper .affiliate-redesign .commission-level .affiliate-level-chip { padding: 4px 13px; border-radius: 16px; background: linear-gradient(135deg,#bd20e8,#8313bc); box-shadow: 0 0 10px rgba(174,37,223,.22); color: #fff; font-size: 12px; }
 .affiliate-wrapper .affiliate-redesign .commission-level .commission-rate-symbol { display: inline-grid; width: 21px; height: 21px; flex: 0 0 21px; place-items: center; border-radius: 50%; background: #ffdc20; color: #221509; }
 .affiliate-wrapper .affiliate-redesign .commission-level .commission-rate-symbol i { width: auto; color: inherit; font-size: 13px; }
+.affiliate-wrapper .affiliate-redesign .affiliate-packages-empty {
+  border-color: rgba(145, 83, 174, .32);
+  background: radial-gradient(ellipse at 50% 100%, rgba(82, 22, 108, .07), transparent 64%), linear-gradient(145deg, #12091a, #0b0710);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-packages-empty-icon {
+  border-color: rgba(171, 75, 204, .2);
+  background: rgba(110, 38, 139, .1);
+}
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 8px 0 10px;
+  padding: 9px 13px;
+  border: 1px solid rgba(132, 148, 169, .22);
+  border-radius: 9px;
+  background: linear-gradient(100deg, rgba(255, 190, 38, .06), rgba(18, 22, 29, .9) 48%, rgba(32, 177, 91, .07));
+}
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value,
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value { display:flex; align-items:center; gap:7px; min-width:0; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value { color:#f2c84b; font-size:15px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value > span { display:inline-flex; align-items:center; gap:6px; color:#e7dcb9; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value > span i { color:#f2c84b; font-size:13px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value strong { color:#f4ca3c; font-weight:700; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value small { color:#c9b568; font-size:12px; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value { justify-content:flex-end; color:#c8d6ca; font-size:15px; text-align:right; }
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong { color:#39c96b; font-size:18px; font-weight:700; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers { margin: 4px 0 12px; padding: 11px 12px; border: 1px solid rgba(132,148,169,.18); border-radius: 10px; background: rgba(16,20,27,.58); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > span { display:inline-flex; align-items:center; gap:7px; color:#e8eaf0; font-size:13px; font-weight:700; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > span i { color:#f0bd36; font-size:13px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > small { color:#8993a4; font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:7px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { display:flex; min-height:39px; align-items:center; justify-content:space-between; gap:8px; padding:7px 9px; border:1px solid rgba(120,137,159,.2); border-radius:8px; background:#1c2027; color:#d9dee8; font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier.is-current { border-color:rgba(245,193,48,.72); background:linear-gradient(110deg,rgba(245,193,48,.12),rgba(28,32,39,.92)); box-shadow:inset 0 0 0 1px rgba(245,193,48,.08); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range { color:#c8d0dc; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier strong { color:#f2c84b; font-size:12px; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-current { padding:2px 6px; border-radius:10px; background:rgba(244,192,45,.14); color:#f1cc55; font-size:9px; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-empty { margin:0; color:#9ca6b5; font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-summary { display:grid; grid-template-columns:1fr 1.2fr; min-height:62px; align-items:stretch; gap:0; padding:8px 12px; border-color:rgba(126,145,165,.25); background:linear-gradient(110deg,rgba(241,185,39,.07),rgba(18,22,29,.82) 50%,rgba(32,177,91,.07)); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-summary-item { display:flex; min-width:0; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; text-align:left; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value { padding-right:13px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value { align-items:flex-end; padding-left:15px; border-left:1px solid rgba(126,145,165,.2); text-align:right; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value > span,
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value > span { color:#aeb8c7; font-size:10px; font-weight:600; letter-spacing:.02em; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value > span i { display:none; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value strong,
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong { color:#f3c642; font-size:17px; font-weight:750; line-height:1.25; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value strong small,
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong small { color:#aeb8c7; font-size:10px; font-weight:600; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value em { color:#c3a956; font-size:9px; font-style:normal; line-height:1.1; }
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong { color:#39c96b; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers { padding:10px 11px; border-color:rgba(126,145,165,.22); border-radius:10px; background:linear-gradient(145deg,rgba(31,36,45,.94),rgba(24,28,36,.96)); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading { margin-bottom:9px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > span { color:#edf1f6; font-size:12px; font-weight:700; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > span i { display:grid; width:20px; height:20px; place-items:center; border-radius:6px; background:rgba(246,195,48,.12); color:#f1c640; font-size:10px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > small { color:#8590a0; font-size:10px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:7px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { position:relative; min-height:50px; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:8px; padding:7px 9px; border-color:rgba(127,143,161,.2); border-radius:9px; background:linear-gradient(135deg,#20252d,#1b2027); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier.is-current { border-color:rgba(246,194,45,.82); background:linear-gradient(120deg,rgba(246,194,45,.11),#20242a 72%); box-shadow:inset 3px 0 #eebd31; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range { display:flex; flex-direction:column; gap:2px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range small { color:#8893a2; font-size:9px; line-height:1; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range strong { color:#edf1f6; font-size:12px; font-weight:650; white-space:nowrap; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate { display:flex; min-width:45px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate strong { color:#f2c84b; font-size:13px; line-height:1; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate small { color:#a5adba; font-size:9px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-current { align-self:center; padding:3px 6px; border:1px solid rgba(244,192,45,.2); border-radius:10px; background:rgba(244,192,45,.12); color:#f2cf5d; font-size:8px; font-weight:700; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers { padding:8px 9px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading { margin-bottom:6px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { min-height:42px; gap:5px; padding:5px 7px; border-radius:7px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range { gap:1px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range small { font-size:8px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-range strong { font-size:10px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate { min-width:34px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate strong { font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-rate small { font-size:8px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-current { padding:2px 4px; font-size:7px; }
+.wallet-main-wrapprr .wl-form-card button.withdraw-fee-tier { width:100%; font:inherit; text-align:left; cursor:pointer; transition:border-color .16s ease,background .16s ease,box-shadow .16s ease; }
+.wallet-main-wrapprr .wl-form-card button.withdraw-fee-tier:hover { border-color:rgba(246,194,45,.55); background:linear-gradient(120deg,rgba(246,194,45,.08),#20242a 72%); }
+.wallet-main-wrapprr .wl-form-card button.withdraw-fee-tier:focus-visible { outline:2px solid #f0c43d; outline-offset:2px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { grid-template-columns:minmax(0,1fr) auto; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier.is-current { border-color:#f2c43d; background:linear-gradient(120deg,rgba(242,196,61,.16),rgba(42,39,31,.96)); box-shadow:inset 3px 0 #f2c43d,0 0 0 1px rgba(242,196,61,.1); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { padding-right:6px; padding-left:6px; }
+@media (max-width: 760px) {
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { grid-template-columns:1fr; }
+}
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-summary { min-height:42px; gap:12px; margin:6px 0 8px; padding:7px 11px; border-radius:8px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value,
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value { gap:6px; font-size:13px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value strong { font-size:14px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-value small { font-size:10px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong { font-size:16px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers { margin:4px 0 9px; padding:9px 10px; border-radius:9px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading { margin-bottom:7px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > span { font-size:12px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading > small { font-size:10px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { gap:6px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier { min-height:36px; padding:6px 8px; font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier strong { font-size:11px; }
+.wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-current { padding:2px 5px; font-size:8px; }
+@media (max-width: 560px) {
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-summary { align-items:flex-start; flex-direction:column; gap:7px; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-receive-value { justify-content:flex-start; text-align:left; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-tiers-heading { align-items:flex-start; flex-direction:column; gap:2px; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-tier-list { grid-template-columns:1fr; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-summary { align-items:center; flex-direction:row; gap:8px; padding:7px 9px; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-fee-value,
+  .wallet-main-wrapprr .wl-form-card .withdraw-receive-value { flex-wrap:wrap; gap:4px; font-size:11px; }
+  .wallet-main-wrapprr .wl-form-card .withdraw-receive-value strong { font-size:13px; }
+}
 .affiliate-wrapper .affiliate-redesign .affiliate-packages-section { padding: 4px 0 12px; }
 .affiliate-packages-heading { display:flex; align-items:center; gap:12px; margin:0 0 18px; }
 .affiliate-packages-heading-icon { display:grid; width:40px; height:40px; flex:0 0 40px; place-items:center; border:1px solid rgba(245,200,66,.24); border-radius:12px; background:rgba(245,200,66,.09); color:#f5ca3c; font-size:20px; }
@@ -32265,21 +32379,21 @@ body:has(.dash-layout-wrapper) { background-color: #05030b !important; }
 
 /* Dashboard chrome uses the same canvas as dashboard content. */
 .header.bg-navy-blue {
-  background: #241b30 !important;
-  border-bottom-color: rgba(148, 100, 187, .3);
+  background: #130E22 !important;
+  border-bottom-color: rgba(139, 132, 160, .24);
 }
 .affiliate-wrapper .lottery-sidebar {
-  background: #1b1724 !important;
-  border-right: 1px solid rgba(148, 100, 187, .28);
+  background: #100C1D !important;
+  border-right: 1px solid rgba(116, 128, 157, .24);
 }
 .affiliate-wrapper .right-sidebar-fixed,
 .right-box-bg {
-  background: #21192b !important;
-  border-color: rgba(148, 100, 187, .32) !important;
+  background: #0F0B1C !important;
+  border-color: rgba(146, 112, 167, .3) !important;
 }
 .affiliate-wrapper .right-sidebar-fixed .contest-card {
-  background: #291f35;
-  border: 1px solid rgba(148, 100, 187, .28);
+  background: linear-gradient(150deg, #2a2035, #211a2c);
+  border: 1px solid rgba(146, 112, 167, .28);
 }
 
 /* Account overview layout */
@@ -32623,3 +32737,62 @@ body:has(.dash-layout-wrapper) { background-color: #05030b !important; }
   border-top: 5px solid #f4eefa; border-right: 4px solid transparent; border-left: 4px solid transparent; pointer-events: none;
 }
 .affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .phone-input-container .country-code select option { background: #181020; color: #f4eefa; }
+.affiliate-wrapper .account-page-content {
+  width: 100%;
+  max-width: none !important;
+  min-width: 0;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* Deeper surface tones for affiliate dashboard panels */
+.affiliate-wrapper .affiliate-redesign .affiliate-top-row .info-card {
+  border-color: rgba(155, 91, 185, .36) !important;
+  background: radial-gradient(ellipse at 50% 100%, rgba(89, 24, 120, .09), transparent 60%), linear-gradient(145deg, #130a1d, #0c0712) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.02), 0 8px 24px rgba(0,0,0,.13);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-profile-inner {
+  border-color: rgba(159, 83, 193, .23);
+  background: linear-gradient(145deg, #190d25, #12091a);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-top-row .affiliate-stats-grid .stat-item {
+  border-color: rgba(160, 83, 194, .28);
+  background: linear-gradient(145deg, #1b0e27, #150b1e);
+  box-shadow: inset 0 1px rgba(255,255,255,.02);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-accounts-section {
+  border-color: rgba(157, 92, 186, .4) !important;
+  background: radial-gradient(ellipse at 50% 0%, rgba(82, 27, 105, .07), transparent 64%), linear-gradient(145deg, #100817, #0c0711) !important;
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-accounts-section .info-card {
+  border-color: rgba(157, 92, 186, .3) !important;
+  background: linear-gradient(145deg, #180d23, #100817) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.02), 0 5px 16px rgba(0,0,0,.12);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-accounts-section .not-enrolled-mini { background: rgba(8,5,13,.42); }
+.affiliate-wrapper .affiliate-redesign .affiliate-mini-panel {
+  border-color: rgba(157, 92, 186, .38) !important;
+  background: radial-gradient(ellipse at 40% 100%, rgba(88, 25, 117, .09), transparent 62%), linear-gradient(145deg, #130a1c, #0d0713) !important;
+}
+.affiliate-wrapper .affiliate-redesign .earnings-summary {
+  border-color: rgba(157, 92, 186, .24);
+  background: linear-gradient(145deg, #190d25, #12091a);
+}
+.affiliate-wrapper .affiliate-redesign .commission-level {
+  border-color: rgba(170, 82, 207, .48) !important;
+  background: radial-gradient(ellipse at 50% 0%, rgba(101, 29, 130, .11), transparent 68%), linear-gradient(145deg, #150a1f, #0e0714) !important;
+}
+.affiliate-wrapper .affiliate-redesign .statiscal-table-wrapper {
+  border-color: rgba(157, 92, 186, .38) !important;
+  background: radial-gradient(ellipse at 50% 100%, rgba(88, 24, 116, .08), transparent 60%), linear-gradient(145deg, #130a1d, #0c0712) !important;
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-profile-inner {
+  border-color: rgba(145, 83, 174, .24) !important;
+  background: linear-gradient(145deg, #140a1e, #0d0713) !important;
+  box-shadow: inset 0 1px rgba(255,255,255,.015);
+}
+.affiliate-wrapper .affiliate-redesign .affiliate-profile-main .profile-img {
+  border-color: #e15bff !important;
+  outline: 0;
+  box-shadow: 0 0 15px rgba(201, 61, 247, .42);
+}
