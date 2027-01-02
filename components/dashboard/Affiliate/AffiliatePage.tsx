@@ -20,6 +20,7 @@ type AffiliateStats = {
   totalEarnings: string;
   usersReferred: number;
   last30Days: string;
+  commissionLabel?: string;
 };
 
 type AffiliateBlock = {
@@ -49,18 +50,18 @@ type Pagination = {
 };
 
 type SharePlatform =
-  | "facebook" | "telegram" | "discord" | "linkedin"
-  | "twitter"  | "youtube"  | "tiktok"  | "skype";
+  | "facebook" | "telegram" | "whatsapp" | "linkedin"
+  | "twitter"  | "youtube"  | "tiktok"  | "link";
 
 const SHARE_ITEMS: Array<{ platform: SharePlatform; iconClass: string }> = [
   { platform: "facebook",  iconClass: "fab fa-facebook-f" },
   { platform: "telegram",  iconClass: "fab fa-telegram-plane" },
-  { platform: "discord",   iconClass: "fab fa-discord" },
+  { platform: "whatsapp",  iconClass: "fab fa-whatsapp" },
   { platform: "linkedin",  iconClass: "fab fa-linkedin-in" },
   { platform: "twitter",   iconClass: "fab fa-twitter" },
   { platform: "youtube",   iconClass: "fab fa-youtube" },
   { platform: "tiktok",    iconClass: "fab fa-tiktok" },
-  { platform: "skype",     iconClass: "fab fa-skype" },
+  { platform: "link",      iconClass: "fas fa-link" },
 ];
 
 // ─── Container ─────────────────────────────────────────────────────────────
@@ -96,6 +97,7 @@ export default function AffiliatePageContainer({ title = "Affiliate" }: { title?
           totalEarnings: d.stats.total_earnings,
           usersReferred: d.stats.users_referred,
           last30Days:    d.stats.last_30_days,
+          commissionLabel: d.profile.commission_label,
         });
 
         setDefaultAffiliate(d.affiliates?.default ?? null);
@@ -210,21 +212,21 @@ function AffiliatePage({
     const map: Record<SharePlatform, string> = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encoded}`,
       telegram: `https://t.me/share/url?url=${encoded}`,
-      discord:  `https://discord.com/channels/@me`,
+      whatsapp: `https://wa.me/?text=${encoded}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`,
       twitter:  `https://twitter.com/intent/tweet?url=${encoded}`,
       youtube:  `https://www.youtube.com`,
       tiktok:   `https://www.tiktok.com`,
-      skype:    `https://web.skype.com/share?url=${encoded}`,
+      link:     "",
     };
-    if (["discord", "youtube", "tiktok"].includes(platform)) {
+    if (["youtube", "tiktok", "link"].includes(platform)) {
       void handleCopy();
       return;
     }
     window.open(map[platform], "_blank", "noopener,noreferrer");
   };
 
-   const tabs = [
+    const tabs = [
       {
         id: "affiliate_dashboard",
         label: "Affiliate Dashboard",
@@ -232,26 +234,32 @@ function AffiliatePage({
       {
         id: "affiliate_packages",
         label: "All Investment",
-      }
+      },
+      { id: "commission_history", label: "Commission History" },
+      { id: "payout_history", label: "Payout History" },
+      { id: "marketing_tools", label: "Marketing Tools" },
     ];
   
     const [activeTab, setActiveTab] = useState("affiliate_dashboard");
     const selectedTab = tabs.find((tab) => tab.id === activeTab) || tabs[0];
 
   return (
-    <div>
-      <h2 className="page-title mb-4">{title}</h2>
+    <div className="affiliate-redesign">
+      <header className="affiliate-hero-heading">
+        <div className="affiliate-heading-icon"><i className="fas fa-link" /></div>
+        <div><h2 className="page-title">{title}</h2><p>Invite friends, grow your network and earn lifetime commission from their activities.</p></div>
+      </header>
 
       <section className="your-information-box-items">
         <div className="containers">
 
           {/* Tabs */}
-          <ul className="nav nav-pills investment-tabs mb-4">
+          <ul className="nav nav-pills affiliate-tabs mb-3">
             {tabs.map((tab) => (
               <li className="nav-item me-2" key={tab.id}>
                 <button
-                  className={`nav-link px-4 py-2 rounded-pill ${
-                    activeTab === tab.id ? "btn-warning text-black" : "border border-secondary rounded-fill text-light"
+                  className={`nav-link ${
+                    activeTab === tab.id ? "active" : ""
                   }`}
                   onClick={() => setActiveTab(tab.id)}
                 >
@@ -266,11 +274,10 @@ function AffiliatePage({
           )}
 
 
-          {selectedTab.id === 'affiliate_dashboard' && (
+          {selectedTab.id !== 'affiliate_packages' && (
           <>
             {/* ── Profile + Stats ── */}
-            <h2 className="section-title mb-4">Your Information</h2>
-            <div className="row g-4 mb-4">
+            <div className="row g-3 mb-2 affiliate-top-row">
               <div className="col-lg-6">
                 <ProfileCard profile={profile} />
               </div>
@@ -280,8 +287,9 @@ function AffiliatePage({
             </div>
 
             {/* ── Affiliate Blocks ── */}
-            <h2 className="section-title mb-4">Your Affiliate Accounts</h2>
-            <div className="row g-4 mb-4">
+            <section className="affiliate-accounts-section">
+            <h2 className="section-title affiliate-section-title"><i className="fas fa-layer-group" />Your Affiliate Accounts</h2>
+            <div className="row g-3">
 
               {/* Default affiliate — always exists */}
               <div className="col-lg-6">
@@ -321,16 +329,24 @@ function AffiliatePage({
                 />
               </div>
             </div>
+            </section>
+
+            <div className="row g-3 affiliate-extra-row">
+              <div className="col-lg-8"><EarningsOverview stats={stats} /></div>
+              <div className="col-lg-4"><CommissionLevel profile={profile} /></div>
+            </div>
           </>
           )}
 
           {/* ── Referred Users Table ── */}
-          <h2 className="section-title mb-4 mt-3">Referred Users</h2>
+          {selectedTab.id !== 'affiliate_packages' && <>
+          <h2 className="section-title affiliate-section-title affiliate-referred-title"><i className="fas fa-users" />Referred Users</h2>
           <ReferredUsersTable
             rows={referredUsers}
             pagination={pagination}
             onPageChange={onPageChange}
           />
+          </>}
 
         </div>
       </section>
@@ -357,8 +373,6 @@ function AffiliateBlockCard({
 }) {
   const exists = block?.exists ?? false;
 
-  console.log('exists && block', block);
-
    const handleCopy = async (link?: string) => {
     const text = link ?? block?.referral_link;
     if (!text) return;
@@ -380,28 +394,19 @@ function AffiliateBlockCard({
     const map: Record<SharePlatform, string> = {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${encoded}`,
       telegram: `https://t.me/share/url?url=${encoded}`,
-      discord:  `https://discord.com/channels/@me`,
+      whatsapp: `https://wa.me/?text=${encoded}`,
       linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encoded}`,
       twitter:  `https://twitter.com/intent/tweet?url=${encoded}`,
       youtube:  `https://www.youtube.com`,
       tiktok:   `https://www.tiktok.com`,
-      skype:    `https://web.skype.com/share?url=${encoded}`,
+      link:     "",
     };
-    if (["discord", "youtube", "tiktok"].includes(platform)) {
+    if (["youtube", "tiktok", "link"].includes(platform)) {
       void handleCopy();
       return;
     }
     window.open(map[platform], "_blank", "noopener,noreferrer");
   };
-
-  const onCodeCopy = (code: string) => {
-    navigator.clipboard.writeText(code).then(() => {
-      toast.success("Referral code copied!");
-    }).catch(() => {
-      toast.error("Failed to copy referral code.");
-    });
-  }
-  
 
   return (
     <div className={`info-card p-4 h-100 ${isActive ? "affiliate-card-active" : ""}`}>
@@ -414,6 +419,7 @@ function AffiliateBlockCard({
         <span className={`badge ${badgeClass}`}>{badge}</span>
       </div>
 
+      <div className="affiliate-block-inner">
       <p className="text-secondary small mb-3">{description}</p>
 
       {exists && block ? (
@@ -448,19 +454,6 @@ function AffiliateBlockCard({
             </div>
           </div>
 
-          {/* Referral code + copy */}
-          {block.referral_code && (
-            <div className="d-flex gap-2 align-items-center">
-              <code className="referral-code-mini flex-grow-1">{block.referral_code}</code>
-              <button
-                type="button"
-                className="btn btn-copy-link btn-sm"
-                onClick={() => block.referral_code && onCodeCopy(block.referral_code)}
-              >
-                <i className="far fa-copy" /> Copy
-              </button>
-            </div>
-          )}
         </>
       ) : (
         <div className="not-enrolled-mini text-center py-3">
@@ -477,6 +470,7 @@ function AffiliateBlockCard({
           onShare={handleShare}
         />
       </div>
+      </div>
     </div>
   );
 }
@@ -486,31 +480,17 @@ function AffiliateBlockCard({
 function ProfileCard({ profile }: { profile: AffiliateProfile }) {
   return (
     <div className="info-card profile-main">
-      <div className="profile-main-items d-flex mb-4">
-        <div className="avatar-wrapper me-3">
-          <Image src={profile.avatarSrc} alt="Profile" width={64} height={64} className="profile-img" />
-        </div>
-        <div className="profile-details">
-          <h4 className="text-white fw-bold d-flex align-items-center">
-            {profile.name}
-            <span className="badge-star ms-2"><i className="fas fa-star" /></span>
-          </h4>
-          <div className="level-small d-flex gap-3 text-secondary">
-            <span><i className="fas fa-award me-1" />{profile.levelLabel}</span>
-            <span><i className="fas fa-coins me-1" />{profile.commissionLabel}</span>
-          </div>
-          <div className="balance-info d-flex align-items-center justify-content-between mt-4">
-            <div className="d-flex align-items-center">
-              <div className="icon-circle-gold me-3">
-                <i className="fas fa-coins text-warning" />
-              </div>
-              <div>
-                <h3 className="text-white fw-bold">{profile.availableAmount}</h3>
-                <p className="text-secondary small">Available</p>
-              </div>
-            </div>
+      <h3 className="affiliate-card-heading"><i className="fas fa-user" />Your Information</h3>
+      <div className="affiliate-profile-inner">
+        <div className="affiliate-profile-main">
+          <div className="avatar-wrapper"><Image src={profile.avatarSrc} alt="Profile" width={64} height={64} className="profile-img" /><span className="affiliate-avatar-check"><i className="fas fa-check" /></span></div>
+          <div className="profile-details">
+            <h4 className="text-white fw-bold d-flex align-items-center">{profile.name}<span className="badge-star"><i className="fas fa-star" /></span></h4>
+            <div className="level-small d-flex text-secondary"><span><i className="fas fa-award me-1" />{profile.levelLabel}</span><span className="affiliate-divider">|</span><span><i className="fas fa-coins me-1" />{profile.commissionLabel}</span></div>
+            <div className="affiliate-available"><i className="fas fa-coins" /><div><span>Available Earnings</span><strong>{profile.availableAmount}</strong></div></div>
           </div>
         </div>
+        <div className="affiliate-profile-footer"><span><i className="fas fa-trophy" />Total All-Time Wins <strong>$0.00</strong></span><span><i className="fas fa-bullseye" />Wins Due <strong>$0.00</strong></span></div>
       </div>
     </div>
   );
@@ -519,13 +499,20 @@ function ProfileCard({ profile }: { profile: AffiliateProfile }) {
 function StatisticsCard({ stats }: { stats: AffiliateStats }) {
   return (
     <div className="info-card">
-      <h5 className="title">
-        <i className="fas fa-chart-line me-2 text-secondary" />Statistics
-      </h5>
-      <div className="row g-4">
+      <div className="affiliate-stats-heading"><h3 className="affiliate-card-heading"><i className="fas fa-chart-bar" />Affiliate Statistics</h3><span className="affiliate-period-label">Last 30 days<i className="fas fa-chevron-down" /></span></div>
+      <div className="row g-2 affiliate-stats-grid">
         <div className="col-6">
           <div className="stat-item d-flex">
-            <div className="icon-square bg-pink me-3"><i className="fas fa-wallet" /></div>
+            <div className="icon-square bg-pink"><i className="fas fa-users" /></div>
+            <div>
+              <h5 className="price-text">{stats.usersReferred}</h5>
+              <p className="small text-secondary">Total Referrals</p>
+            </div>
+          </div>
+        </div>
+        <div className="col-6">
+          <div className="stat-item d-flex">
+            <div className="icon-square bg-pink"><i className="fas fa-wallet" /></div>
             <div>
               <h5 className="price-text">{stats.totalEarnings}</h5>
               <p className="small text-secondary">Total Earnings</p>
@@ -534,17 +521,6 @@ function StatisticsCard({ stats }: { stats: AffiliateStats }) {
         </div>
         <div className="col-6">
           <div className="stat-item d-flex">
-            <div className="icon-square-round me-3">
-              <Image src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" width={24} height={24} alt="" />
-            </div>
-            <div>
-              <h5 className="price-text">{stats.usersReferred}</h5>
-              <p className="small text-secondary">Users Referred</p>
-            </div>
-          </div>
-        </div>
-        <div className="col-12">
-          <div className="stat-item d-flex">
             <div className="icon-square bg-blue me-3"><i className="fas fa-clock" /></div>
             <div>
               <h5 className="price-text">{stats.last30Days}</h5>
@@ -552,9 +528,21 @@ function StatisticsCard({ stats }: { stats: AffiliateStats }) {
             </div>
           </div>
         </div>
+        <div className="col-6">
+          <div className="stat-item d-flex"><div className="icon-square bg-purple affiliate-percent-icon"><i className="fas fa-certificate" /><span>%</span></div><div><h5 className="price-text">{stats.commissionLabel?.replace(/\s*commission\s*/i, "") ?? "—"}</h5><p className="small text-secondary">Your Commission</p></div></div>
+        </div>
       </div>
     </div>
   );
+}
+
+function EarningsOverview({ stats }: { stats: AffiliateStats }) {
+  return <section className="affiliate-mini-panel earnings-overview"><h3><i className="fas fa-chart-column" />Earnings Overview</h3><div className="earnings-summary"><div className="earnings-total"><i className="fas fa-sack-dollar" /><span>Your Total Earnings<strong>{stats.totalEarnings}</strong></span></div><div><i className="fas fa-calendar-days" /><span>This Month<strong>{stats.last30Days}</strong></span></div><div><i className="fas fa-calendar-days" /><span>Last 30 Days<strong>{stats.last30Days}</strong></span></div></div></section>;
+}
+
+function CommissionLevel({ profile }: { profile: AffiliateProfile }) {
+  const commissionRate = profile.commissionLabel.replace(/\s*commission\s*/i, "").trim();
+  return <section className="affiliate-mini-panel commission-level"><h3><i className="fas fa-layer-group" />Commission &amp; Level</h3><dl><div><dt><i className="fas fa-crown" />Your Level</dt><dd className="affiliate-level-chip">{profile.levelLabel}</dd></div><div><dt><span className="commission-rate-symbol"><i className="fas fa-percent" /></span>Commission Rate</dt><dd>{commissionRate}</dd></div><div><dt><i className="fas fa-arrow-up" />Next Level</dt><dd>Level 2</dd></div><div><dt><i className="fas fa-users" />Required Referrals</dt><dd>10 Users</dd></div></dl></section>;
 }
 
 function ReferralCard({
@@ -574,7 +562,7 @@ function ReferralCard({
             <div className="flex-grow-1">
               <input
                 type="text"
-                className="referral-box px-3"
+                className="referral-box px-3 affiliate-link-input"
                 placeholder="https://yourdomain.com/sign-up?ref=xxxxx"
                 value={link}
                 onChange={(e) => onChangeLink(e.target.value)}
@@ -613,28 +601,37 @@ function ReferredUsersTable({
   pagination: Pagination;
   onPageChange?: (page: number) => void;
 }) {
+  const [search, setSearch] = useState("");
+  const filteredRows = rows.filter((row) => row.name.toLowerCase().includes(search.toLowerCase()));
   return (
     <div className="statiscal-table-wrapper">
+      <div className="affiliate-table-toolbar"><span><i className="fas fa-users" />Referred users</span><label><i className="fas fa-search" /><input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search by username..." /></label></div>
       <div className="table-responsive">
         <table className="table custom-style-table">
           <thead>
             <tr>
+              <th>#</th>
               <th>Username</th>
               <th>Registered</th>
-              <th>Time</th>
-              <th>Total Earned</th>
+              <th>First Activity</th>
+              <th>Total Bet</th>
+              <th>Commission</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
-            {rows.length === 0 ? (
+            {filteredRows.length === 0 ? (
               <tr>
-                <td colSpan={4} className="text-center text-secondary py-4">
-                  No referred users yet.
+                <td colSpan={7} className="affiliate-empty-state">
+                  <i className="fas fa-users" /><strong>No Referred Users Yet!</strong>
+                  <span>Share your affiliate link to invite users and start earning commission.</span>
+                  <button type="button" onClick={() => document.querySelector(".affiliate-link-input")?.scrollIntoView({ behavior: "smooth", block: "center" })}><i className="fas fa-link" />Invite Now<i className="fas fa-arrow-right" /></button>
                 </td>
               </tr>
             ) : (
-              rows.map((r) => (
+              filteredRows.map((r, index) => (
                 <tr key={r.id}>
+                  <td>{index + 1}</td>
                   <td>
                     <div className="user-info">
                       <Image src={r.avatarSrc} alt="" width={32} height={32} />
@@ -648,6 +645,7 @@ function ReferredUsersTable({
                       <span className="coin-icon">$</span> {r.totalEarned}
                     </div>
                   </td>
+                  <td>{r.totalEarned}</td><td><span className="affiliate-status">Active</span></td>
                 </tr>
               ))
             )}
