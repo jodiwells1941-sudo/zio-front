@@ -31870,3 +31870,31 @@ body:has(.dash-layout-wrapper) { background-color: #05030b !important; }
   .two-step-banner { align-items: flex-start; padding: 11px; }
   .two-step-banner-icon { width: 34px; height: 34px; font-size: 17px; }
 }
+
+/* Keep account section spacing even and pull form labels closer to inputs. */
+.affiliate-wrapper .account-edit-box-items { gap: 28px; }
+.affiliate-wrapper .account-edit-box-items > .account-verification-section,
+.affiliate-wrapper .account-edit-box-items > .account-security-section { margin: 0; }
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .field-group {
+  grid-template-columns: minmax(120px, 150px) minmax(0,1fr) !important;
+  column-gap: 7px;
+}
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .info-actions { margin-left: 157px; }
+@media (max-width: 520px) {
+  .affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .field-group { grid-template-columns: minmax(0,1fr) !important; }
+  .affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .info-actions { margin-left: 0; }
+}
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .field-control > input { padding-left: 50px; }
+.affiliate-wrapper .account-security-section .security-password-main .password-settings-container .input-group .input-wrapper input { padding-left: 48px; }
+.affiliate-wrapper .account-security-section .security-password-main .password-settings-container .input-group label { margin-bottom: 1px; }
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .phone-input-container .country-code { position: relative; }
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .phone-input-container .country-code select {
+  width: 62px; min-width: 0; padding: 0 15px 0 0 !important; border: 0 !important; border-radius: 0 !important;
+  outline: 0; appearance: none; background: transparent !important; box-shadow: none !important;
+  color: #f4eefa !important; font-size: 13px; line-height: 1;
+}
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .phone-input-container .country-code::after {
+  content: ''; position: absolute; top: 50%; right: 3px; width: 0; height: 0; transform: translateY(-25%);
+  border-top: 5px solid #f4eefa; border-right: 4px solid transparent; border-left: 4px solid transparent; pointer-events: none;
+}
+.affiliate-wrapper .account-edit-box-items .account-edit-panel .personal-info-wrapper .info-form .phone-input-container .country-code select option { background: #181020; color: #f4eefa; }
